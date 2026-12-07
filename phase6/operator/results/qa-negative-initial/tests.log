@@ -1,0 +1,27 @@
+TAP version 13
+# Subtest: QA-OP01 operator receipt validates exact recorded workflow event body, not just unchanged hash column
+not ok 1 - QA-OP01 operator receipt validates exact recorded workflow event body, not just unchanged hash column
+  ---
+  duration_ms: 193.314167
+  type: 'test'
+  location: '/Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-operator.test.ts:9:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-operator.test.ts:9:584)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 280.125125

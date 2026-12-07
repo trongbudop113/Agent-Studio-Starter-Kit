@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: QA-R01 helper located inside approved root cannot become trusted host executable
+not ok 1 - QA-R01 helper located inside approved root cannot become trusted host executable
+  ---
+  duration_ms: 376.96175
+  type: 'test'
+  location: '/Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-git-reader.test.ts:14:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'snapshot'
+    - 'blocked'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'blocked'
+  actual: 'snapshot'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-git-reader.test.ts:14:534)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: QA-R02 actual openat helper reads exact compressed object and denies wrong root/project identities and malformed args
+ok 2 - QA-R02 actual openat helper reads exact compressed object and denies wrong root/project identities and malformed args
+  ---
+  duration_ms: 149.752125
+  type: 'test'
+  ...
+# Subtest: QA-R03 each repository object ancestor symlink denies all output and hardlinks cannot expose external bytes
+ok 3 - QA-R03 each repository object ancestor symlink denies all output and hardlinks cannot expose external bytes
+  ---
+  duration_ms: 652.60375
+  type: 'test'
+  ...
+# Subtest: QA-R04 FIFO, unsafe mode and oversized files fail boundedly without stdout
+ok 4 - QA-R04 FIFO, unsafe mode and oversized files fail boundedly without stdout
+  ---
+  duration_ms: 384.920958
+  type: 'test'
+  ...
+# Subtest: QA-R05 replaced project inode and root unsafe permissions fail before emitting bytes
+ok 5 - QA-R05 replaced project inode and root unsafe permissions fail before emitting bytes
+  ---
+  duration_ms: 264.330625
+  type: 'test'
+  ...
+# Subtest: QA-R06 trusted host hash mismatch and grant revocation return blocked, correct host yields bounded snapshot
+ok 6 - QA-R06 trusted host hash mismatch and grant revocation return blocked, correct host yields bounded snapshot
+  ---
+  duration_ms: 210.543042
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 5
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2122.259666

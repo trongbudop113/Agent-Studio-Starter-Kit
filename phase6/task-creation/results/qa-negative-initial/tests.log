@@ -1,0 +1,29 @@
+TAP version 13
+# Subtest: QA-TC01 immutable criteria guard allows canonical-unchanged root context revision for ordinary knowledge progress
+not ok 1 - QA-TC01 immutable criteria guard allows canonical-unchanged root context revision for ordinary knowledge progress
+  ---
+  duration_ms: 90.844708
+  type: 'test'
+  location: '/Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-task-creation.test.ts:8:1'
+  failureType: 'testCodeFailure'
+  error: 'TASK_REQUIREMENTS_PIN_MISMATCH'
+  code: 'ERR_SQLITE_ERROR'
+  stack: |-
+    putContextInTransaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/memory.js:20:68)
+    file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/memory.js:137:31
+    #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:227:27)
+    MemoryRepository.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:205:81)
+    MemoryRepository.put (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/memory.js:137:24)
+    TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-task-creation.test.ts:8:366)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 171.466666

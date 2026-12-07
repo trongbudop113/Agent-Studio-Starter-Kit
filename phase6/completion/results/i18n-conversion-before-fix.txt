@@ -1,0 +1,43 @@
+import { t } from './i18n.mjs';
+import React, { useRef, useState } from 'react';
+export function TaskCreateView({ catalog, disabled, onCreated }) {
+    const [form, setForm] = useState({ title: '', requirements: '', criteria: '', agentId: '', workflowId: '' }), [operation, setOperation] = useState({ busy: false, message: null }), retry = useRef(null), details = useRef(null);
+    const agents = catalog?.agents ?? [], workflows = catalog?.workflows ?? [];
+    const agentId = agents.some(a => a.id === form.agentId) ? form.agentId : agents[0]?.id ?? '', workflow = workflows.find(w => w.workflowId === form.workflowId) ?? workflows[0];
+    const set = (key, value) => setForm(f => ({ ...f, [key]: value }));
+    async function create() {
+        if (operation.busy || disabled || !workflow || !agentId)
+            return;
+        const body = { title: form.title, requirements: form.requirements, acceptanceCriteria: form.criteria.split('\n').filter(c => c.trim().length > 0), agentId, ...workflow }, fingerprint = JSON.stringify(body);
+        if (retry.current?.fingerprint !== fingerprint)
+            retry.current = { fingerprint, requestId: crypto.randomUUID() };
+        setOperation({ busy: true, message: null });
+        const messages = { CANCELLED: 'Đã hủy tạo task.', BUSY: 'Một yêu cầu tạo task đang mở.', UNAVAILABLE: 'Project chưa sẵn sàng để tạo task.', STALE: 'Yêu cầu đã hết hiệu lực. Hãy làm mới trước khi thử lại.', CONFLICT: 'Mã yêu cầu đã dùng cho nội dung khác. Hãy làm mới.', INVALID_REQUEST: 'Kiểm tra nội dung, tiêu chí và giới hạn kích thước.', CREATE_FAILED: 'Không thể xác nhận kết quả tạo task. Làm mới để đối soát; thử lại nội dung này sẽ dùng cùng mã yêu cầu.' };
+        try {
+            const result = await window.agentStudio.createTask({ ...body, requestId: retry.current.requestId });
+            if (result.ok) {
+                retry.current = null;
+                if (details.current)
+                    details.current.open = false;
+                setForm({ title: '', requirements: '', criteria: '', agentId: '', workflowId: '' });
+                setOperation({ busy: false, message: 'Đã tạo task và context. Chưa chạy agent.' });
+                await onCreated(result.data.runId);
+            }
+            else
+                setOperation({ busy: false, message: messages[result.code] ?? messages.CREATE_FAILED });
+        }
+        catch {
+            setOperation({ busy: false, message: messages.CREATE_FAILED });
+        }
+    }
+    const locked = disabled || operation.busy, ready = agents.length > 0 && workflows.length > 0;
+    return <section className="task-create" aria-label="Tạo task"><h2></h2><p>Chỉ lưu task và yêu cầu; không tự chạy workflow hoặc agent.</p>{!ready ? <p>Chưa có Agent và workflow đã publish khả dụng. Cấu hình ở backend trước khi tạo task.</p> : <details ref={details}><summary></summary><div className="task-form">
+  <label><input id="task-title" value={form.title} maxLength={128} disabled={locked} onChange={e => set('title', e.target.value)}/></label>
+  <label><select id="task-agent" value={agentId} disabled={locked} onChange={e => set('agentId', e.target.value)}>{agents.map(a => <option key={a.id} value={a.id}></option>)}</select></label>
+  <label><select id="task-workflow" value={workflow?.workflowId ?? ''} disabled={locked} onChange={e => set('workflowId', e.target.value)}>{workflows.map(w => <option key={w.workflowId} value={w.workflowId}></option>)}</select></label>
+  <label><textarea id="task-requirements" value={form.requirements} disabled={locked} onChange={e => set('requirements', e.target.value)}/></label>
+  <label><textarea id="task-criteria" value={form.criteria} disabled={locked} onChange={e => set('criteria', e.target.value)}/></label>
+  <small>Tối đa 8 KiB yêu cầu, 16 tiêu chí × 512 byte, 12 KiB nội dung. Nội dung giữ nguyên; yêu cầu sửa sau tạo cần luồng riêng.</small>
+  <button className="create-task" disabled={locked || !form.title.trim() || !form.requirements.trim() || !form.criteria.trim()} onClick={create}></button>
+ </div></details>}{operation.message && <p className="task-create-message" role="status"></p>}</section>;
+}

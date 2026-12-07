@@ -1,0 +1,54 @@
+{
+  "command": "node poc/results/hardening-2026-11-28/qa/durable-adversarial.mjs <evidence>",
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "darwin"
+  },
+  "records": [
+    {
+      "id": "QA-DUR-01",
+      "expected": "A second broker startup never deletes a live writer pending file; paused writer can finish",
+      "actual": {
+        "startup": "child constructor waited then completed",
+        "pendingPreserved": true,
+        "writerExitCode": 0,
+        "startupExitCode": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "QA-DUR-02",
+      "expected": "Valid latest context mismatch blocks even if its artifact is corrupt and fallback enabled",
+      "actual": "No fallback past valid new decisions",
+      "status": "PASS"
+    },
+    {
+      "id": "QA-DUR-03",
+      "expected": "Corrupt latest-only blob falls back explicitly; corrupt all valid snapshots fail closed",
+      "actual": "Fallback selected seq1 only by explicit permission; all-corrupt stops",
+      "status": "PASS"
+    },
+    {
+      "id": "QA-DUR-04",
+      "expected": "Pending/orphan newer disk manifest and other task never selected without committed row",
+      "actual": "DB publication scope remains authoritative",
+      "status": "PASS"
+    },
+    {
+      "id": "QA-DUR-05",
+      "expected": "Missing/malformed expected context fails before selecting a checkpoint",
+      "actual": "Empty/invalid expected context rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "QA-DUR-06",
+      "expected": "The recovered requirements artifact matches pinned requirementsHash, or mismatched input is rejected",
+      "actual": "Mismatch rejected before publication",
+      "status": "PASS"
+    }
+  ],
+  "summary": {
+    "PASS": 6,
+    "FAIL": 0
+  }
+}

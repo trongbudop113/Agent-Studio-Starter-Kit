@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "checks": [
+    "same-source/toolchain double build byte/mode/link manifest reproducibility",
+    "fresh local install selects exact verified package with CAS generation1",
+    "six actual packaged v1 main/renderer/security checks from installed bundle",
+    "update to v2 and six actual packaged checks preserve external task/context/rule pins",
+    "implicit downgrade denied without changing active generation",
+    "explicit prior-version rollback and six packaged checks preserve external state",
+    "historical idempotent replay never changes current rollback pointer",
+    "packaged Mach-O helper executes and rejects invalid argv without output",
+    "final exact tree checks keep bundle free of app state/credentials and release disabled",
+    "actual tampered bundle refuses startup before modified product main can execute"
+  ],
+  "packageChecks": 10,
+  "packagedRuntimeChecks": 18,
+  "sameHostToolchainReproducible": true,
+  "networkExternalUsed": false,
+  "testOnlyLoopbackCDP": true,
+  "realSigningNotarizationPerformed": false,
+  "nativeEnabled": false,
+  "mergeEnabled": false,
+  "distributionReady": false,
+  "builds": {
+    "a": {
+      "root": "/private/tmp/agent-studio-qa-phase7-hardening-lxexrsxo/source/phase7/local-release/artifacts/qa-isolated-hardening-fresh/v1-a",
+      "app": "/private/tmp/agent-studio-qa-phase7-hardening-lxexrsxo/source/phase7/local-release/artifacts/qa-isolated-hardening-fresh/v1-a/Agent Studio.app",
+      "version": "0.1.0",
+      "packageDigest": "ad401e40c3203dc5979a83b95a2d685ea792e89e62b5d418043861369928a5a4",
+      "payloadDigest": "9bcecb7d8cfe8859d540cd708f842d6db832721fdd60384bf4c599a25081ad26",
+      "entries": 597
+    },
+    "b": {
+      "root": "/private/tmp/agent-studio-qa-phase7-hardening-lxexrsxo/source/phase7/local-release/artifacts/qa-isolated-hardening-fresh/v1-b",
+      "app": "/private/tmp/agent-studio-qa-phase7-hardening-lxexrsxo/source/phase7/local-release/artifacts/qa-isolated-hardening-fresh/v1-b/Agent Studio.app",
+      "version": "0.1.0",
+      "packageDigest": "ad401e40c3203dc5979a83b95a2d685ea792e89e62b5d418043861369928a5a4",
+      "payloadDigest": "9bcecb7d8cfe8859d540cd708f842d6db832721fdd60384bf4c599a25081ad26",
+      "entries": 597
+    },
+    "v2": {
+      "root": "/private/tmp/agent-studio-qa-phase7-hardening-lxexrsxo/source/phase7/local-release/artifacts/qa-isolated-hardening-fresh/v2",
+      "app": "/private/tmp/agent-studio-qa-phase7-hardening-lxexrsxo/source/phase7/local-release/artifacts/qa-isolated-hardening-fresh/v2/Agent Studio.app",
+      "version": "0.1.1",
+      "packageDigest": "8bb654b5d0f755fa0640c2bb1b737a77015c2c375b49c6fb42071e8bb1c14ecb",
+      "payloadDigest": "eee79f0c40569f5a5c33c16bc506735a7dec16b0f13f01b72f38c27149bcba0a",
+      "entries": 597
+    }
+  },
+  "sandbox": "/private/tmp/agent-studio-install-e2e-7crhz0bz",
+  "stateFactsSha256": "6fc02f9bd67d8e65d62701f121e12668c40fd379014856e5079c6072e1be6edc"
+}

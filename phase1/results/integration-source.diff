@@ -1,0 +1,619 @@
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -3,3 +3,4 @@
+ - 2026-11-28 Phase 0: Codex test-profile evidence, fixture sandbox isolation and durable checkpoint candidate recorded under poc/; historical blocker reports retained.
+ - 2026-11-28 Phase 1 foundation: owner-authorized Provider SDK/core, injected registry, fake adapter, SQLite execution journal, contract/integration tests and reproducible TypeScript toolchain. Claude tests deferred by owner; real adapters disabled. Independent Phase 1 QA not yet executed.
+ - 2026-11-28 Phase 1 Codex candidate: official App Server stdio adapter, pinned managed launcher, native auth/status/stream/cancel/resume, bounded protocol/process cleanup and fail-closed profile locks. Independent foundation/Codex QA now PASS after fixes; authorized test-b live smoke and clean offline reproduction PASS. Default real-provider registry disabled, sandbox unknown; Claude remains deferred. Historical initial QA-unavailable status retained in its evidence.
++- 2026-11-28 Phase 1 integration: explicit runtime composition connects CodexAdapter to ExecutionService/injected SQLite journal; real stdio-process fixtures verify persist-before-delivery, reopen metadata, quota pause across restart without launch/fallback, scoped cancel/peer and cleanup, abort/early return/deadline and auth/provenance errors. No real-provider enablement or Phase 2.
+--- a/README.md
++++ b/README.md
+@@ -8,7 +8,10 @@
+ execution service and SQLite execution journal. This is a headless foundation, not the desktop application.
+ An opt-in Codex App Server adapter now has fixture QA and authorized real-account streaming/resume/cancel evidence.
+ The default registry keeps real providers disabled; Claude testing is deferred.
+-See [Codex milestone report](phase1/CODEX-REPORT.md) and [independent QA](phase1/QA-REPORT.md).
++Explicit composition via `@agent-studio/runtime` connects the Codex adapter to an injected execution journal.
++Process-fixture integration covers durable audit metadata, quota pause across restart and scoped cancellation.
++See [integration report](phase1/INTEGRATION-REPORT.md), [Codex milestone report](phase1/CODEX-REPORT.md)
++and the separate [integration QA](phase1/INTEGRATION-QA.md).
+ Phase 0 evidence remains under `poc/`.
+ 
+ Use Node 24.10+ within the 24.x line. With npm installed:
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -12,7 +12,8 @@
+         "packages/agent-core",
+         "packages/database",
+         "packages/providers/fake",
+-        "packages/providers/codex"
++        "packages/providers/codex",
++        "packages/runtime"
+       ],
+       "devDependencies": {
+         "@types/node": "24.10.1",
+@@ -40,6 +41,10 @@
+     },
+     "node_modules/@agent-studio/provider-sdk": {
+       "resolved": "packages/provider-sdk",
++      "link": true
++    },
++    "node_modules/@agent-studio/runtime": {
++      "resolved": "packages/runtime",
+       "link": true
+     },
+     "node_modules/@types/node": {
+@@ -105,6 +110,15 @@
+       "dependencies": {
+         "@agent-studio/provider-sdk": "0.1.0"
+       }
++    },
++    "packages/runtime": {
++      "name": "@agent-studio/runtime",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/agent-core": "0.1.0",
++        "@agent-studio/provider-codex": "0.1.0",
++        "@agent-studio/provider-sdk": "0.1.0"
++      }
+     }
+   }
+ }
+--- a/package.json
++++ b/package.json
+@@ -3,9 +3,18 @@
+   "version": "0.1.0",
+   "private": true,
+   "type": "module",
+-  "engines": { "node": ">=24.10.0 <25" },
++  "engines": {
++    "node": ">=24.10.0 <25"
++  },
+   "packageManager": "npm@11.6.2",
+-  "workspaces": ["packages/provider-sdk", "packages/agent-core", "packages/database", "packages/providers/fake", "packages/providers/codex"],
++  "workspaces": [
++    "packages/provider-sdk",
++    "packages/agent-core",
++    "packages/database",
++    "packages/providers/fake",
++    "packages/providers/codex",
++    "packages/runtime"
++  ],
+   "scripts": {
+     "build": "node node_modules/typescript/lib/tsc.js -b",
+     "typecheck": "node node_modules/typescript/lib/tsc.js -p tsconfig.tests.json --noEmit",
+@@ -15,5 +24,8 @@
+     "check": "node scripts/check.mjs",
+     "demo": "node scripts/demo.mjs"
+   },
+-  "devDependencies": { "@types/node": "24.10.1", "typescript": "5.9.3" }
++  "devDependencies": {
++    "@types/node": "24.10.1",
++    "typescript": "5.9.3"
++  }
+ }
+--- /dev/null
++++ b/packages/runtime/package.json
+@@ -0,0 +1,17 @@
++{
++  "name": "@agent-studio/runtime",
++  "version": "0.1.0",
++  "private": true,
++  "type": "module",
++  "exports": {
++    ".": {
++      "types": "./dist/index.d.ts",
++      "import": "./dist/index.js"
++    }
++  },
++  "dependencies": {
++    "@agent-studio/provider-sdk": "0.1.0",
++    "@agent-studio/agent-core": "0.1.0",
++    "@agent-studio/provider-codex": "0.1.0"
++  }
++}
+--- /dev/null
++++ b/packages/runtime/src/index.ts
+@@ -0,0 +1,23 @@
++import {ProviderRegistry} from '@agent-studio/provider-sdk';
++import {ExecutionService} from '@agent-studio/agent-core';
++import type {ExecutionJournal} from '@agent-studio/agent-core';
++import {CodexAdapter} from '@agent-studio/provider-codex';
++import type {CodexAdapterOptions} from '@agent-studio/provider-codex';
++
++export interface CodexRuntimeOptions {
++  readonly journal:ExecutionJournal;
++  readonly adapter:CodexAdapterOptions;
++  // Trusted composition supplies this decision; never accept it from a prompt.
++  readonly policy:{readonly status:'verified';readonly reason:string};
++}
++/** Explicit opt-in composition. The caller owns the journal lifetime and factory.
++ * No login, model call or registry mutation occurs until execute/auth is requested.
++ * An event committed as cancelled does not mean remote shutdown acknowledged it.
++ */
++export function createCodexRuntime(options:CodexRuntimeOptions):Readonly<{service:ExecutionService;adapter:CodexAdapter}> {
++  if(options?.policy?.status!=='verified'||typeof options.policy.reason!=='string'||
++    !options.policy.reason.trim()||options.policy.reason.length>1024)throw new Error('CODEX_POLICY_VERIFICATION_REQUIRED');
++  const adapter=new CodexAdapter(options.adapter),registry=new ProviderRegistry();
++  registry.register({id:'codex',state:'enabled',policy:'verified',reason:options.policy.reason,adapter});
++  return Object.freeze({service:new ExecutionService(registry,options.journal),adapter});
++}
+--- /dev/null
++++ b/packages/runtime/tsconfig.json
+@@ -0,0 +1,21 @@
++{
++  "extends": "../../tsconfig.base.json",
++  "compilerOptions": {
++    "rootDir": "src",
++    "outDir": "dist"
++  },
++  "references": [
++    {
++      "path": "../provider-sdk"
++    },
++    {
++      "path": "../agent-core"
++    },
++    {
++      "path": "../providers/codex"
++    }
++  ],
++  "include": [
++    "src/**/*.ts"
++  ]
++}
+--- a/phase1/CHECKPOINT.md
++++ b/phase1/CHECKPOINT.md
+@@ -1,6 +1,6 @@
+ # Checkpoint Phase 1 — Provider SDK/core foundation (lịch sử)
+ 
+-> Checkpoint mới nhất: [CODEX-REPORT.md](CODEX-REPORT.md) và `results/codex-checkpoint.json`. Foundation + Codex candidate đã có QA fixture PASS; real smoke có evidence riêng. Nội dung bên dưới giữ trạng thái ban đầu, không đại diện phiên bản mới.
++> Checkpoint mới nhất: [INTEGRATION-REPORT.md](INTEGRATION-REPORT.md), [INTEGRATION-QA.md](INTEGRATION-QA.md) và `results/integration-checkpoint.json`. Mốc adapter trước: [CODEX-REPORT.md](CODEX-REPORT.md) và `results/codex-checkpoint.json`. Foundation + Codex candidate đã có QA fixture PASS; real smoke có evidence riêng. Nội dung bên dưới giữ trạng thái ban đầu, không đại diện phiên bản mới.
+ 
+ Ngày 2026-11-28. Nhánh `codex/phase-1-provider-core`, owner repository chưa có HEAD. Không commit/merge/deploy. ADR-009 ghi quyền chuyển phase và hoãn Claude; ADR-001–008 không đổi.
+ 
+--- /dev/null
++++ b/phase1/INTEGRATION-QA.md
+@@ -0,0 +1,56 @@
++# QA độc lập — Codex adapter → execution core → SQLite journal
++
++Ngày 2026-11-28, Asia/Ho_Chi_Minh. Scope owner yêu cầu thuộc Phase 1 E02, theo ADR-009 và baseline AGENTS/docs. Cùng reviewer/account; không đổi để né quota. QA đọc source, tự chạy checks và thêm `tests/qa-integration.test.ts`; không sửa implementation hay báo cáo QA milestone cũ.
++
++Không chạy Codex CLI/model/network, login hoặc đọc control/profile/auth thật. Tests dùng actual CodexAdapter/stdio transport/ExecutionService/SQLite và child server giả lập trong thư mục fixture dùng một lần. Các test smoke khác trong suite cũng dùng module hooks giả lập provider/CLI và control fixture mới, không account thật.
++
++## Source review và phạm vi thiết kế
++
++`packages/runtime` là composition root explicit opt-in, inject journal và adapter factory, yêu cầu trusted policy verification. Provider-specific import không đi vào agent-core; không tự authenticate, execute hay gọi model khi tạo runtime. Registry demo mặc định không tự bật provider thật. Policy object không tự chứng minh điều khoản và phải do application trusted cấp, không lấy từ prompt để tự mở quyền.
++
++SDK sandbox vẫn null; core chặn untrusted trước journal begin/process open dù externalSandboxVerified=true. Account/provider/agent/binding/project/task được pin độc lập trong record; account identity metadata của server không được chép vào DB. Persisted payload là audit schema allowlist, không message/tool args/output/raw error/native session.
++
++## Kết quả kiểm tra
++
++| Command | Expected | Actual | Evidence |
++|---|---|---|---|
++| `node scripts/check.mjs phase1/results/integration-qa-initial` | Build/typecheck và suite trước QA cases đạt | PASS; 85 tests, 0 FAIL | integration-qa-initial/summary.json và các log |
++| `node scripts/check.mjs phase1/results/integration-qa` | Build/typecheck và cả suite có QA cases đạt | **PASS; 91 tests, 0 FAIL**, exit 0 | integration-qa/summary.json, build.log, typecheck.log, tests.log |
++
++Environment: Node v24.22.3, macOS arm64. Hash source, fixtures, lockfile và final logs ở `results/integration-qa/source-hashes.json`. Tổng 91 bao gồm regression trước; không gọi đó là 91 integration cases mới hoặc số AC đã đạt.
++
++## Persistence và quota pause
++
++Đã chạy lại các integration case Developer: connection DB thứ hai quan sát lastSequence/type/state đã commit trước delivery; reopen giữ stable IDs/capabilities và audit stream. Synthetic output/email/raw diagnostics không xuất hiện trong serialized metadata hoặc DB files được kiểm. Không diễn giải marker scan thành universal secret detection.
++
++Quota retry-after 3600/0/unknown được map đúng vào paused_quota. Sau reopen, cùng task với execution/account/binding/profile mới vẫn bị chặn trước factory open và không tạo journal record cho retry. Không browser/login/fallback, không rotation. Chưa có endpoint tự gỡ pause khi retry-after hết; trạng thái này fail-closed theo thiết kế hiện tại.
++
++QA bổ sung:
++
++| ID | Expected | Actual |
++|---|---|---|
++| QA-I01 | Duplicate active task bị chặn trước provider launch, original không hỏng | PASS: TASK_ALREADY_RUNNING, duplicate không record/open; original completed |
++| QA-I02 | Terminal quota append cùng payload idempotent; payload khác không đổi pause | PASS: giữ hai event/retry 3600, conflicting replay bị EVENT_IDEMPOTENCY_CONFLICT |
++
++## Cancellation và cleanup bất đồng bộ
++
++Đã chạy end-to-end selected cancel với peer ở profile khác: durable cancelled duy nhất, scoped turn/interrupt chỉ cho execution chọn, peer completed; sau confirmed close mới re-admit task với epoch mới. Caller abort/consumer return/deadline đều ghi terminal audit và process cleanup được chờ riêng.
++
++QA bổ sung:
++
++| ID | Expected | Actual |
++|---|---|---|
++| QA-I03 | Consumer return ngay sau started đã commit phải cancel mà không spawn provider | PASS: started/error durable cancelled, zero opens; task mới hoàn tất epoch 2 |
++| QA-I04 | Pre-aborted không để record/process/admission thừa | PASS: setup cancelled, zero open, cùng execution retry với signal mới hoàn tất |
++| QA-I05 | Deadline khi initialize đang pending không start turn hoặc rò transport | PASS: một DEADLINE_EXCEEDED durable, không turn/start, một process opened/closed |
++| QA-I06 | Malformed stdio trở thành terminal error đã sanitize, không login/retry | PASS: started/error, PROVIDER_ERROR, không raw NOT_JSON hay turn/login request |
++
++**Phân biệt rõ:** journal cancelled có thể được commit trước adapter/process cleanup hoàn tất. Remote acknowledgement và rollback external side effect không được chứng minh. Consumer phải tiếp tục đọc hoặc gọi return; adapter finally không tự tiến triển nếu consumer giữ stream vô hạn. Các test chờ `drained()` riêng trước khi khẳng định process closed/profile reuse; không che race bằng cách gọi cancelled là đã sạch process.
++
++Core không await provider iterator.return/cancel vô hạn để giữ deadline bounded. Khi cleanup chưa xong, admission profile fail-closed; không cam kết immediate same-profile reuse từ terminal event. Caller phải quản lý journal/stream lifetime và không đóng DB khi execution còn tiến triển. Đây là giới hạn hiện được ghi rõ, không phát hiện case sai so với acceptance mốc này.
++
++## Verdict scoped
++
++**PASS cho milestone tích hợp qua fixture:** persistence metadata, quota pause qua restart/idempotency, cancellation/local deadline và async cleanup/admission đã có evidence độc lập; sáu QA negative cases đều PASS. Không có FAIL còn lại trong các case đã chạy, không cần sửa business code từ lượt QA này.
++
++Không phải real-provider integration smoke mới, release-ready, mọi thời điểm crash/power loss hoặc complete remote cancellation proof. Session reference/native resume chưa được persist/expose qua core ở mốc này; portable checkpoint production/workflow/account manager chưa thuộc scope. Claude vẫn deferred/disabled, untrusted vẫn bị chặn, không merge/deploy/chuyển Phase 2 từ sign-off này. Các báo cáo/evidence milestone trước giữ nguyên lịch sử.
+--- /dev/null
++++ b/phase1/INTEGRATION-REPORT.md
+@@ -0,0 +1,60 @@
++# Phase 1 — Tích hợp Codex adapter / execution core / journal
++
++Ngày 2026-11-28 (Asia/Ho_Chi_Minh), nhánh `codex/phase-1-provider-core`. Owner yêu cầu nối adapter với core/journal, kiểm thử persistence, quota pause và cancel toàn luồng. Phạm vi E02 của Phase 1; không chuyển Phase 2.
++
++## Triển khai
++
++Thêm `@agent-studio/runtime` làm composition root chủ động: `createCodexRuntime({journal, adapter, policy})` tạo CodexAdapter, registry và ExecutionService. Core không import provider cụ thể; journal do caller cấp và quản lý lifetime. Registry mặc định của demo cũ vẫn disabled cho provider thật. Policy verification phải được cung cấp rõ từ trusted application code; trường này không tự kiểm chứng điều khoản và không được lấy từ prompt để tự cấp quyền.
++
++Luồng kiểm chứng: RunInput → ExecutionService → CodexAdapter → stdio JSON-RPC child fixture → adapter SDK events → core validate/snapshot → SQLite transaction → consumer. Test không thay adapter bằng FakeProvider; chỉ server phía ngoài là process giả lập. SQLite và transport là implementation thật. Không CLI/model/network/account thật trong mốc này.
++
++Composition không tự login, không gọi model khi khởi tạo. `sandbox=null` của adapter giữ nguyên, core chặn untrusted trước begin/launch. Không mở native resume qua core hoặc persist session ID trong mốc này; API native resume của adapter giữ phạm vi cũ. Không thêm automatic retry, rotation hoặc endpoint gỡ quota pause.
++
++Ví dụ trusted composition (journal/factory được application chuẩn bị và kiểm chứng riêng):
++
++```ts
++const {service} = createCodexRuntime({
++  journal,
++  adapter: {factory},
++  policy: {status: 'verified', reason: 'Approved policy review reference'},
++});
++for await (const event of service.execute(runInput)) {
++  // Event audit metadata đã commit vào journal trước thời điểm này.
++  consume(event);
++}
++```
++
++`service.cancel(executionId)` yêu cầu hủy scoped run. Caller vẫn phải consume hoặc return stream và quản lý cleanup trước khi đóng tài nguyên. Không truyền `runInput.trust`/policy từ nội dung model như một quyền thực thi.
++
++## Kế hoạch và kiểm tra
++
++1. Tạo composition root riêng, pin workspace/dependency bằng lockfile, giữ dependency graph core độc lập provider.
++2. Chạy child-process fixture qua toàn luồng tới DB thật; dùng connection DB thứ hai quan sát từng event đã commit trước delivery.
++3. Đóng/mở lại DB, đối chiếu stable agent/binding/account/project/task, sequence/capabilities và audit metadata. Kiểm marker synthetic không lọt DB/WAL.
++4. Structured quota retry-after 3600, 0 và unknown phải thành paused_quota; sau restart execution/account/binding/profile mới vẫn bị chặn trước open process. Không suy unknown là 0.
++5. Cancel sau observed turn/message phải có terminal metadata duy nhất, scoped interrupt và bounded process cleanup; peer hoàn tất, task lease dùng lại với epoch mới sau cleanup. Kiểm caller abort, consumer early return và deadline khi pending turn.
++6. Signed-out/auth pause, provider error và sai permission provenance phải được persist bằng mã cố định; không browser/login/fallback. Independent QA kiểm thêm edge cases và chạy suite riêng.
++
++## Findings và giới hạn
++
++Persistence ở đây là durable **audit metadata**, không lưu message text, tool arguments/output, account email hoặc native session ID. Reopen test không đồng nghĩa physical power-cut proof hoặc portable checkpoint production; crash/fencing foundation có evidence riêng, không tính lại thành test mới.
++
++Core có thể commit cancelled trước khi cleanup process adapter hoàn tất. Test chờ confirmed close riêng và kiểm admission sau cleanup; cancelled không có nghĩa remote interrupt được acknowledge hoặc side effects đã hoàn tác. Consumer đang dừng đọc cần resume/return để stream và cleanup tiến triển; caller phải quản lý stream lifetime, không đóng journal khi consumer còn chạy.
++
++Task paused_quota vẫn fail-closed, kể cả retry-after đã qua: chưa có owner-resolution/scheduler endpoint. Đây là hành vi hiện tại được giữ nguyên, không tự thêm chính sách retry hoặc đổi account. Cấu hình runtime là trusted boundary, không giải quyết Electron IPC/UI hoặc account manager.
++
++Không real-provider smoke mới; evidence real streaming/native resume/local cancel ở CODEX-REPORT.md thuộc milestone trước. Claude vẫn DEFERRED/DISABLED. Không merge, deploy, commit hay claim toàn Phase 1/release hoàn tất.
++
++## Evidence và checkpoint
++
++**Build PASS, typecheck PASS, 91 tests PASS / 0 FAIL / 0 skipped / 0 cancelled** ở cả lượt developer cuối, QA độc lập và bản copy cài sạch. Tổng 91 gồm 74 regression cũ + 11 integration cases developer + 6 negative cases QA, không phải 91 case mới hoặc số AC đạt. Node v24.22.3 / macOS arm64. Không có finding cần sửa implementation từ QA đợt này.
++
++| Check | Command / evidence | Kết quả |
++|---|---|---|
++| Developer cuối | `node scripts/check.mjs phase1/results/integration-developer-final` | Build/typecheck/91 tests PASS |
++| Independent QA | `node scripts/check.mjs phase1/results/integration-qa` | Build/typecheck/91 tests PASS |
++| Clean copy, không dist/node_modules/tsbuildinfo | pinned npm ci --offline --ignore-scripts, rồi check | Install/build/typecheck/91 tests PASS |
++
++QA còn kiểm duplicate task bị chặn trước launch, terminal quota replay idempotent và conflict bị từ chối, early return trước open, pre-aborted không leak admission, deadline trong initialize và malformed stdio được persist bằng fixed error. Details ở INTEGRATION-QA.md. Không cộng các lượt chạy lại thành test cases riêng.
++
++Developer: `results/integration-developer-final/`; clean offline install: `results/integration-repro-final/`; QA độc lập: INTEGRATION-QA.md và `results/integration-qa/`. Kết quả cuối và source/evidence hashes chốt tại `results/integration-checkpoint.json`; checkpoint trước `results/codex-checkpoint.json` giữ nguyên.
+--- a/phase1/PLAN.md
++++ b/phase1/PLAN.md
+@@ -20,3 +20,7 @@
+ Port official App Server qua stdio, managed profile/process factory, capability detection và official login/status; fixture tests cho transport, error/quota, cancel/resume và adversarial boundaries. Chạy smoke được phép trên đúng test-b, không fallback/rotation. Tách evidence developer thật khỏi QA fixture độc lập. Giữ registry mặc định disabled và sandbox unknown/null; không nhận untrusted workload. Kết quả/giới hạn tại CODEX-REPORT.md, checkpoint tại results/codex-checkpoint.json.
+ 
+ Bước tiếp để hoàn thiện E02: tích hợp adapter với execution journal qua fixture (thay vì gọi trực tiếp), kiểm tra pause/cancel/durable metadata qua boundary; native resume hiện chỉ ở adapter và session reference chưa được persist. Không kéo account/role CRUD hoặc UI của Phase 2 vào mốc này.
++
++## Milestone integration — yêu cầu owner 2026-11-28
++
++Đã nối CodexAdapter/ExecutionService/ExecutionJournal qua package runtime với registry opt-in rõ policy. Toàn luồng chạy process server fixture + SQLite thật, kiểm persist-before-delivery/reopen/redaction, quota pause 3600/0/unknown và chặn launch sau restart, selected cancel/peer, consumer return/abort/deadline, auth/provenance error. Xem INTEGRATION-REPORT.md, INTEGRATION-QA.md và results/integration-checkpoint.json. Native resume persistence không nằm trong yêu cầu đợt này; khả năng adapter giữ nguyên, chưa đưa vào core. Không mở Phase 2.
+--- a/phase1/REPORT.md
++++ b/phase1/REPORT.md
+@@ -1,4 +1,6 @@
+ # Phase 1 — Provider SDK/core, milestone foundation (lịch sử)
++
++> Mốc mới nhất: [INTEGRATION-REPORT.md](INTEGRATION-REPORT.md), [INTEGRATION-QA.md](INTEGRATION-QA.md) và `results/integration-checkpoint.json`.
+ 
+ > Cập nhật: foundation và Codex adapter candidate đã qua QA độc lập; xem [CODEX-REPORT.md](CODEX-REPORT.md), [QA-REPORT.md](QA-REPORT.md) và checkpoint mới `results/codex-checkpoint.json`. Phần bên dưới ghi nguyên trạng lượt foundation ban đầu, gồm blocker reviewer khi đó; không phải trạng thái hiện tại.
+ 
+--- /dev/null
++++ b/tests/codex-runtime-helpers.ts
+@@ -0,0 +1,39 @@
++import {fileURLToPath} from 'node:url';
++import {CodexError,StdioAppServer} from '@agent-studio/provider-codex';
++import type {CodexFactory,RpcConnection} from '@agent-studio/provider-codex';
++import {createCodexRuntime} from '@agent-studio/runtime';
++import {SQLiteExecutionJournal} from '@agent-studio/database';
++import type {RunInput} from '@agent-studio/agent-core';
++import {input,temporary} from './helpers.ts';
++export function codexInput(overrides:Partial<RunInput>={}):RunInput{
++  return input({providerId:'codex',profile:{id:'fixture-codex-a',providerId:'codex'},...overrides});
++}
++export function codexRuntime(modes:Readonly<Record<string,string>>={'fixture-codex-a':'complete'},directory=temporary('agent-studio-codex-runtime-')){
++  const calls:{profileId:string;method:string}[]=[],connections:StdioAppServer[]=[];
++  const counts={opened:0,closed:0};
++  const factory:CodexFactory={protocol:{streaming:true,cancel:true,nativeResume:true},async open(profile){
++    const mode=modes[profile.id];if(profile.providerId!=='codex'||!mode)throw new CodexError('INVALID_PROFILE');
++    const root=temporary('agent-studio-codex-runtime-child-');
++    const client=new StdioAppServer({executable:process.execPath,args:[fileURLToPath(new URL('./fixtures/codex-server.mjs',import.meta.url)),mode],
++      cwd:root,env:{PATH:'/usr/bin:/bin',HOME:root},shutdownGraceMs:10});
++    counts.opened++;connections.push(client);let closed=false;
++    const connection:RpcConnection={request:async(method,params,options)=>{
++      calls.push({profileId:profile.id,method});return client.request(method,params,options);
++    },notify:(...args)=>client.notify(...args),next:(...args)=>client.next(...args),close:async()=>{
++      const result=await client.close();if(result&&!closed){closed=true;counts.closed++;}return result;
++    }};
++    return {connection,workspace:'/fixture-workspace',permissionProfile:'fixture-policy'};
++  }};
++  const journal=new SQLiteExecutionJournal(directory),runtime=createCodexRuntime({journal,adapter:{factory,notificationTimeoutMs:1000},
++    policy:{status:'verified',reason:'Synthetic fixture process only; no real provider enabled'}});
++  const drained=async()=>{
++    const deadline=performance.now()+2500;
++    while(counts.closed<counts.opened){
++      if(performance.now()>deadline)throw new Error('FIXTURE_PROCESS_CLEANUP_TIMEOUT');
++      await new Promise(resolve=>setTimeout(resolve,5));
++    }
++  };
++  return {...runtime,journal,directory,calls,counts,factory,drained,async cleanup(){
++    try{await drained();}finally{await Promise.all(connections.map(c=>c.close()));journal.close();}
++  }};
++}
+--- /dev/null
++++ b/tests/codex-runtime.test.ts
+@@ -0,0 +1,130 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {readFileSync,readdirSync} from 'node:fs';
++import {join} from 'node:path';
++import {SQLiteExecutionJournal} from '@agent-studio/database';
++import {createCodexRuntime} from '@agent-studio/runtime';
++import type {AgentEvent} from '@agent-studio/provider-sdk';
++import {codexRuntime,codexInput} from './codex-runtime-helpers.ts';
++import {collect} from './helpers.ts';
++
++test('Codex/core/journal commits each event before delivery and persists only audit metadata across reopen',async()=>{
++  const f=codexRuntime({'fixture-codex-a':'tool'}),run=codexInput(),observer=new SQLiteExecutionJournal(f.directory);
++  const seen:AgentEvent[]=[];
++  try{
++    for await(const event of f.service.execute(run)){
++      seen.push(event);
++      assert.equal(observer.get(run.executionId)?.lastSequence,event.sequence);
++      assert.equal(observer.events(run.executionId).at(-1)?.type,event.type);
++      assert.equal(observer.get(run.executionId)?.state,event.type==='completed'?'completed':'running');
++    }
++    assert.deepEqual(seen.map(e=>e.type),['started','tool_request','tool_result','message','completed']);
++    assert.equal(f.counts.opened,1);assert.equal(f.counts.closed,1);
++  }finally{observer.close();await f.cleanup();}
++  const reopened=new SQLiteExecutionJournal(f.directory);
++  try{
++    const record=reopened.get(run.executionId)!;
++    assert.equal(record.state,'completed');assert.equal(record.lastSequence,5);
++    for(const key of ['agentId','bindingId','accountId','providerId','projectId','taskId'] as const)assert.equal(record[key],run[key]);
++    assert.equal(record.capabilities.sandbox,null);
++    const serialized=JSON.stringify([record,reopened.events(run.executionId)]);
++    for(const marker of ['FIXTURE_OUTPUT','SYNTHETIC_PRIVATE','fixture@example.invalid','fixture-thread'])assert.equal(serialized.includes(marker),false);
++  }finally{reopened.close();}
++  for(const name of readdirSync(f.directory))if(name.startsWith('execution.sqlite')){
++    const bytes=readFileSync(join(f.directory,name));
++    for(const marker of ['FIXTURE_OUTPUT','SYNTHETIC_PRIVATE','fixture@example.invalid'])assert.equal(bytes.includes(Buffer.from(marker)),false);
++  }
++});
++
++for(const [mode,seconds] of [['quota',3600],['quota-zero',0],['quota-unknown',null]] as const)
++test('Codex/core/journal persists quota '+String(seconds)+' and blocks fresh run/account after restart without launching',async()=>{
++  const f=codexRuntime({'fixture-codex-a':mode}),run=codexInput();
++  try{
++    const events=await collect(f.service.execute(run));assert.deepEqual(events.map(e=>e.type),['started','error']);
++    assert.equal(f.journal.get(run.executionId)?.state,'paused_quota');
++    assert.equal(f.journal.get(run.executionId)?.retryAfterSeconds,seconds);
++    assert.equal(f.journal.events(run.executionId).at(-1)?.code,'RATE_LIMIT');
++    await f.drained();assert.equal(f.counts.opened,1);
++    assert.equal(f.calls.filter(c=>c.method==='turn/start').length,1);
++  }finally{await f.cleanup();}
++  const next=codexRuntime({'fixture-codex-a':'complete','fixture-codex-b':'complete'},f.directory);
++  try{
++    for(const overrides of [{},{accountId:'fixture-account-b',bindingId:'fixture-binding-b',profile:{id:'fixture-codex-b',providerId:'codex'}}]){
++      const retry=codexInput({taskId:run.taskId,...overrides});
++      await assert.rejects(collect(next.service.execute(retry)),/TASK_PAUSED_QUOTA/);
++      assert.equal(next.journal.get(retry.executionId),undefined);
++    }
++    assert.equal(next.counts.opened,0);assert.deepEqual(next.calls,[]);
++    assert.equal(next.journal.get(run.executionId)?.accountId,run.accountId);
++    assert.equal(next.journal.events(run.executionId).length,2);
++  }finally{await next.cleanup();}
++});
++
++test('Codex/core/journal selected cancel persists once, interrupts observed turn and leaves peer completed',{timeout:5000},async()=>{
++  const f=codexRuntime({'fixture-codex-a':'cancel','fixture-codex-b':'complete'}),a=codexInput(),b=codexInput({profile:{id:'fixture-codex-b',providerId:'codex'}});
++  try{
++    const iterator=f.service.execute(a);await iterator.next();assert.equal((await iterator.next()).value?.type,'message');
++    const peer=collect(f.service.execute(b));
++    assert.equal(f.service.cancel(a.executionId),true);assert.equal(f.service.cancel('missing'),false);
++    const rest:AgentEvent[]=[];for await(const event of iterator)rest.push(event);
++    assert.equal(rest.length,1);assert.equal(rest[0]?.type,'error');
++    assert.equal(f.journal.get(a.executionId)?.state,'cancelled');
++    assert.equal(f.journal.events(a.executionId).filter(e=>e.type==='error').length,1);
++    assert.equal((await peer).at(-1)?.type,'completed');
++    await f.drained();assert.equal(f.counts.closed,2);
++    assert.equal(f.calls.filter(c=>c.profileId===a.profile.id&&c.method==='turn/interrupt').length,1);
++    assert.equal(f.calls.filter(c=>c.profileId===b.profile.id&&c.method==='turn/interrupt').length,0);
++    assert.equal(f.service.cancel(a.executionId),false);
++    const later=codexInput({taskId:a.taskId});
++    const stream=f.service.execute(later);await stream.next();assert.equal((await stream.next()).value?.type,'message');
++    f.service.cancel(later.executionId);await collect(stream);await f.drained();
++    assert.equal(f.journal.get(later.executionId)?.epoch,2);
++  }finally{await f.cleanup();}
++  const reopened=new SQLiteExecutionJournal(f.directory);try{
++    assert.equal(reopened.get(a.executionId)?.state,'cancelled');assert.equal(reopened.get(b.executionId)?.state,'completed');
++  }finally{reopened.close();}
++});
++
++test('Codex/core/journal caller abort and consumer return persist cancellation and release process admission',async()=>{
++  for(const mode of ['abort','return'] as const){
++    const f=codexRuntime({'fixture-codex-a':'cancel'}),controller=new AbortController(),run=codexInput({signal:controller.signal});
++    try{
++      const stream=f.service.execute(run);await stream.next();await stream.next();
++      if(mode==='abort'){controller.abort('SYNTHETIC_PRIVATE_REASON');await collect(stream);}else await stream.return(undefined);
++      assert.equal(f.journal.get(run.executionId)?.state,'cancelled');await f.drained();
++      assert.equal(JSON.stringify(f.journal.events(run.executionId)).includes('SYNTHETIC_PRIVATE_REASON'),false);
++      assert.equal(f.counts.closed,1);
++    }finally{await f.cleanup();}
++  }
++});
++
++test('Codex/core/journal deadline during a pending turn produces one durable failure and closes process',async()=>{
++  const f=codexRuntime({'fixture-codex-a':'cancel'}),run=codexInput({timeoutMs:300});
++  try{
++    const events=await collect(f.service.execute(run));assert.ok(events.some(e=>e.type==='message'));
++    const last=events.at(-1);assert.equal(last?.type,'error');if(last?.type==='error')assert.equal(last.code,'DEADLINE_EXCEEDED');
++    assert.equal(f.journal.get(run.executionId)?.state,'failed');await f.drained();
++    assert.equal(f.journal.events(run.executionId).filter(e=>e.type==='error').length,1);
++  }finally{await f.cleanup();}
++});
++
++for(const [mode,state] of [['signed-out','paused_auth'],['failed','failed'],['bad-policy','failed']] as const)
++test('Codex/core/journal '+mode+' persists sanitized terminal state without login or fallback',async()=>{
++  const f=codexRuntime({'fixture-codex-a':mode}),run=codexInput();
++  try{
++    await collect(f.service.execute(run));assert.equal(f.journal.get(run.executionId)?.state,state);await f.drained();
++    assert.equal(f.calls.some(c=>c.method==='account/login/start'),false);
++    assert.equal(JSON.stringify(f.journal.events(run.executionId)).includes('SYNTHETIC_PRIVATE'),false);
++    assert.equal(f.counts.opened,1);
++    if(mode==='bad-policy')assert.equal(f.calls.some(c=>c.method==='turn/start'),false);
++  }finally{await f.cleanup();}
++});
++
++test('explicit Codex composition requires trusted policy and still blocks untrusted workload before journal/process',async()=>{
++  const f=codexRuntime(),run=codexInput({trust:'untrusted',externalSandboxVerified:true});
++  try{
++    assert.throws(()=>createCodexRuntime({journal:f.journal,adapter:{factory:f.factory},policy:{status:'verified',reason:''}}),/CODEX_POLICY_VERIFICATION_REQUIRED/);
++    await assert.rejects(collect(f.service.execute(run)),/SANDBOX_REQUIRED/);
++    assert.equal(f.journal.get(run.executionId),undefined);assert.equal(f.counts.opened,0);
++  }finally{await f.cleanup();}
++});
+--- a/tests/fixtures/codex-server.mjs
++++ b/tests/fixtures/codex-server.mjs
+@@ -58,8 +58,8 @@
+       notify('item/agentMessage/delta',{...base,threadId:'other-thread',delta:'WRONG'});
+       notify('item/agentMessage/delta',{delta:'MISSING_SCOPE'});
+     }
+-    if(mode==='quota'){
+-      notify('turn/completed',{threadId:thread,turn:{id:turn,status:'failed',error:{codexErrorInfo:'usageLimitExceeded',retryAfterSeconds:3600,message:'SYNTHETIC_PRIVATE'}}});return;
++    if(['quota','quota-zero','quota-unknown'].includes(mode)){
++      notify('turn/completed',{threadId:thread,turn:{id:turn,status:'failed',error:{codexErrorInfo:'usageLimitExceeded',retryAfterSeconds:mode==='quota-zero'?0:mode==='quota-unknown'?null:3600,message:'SYNTHETIC_PRIVATE'}}});return;
+     }
+     if(mode==='failed'){
+       notify('turn/completed',{threadId:thread,turn:{id:turn,status:'failed',error:{message:'SYNTHETIC_PRIVATE'}}});return;
+--- /dev/null
++++ b/tests/qa-integration.test.ts
+@@ -0,0 +1,86 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {codexRuntime,codexInput} from './codex-runtime-helpers.ts';
++import {collect} from './helpers.ts';
++import type {Lease} from '@agent-studio/agent-core';
++
++test('QA-I01 duplicate active task is rejected before factory launch and original run still completes',async()=>{
++  const f=codexRuntime({'fixture-codex-a':'complete','fixture-codex-b':'complete'}),first=codexInput();
++  try{
++    const original=f.service.execute(first);assert.equal((await original.next()).value?.type,'started');
++    const duplicate=codexInput({taskId:first.taskId,profile:{id:'fixture-codex-b',providerId:'codex'},accountId:'other-fixture-account'});
++    await assert.rejects(collect(f.service.execute(duplicate)),/TASK_ALREADY_RUNNING/);
++    assert.equal(f.counts.opened,0);assert.equal(f.journal.get(duplicate.executionId),undefined);
++    assert.equal((await collect(original)).at(-1)?.type,'completed');await f.drained();
++    assert.equal(f.counts.opened,1);assert.equal(f.counts.closed,1);
++    assert.equal(f.journal.get(first.executionId)?.state,'completed');
++  }finally{await f.cleanup();}
++});
++
++test('QA-I02 end-to-end terminal quota append is idempotent and conflicting replay cannot change pause',async()=>{
++  const f=codexRuntime({'fixture-codex-a':'quota'}),run=codexInput();
++  try{
++    await collect(f.service.execute(run));await f.drained();
++    const record=f.journal.get(run.executionId)!;
++    const lease:Lease={executionId:record.executionId,taskId:record.taskId,epoch:record.epoch};
++    const event=f.journal.events(run.executionId).at(-1)!;
++    f.journal.append(lease,event,'paused_quota',3600);
++    assert.equal(f.journal.events(run.executionId).length,2);
++    assert.throws(()=>f.journal.append(lease,{...event,retryAfterSeconds:3601},'paused_quota',3601),/EVENT_IDEMPOTENCY_CONFLICT/);
++    assert.equal(f.journal.get(run.executionId)?.state,'paused_quota');
++    assert.equal(f.journal.get(run.executionId)?.retryAfterSeconds,3600);
++    assert.equal(f.counts.opened,1);
++  }finally{await f.cleanup();}
++});
++
++test('QA-I03 consumer return after committed started cancels without ever opening a provider process',async()=>{
++  const f=codexRuntime(),run=codexInput();
++  try{
++    const stream=f.service.execute(run);assert.equal((await stream.next()).value?.type,'started');
++    assert.equal(f.journal.get(run.executionId)?.lastSequence,1);
++    await stream.return(undefined);await f.drained();
++    assert.equal(f.journal.get(run.executionId)?.state,'cancelled');
++    assert.deepEqual(f.journal.events(run.executionId).map(event=>event.type),['started','error']);
++    assert.equal(f.counts.opened,0);assert.equal(f.counts.closed,0);
++    const next=codexInput({taskId:run.taskId});assert.equal((await collect(f.service.execute(next))).at(-1)?.type,'completed');
++    await f.drained();assert.equal(f.journal.get(next.executionId)?.epoch,2);
++  }finally{await f.cleanup();}
++});
++
++test('QA-I04 pre-aborted execution never creates a journal record, provider process or lingering admission',async()=>{
++  const f=codexRuntime(),controller=new AbortController();controller.abort('SYNTHETIC_PRIVATE_REASON');
++  const run=codexInput({signal:controller.signal});
++  try{
++    await assert.rejects(collect(f.service.execute(run)),/EXECUTION_SETUP_CANCELLED/);
++    assert.equal(f.journal.get(run.executionId),undefined);assert.deepEqual(f.calls,[]);assert.equal(f.counts.opened,0);
++    assert.equal(f.service.cancel(run.executionId),false);
++    const retry={...run,signal:new AbortController().signal};assert.equal((await collect(f.service.execute(retry))).at(-1)?.type,'completed');
++    await f.drained();
++  }finally{await f.cleanup();}
++});
++
++test('QA-I05 deadline during initialize closes pending transport and persists one failure without turn start',async()=>{
++  const f=codexRuntime({'fixture-codex-a':'hang'}),run=codexInput({timeoutMs:100});
++  try{
++    const events=await collect(f.service.execute(run));
++    const last=events.at(-1);assert.equal(last?.type,'error');if(last?.type==='error')assert.equal(last.code,'DEADLINE_EXCEEDED');
++    assert.equal(f.journal.get(run.executionId)?.state,'failed');
++    assert.equal(f.journal.events(run.executionId).filter(event=>event.type==='error').length,1);
++    assert.equal(f.calls.some(call=>call.method==='turn/start'),false);
++    await f.drained();assert.equal(f.counts.opened,1);assert.equal(f.counts.closed,1);
++  }finally{await f.cleanup();}
++});
++
++test('QA-I06 malformed stdio protocol becomes one sanitized durable terminal error without login or retry',async()=>{
++  const f=codexRuntime({'fixture-codex-a':'invalid-json'}),run=codexInput();
++  try{
++    const events=await collect(f.service.execute(run));const last=events.at(-1);
++    assert.equal(last?.type,'error');if(last?.type==='error')assert.equal(last.code,'PROVIDER_ERROR');
++    assert.equal(f.journal.get(run.executionId)?.state,'failed');
++    assert.deepEqual(f.journal.events(run.executionId).map(event=>event.type),['started','error']);
++    assert.equal(f.calls.some(call=>call.method==='account/login/start'),false);
++    assert.equal(f.calls.some(call=>call.method==='turn/start'),false);
++    assert.equal(JSON.stringify(f.journal.events(run.executionId)).includes('NOT_JSON'),false);
++    await f.drained();assert.equal(f.counts.opened,1);assert.equal(f.counts.closed,1);
++  }finally{await f.cleanup();}
++});
+--- a/tsconfig.json
++++ b/tsconfig.json
+@@ -1,7 +1,23 @@
+ {
+   "files": [],
+   "references": [
+-    { "path": "packages/provider-sdk" }, { "path": "packages/agent-core" },
+-    { "path": "packages/database" }, { "path": "packages/providers/fake" }, { "path": "packages/providers/codex" }
++    {
++      "path": "packages/provider-sdk"
++    },
++    {
++      "path": "packages/agent-core"
++    },
++    {
++      "path": "packages/database"
++    },
++    {
++      "path": "packages/providers/fake"
++    },
++    {
++      "path": "packages/providers/codex"
++    },
++    {
++      "path": "packages/runtime"
++    }
+   ]
+ }

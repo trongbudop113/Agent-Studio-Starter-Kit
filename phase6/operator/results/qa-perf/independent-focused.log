@@ -1,0 +1,32 @@
+TAP version 13
+# Subtest: real packed and linked descriptor diff reconstructs exact before/after bytes and added/deleted sides
+not ok 1 - real packed and linked descriptor diff reconstructs exact before/after bytes and added/deleted sides
+  ---
+  duration_ms: 794.1215
+  type: 'test'
+  location: '/private/tmp/agent-studio-qa-operator-b518yfob/source/tests/git-diff.test.ts:11:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'blocked' !== 'text'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'text'
+  actual: 'blocked'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/agent-studio-qa-operator-b518yfob/source/tests/git-diff.test.ts:11:765)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 880.384917

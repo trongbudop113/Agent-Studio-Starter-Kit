@@ -1,0 +1,69 @@
+TAP version 13
+# Subtest: QA-SO01 replay verifies rehashed handoff source/target proof fields against actual pinned rows
+not ok 1 - QA-SO01 replay verifies rehashed handoff source/target proof fields against actual pinned rows
+  ---
+  duration_ms: 282.538209
+  type: 'test'
+  location: '/Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-solo.test.ts:3:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-solo.test.ts:4:656)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: QA-SO02 analysis QA and custom role profiles cannot acquire write commands network or merge
+ok 2 - QA-SO02 analysis QA and custom role profiles cannot acquire write commands network or merge
+  ---
+  duration_ms: 226.965917
+  type: 'test'
+  ...
+# Subtest: QA-SO03 handoff SQL fault rolls back target run context enrollment and transfer and retry creates once
+ok 3 - QA-SO03 handoff SQL fault rolls back target run context enrollment and transfer and retry creates once
+  ---
+  duration_ms: 297.163792
+  type: 'test'
+  ...
+# Subtest: QA-SO04 same-role wrong Agent is denied and development skill cannot bypass stricter rules
+ok 4 - QA-SO04 same-role wrong Agent is denied and development skill cannot bypass stricter rules
+  ---
+  duration_ms: 226.840417
+  type: 'test'
+  ...
+# Subtest: QA-SO05 no core completion means no handoff; missing trusted cleanup refuses even completed execution
+ok 5 - QA-SO05 no core completion means no handoff; missing trusted cleanup refuses even completed execution
+  ---
+  duration_ms: 243.084333
+  type: 'test'
+  ...
+# Subtest: QA-SO06 rehashed solo assignment Agent cannot replace actual workflow selector or parent identity
+ok 6 - QA-SO06 rehashed solo assignment Agent cannot replace actual workflow selector or parent identity
+  ---
+  duration_ms: 228.99025
+  type: 'test'
+  ...
+# Subtest: QA-SO07 persisted source pins survive reopen and cross-project transfer is rejected without target dispatch
+ok 7 - QA-SO07 persisted source pins survive reopen and cross-project transfer is rejected without target dispatch
+  ---
+  duration_ms: 284.834625
+  type: 'test'
+  ...
+# Subtest: QA-SO08 managed protocol22 refuses solo schema25 and no-op solo trigger denies opt-in reopen byte-identical
+ok 8 - QA-SO08 managed protocol22 refuses solo schema25 and no-op solo trigger denies opt-in reopen byte-identical
+  ---
+  duration_ms: 222.919875
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 7
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2103.033792

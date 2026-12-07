@@ -1,0 +1,17 @@
+{
+  "recordedAt": "2026-11-28T15:39:23.671910+00:00",
+  "command": "node --test --test-reporter=tap tests/qa-recovery-policy.test.ts",
+  "actual": {
+    "total": 1,
+    "pass": 0,
+    "fail": 1
+  },
+  "runtimeFiles": {
+    "tests/qa-recovery-policy.test.ts": "99ba7b489a96f7cc97f148c29e499f4d8588f469ffce817d81c2bfd877c62ad7",
+    "packages/checkpoint-engine/dist/index.js": "5f4617b0ffa176500593d8fcc1d630e434004660236a08dcc1f80aacc0fcab58",
+    "packages/agent-core/dist/index.js": "6423b3294ca6c8d81371107ab22c63b2339c75e4877553f46a9251d812499b9b",
+    "packages/database/dist/index.js": "65edac7e579ebe4905ff40f0487ae82af0564816f6f7e56994eab1612d00452a"
+  },
+  "testsLogSha256": "10e81b325ecbf2766807429385c7ec9866a8162c977251c8ee31cb704622aec2",
+  "note": "Pre-fix regression against existing compiled fixture runtime; source being changed by developer, not claimed frozen source snapshot."
+}

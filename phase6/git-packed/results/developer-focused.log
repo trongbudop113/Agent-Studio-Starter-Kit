@@ -1,0 +1,30 @@
+✔ registered actual linked worktree acquires common packed objects without trusting arbitrary gitfile paths (631.445417ms)
+✔ gitfile control bytes, extra lines, arbitrary outside paths and mismatched metadata relations fail closed (409.583875ms)
+✔ linked metadata symlinks, unregistered selection and replaced worktree directory do not fall back to main layout (326.55225ms)
+✔ real Git pack/index acquisition reconstructs loose commit/tree OIDs without any loose source files (454.172625ms)
+✔ index and pack checksums, counts, offsets, fanout and pairing reject corruption (195.433167ms)
+✔ snapshot copies pack/index input and expected object checksums remain authoritative (212.2885ms)
+✔ native pack transport denies pack-folder, index-file and pack-file symlink or unsafe modes (319.066041ms)
+✔ loose security denial does not silently fall back to an otherwise valid pack (285.265417ms)
+✔ real Git-generated OFS and REF tree deltas are present and reconstructed against Git loose objects (391.624209ms)
+✔ QA-L01 real Git registered linked layout acquires packed objects while HEAD and workingtree contents remain unverified (565.767958ms)
+✔ QA-L02 exact gitfile, commondir and backlink reject extra lines/NUL/relative/outside paths (392.352834ms)
+✔ QA-L03 every linked metadata file denies symlink, hardlink and FIFO boundedly (339.2105ms)
+✔ QA-L04 registered worktree replacement, unknown ID and revoked current grant never fall back to main layout (285.157958ms)
+✔ QA-L05 helper rejects sibling/outside worktree path despite valid directory identity and main project store (310.774584ms)
+✔ QA-PK01 independent OFS delta pack reconstructs exact inherited type and bytes (8.039542ms)
+✔ QA-PK01 independent REF delta pack reconstructs exact inherited type and bytes (0.472625ms)
+✔ QA-PK02 recomputed checksums cannot hide invalid fanout, CRC, duplicate or interior offsets (0.338542ms)
+✔ QA-PK03 malformed delta source/result lengths, zero opcode and out-of-range copy reject after valid outer hashes (0.837916ms)
+✔ QA-PK04 unresolved and cyclic REF delta bases fail boundedly without external resolution (1.137791ms)
+✔ QA-PK05 defensive pack copies and object-ID validation reject mismatched reconstructed content (0.31425ms)
+✔ QA-PK06 delta zero copy size means65536 and chain-depth cap rejects reconstruction beyond16 (1.305292ms)
+✔ QA-PK07 actual C pack operations sortboundedhashlist and deny symlink/hardlink/FIFO without loose fallback (552.134333ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1981.474625

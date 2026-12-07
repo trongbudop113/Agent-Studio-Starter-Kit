@@ -1,0 +1,71 @@
+TAP version 13
+# Subtest: QA-SF01 Proxy get traps cannot substitute invalid data after record validation
+not ok 1 - QA-SF01 Proxy get traps cannot substitute invalid data after record validation
+  ---
+  duration_ms: 0.737667
+  type: 'test'
+  location: '/Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-skill-foundation.test.ts:10:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-skill-foundation.test.ts:12:9)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.start (node:internal/test_runner/test:1262:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: QA-SF02 accessors symbols prototype pollution and sparse/exotic arrays fail without getter execution
+ok 2 - QA-SF02 accessors symbols prototype pollution and sparse/exotic arrays fail without getter execution
+  ---
+  duration_ms: 0.226834
+  type: 'test'
+  ...
+# Subtest: QA-SF03 historical pin retains exact old version and is independent of newer catalog/profile
+ok 3 - QA-SF03 historical pin retains exact old version and is independent of newer catalog/profile
+  ---
+  duration_ms: 0.75125
+  type: 'test'
+  ...
+# Subtest: QA-SF04 exact role/version/hash applicability rejects foreign role and ambiguous or floating references
+ok 4 - QA-SF04 exact role/version/hash applicability rejects foreign role and ambiguous or floating references
+  ---
+  duration_ms: 0.325208
+  type: 'test'
+  ...
+# Subtest: QA-SF05 explicit selection is deterministic, empty remains empty and extra/duplicate IDs never silently drop
+ok 5 - QA-SF05 explicit selection is deterministic, empty remains empty and extra/duplicate IDs never silently drop
+  ---
+  duration_ms: 0.596875
+  type: 'test'
+  ...
+# Subtest: QA-SF06 every expected context field and selected ref is bound against rehashed substitutions
+ok 6 - QA-SF06 every expected context field and selected ref is bound against rehashed substitutions
+  ---
+  duration_ms: 0.942375
+  type: 'test'
+  ...
+# Subtest: QA-SF07 UTF8 budget boundary permits exactly64KiB instructions and rejects overflow/catalog limit
+ok 7 - QA-SF07 UTF8 budget boundary permits exactly64KiB instructions and rejects overflow/catalog limit
+  ---
+  duration_ms: 1.959458
+  type: 'test'
+  ...
+# Subtest: QA-SF08 source mutation cannot alter frozen catalog/profile/pin and no authority/account/provider fields admitted
+ok 8 - QA-SF08 source mutation cannot alter frozen catalog/profile/pin and no authority/account/provider fields admitted
+  ---
+  duration_ms: 0.3075
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 7
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 77.448917

@@ -1,0 +1,29 @@
+{
+  "recordedAt": "2026-12-02T15:06:53.755860+00:00",
+  "reviewer": "/root/phase5_gate_review",
+  "status": "PASS_FOCUSED_NOT_FINAL",
+  "tests": 8,
+  "pass": 8,
+  "typecheck": "PASS",
+  "businessEditsByQA": false,
+  "initialFailures": "Own fixture URL/double-proposal helper mismatch, corrected; not business FAIL",
+  "sourceAuditConcernsResolvedBeforeNegativeRun": [
+    "authorization getter snapshotted once",
+    "invalid rejected Promise denied and drained"
+  ],
+  "hashes": {
+    "tests/qa-review-control.test.ts": "8acee4264df3aebc2b14540b1e0e037bace3d44fd0fdb5d4cd59aacd75ba8ee3",
+    "packages/studio/src/review-service.ts": "56fb00636e51bf05b722006a939752af18c557f4985d125074285c7c367148bf",
+    "packages/studio/dist/review-service.js": "606a90f613686066806164520d8d0a4c887742abef5550970c16a7c1000ab3fb",
+    "packages/studio/src/review-control.ts": "24c70f031bb9b023a9c51eb3f822a14eeda4b51987a552ebf2ba90bc17a38da5",
+    "packages/database/src/workflows.ts": "dc5ca795e1132897ec47aeebb540dabe565f5ec3a967770688831a9b1fd0c9b0",
+    "packages/database/dist/workflows.js": "388a5aef48d70b11e894115c3fe40c9a88f3a2e9abc75d097471f8043e9191c5",
+    "apps/desktop/review-control.mjs": "1f190fc2924a8f61bdbcab72a6e574b15c184b2400ae18748156077092df7973",
+    "phase6/review-control/results/qa-focused-initial.log": "7797d96cd4d7283941e0d9bdd69e7e44121b6fb0a9202c20ecda67edd8f8de38",
+    "phase6/review-control/results/qa-focused-final.log": "b49cc1a31f973f2ecb6af67ebcd26c461f051b6b44ed967dbf76ad0dc48750dc",
+    "phase6/review-control/results/qa-focused-retest.log": "beb0c7959b418ee60e026f00827dc4c2cef32ff7a02330aa77f456d963c79276",
+    "phase6/review-control/results/qa-focused-canonical.log": "b35bb27fe485179c4c9842be04e03ffdbc9e4f17f69325dc2b65b107e7d8d462"
+  },
+  "canonicalReplayRegression": "PASS service + main handler + bridge with reversed request key order, no second dialog",
+  "rootCapturedBusinessFailure": "Actual runtime semantically identical reordered request conflicted on replay before canonical normalization; root failure retained separately"
+}

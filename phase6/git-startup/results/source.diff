@@ -1,0 +1,567 @@
+--- /dev/null
++++ b/CHANGELOG.md
+@@ -0,0 +1,47 @@
++# Changelog
++- v1.0-spec: initial agreed baseline; no implementation or PoC executed.
++- 2026-11-28 Phase 0: Codex test-profile evidence, fixture sandbox isolation and durable checkpoint candidate recorded under poc/; historical blocker reports retained.
++- 2026-11-28 Phase 1 foundation: owner-authorized Provider SDK/core, injected registry, fake adapter, SQLite execution journal, contract/integration tests and reproducible TypeScript toolchain. Claude tests deferred by owner; real adapters disabled. Independent Phase 1 QA not yet executed.
++- 2026-11-28 Phase 1 Codex candidate: official App Server stdio adapter, pinned managed launcher, native auth/status/stream/cancel/resume, bounded protocol/process cleanup and fail-closed profile locks. Independent foundation/Codex QA now PASS after fixes; authorized test-b live smoke and clean offline reproduction PASS. Default real-provider registry disabled, sandbox unknown; Claude remains deferred. Historical initial QA-unavailable status retained in its evidence.
++- 2026-11-28 Phase 1 integration: explicit runtime composition connects CodexAdapter to ExecutionService/injected SQLite journal; real stdio-process fixtures verify persist-before-delivery, reopen metadata, quota pause across restart without launch/fallback, scoped cancel/peer and cleanup, abort/early return/deadline and auth/provenance errors. No real-provider enablement or Phase 2.
++- 2026-11-28 Phase 2: owner-approved E03 headless UUID role/agent/account metadata registries, optimistic revisions/archive, transactional binding history/approval references, persisted managed-mode admission, role snapshots, explicit injected auth/status and account-operation locks, quota/reassignment guards. SQLite v1→v2 migration and multi-process/Codex-process-fixture tests; real providers remain default-disabled, Claude deferred.
++- 2026-11-28 Phase 2 extension: owner-requested Claude/Gemini headless JSONL adapter candidates with verified-host injection and default-disabled status, explicit local cleanup contract, DB v3 stale-account-operation reconciliation receipts/revision fencing and managed shutdown. No real CLI install/auth/account/model run, API billing or Phase 3.
++- 2026-11-28 Phase 2 managed CLI host candidate: exact version/help/entrypoint SHA verification in empty profiles, canonical private profile/workspace/config guards, explicit env/stdin, cross-instance file locks and scoped Claude native auth-status metadata. Gemini identity remains unknown; fixture-only validation, real provider enablement still gated.
++- 2026-11-28 Phase 2 gate closed in the approved headless/candidate/lifecycle scope: same-reviewer final auth-fencing QA, developer and clean-copy build/typecheck/173 tests PASS. Five independent auth negatives added; no implementation changes in closing run. Real-provider/release gates retained; no Phase 3, merge or deployment.
++- 2026-11-28 Phase 3 started with owner approval (ADR012): immutable scoped context versions/hash/budget, SQLite schema4 checkpoint index/recovery claims, fsynced content-addressed artifacts/manifests and pending-hardlink crash reconciliation, portable recovery readback/receipt and atomic context/source-execution fences. Real providers remain disabled; no Phase4/release.
++- 2026-11-28 Phase 3 backup/retention: allowlisted checkpoint JSON export with external digest/scope/schema/hash verification, exclusive private backup files, clean inspection-only restore without DB/admission/claims, approved plan-hash retention metadata keeping latest/claimed checkpoints. No physical purge or credential/profile/database recursive copy.
++- 2026-11-28 Phase 3 readback/token budget: injected trusted counter/readback orchestration, immutable budget/output reserve, lifecycle cancellation/cleanup and schema6 durable prompt/binding admission proof. Synthetic fixtures only; native tokenizer/model/output enforcement and live adoption remain gated.
++- 2026-11-28 Phase 3 execution controls: optional strict model/config/output/tool support contract, prelease core and journal proof fences, schema7 persistent controls, forbidden event/usage violation detection and cancel-after-launch guard. Fake opt-in fixture byte cap; native candidates explicitly reject unsupported controls before host open. No real-provider enablement/Phase4.
++- 2026-11-28 Phase 3 native qualification: official-doc matrix and empty-profile Codex version/schema evidence; strict native tokenizer/model/output/tool qualification remains BLOCKED. Claude managed host/preset add required deny-all tool argument with existing empty built-ins/strict MCP guards; process-fixture QA only, no account/model/API enablement or Phase4.
++- 2026-11-28 Phase 3 recovery policy: fixed hardcoded trusted-fixture upgrade; schema8 immutable source policy, legacy untrusted defaults, fresh sandbox assertion/current capability checks and source-ID fencing before readback/claim/admission. Historical pre-fix QA FAIL preserved; no native enablement/Phase4.
++- 2026-11-28 Phase 3 headless closed under ADR013: cross-provider process portability, bounded live memory adoption with planCAS/audit/publicationbarrier/semanticreplay guard,293tests + isolated QA PASS. Native gates remain disabled; no full DB/account restore. Phase4 activated under ADR014 with pure immutable rules/effective preview/conflict/pinning foundation; persistence/admission integration pending.
++- 2026-11-28 Phase4 persistence/admission: schema10 immutable rule catalog/taskworkflow/execution snapshots, publishCAS/mandatoryfloor/stickyrequired, authoritative pin check aftercaps in beginTX and checkpoint/recovery fences. Real native rules unsupported/disabled; noPhase5.
++- 2026-11-29 Phase4 lifecycle/migration: schema11 immutable drafts/one-shot approve-or-discard, optional archive CAS/mandatory floor, approved exact-plan memory rule-hash migration with immutable audit and fresh-execution barrier. Native disabled; no Phase5. QA dependency-copy provenance is separate from cold installation.
++- 2026-11-29 Phase4 host gateway: immutable instruction envelope, execution-bound default-deny tools, rule/host policy and allowlist enforcement, private bounded file IO, per-instance effect reservations and unknown-outcome/cleanup fencing. Core/journal synthetic process integration and independent isolated QA; native/merge remain disabled, durable reconciliation pending.
++- 2026-11-29 Phase4 durable actions: schema12 immutable intent/outcome/reconciliation receipts, execution lease/pin/tools checks before committed reservation, permanent per-task effect hashes and unresolved task/recovery gates. SIGKILL, managed core/quota and independent negative QA cover restart/replay/ack failure. No automatic replay or signed supervisor authority; native/merge remain off.
++- 2026-11-29 Phase4 acceptance audit: consolidated E05/AC evidence matrix and remaining native/OS/approval gates; G05 tracks missing general fresh-run memory/decision input binding separately from recovery proof. Verified existing checkpoint/source/evidence hashes and historical383-test results; docs-only review, no new runtime test run or phase-transition approval.
++- 2026-11-29 Phase4 G05: schema13 execution-bound mandatory context framing/preparation metadata and atomic latest-memory/input-hash admission proof; no-memory legacy preserved, full recovery proof keeps exact counted bytes. Developer/isolatedQA400PASS, late admission SQL rollback coverage completed; headless closure satisfies owner conditional Phase5 request, native/product gates remain separate.
++- 2026-11-29 Phase5 foundation candidate: immutable canonical graph/version validation, stable role/agent selectors, explicit failure/approval routes and bounded retry metadata. Three independent negative routing failures fixed; independent candidate418PASS. Final isolated independent sign-off pending reviewer credits; no workflow execution/persistence/XState yet.
++- 2026-11-29 Phase5 foundation final independent isolated418PASS completed by same reviewer; pending checkpoint preserved via foundation-completion checkpoint. Persistence milestone adds schema14 exact run pins/append-only transitions and XState5.33.4 snapshots, CAS/idempotency, monotonic retries and proposal-bound approval metadata. Two snapshot QA findings fixed; no provider/core/Git auto-execution or Phase6.
++- 2026-11-29 Phase5 controlled handoff: schema15 sticky control/unique step reservations, authoritative child admission/context/role/rules/ceiling pins, root-task action namespace, explicit core execution/local cleanup and typed terminal handoff atomic with XState. Developer/independentisolated456PASS; no native/merge/scheduler or operator reset for stale unlaunched reservations.
++- 2026-11-29 Phase5 operator reconciliation: schema16 immutable unlaunched-step tombstone/audit, exact plan CAS, supervised bounded callback and admission/operator race fencing. Same node/counters retained, new plan explicit; admitted/terminal executions excluded. Developer/independentisolated474PASS, no native/merge/automatic retry.
++- 2026-11-29 Phase5 gate audit: existing474/evidence hashes verified; controlled full-flow/three-QA-failure E2E and explicit admitted-interrupted workflow recovery remain before headless closure. Conditional Phase6 not activated; docs-only audit, no new runtime test execution or mandatory scheduler requirement.
++- 2026-11-29 Phase5 headless completion: schema17 immutable interrupted-source recovery entry/resume, structured operator readback, pinned source trust/effects and actual controlled full-flow/three-QA-failure E2E. Worker-revision plan-CAS QA finding fixed; developer/independentisolated489PASS. Conditional Phase6 scope carries native/merge disabled; no portable checkpoint/native restore or real approval/Git claim.
++- 2026-11-29 Phase6 started per ADR016: project-scoped read queries, minimal workflow DTOs and fixed validated read-only bridge. Two object-coercion DTO QA findings fixed; independentisolated502PASS. No Electron/React window, write IPC, native/merge, Phase7 or release enablement.
++- 2026-11-29 Phase6 desktop: pinned Electron/React/esbuild, private sandboxed session, exact local assets/CSP, sender/main-frame-checked read-only IPC and actual workflow loading/data/error/empty views. Developer506regressions +10Electron integration checks PASS; independent final QA recorded separately. Native/merge remain off; not whole Phase6/release.
++- 2026-11-29 Phase6 project registration: schema18 immutable transactional project/worktree metadata, current main-owned root grants, canonical path/inode/owner/mode checks and project read DTO/UI. Registered root revocation/replacement blocks workflow reads without legacy fallback. Sparse DTO and project-error UI findings fixed; developer520tests and15Electron checksPASS; independent QA recorded separately. Native/merge/Git mutation remain off.
++- 2026-11-29 Phase6 task detail: project-scoped transaction snapshot, latest50timeline/steps with totals, distinct execution/cleanup/finish/reconcile facts and exact recorded proposal decisions independent of timeline truncation. Pending-review coherence QA finding fixed; developer534tests+21Electron checksPASS. No Git execution/repository verification/approval IPC; native/merge off.
++- 2026-11-29 Phase6 Git snapshot foundation: bounded memory-only loose commit/tree parser and path/mode/OID comparison, exact proposal-bound read DTO/UI with production filesystem reader disabled. Trailing-zlib QA finding fixed; developer547tests+26Electron checksPASS. OSreader probes BLOCKED (descriptor ENOENT/restrictive reader SIGABRT), not actual Git tooling completion; native/merge off.
++- 2026-11-29 Phase6 descriptor Git reader: trusted bounded C openat transport verifies root/project identities and denies symlink/hardlink/FIFO/race escapes; current-grant/revision fences, opt-in explicit base and repository/memory/none source UI. Approved-root helper-overlap QA finding fixed; developer561tests+32Electron checksPASS. General OS sandbox and pack/blob/content/owner/artifact/merge qualification remain separate.
++- 2026-11-30 Phase6 packed/linked Git acquisition: fixed descriptor pack/index transport, strict checksums/fanout/offset/CRC/zlib and bounded OFS/REF reconstruction; registered nested worktree gitfile/commondir/backlink checks before/after output. Developer583tests+39Electron checksPASS; no content diff/HEAD/blob/artifact/owner/merge authority. Future role skills/office/solo extensions stay deferred.
++- 2026-11-30 Phase6 content diff: exact proposal/path-bound descriptor blob acquisition, UTF8/line/LCS/envelope bounds, newline-preserving plaintext rows, whole-file known-sensitive heuristics and UI generation/root/revision fences. Captured DTO32KiB bypass fixed; developer598tests+46Electron checksPASS. No write/apply/merge authority; deferred extensions untouched.
++
++- 2026-11-30 Phase6 project registration UI: fixed name-only metadata write, native main picker/confirmation, reload/single-flight/expiry fences and prepared inode/root revalidation before immutable registration. Harness Node concurrency4; production deadlines unchanged. Developer/independent isolated614tests+54Electron checks PASS. Native/merge OFF; no task/operator mutations or Phase7.
++
++- 2026-11-30 Phase6 task creation candidate: schema19 atomic spec/run/context/control/dedupe, canonical criteria runtime binding, plan CAS and fixed main-confirmed desktop creation. Independent SQL guard false-positive fixed with positive progress/adoption/migration tests; developer/independent isolated631tests+62Electron checks PASS. Native/merge OFF.
++
++- 2026-12-01 Phase6 evidence candidate: bounded source-qualified handoff refs/digests, historical context/admission/transition checks, separate recovery-control counts and readonly UI. Independent input-revision coherence bug fixed; developer/independent isolated645tests+69Electron checks PASS. No artifact/test-PASS/owner proof; native/merge OFF.
++
++- 2026-12-01 Phase6 operator candidate: exact unlaunched preview/audit, host-gated fixed IPC, native confirmation and synchronous final coordinator authority guard. QA audit event-body gap fixed; actual77Electron PASS. Developer/independent warm manual661tests+77Electron checks PASS after bounded retest. Original scripts/check660/661 and fresh first-helper500ms timeout retained; cold-availability gate OPEN/rootcause unproven. Production action unavailable without trusted supervisor; native/merge OFF.
++
++- 2026-12-01 Git startup mitigation: one strict initial readonly timeout retry with revalidated scope/binary and unchanged global limits. Developer5first-use samples PASS, including one real timeout→retry recovery; developer and independent default concurrency4/60s672tests+77Electron PASS; independent5first-use samples PASS/0actualretry. Historical failures retained; checkpoint phase6/git-startup/results/checkpoint.json. No OS rootcause/universal-reliability claim or provider/merge/operator enablement.
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,128 @@
++# Agent Studio — Starter Kit v1.0
++Desktop macOS-first, local-first, multi-provider. Includes headless provider/core, durable registries and an Electron/React desktop with scoped metadata writes.
++
++## Current implementation — Phase 6 Studio and project registration
++
++Phase 4 headless now includes G05 fresh-run mandatory memory/decision framing and atomic input admission proof, with400 tests and independent isolated QA. See [status and remaining gates](phase4/STATUS.md), [G05 report](phase4/context/REPORT.md), [QA](phase4/context/QA-REPORT.md) and [checkpoint](phase4/context/results/checkpoint.json). Owner conditionally requested Phase5 after completion; native mapping/OS isolation/real approval authority remain gated and are not reclassified as PASS.
++
++Phase 2 headless/candidate/lifecycle gate is closed after independent auth-fencing QA;
++build, typecheck and 173 tests passed. See [final report](phase2/FINAL-REPORT.md),
++[final QA](phase2/hosts/AUTH-FENCING-QA.md) and [checkpoint](phase2/results/final-checkpoint.json).
++Real-provider enablement remains gated. Owner approved Phase 3 memory/checkpoint/recovery (ADR-012).
++The first headless milestone adds immutable scoped context versions, byte-budget admission, durable checkpoints
++and one-shot portable recovery with readback/reconciliation fences. See [Phase 3 report](phase3/REPORT.md)
++and [independent QA](phase3/QA-REPORT.md).
++The next milestone adds allowlisted portable backup/inspection restore and retention archive plans;
++see [backup/retention report](phase3/backup/REPORT.md).
++
++Owner approved Phase 2 on 2026-11-28 (ADR-010); Claude live-account testing remains deferred; candidate Claude/Gemini adapters and Phase 2 lifecycle follow ADR-011.
++The repository now includes a TypeScript Provider SDK, injected registry, fake provider,
++execution service and SQLite execution journal. This is a headless foundation, not the desktop application.
++An opt-in Codex App Server adapter now has fixture QA and authorized real-account streaming/resume/cancel evidence.
++The default registry keeps real providers disabled. Claude/Gemini JSONL candidates require a verified injected host;
++Managed CLI host candidates now pin executable/version/flags, private profiles and settings with cross-instance locks;
++Claude native-shape status and Gemini unknown identity are covered by fixtures.
++No real CLI installation/auth or account identity is claimed. See the [managed-host report](phase2/hosts/REPORT.md)
++and [provider/lifecycle report](phase2/providers/REPORT.md).
++Explicit composition via `@agent-studio/runtime` connects the Codex adapter to an injected execution journal.
++Process-fixture integration covers durable audit metadata, quota pause across restart and scoped cancellation.
++See [integration report](phase1/INTEGRATION-REPORT.md), [Codex milestone report](phase1/CODEX-REPORT.md)
++and the separate [integration QA](phase1/INTEGRATION-QA.md).
++Phase 2 adds UUID-based account/role/agent registries and transactional binding history in the journal DB,
++with managed execution admission, pinned role snapshots and quota guards.
++See [Phase 2 report](phase2/REPORT.md), [plan](phase2/PLAN.md) and [independent QA](phase2/QA-REPORT.md).
++Phase 0/1 evidence remains in its original locations.
++
++Use Node 24.10+ within the 24.x line. With npm installed:
++
++```sh
++npm ci --ignore-scripts
++npm run check
++npm run demo
++node scripts/demo.mjs quota
++node scripts/demo.mjs cancel
++node scripts/phase2-demo.mjs
++node scripts/phase2-demo.mjs quota
++node scripts/phase2-demo.mjs cancel
++node scripts/phase3-demo.mjs
++node scripts/phase3-backup-demo.mjs
++node scripts/phase3-readback-demo.mjs
++```
++
++If this host has Node but no npm, `python3 scripts/bootstrap-dev.py` installs the pinned
++workspace dev dependencies using integrity-checked npm in a private temporary directory.
++It needs public registry access, reads no user npm configuration and runs no install scripts.
++Then use `node scripts/check.mjs` and `node scripts/demo.mjs` directly.
++
++`check` performs a real compiler build, typechecks tests and runs contract/integration tests.
++The demos use only synthetic profiles/tasks and temporary local databases; no model or account login occurs.
++Plans, results, limitations and the independent-QA status are recorded in [phase1/REPORT.md](phase1/REPORT.md).
++
++## Start
++1. Extract into a new Git repository. Open it in Codex.
++2. Read AGENTS.md, DECISIONS.md and all docs. Paste prompts/MASTER-PROMPT.md.
++3. Execute only Phase 0 in TECHNICAL-POC.md; report evidence and wait for explicit approval.
++4. Never commit credentials or real account identifiers. Use authorized test accounts and a disposable repository.
++Documentation is in Vietnamese with English technical identifiers. Roadmap is indicative, not a delivery commitment.
++
++Phase 3 trusted readback/token-budget orchestration adds frozen budgets, readback cleanup and durable prompt/binding admission proofs. See [report](phase3/readback/REPORT.md), [plan](phase3/readback/PLAN.md) and [independent QA](phase3/readback/QA-REPORT.md). Native tokenizer/model/output enforcement is not enabled; demo counters use synthetic byte units. Legacy byte-budget recovery remains available to trusted callers. This milestone does not close all Phase 3.
++
++Phase 3 execution-controls contracts now pin model/configuration/output/tool mode before admission and persist them in SQLite schema7. Readback recovery requires advertised support; unsupported native candidates reject controls before launch. See [controls report](phase3/controls/REPORT.md), [plan](phase3/controls/PLAN.md) and [independent QA](phase3/controls/QA-REPORT.md). These trusted contracts do not verify a native tokenizer or provide an OS tool sandbox.
++
++Phase 3 native qualification now records an empty-profile Codex schema probe and an [official-documentation matrix](phase3/native/MATRIX.md). Native tokenizer/control enablement remains blocked. Claude managed-host composition adds a required deny-all tool flag alongside empty built-ins/strict MCP configuration; see [report](phase3/native/REPORT.md) and [independent QA](phase3/native/QA-REPORT.md). Fixture sign-off does not certify official CLI enforcement.
++
++Phase 3 recovery now preserves immutable source trust in SQLite schema8 and resets sandbox attestation for each recovery. Unknown legacy policy defaults to untrusted; coordinator preflight and journal admission block trust upgrades or missing current sandbox verification. See [policy report](phase3/policy/REPORT.md), [plan](phase3/policy/PLAN.md) and [independent QA](phase3/policy/QA-REPORT.md). Application assertions still require real external permission enforcement.
++
++See the consolidated [Phase 3 status and remaining gates](phase3/STATUS.md) before planning further work or requesting a phase transition.
++
++Phase 3 headless gate is closed under owner-approved ADR013 with 293 tests and independent isolated QA: [completion report](phase3/completion/REPORT.md), [QA](phase3/completion/QA-REPORT.md), [checkpoint](phase3/completion/results/checkpoint.json). Native qualification remains disabled/blocked; backup adoption is existing-scope memory restore, not full DB/account disaster recovery.
++
++Phase 4 starts with `@agent-studio/rule-engine`: immutable hashed versions, scope selection, deterministic effective preview/pin and fail-closed conflicts/typed permission declarations. That first milestone was a pure foundation; persistence and execution admission are implemented in the next milestone described below. See [plan](phase4/PLAN.md), [report](phase4/REPORT.md) and [QA](phase4/QA-REPORT.md). Demo: `node scripts/phase4-demo.mjs`.
++
++Phase 4 persistence/admission now adds SQLite schema10 immutable rule versions, sticky managed rule admission, agent-derived scope preview and atomic execution pins after capability checks. Checkpoint/recovery enforce source/context rule pins; native adapters reject unsupported rules. See [persistence report](phase4/persistence/REPORT.md), [plan](phase4/persistence/PLAN.md) and [independent QA](phase4/persistence/QA-REPORT.md). Demo: `node scripts/phase4-persistence-demo.mjs`. Host/OS enforcement and signed approval authority remain separate gates.
++
++Phase 4 lifecycle now provides append-only drafts, hash-bound approve/discard decisions, optional rule archival and approved memory rule-hash migration with a fresh-execution publication barrier. Existing pins/claims remain unchanged. See [lifecycle report](phase4/lifecycle/REPORT.md), [plan](phase4/lifecycle/PLAN.md) and [independent QA](phase4/lifecycle/QA-REPORT.md). Demo: `node scripts/phase4-lifecycle-demo.mjs`. Approval references remain trusted application contracts, not signed authority.
++
++Phase 4 host mapping adds an immutable instruction envelope and execution-bound action gateway with default-disabled tools, typed permission/host policy checks, exact allowlists, bounded private file actions and unknown-outcome/cleanup fencing. Core/journal integration uses synthetic JSONL fixtures. See [report](phase4/host/REPORT.md), [independent QA](phase4/host/QA-REPORT.md) and [checkpoint](phase4/host/results/checkpoint.json). Reservations remain per-instance; durable effect reconciliation, OS enforcement and native qualification remain separate gates.
++
++Phase 4 durable actions now adds schema12 append-only intents/outcomes/reconciliation, commit-before-effect dispatch, current lease/pin/tools validation and pending/unknown gates across task admission and recovery. Injected ledger callers can require durability explicitly; legacy gateways remain memory-only. Effect fingerprints stay consumed after reconciliation, including not-applied, so no automatic replay is permitted. See [report](phase4/actions/REPORT.md), [independent QA](phase4/actions/QA-REPORT.md) and [checkpoint](phase4/actions/results/checkpoint.json). Trusted supervisor receipts still require actual worker termination and effect inspection outside the model; native and merge remain disabled.
++
++Phase 5 now has a pure immutable workflow graph/version validator and default role-ID flow, under ADR015. See [plan](phase5/PLAN.md), [report](phase5/REPORT.md), [QA status](phase5/QA-REPORT.md) and [checkpoint](phase5/results/checkpoint.json). Independent final isolated418-test sign-off is now complete; the historical pending checkpoint remains unchanged and is linked by [foundation closure](phase5/foundation-completion/results/checkpoint.json). Native/merge remain disabled.
++
++Phase 5 persistence now adds schema14 immutable workflow versions/run pins and append-only revisions/events, XState5.33.4 persisted snapshots, revision CAS/event idempotency, third-QA-failure owner pause and exact-artifact/commit proposal metadata. See [report](phase5/persistence/REPORT.md), [independent QA](phase5/persistence/QA-REPORT.md) and [checkpoint](phase5/persistence/results/checkpoint.json). This is metadata orchestration; provider/core auto-launch, full handoff integration and real owner/Git authority are not enabled.
++
++Phase 5 controlled handoff now connects explicit workflow work steps to AccountManager/core/journal with unique child-step reservations, authoritative role/context/rule/input admission pins, admitted node permission ceilings and root-task effect dedupe. Terminal events require explicit typed handoff and confirmed cleanup before cursor transition. Developer and independent isolated QA456/456 passed; see [report](phase5/handoff/REPORT.md), [QA](phase5/handoff/QA-REPORT.md) and [checkpoint](phase5/handoff/results/checkpoint.json). Native and merge stay disabled. Stale unlaunched reservations remain fail closed without an operator reset API; no automatic scheduler or whole Phase5 closure.
++
++Phase 5 operator API now reconciles unlaunched reservations with exact plan CAS, trusted supervisor confirmation and immutable tombstones/audit. It keeps the work node and retry counters, fences the old step permanently, and requires a separate explicit plan for any new execution. Any admitted/terminal execution is ineligible. Developer and independent isolated QA474/474 passed; see [report](phase5/reconciliation/REPORT.md), [QA](phase5/reconciliation/QA-REPORT.md) and [checkpoint](phase5/reconciliation/results/checkpoint.json). Native and merge remain disabled; no automatic retry or scheduler.
++
++Phase 5 transition review found two remaining E06 items before Phase6: full controlled core/handoff happy-flow and three-QA-failure E2E evidence, plus an explicit admitted/interrupted-step workflow recovery contract. See [review](phase5/review/REPORT.md), [independent audit](phase5/review/QA-REPORT.md) and [checkpoint](phase5/review/results/checkpoint.json). Latest474-test evidence was hash-audited without rerun; no Phase6 activation or change to native/merge restrictions.
++
++Phase5 headless closure now includes full controlled core/handoff E2E, three real fake-provider development/QA failure loops and explicit interrupted-source workflow recovery/readback/resume. Developer and independent isolated QA489/489 passed; see [completion report](phase5/completion/REPORT.md), [QA](phase5/completion/QA-REPORT.md) and [checkpoint](phase5/completion/results/checkpoint.json). Owner authorized Phase6 after these results; native/merge and real OS/owner/Git/product gates remain disabled/separate.
++
++Phase6 has started under ADR016 with a project-bound read service and fixed read-only Studio bridge/DTO contract. It exposes bounded workflow cursor summaries with native/merge disabled and rejects unexpected request/transport authority fields. Independent isolated QA502/502 passed; see [plan](phase6/PLAN.md), [report](phase6/REPORT.md), [QA](phase6/QA-REPORT.md) and [checkpoint](phase6/results/checkpoint.json). Electron/React UI and actual preload/main IPC integration are next milestones; this contract is not a desktop app or OS sandbox qualification.
++
++Phase6 now includes an Electron/React desktop with project-bound read-only IPC, private sandboxed session and workflow loading/data/error/empty views. Developer506regressions and10actual Electron integration checks passed; see [desktop report](phase6/desktop/REPORT.md), [independent QA](phase6/desktop/QA-REPORT.md) and [current Phase6 status](phase6/STATUS.md). Native/merge remain disabled; project registration, controlled operator UI and Git review remain later Phase6 milestones.
++
++Phase6 project/worktree directory registration now persists in schema18 with main-owned root grants, canonical path/owner/permission and device/inode checks on reads. Registered projects fail closed after revocation or replacement; renderer sees minimal project metadata only. Developer520tests and15actual Electron checks passed; see [project report](phase6/projects/REPORT.md), [independent QA](phase6/projects/QA-REPORT.md) and [Phase6 status](phase6/STATUS.md). No Git worktree creation/verification, native or merge enablement.
++
++Phase6 task detail now projects bounded journal timelines, independent execution/cleanup/step facts and exact recorded proposal decisions through read-only IPC. Refresh retains selection and path revocation clears detail. Developer534tests and21actual Electron checks passed; see [task report](phase6/tasks/REPORT.md), [independent QA](phase6/tasks/QA-REPORT.md) and [Phase6 status](phase6/STATUS.md). Proposal commit hashes are not repository/diff verification; native/merge remain off.
++
++Phase6 Git snapshot review now validates bounded in-memory loose commit/tree objects and shows path/mode/OID differences through read-only IPC. Developer547tests and26Electron checks passed; [report](phase6/git/REPORT.md), [QA](phase6/git/QA-REPORT.md). Direct repository reader remains BLOCKED after OS-boundary probes; production shows unavailable. No blob/content diff, repository/owner/artifact verification, native or merge enablement.
++
++Phase6 now adds opt-in descriptor-based Git loose-object acquisition using a bounded C openat helper outside approved roots. Real repository commit/tree objects reach read-only review UI; default remains off unless trusted main supplies APP_STUDIO_GIT_BASE_COMMIT. Developer561tests+32Electron checks passed; [report](phase6/git-reader/REPORT.md), [QA](phase6/git-reader/QA-REPORT.md). Scope assumes trusted host code and does not qualify general OS sandbox, packs/linked worktrees, blob/content diff, owner/artifact/workingtree verification or merge.
++
++Phase6 Git acquisition now supports bounded SHA1 pack-v2/index-v2 with OFS/REF deltas and registered nested linked-worktree metadata, while retaining explicit main base/worktree configuration and fail-closed descriptor checks. Developer583tests+39Electron checks passed; [report](phase6/git-packed/REPORT.md), [QA](phase6/git-packed/QA-REPORT.md). Content diff/blob/HEAD/workingtree/artifact/owner/merge verification remain unqualified; deferred skills/office/solo extensions are not implemented.
++
++Phase6 content review now reads selected regular text-file blobs from verified Git changes and renders bounded plaintext diffs with exact newline semantics, shared whole-file sensitive-content heuristics and stale-response fences. Developer598tests+46Electron checks passed; [report](phase6/git-diff/REPORT.md), [QA](phase6/git-diff/QA-REPORT.md). This is not universal secret detection, artifact/workingtree/owner/merge verification; native/merge remain off.
++
++Phase6 project registration UI now uses a fixed name-only write channel, main-owned native folder selection/confirmation, document-generation fencing and prepared single-use directory identity revalidation before atomic persistence. Native providers and merge remain disabled; workflow remains read-only. See [report](phase6/project-registration-ui/REPORT.md), [independent QA](phase6/project-registration-ui/QA-REPORT.md) and [Phase6 status](phase6/STATUS.md). Actual Electron dialog tests use main-only synthetic answers; human owner authentication and whole Phase6 closure remain separate gates.
++
++Project registration final validation: developer and independent isolated614tests and54actual Electron checks passed. See the [checkpoint](phase6/project-registration-ui/results/checkpoint.json) and [remaining Phase6 gates](phase6/COMPLETION-GATES.md); no whole Phase6 completion claim.
++
++Phase6 task creation now atomically persists immutable task content, canonical criteria-bound memory, controlled workflow run and request-id receipt in schema19. Fixed scoped IPC adds metadata creation and criteria reads; no provider launch or approval/merge capability. See [report](phase6/task-creation/REPORT.md) and [QA status](phase6/task-creation/QA-REPORT.md); developer and independent isolated631tests+62actual Electron checks passed; [checkpoint](phase6/task-creation/results/checkpoint.json). Whole Phase6 remains incomplete.
++
++Phase6 evidence view now projects bounded producer change/test references with journal receipt/context/admission/transition coherence, separates recovery controls and labels artifact/test/owner verification as false. Read-only fixed IPC and plaintext UI; no file opening, test execution or merge authority. See [report](phase6/evidence/REPORT.md) and [QA](phase6/evidence/QA-REPORT.md); developer and independent isolated645tests+69actual Electron checks passed; [checkpoint](phase6/evidence/results/checkpoint.json). Whole Phase6 remains incomplete.
++
++Phase6 operator console candidate now previews exact unlaunched plans and recorded audit, with fixed scoped reconciliation IPC and final synchronous coordinator commit guards. Production main has no trusted supervisor configured, so action defaults unavailable; fixture host tests do not qualify real worker stop or owner identity. Developer and independent warm manual concurrency2/180s661tests+77Electron checks passed; original scripts/check660/661 Git diff failure and independent first-helper500ms timeout retained. Cold availability remains unqualified, rootcause unproven; [checkpoint](phase6/operator/results/checkpoint.json). See [report](phase6/operator/REPORT.md) and [QA](phase6/operator/QA-REPORT.md). Native/merge remain off.
++
++Phase6 Git startup mitigation adds one retry only for the reader instance’s first exact empty-buffer ETIMEDOUT/SIGTERM result, after current authority/helper revalidation and within the same500ms/call,2s/84call budgets. No production warmup or cap increase; first-use5samples passed (one real timeout recovered). Developer and independent default concurrency4/60s672tests+77Electron checks passed. Independent5first-use samples also passed without an actual timeout. OS caches were not reset; finite samples do not prove universal cold reliability or OS rootcause. See the [checkpoint](phase6/git-startup/results/checkpoint.json). See [report](phase6/git-startup/REPORT.md) and [QA](phase6/git-startup/QA-REPORT.md). Historical failures remain recorded; native/merge/operator enablement unchanged.
+--- /dev/null
++++ b/packages/studio/src/git-reader.ts
+@@ -0,0 +1,85 @@
++import {compareGitText} from './git-diff.js';
++import {blockedGitDiff} from './git-diff-contract.js';
++import type {StudioGitDiff} from './git-diff-contract.js';
++import {GitPack} from './git-pack.js';
++/** Trusted host composition. No repository config, refs, hooks or Git executable involved. */
++import {openSync,closeSync,fstatSync,readFileSync,constants,lstatSync,realpathSync} from 'node:fs';
++import {spawnSync} from 'node:child_process';
++import {createHash} from 'node:crypto';
++import {dirname,resolve,sep,isAbsolute} from 'node:path';
++import {fileURLToPath} from 'node:url';
++import {performance} from 'node:perf_hooks';
++import {collectGitSnapshot,GitSnapshotReview} from './git.js';
++import {blockedGitReview,normalizeGitReview} from './git-contract.js';
++import type {GitReviewBinding,StudioGitReview,StudioGitReviewReader} from './git-contract.js';
++import type {StudioProjectHost} from './projects.js';
++const sha=(bytes:Uint8Array)=>createHash('sha256').update(bytes).digest('hex');
++const overlap=(a:string,b:string)=>a===b||a.startsWith(b+sep)||b.startsWith(a+sep);
++const packageBinary=fileURLToPath(new URL('./native/git-object-reader',import.meta.url));
++export class GitDescriptorReview implements StudioGitReviewReader {
++ readonly #projectId:string;readonly #runId:string|null;readonly #base:string;readonly #host:StudioProjectHost;readonly #binary:string;readonly #hash:string;readonly #worktreeId:string|undefined;#hasInvoked=false;
++ constructor(host:StudioProjectHost,options:{projectId:string;baseCommit:string;helperPath:string;helperSha256:string;runId?:string;worktreeId?:string}){
++  const x={...options};if(Object.keys(x).some(k=>!['projectId','baseCommit','helperPath','helperSha256','runId','worktreeId'].includes(k))||typeof x.projectId!=='string'||!/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(x.projectId)||typeof x.baseCommit!=='string'||!/^[a-f0-9]{40}$/.test(x.baseCommit)||typeof x.helperSha256!=='string'||!/^[a-f0-9]{64}$/.test(x.helperSha256)||!isAbsolute(x.helperPath)||resolve(x.helperPath)!==x.helperPath||x.worktreeId!==undefined&&(typeof x.worktreeId!=='string'||!/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(x.worktreeId))||x.runId!==undefined&&!/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(x.runId))throw Error('GIT_READER_CONFIG_INVALID');
++  this.#host=host;this.#projectId=x.projectId;this.#runId=x.runId??null;this.#base=x.baseCommit;this.#binary=x.helperPath;this.#hash=x.helperSha256;this.#worktreeId=x.worktreeId;
++ }
++ #binaryFd(approvedRootPath:string):number{
++  if(process.platform!=='darwin'||overlap(approvedRootPath,this.#binary))throw Error('GIT_READER_HOST_INVALID');
++  // Host installation is trusted application code and must be outside the repository authority.
++  for(let path=dirname(this.#binary);;path=dirname(path)){const s=lstatSync(path);if(!s.isDirectory()||s.isSymbolicLink()||(s.mode&0o022)!==0&&path!=='/private/tmp'||s.uid!==0&&s.uid!==process.getuid?.())throw Error('GIT_READER_HOST_INVALID');if(dirname(path)===path)break;}
++  if(realpathSync(this.#binary)!==this.#binary)throw Error('GIT_READER_HOST_INVALID');
++  const fd=openSync(this.#binary,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);try{const s=fstatSync(fd);if(!s.isFile()||s.nlink!==1||s.size>1048576||(s.mode&0o022)!==0||!(s.mode&0o100)||s.uid!==process.getuid?.()||sha(readFileSync(fd))!==this.#hash)throw Error('GIT_READER_BINARY_CHANGED');return fd;}catch(error){closeSync(fd);throw error;}
++ }
++ review(binding:GitReviewBinding):StudioGitReview{
++  binding={...binding};blockedGitReview(binding,'invalid-snapshot');if(binding.projectId!==this.#projectId||this.#runId!==null&&binding.runId!==this.#runId)return blockedGitReview(binding,'invalid-snapshot');if(!binding.commitHash||!binding.proposalHash)return blockedGitReview(binding,'no-merge-proposal');try{return this.#perform(binding,review=>review);}catch{return blockedGitReview(binding,'objects-unavailable');}
++ }
++ diff(binding:GitReviewBinding,path:string):StudioGitDiff{
++  binding={...binding};if(!binding.commitHash||!binding.proposalHash)return blockedGitDiff(binding,path,'no-merge-proposal');try{return this.#perform(binding,(review,load)=>compareGitText(binding,path,review,load));}catch{return blockedGitDiff(binding,path,'unavailable');}
++ }
++ #perform<T>(binding:GitReviewBinding,finish:(review:StudioGitReview,load:(id:string)=>Uint8Array)=>T):T{
++  if(binding.projectId!==this.#projectId||this.#runId!==null&&binding.runId!==this.#runId||!binding.commitHash||!binding.proposalHash)throw Error('GIT_READER_SCOPE_INVALID');
++  let fd:number|undefined;
++  try{
++   const project=this.#host.authorize(binding.projectId);fd=this.#binaryFd(project.approvedRoot.path);const selected=this.#worktreeId?this.#host.authorizeWorktree(binding.projectId,this.#worktreeId):undefined;const binaryStat=fstatSync(fd),started=performance.now();let total=0,calls=0;
++   let packs:GitPack[]|undefined;
++   const assertCurrent=()=>{
++    const fresh=this.#host.authorize(binding.projectId);if(JSON.stringify(fresh)!==JSON.stringify(project)||selected&&JSON.stringify(this.#host.authorizeWorktree(binding.projectId,selected.id))!==JSON.stringify(selected))throw Error('GIT_READER_SCOPE_CHANGED');
++    const afterFd=this.#binaryFd(project.approvedRoot.path);try{const after=fstatSync(afterFd);if(after.dev!==binaryStat.dev||after.ino!==binaryStat.ino||after.size!==binaryStat.size||after.mtimeMs!==binaryStat.mtimeMs||after.ctimeMs!==binaryStat.ctimeMs)throw Error('GIT_READER_BINARY_CHANGED');}finally{closeSync(afterFd);}
++   };
++   const invoke=(request:string,maximum:number,missingAllowed=false):Buffer|undefined=>{
++    const args=Object.freeze([project.approvedRoot.path,project.approvedRoot.device,project.approvedRoot.inode,project.directory.path,project.directory.device,project.directory.inode,request,...(selected?[selected.directory.path,selected.directory.device,selected.directory.inode]:[])]);
++    const call=()=>{
++     const remaining=2000-(performance.now()-started);if(++calls>84||remaining<1)throw Error('GIT_READER_LIMIT');
++     const initial=!this.#hasInvoked;this.#hasInvoked=true;
++     const result=spawnSync(this.#binary,args,{env:{PATH:'/usr/bin:/bin'},stdio:['ignore','pipe','pipe'],encoding:'buffer',killSignal:'SIGTERM',timeout:Math.max(1,Math.floor(Math.min(remaining,500))),maxBuffer:maximum,windowsHide:true});
++     return {result,initial};
++    };
++    let {result,initial}=call();
++    // Only the reader instance's first physical invocation may be retried once.
++    // spawnSync has returned after process closure; unknown/partial output never qualifies.
++    if(initial&&(result.error as NodeJS.ErrnoException|undefined)?.code==='ETIMEDOUT'&&result.status===null&&result.signal==='SIGTERM'&&Buffer.isBuffer(result.stdout)&&result.stdout.length===0&&Buffer.isBuffer(result.stderr)&&result.stderr.length===0){
++     if(performance.now()-started>=2000)throw Error('GIT_READER_LIMIT');assertCurrent();result=call().result;
++    }
++    if(!Buffer.isBuffer(result.stdout)||!Buffer.isBuffer(result.stderr))throw Error('GIT_OBJECT_UNAVAILABLE');
++    if(missingAllowed&&result.status===3&&!result.error&&!result.signal&&result.stdout.length===0&&result.stderr.length===0)return undefined;
++    if(result.status!==0||result.signal||result.error||result.stderr.length!==0)throw Error('GIT_OBJECT_UNAVAILABLE');total+=result.stdout.length;if(total>16*1024*1024||performance.now()-started>2000)throw Error('GIT_READER_LIMIT');return result.stdout;
++   };
++   const load=(id:string):Uint8Array=>{
++    const loose=invoke(id,262144,true);if(loose){if(loose.length===0)throw Error('GIT_OBJECT_UNAVAILABLE');return loose;}
++    if(!packs){const names=invoke('pack-list',328,true)?.toString('utf8')??'';if(!/^(?:[a-f0-9]{40}\n){0,8}$/.test(names))throw Error('GIT_PACK_LIST_INVALID');const hashes=names.length===0?[]:names.trimEnd().split('\n');if(hashes.some((hash,i)=>i>0&&hash<=hashes[i-1]!))throw Error('GIT_PACK_LIST_INVALID');packs=[];let inflated=0;for(const hash of hashes){const index=invoke('index:'+hash,1024*1024)!,pack=invoke('pack:'+hash,8*1024*1024)!;const decoded=new GitPack(hash,index,pack);inflated+=decoded.inflatedBytes;if(inflated>16*1024*1024||performance.now()-started>2000)throw Error('GIT_READER_LIMIT');packs.push(decoded);}}
++    for(const pack of packs){const bytes=pack.read(id);if(packs.reduce((n,p)=>n+p.decodeWork,0)>16*1024*1024||performance.now()-started>2000)throw Error('GIT_READER_LIMIT');if(bytes)return bytes;}throw Error('GIT_OBJECT_UNAVAILABLE');
++   };
++   const objects=collectGitSnapshot(this.#base,binding.commitHash,load);
++   const snapshot=new GitSnapshotReview({projectId:binding.projectId,runId:binding.runId,baseCommit:this.#base},objects).review(binding);
++   const review=snapshot.status==='snapshot'?normalizeGitReview({...snapshot,source:'repository'},binding):snapshot;
++   const result=finish(review,load);
++   if(performance.now()-started>2000)throw Error('GIT_READER_LIMIT');
++   assertCurrent();if(performance.now()-started>2000)throw Error('GIT_READER_LIMIT');
++   return result;
++  }finally{if(fd!==undefined)closeSync(fd);}
++ }
++}
++/** Explicit main-only base enables a compiled trusted helper; absence retains historical blocked UI. */
++export function configureGitDescriptorReview(host:StudioProjectHost,projectId:string,baseCommit:string|undefined,worktreeId?:string):StudioGitReviewReader|undefined{
++ if(baseCommit===undefined)return undefined;
++ const project=host.authorize(projectId);if(overlap(project.approvedRoot.path,packageBinary))throw Error('GIT_READER_HOST_INVALID');const manifestFd=openSync(packageBinary+'.manifest.json',constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);let manifest:{binarySha256:string;platform:string;arch:string};try{const stat=fstatSync(manifestFd);if(!stat.isFile()||stat.nlink!==1||stat.size>4096||stat.uid!==process.getuid?.()||(stat.mode&0o022)!==0)throw Error('GIT_READER_MANIFEST_INVALID');manifest=JSON.parse(readFileSync(manifestFd,'utf8')) as typeof manifest;}finally{closeSync(manifestFd);}if(manifest.platform!==process.platform||manifest.arch!==process.arch)throw Error('GIT_READER_PLATFORM_UNQUALIFIED');return new GitDescriptorReview(host,{projectId,baseCommit,helperPath:packageBinary,helperSha256:manifest.binarySha256,...(worktreeId!==undefined?{worktreeId}:{})});
++}
+--- /dev/null
++++ b/phase6/COMPLETION-GATES.md
+@@ -0,0 +1,19 @@
++# Phase 6 — Các gate còn lại
++
++Đối chiếu phạm vi hiện có trong docs/06-UI-UX-SPECIFICATION.md, phase6/PLAN.md và roadmap; đây là danh sách kiểm tra, không sửa yêu cầu đã duyệt. Native provider và merge giữ OFF. Checkpoint từng mốc không đồng nghĩa toàn Phase6 hoàn tất.
++
++| Phần | Evidence hiện có | Cần hoàn thiện trước closing QA |
++| --- | --- | --- |
++| Desktop boundary | Sandboxed Electron, context isolation, fixed IPC, project scope, deny network/navigation/Node | Rerun E2E cho tất cả write endpoints được thêm; không thay bằng mock-only security assertion |
++| Project/worktree | Durable directory registry, current grant/identity fences, project view; registration UI có checkpoint614/54 | Worktree management UI, xử lý unavailable rõ ràng; không suy ra Git creation/verification từ directory registration |
++| Task | Journal timeline, step/execution/cleanup facts, exact recorded proposal và diff | Task creation/criteria/runtime pin có checkpoint631/62; cần requirements version/edit; source-qualified test/change evidence view có checkpoint645/69, chưa actual artifact/test-content verification |
++| Controlled operator | Headless proposal/reconciliation/recovery APIs đã QA | Unlaunched operator preview/host-gated candidate có warm checkpoint661/77; production cần actual supervisor. Còn approval/recovery desktop confirmation gắn exact plan/revision/artifact và current permission; không tạo supervisor/owner proof từ renderer hoặc giả lập |
++| Baseline các màn hình khác | Backend agents/accounts/roles/rules/workflow/memory đã có các checkpoint riêng | Đối chiếu UI agents/accounts/roles/rules, workflow editor, recovery, logs/settings với docs/06; chưa có evidence desktop đầy đủ, không đánh dấu xong chỉ vì backend đã có |
++| Git read/review | Loose/packed/linked object acquisition, tree review, bounded text diff | Bounded startup mitigation có default672/77 và5first-use samples mỗi bên; không universal cold/load/rootcause proof. Giữ rõ explicit commits khác live HEAD/workingtree; artifact/test/owner qualification chưa có. Không bật merge để hoàn thành UI |
++| Closing QA | Independent reports/checkpoints từng mốc | Tổng hợp acceptance matrix, fresh E2E, review các giới hạn/rủi ro còn mở và owner gate trước Phase7 |
++
++Mốc task creation/criteria đã đạt scoped QA631/62 với transaction nguyên tử và requirements binding vào memory/execution. Source-qualified test/change evidence view đã đạt scoped QA645/69. Unlaunched operator console đã có warm scoped QA661/77, default action unavailable nếu thiếu trusted supervisor. Tiếp theo còn approval/recovery UI; sửa requirements cần luồng version/approval riêng. Không chỉ thêm trường hiển thị mà bỏ authoritative pinning, không tự launch provider khi tạo task.
++
++Account/CLI thật, credential/OS isolation, native tokenizer/enforcement, signing/notarization và release giữ gate riêng từ các quyết định trước; không coi QA synthetic là xác minh thật. Git helper từng lỗi ở parallel598 và tái hiện660/661 tại operator milestone. Fresh focused trace bắt first-call500ms timeout, warm retry pass cùng binary; chưa chứng minh OS rootcause. Evidence gốc giữ nguyên: manual concurrency2/180s retest ở mốc operator không biến scripts/check concurrency4 FAIL cũ thành PASS. Mốc git-startup tiếp theo thêm strict instance-first retry sau current-authority revalidation, không warmup/tăng production500ms/helper/2s/84call budgets. Developer và independent default concurrency4/60s672/672 và77/77Electron PASS; mỗi bên5first-use private-helper samples PASS, root có một actual timeout recovered, independent không gặp actual retry. Known first-timeout case đã có scoped mitigation/checkpoint; OS rootcause và universal cold/load availability vẫn chưa chứng minh vì OS caches không reset, không gọi đây là closing load qualification.
++
++Các ý owner bổ sung (skills/training/level riêng theo role, văn phòng agentic, chọn một role làm việc riêng) giữ tại backlog/POST-PHASE-EXTENSIONS.md để triển khai sau các phase hiện tại, chưa lồng vào Phase6.
+--- /dev/null
++++ b/phase6/STATUS.md
+@@ -0,0 +1,22 @@
++# Phase 6 — Trạng thái
++
++Owner đã cho tiếp tục Phase6 theo ADR016 sau Phase5 headless489QA. Native và merge luôn tắt.
++
++- Foundation project-scoped read service/DTO bridge: independent isolated502PASS, checkpoint phase6/results/checkpoint.json.
++- Desktop Electron/React + actual read-only IPC: developer506regressions và10Electron checks PASS; independent final evidence tại desktop/QA-REPORT.md, checkpoint desktop/results/checkpoint.json.
++- Project/worktree directory registration: schema18/main path admission, read-only project view; developer520regressions +15Electron checks PASS, final independent verdict/checkpoint tại projects/QA-REPORT.md và projects/results/checkpoint.json. Chưa Git worktree verification/creation.
++- Task detail và recorded review: bounded timeline/execution facts/exact proposal decisions, selected refresh và path fencing; developer534regressions+21Electron checks PASS, final verdict/checkpoint tại tasks/QA-REPORT.md và tasks/results/checkpoint.json. Chưa repo/diff verification hoặc owner authority.
++- Git snapshot foundation: memory-only commit/tree comparison và read-only IPC/UI; developer547tests+26Electron checks PASS, final QA/checkpoint tại git/QA-REPORT.md và git/results/checkpoint.json. Production filesystem reader vẫn BLOCKED vì chưa qualified OS boundary; chưa actual repo/blob/content diff.
++- Descriptor Git reader: opt-in bundled C openat helper ngoài approved roots, actual loose commit/tree repository acquisition và UI source; developer561regressions+32Electron checks PASS, final QA/checkpoint tại git-reader/QA-REPORT.md và git-reader/results/checkpoint.json. Gỡ gate acquisition trong scope trusted host/helper, không general OS sandbox; packs/linked worktree/blob/content diff chưa có. Historical probe BLOCKED giữ nguyên.
++- Packed/linked Git acquisition: bounded pack-v2/index-v2/OFS/REF và registered nested worktree metadata; developer583regressions+39Electron checks PASS, QA/checkpoint tại git-packed/QA-REPORT.md và git-packed/results/checkpoint.json. Chưa content diff/blob/HEAD/workingtree/artifact/owner verification; large/outside-layout unsupported fail closed.
++- Content diff: selected verified regular text blobs, exact newline-preserving bounded plaintext và whole-file known-sensitive heuristics; developer598regressions+46Electron checks PASS, QA/checkpoint tại git-diff/QA-REPORT.md và git-diff/results/checkpoint.json. Không universal secret/artifact/HEAD/workingtree/owner/merge proof.
++- Project registration UI: name-only fixed write channel + native main picker/confirmation, current grant/document-generation/single-flight/expiry fences, prepared identity revalidation và atomic metadata persistence; developer và independent isolated614tests+54Electron checks PASS; QA/checkpoint tại project-registration-ui/QA-REPORT.md và project-registration-ui/results/checkpoint.json. Workflow readonly, native/merge OFF. Chưa project switching/worktree registration UI.
++- Task creation: schema19 atomic task/run/context/controlled marker/dedupe, canonical requirements+criteria runtime/handoff binding, current plan CAS và fixed desktop confirmation/read views; developer và independent isolated631tests+62Electron checks PASS; QA/checkpoint tại task-creation/QA-REPORT.md và task-creation/results/checkpoint.json.
++- Evidence view: readonly bounded handoff refs/digests + exact historical context/input/admission/event/transition checks, requested/applied distinction và separate recovery control count; artifact/test/owner verification false; developer và independent isolated645tests+69Electron checks PASS; QA/checkpoint tại evidence/QA-REPORT.md và evidence/results/checkpoint.json.
++- Operator host-integration: scoped unlaunched preview/audit và fixed main-confirmed reconciliation path với inside-coordinator sync guard, pending supervisor tracking/tombstone; production thiếu trusted host nên action unavailable. developer/independent warm manual concurrency2/180s661tests+77Electron PASS; QA/checkpoint tại operator/. Original scripts/check660/661 và first-fresh-helper500ms timeout giữ nguyên; cold availability OPEN, OS rootcause chưa chứng minh.
++- Git startup mitigation: instance-first exact empty-buffer timeout retry sau current grant/helper revalidation, same500ms/call/2s/84call budgets; developer và independent default concurrency4/60s672tests+77Electron PASS. Mỗi bên5private-helper first-use samples PASS; root có một actual timeout recovered, independent không gặp actual retry. QA/checkpoint tại git-startup/. Historical failures không xóa; OS caches chưa reset, rootcause/universal cold reliability chưa chứng minh. Đây là scoped mitigation, không wholePhase6 closing QA.
++- Còn lại: task criteria version/edit và actual test/artifact content verification, phần project/worktree management còn lại, controlled approval/operator UI, closing Git read/review qualification; mỗi milestone cần independent QA/checkpoint. Chưa whole Phase6/Phase7/release/production approval.
++
++Chi tiết giới hạn và cách chạy tại desktop/REPORT.md. Native/OS/credential/owner/Git qualification vẫn gate riêng; không tự đổi account để né quota.
++
++Danh sách đối chiếu closing gate chi tiết tại COMPLETION-GATES.md; các màn hình baseline chưa có evidence desktop phải được kiểm trước khi chốt Phase6.
+--- /dev/null
++++ b/phase6/git-startup/CHECKPOINT.md
+@@ -0,0 +1,11 @@
++# Phase 6 — Git startup checkpoint
++
++Ngày2026-12-01, nhánh codex/phase-6-development-studio. Tiếp checkpoint operator661warm/77; repository chưa có commit, không merge/deploy.
++
++Production change chỉ ở GitDescriptorReview: tối đa một retry cho first physical invocation của reader instance, exact ETIMEDOUT/null/SIGTERM/present-empty-Buffers; same frozen request và current grant/root/helper/worktree revalidation. Giữ500ms/call,2s/acquisition,84physicalcalls,16MiB; fail closed ngoài điều kiện hoặc hết budget. C helper/schema19 không đổi.
++
++Developer default check build/C/typecheck/672tests PASS và77actualElectron checks PASS; first-use5privatehelper copies PASS, một actual timeout recovered. Independent5negative tests PASS; fresh isolated275sourcefiles/20copied pinned dependency trees unchanged, first-use5samples PASS/0actualretry, default672/672tests và77/77Electron PASS. Root và independent đều giữ concurrency4/60s; không manual warm fallback. Hai independent Cbuilds có source/binary manifest; dependencies không cold npm ci. Independent QA verdict và hash verification ghi trong results/checkpoint.json.
++
++Historical failures không xóa hoặc đổi thành PASS. Finite first-use samples với OS caches chưa reset không giải thích OS rootcause hoặc bảo đảm universal cold-start reliability. Native/merge tắt, operator production thiếu trusted supervisor vẫn unavailable. Chưa đóng toànPhase6 hoặc chuyểnPhase7.
++
++Kết quả cuối, changed files, predecessor/requirements/source/artifact hashes ghi tại results/checkpoint.json; QA độc lập tại QA-REPORT.md. Mọi số liệu final phải khớp actual logs.
+--- /dev/null
++++ b/phase6/git-startup/PLAN.md
+@@ -0,0 +1,9 @@
++# Phase 6 — Bounded Git helper startup retry
++
++Tiếp tục qualified operator checkpoint661/77. Evidence trước có actual first-helper500ms timeout, warm retry thành công; không sửa hoặc xóa kết quả đó. Native/merge/operator production enablement không đổi.
++
++1. Chỉ reader instance's first physical spawn attempt đủ điều kiện cho tối đa một retry. Eligibility tiêu thụ trước spawn, không reset ở request/review/diff tiếp theo, không global cache hoặc constructor option do renderer chọn.
++2. Chỉ exact ETIMEDOUT + statusnull + SIGTERM + stdout/stderr là Buffer hiện hữu, đều0bytes. Node spawnSync đã trả về sau process closure. Partial/missing/string buffers, exit2/3, ENOBUFS, signal/error khác không retry.
++3. Trước retry revalidate current root/project/selected-worktree và helper FD/hash/dev/inode/size/mtime/ctime. Same immutable args/request; không reprepare authority mới hoặc fallback từ security denial.
++4. Giữ500ms/lần,2s tổng,84physicalcalls,16MiB và object/pack/text bounds. Retry và revalidation dùng cùng timer/counters; hết budget không spawn. Sau final identity check cũng kiểm deadline trước return. Không out-of-budget executable warm-up.
++5. Deterministic negative tests với process-only builtin/clock interception, actual first-use5privatehelper paths/inodes và concurrency4 full default check/77Electron regression. Giữ mọi failure và ghi rõ finite samples không chứng minh OS rootcause hoặc universal cold-start reliability.
+--- /dev/null
++++ b/phase6/git-startup/QA-DESIGN.md
+@@ -0,0 +1,25 @@
++# Independent design review — narrow Git helper startup retry
++
++Reviewer `/root/phase5_gate_review`, ngày2026-12-01. Baselineoperatorqualified661warm/77 checkpoint verified30requirements/482source/167artifacts hashes và predecessor match. Initialrootfull660/1 vàindependentfreshhelper500.535ms ETIMEDOUT/SIGTERM/0bytes vẫnvalidhistoricalevidence, OSrootcauseunproven. Không sửa/thay evidence cũ.
++
++## Policy đề nghị
++
++ONE extra physicalspawn chỉ khi firstphysicalhelperattempt của trustedreader INSTANCE lifetime trảexact ETIMEDOUT+signalSIGTERM+statusnull+presentBufferstdout/stderr đều0bytes. Eligibility consumed BEFOREfirstattempt, dùattemptsuccess/denial/missing/nonretryable; khôngreset mỗiIPC/#perform, khôngretrylatehelpercall hoặcsecondtimeout. Newtrustedreaderconfiguration cóeligibility riêng; khôngglobalself-attestation/cachedOSproof. Nếuimplementation chọnper-operationinitialcall thì ghi đúngboundedinitial-callretry, không gọisessioncoldfix.
++
++Read-onlyexactrequest/sameprimitiveargs/samehelperidentity, khôngrotatebase/path/project/worktree/config saufailure. Khôngretryexit2/securitydenial, exit3notfound, ENOBUFS/maxBuffer, undefined/malformedbuffers, anypartialstdout/stderr, unknownsignal/error/status hoặcnoninitialphysicalcall. Neveracceptpartialread/clearerror rồisuccess giả. Recordedtrace/diagnostic chỉreason/counters/timing/status/bytes, noargs/path/blobcontents/authdata.
++
++## Security và budget gates
++
++Aftereligiblefailure vàtrướcsecondspawn: reauthorizecurrentproject/root/selectedworktree exactpinneddev/inode/permissions vàhelperapprovedroot-disjoint FD/hash/dev/inode/size/mtime/ctime. Ifroot/helper/proposal binding changed, failwhole; khôngreprepare authority thànhnewapprovedintent. Close everyextraFDfinally, no leakedpreflightdescriptor.
++
++Bothattempts charged totalcalls84/aggregatebytes16MiB, percall500ms+remainingglobal2sunchanged. One timerorigin trướcoperation vàbao gồm rehash/reauthorize/retry, no freshbudget/restartdeadline. Remainingglobal<1 khôngspawn; secondattempttimeout<=min(500,remaining) precisebounded. Initialfailurepartialbuffers disqualifyretry andfailwhole; missingoutput khôngtreatasempty. Noout-of-bandwarmup/process/persistenthelper/newOSflag, no hiddenretryloop. Untrustedrepositorydata cannot forcearbitraryrequest/helper/path or authorityupgrade.
++
++Before/aftercurrentproposal/project fences giữnguyên, no artifacts/workingtree/owner/mergeverificationupgrade. Readretry cóthểimproveavailability, khôngproveunderlyingOScause hoặceliminateallcold/timingfailures. Productionnative/merge/operatorsupervisorenablement unchanged.
++
++## Negative và actual qualification
++
++Deterministictestprocess-onlyspawnSync injections: exacteligiblefirsttimeout→oneidenticalretry/success; retrytimeout/fail; firstsuccess/exit2/exit3/partial/nonBuffer/ENOBUFS/unknownsignal consumeeligibility; latercalltimeoutnoretry; secondreadsameinstancenoreset; metadatahelper/project/root/worktreedriftbeforeattempt2; call84/global2s/no remainingbudget; emittedpartialdata neverexposed. Snapshotargs/env/caps equal andallcallscharged. Harness wrappers notproduction hooks/config.
++
++ActualfreshCcompile +severalseparateprivatehelpercopies/readerinstances FIRSTattemptobservations vàsuccess/fail afterpolicy, no artificialwarmingbeforemeasurement. Preserve safeperattempttimings/noargv/outputcontents. Independentdefaultconcurrency4 scriptscheck fullsuite (60scommandcap) vàactualallUIregressions; failurekeeporiginal, no relaxcaps/harnesspassmasquerade. Comparewarmvsfirstsample scientifically: finitepasses ≠ universalstartupreliability, instrumentationmayaffectscheduling.
++
++No categoricaldesignblocker foroneexactreadonlyretry underunchangedcaps/currentauthority; awaitimplementation/negative/runtimeevidence. WholePhase6closing stillreviewscoldavailabilityrisk, noauto-native/merge/releaseapproval.
+--- /dev/null
++++ b/phase6/git-startup/QA-REPORT.md
+@@ -0,0 +1,33 @@
++# QA độc lập — retry lần gọi Git helper đầu tiên
++
++Reviewer: `/root/phase5_gate_review`, ngày 2026-12-01. **SCOPED PASS** cho một lần retry có giới hạn của lần gọi helper vật lý đầu tiên trên mỗi reader instance. Không kết luận hoàn tất toàn bộ Phase 6 hoặc chuyển Phase 7.
++
++## Phạm vi và kết quả
++
++Đã đối chiếu checkpoint operator trước đó: 30 tài liệu yêu cầu, 482 source hashes, 167 artifact hashes và liên kết predecessor. Evidence FAIL cũ được giữ nguyên. QA không sửa business code.
++
++Kiểm thử độc lập trên bản sao mới của 275 source files: build TypeScript, biên dịch C helper và typecheck đạt; sau đó chạy 5 mẫu first-use bằng đường dẫn/inode riêng **trước full suite**. Cả 5 trả diff text, mỗi mẫu 9 lần gọi vật lý, không quan sát timeout hoặc retry. Helper chậm nhất 469,6 ms; toàn thao tác chậm nhất 500,517 ms. Đây là hai đại lượng khác nhau.
++
++Năm mẫu developer riêng biệt đạt, trong đó một mẫu quan sát timeout đầu tiên thực sự và retry cùng request thành công: 10 lần gọi, toàn thao tác 553,955 ms. Không tính quan sát này thành retry do QA độc lập chứng kiến. Các kiểm thử xác định của developer và QA cũng kiểm tra nhánh retry.
++
++Sau probe, QA gọi **scripts/check.mjs mặc định**, concurrency 4, timeout lệnh test 60 giây: cả bốn bước build/C compile/typecheck/test đạt; **672/672 tests PASS**, không fail/cancel/skip, TAP 51,97 giây. Đây là lần biên dịch C thứ hai được ghi rõ, không phải warmup executable ngoài budget. Lưu cả manifest trước probe và sau check; source/binary SHA được kiểm chứng và bằng nhau trong lần chạy này. Không dùng fallback concurrency 2 hoặc nới timeout.
++
++Bundle desktop mới đạt; 11 chế độ Electron thực tế đạt **77/77 checks**. Không có thay đổi UI trong mốc này và không tuyên bố đã review hình ảnh mới. Electron 45.5.0, synthetic fixtures, HOME riêng, host execution được cấp quyền; không tắt sandbox hoặc security flags.
++
++## Kiểm thử âm và giới hạn quyền
++
++Năm QA cases độc lập và sáu developer cases có trong full suite cuối. QA kiểm tra retry đúng một lần với args đã cố định; partial stdout/stderr, buffer thiếu, ENOBUFS, status/signal không hợp lệ không được retry; lần gọi đầu không timeout vẫn tiêu thụ quyền retry của instance; root bị thu hồi giữa hai lần gọi ngăn lần thứ hai; hết 2 giây ở bước xác minh cuối phải loại toàn bộ kết quả.
++
++Pack/index builder độc lập kiểm tra chính xác budget: 66 object requests + 17 pack/list requests + 1 retry = 84 lần gọi vật lý vẫn thành công. Diff cần lần gọi thứ 85 bị chặn trước spawn, không trả partial lines. Clock/Node builtin interception chỉ tồn tại trong test process, không thêm production hook.
++
++Code giữ nguyên 500 ms mỗi lần gọi, 2 giây toàn thao tác, 84 calls và 16 MiB; tính cả hai attempts. Chỉ ETIMEDOUT/null status/SIGTERM với cả hai Buffer hiện diện và rỗng mới đủ điều kiện. Xác minh lại project/root/worktree và helper hash/inode trước retry, rồi kiểm tra cuối trong cùng deadline. Không nâng quyền khi security denial, not-found, output không rỗng, timeout lần sau hoặc hết budget.
++
++## Nguồn gốc và giới hạn qualification
++
++20 dependency trees đã cài được sao chép, đối chiếu version/hash/size/mode/link: 1.099 regular files + 14 symlinks = 1.113 entries, không thay đổi sau chạy. Đây không phải cold npm ci hoặc bằng chứng publisher authenticity. Source cũng không thay đổi trước/sau. Không đọc auth, tài khoản thật hoặc dữ liệu production; không network install.
++
++**Năm mẫu hữu hạn không chứng minh mọi cold start đều thành công.** OS caches không được reset; instrumentation có thể ảnh hưởng scheduling. Cơ chế OS gốc của timeout trước đây chưa được chứng minh. Later-call timeout, timeout thứ hai hoặc vượt budget vẫn có thể làm thao tác unavailable. Không thay historical FAIL thành PASS.
++
++Native provider, merge và production operator supervisor vẫn tắt/không được bật qua mốc này. Trusted host/helper boundary, real OS stop, human owner review, release qualification và các gate còn lại của Phase 6 giữ nguyên.
++
++Evidence chính: `results/qa-isolated/reproduction.json`, `first-use/summary.json`, hai helper manifests, default `check/summary.json` + `tests.log`, 11 runtime summaries; `results/developer-first-use/summary.json` giữ trace retry thật của developer. Manifest cuối: `results/qa-final/source-hashes.json`.
+--- /dev/null
++++ b/phase6/git-startup/REPORT.md
+@@ -0,0 +1,37 @@
++# Phase 6 — Git startup timeout mitigation
++
++Đã thêm một bounded readonly retry vào GitDescriptorReview để xử lý đúng first-invocation timeout đã quan sát. Không tăng production budgets, không sửa C helper/schema19, không bật native provider, operator production hoặc merge. Không Phase7/deploy/real-account test.
++
++## Điều kiện và lifetime
++
++Private instance flag tiêu thụ eligibility ngay trước lần spawn vật lý đầu, kể cả kết quả sau đó là success, missing hoặc failure không retryable. Sau đó không có startup retry ở lần gọi helper khác hoặc operation review/diff tiếp theo trên cùng reader. Tạo reader mới vẫn là trusted main composition hiện hành; renderer không có reset flag/reconfigure/helper path API.
++
++Chỉ ETIMEDOUT, statusnull, SIGTERM và cả stdout/stderr là Buffer hiện hữu0bytes mới được thử lại một lần. Null/undefined/string output không được coi là rỗng. Exit2/security denial, exit3/missing, partial output, ENOBUFS/error/signal khác không retry. Retry vẫn là đọc cùng scoped Git request; không action/provider execution hoặc side-effect replay.
++
++[Node24 spawnSync documentation](https://nodejs.org/download/release/v24.22.3/docs/api/child_process.html#child_processspawnsynccommand-args-options) ghi method chỉ trả sau khi process đóng hoàn toàn; timeout gửi killSignal và có thể tiếp tục chờ nếu child xử lý signal mà chưa thoát. Code đặt encoding=buffer và killSignal=SIGTERM rõ ràng. Trusted C helper không thêm signal handlers/fork/exec; việc retry không phải bằng chứng general OS isolation hoặc hard scheduling guarantee.
++
++## Fencing và ngân sách
++
++Sau timeout và trước attempt2, host kiểm lại current project/approved-root/selected-worktree identity và permissions; helper vẫn ngoài approved root với current owner/mode/nlink/hash/canonical path và dev/inode/size/mtime/ctime khớp bản đầu. Thay path/inode/bytes/mode/root/worktree hoặc revoke grant chặn trước lần spawn tiếp theo. Extra verification FD đóng trong finally; original fd được giữ đến hết acquisition như cũ. Same frozen argv array/request dùng cho cả hai attempts, không chấp nhận source từ provider/model hoặc filesystem path từ renderer.
++
++Giữ timer origin cũ,500ms/call hoặc phần global budget còn lại,2s acquisition,84physicalcalls và16MiB aggregate/decode limits. First attempt và retry đều tính vào calls/time; eligible timeout không có acquired bytes. Reauthorization/hash check tính trong cùng budget; nếu hết thời gian thì không spawn tiếp. Final identity revalidation cũng phải còn deadline trước return. Không warm-up/probe production ngoài timer, không persistent child/cache hoặc tăng resource caps của C helper.
++
++Read remains fail closed nếu second attempt timeout, output không hợp lệ, security denial hoặc bất kỳ deadline/call/size bound bị vượt. Chỉ commit/tree/blob/hash/path comparison đã được verify mới trả data; artifact/workingtree/owner/merge flags không upgrade. Limitation executable pre/post pin chưa atomic trước same-UID hostile host vẫn giữ; không dùng metadata checks để tuyên bố security sandbox.
++
++## Deterministic tests
++
++Developer6 tests/typecheck PASS sau sửa một fixture variant không phù hợp exactOptionalPropertyTypes; không business finding. Coverage: one exact identical retry/success, second/later/next-operation timeout không retry, malformed/partial buffers/error/signal/status fail, original clock/remaining budget, helper bytes/mode/inode/project/linked-worktree drift. Test transport/clock interception chỉ nằm trong test process, không option hoặc hook trong production reader.
++
++Independent5 tests PASS/typecheck PASS, không captured business failure mới. Own pure pack fixture kiểm84calls thật trong injected transport:66commit/tree objects+8pack index/pack và packlist17calls+1retry=84; thêm blob request thứ85 bị chặn trước physical spawn, không partial diff. Kiểm first-call consumption, grant revoke, partial/missing buffers/security denial, same args và final identity verification quá2s phải discard data.
++
++## Actual first-use và regression
++
++Developer5 helper copies ở private paths/inodes riêng đều đọc selected text diff thành công, không executable warm-up trước lần đo. Một mẫu có actual initial timeout đủ điều kiện, retry cùng args thành công; tổng553.955ms,10helpercalls. Bốn mẫu còn lại160–183ms,9calls. Safe traces chỉ duration/timeout/status/signal/errorCode/buffer kinds/bytecounts/argument-identity boolean, không argv/path/object/source content. OS caches không reset; đây là first-use trên các private copies, không universal OS cold-start experiment.
++
++Default scripts/check.mjs giữ nguyên concurrency4 và60s harness cap; developer build/C build/typecheck và672/672tests PASS,0fail/cancel/skip; Node test command53.391s. Developer77/77actualElectron checks ở11modes PASS. Independent fresh TS/C/typecheck và5first-use samples PASS trước full suite; cả5text/9calls, không actual retry ở lượt độc lập. Default check672/672PASS, Node command51.997s; hai Ccompile có manifest riêng. Independent77/77actualElectron checks ở11modes PASS sau fresh bundle.275sourcefiles và20copied pinned dependency trees/1113entries unchanged. Dependency copies có before/after hash/mode/link verification; không cold npm ci, tải độc lập hoặc publisher-signature proof. Không dùng manual concurrency2/180s để gọi default check PASS trong mốc này. Historical original660/661/cold500.535msFAIL ở operator stage giữ nguyên.
++
++## Rủi ro và giới hạn
++
++Mitigation kiểm đúng bounded retry behavior, không giải thích nguyên nhân sâu hơn của startup delay hoặc bảo đảm mọi lần gọi helper đều dưới deadline. Nếu vượt budgets, reader vẫn blocked; later-call timeout không được diễn giải thành startup retry. Finite successful samples/default checks không phải production load/signing/OS isolation qualification.
++
++Operator production vẫn unavailable nếu main chưa có trusted supervisor; owner/actual worker stop, native/provider mapping, artifact/test-content verification và các Phase6 screens/closing gates vẫn riêng. Role skills/level/office/solo extensions tiếp tục hoãn, không chuyển Phase7 hoặc merge/deploy.
+--- /dev/null
++++ b/scripts/probe-git-startup.mjs
+@@ -0,0 +1,28 @@
++// Synthetic first-use qualification only. No argv, paths or object/source contents in results.
++import childProcess from 'node:child_process';
++import {syncBuiltinESMExports} from 'node:module';
++import {copyFileSync,chmodSync,mkdirSync,writeFileSync} from 'node:fs';
++import {join,resolve} from 'node:path';
++import assert from 'node:assert/strict';
++import {GitDescriptorReview} from '@agent-studio/studio/git-reader';
++import {linkedPackedReviewFixture} from '../tests/git-packed-helpers.ts';
++import {readerBinary,readerHash} from '../tests/git-reader-helpers.ts';
++import {temporary} from '../tests/helpers.ts';
++const output=resolve(process.argv[2]??'phase6/git-startup/results/developer-first-use');mkdirSync(output,{recursive:true});const count=Number(process.argv[3]??5);if(!Number.isSafeInteger(count)||count<1||count>10)throw Error('SAMPLE_COUNT_INVALID');
++const f=await linkedPackedReviewFixture({before:'const before = 1;\n',after:'const after = 2;\n'}),original=childProcess.spawnSync,samples=[];
++const binding={projectId:f.current.projectId,runId:f.current.runId,proposalHash:f.current.approval.proposalHash,commitHash:f.targetCommit};
++let currentBinary,records=[],previousArgs;
++childProcess.spawnSync=function(command,args,options){if(command!==currentBinary)return original.call(this,command,args,options);const started=performance.now(),sameArgsAsPrevious=args===previousArgs;previousArgs=args;const result=original.call(this,command,args,options);records.push({durationMs:Math.round((performance.now()-started)*1000)/1000,timeoutMs:options.timeout,exitCode:result.status,signal:result.signal??null,errorCode:result.error?.code??null,stdoutBytes:result.stdout?.length??0,stderrBytes:result.stderr?.length??0,stdoutBuffer:Buffer.isBuffer(result.stdout),stderrBuffer:Buffer.isBuffer(result.stderr),sameArgsAsPrevious});return result;};syncBuiltinESMExports();
++try{
++ for(let index=0;index<count;index++){
++  const dir=temporary('git-startup-first-use-');currentBinary=join(dir,'reader');copyFileSync(readerBinary(),currentBinary);chmodSync(currentBinary,0o700);records=[];previousArgs=undefined;
++  const reader=new GitDescriptorReview(f.projectHost,{projectId:f.current.projectId,baseCommit:f.baseCommit,helperPath:currentBinary,helperSha256:readerHash(),worktreeId:f.worktreeId});
++  const start=performance.now(),view=reader.diff(binding,'main.ts'),durationMs=Math.round((performance.now()-start)*1000)/1000,first=records[0];
++  const firstEligibleTimeout=first?.errorCode==='ETIMEDOUT'&&first.signal==='SIGTERM'&&first.exitCode===null&&first.stdoutBuffer&&first.stderrBuffer&&first.stdoutBytes===0&&first.stderrBytes===0;
++  const retried=!!firstEligibleTimeout&&records[1]?.sameArgsAsPrevious===true;
++  const sample={index,firstUse:true,independentPrivatePathAndInode:true,status:view.status,reason:view.reason,durationMs,firstEligibleTimeout:!!firstEligibleTimeout,retryObserved:retried,helperCalls:records.length,records:[...records]};samples.push(sample);
++  assert.equal(view.status,'text');assert.equal(view.objectsVerified,true);assert.equal(view.artifactVerified,false);assert.equal(view.mergeEnabled,false);assert.ok(records.length<=84);assert.ok(records.every(r=>r.timeoutMs>0&&r.timeoutMs<=500));if(firstEligibleTimeout)assert.equal(retried,true);
++ }
++ writeFileSync(join(output,'summary.json'),JSON.stringify({status:'PASS',node:process.version,platform:process.platform,arch:process.arch,helperSha256:readerHash(),samples,scope:'First execution on separate private helper paths/inodes; OS caches not reset, no universal cold-start or OS-rootcause claim; first invocation is a real scoped read, no out-of-budget warmup.',productionPerCallLimitMs:500,productionOperationLimitMs:2000,callLimit:84,nativeEnabled:false,mergeEnabled:false},null,2)+'\n');console.log('FIRST USE PASS '+samples.length+'; eligible timeout retries '+samples.filter(s=>s.retryObserved).length);
++}catch(error){writeFileSync(join(output,'summary.json'),JSON.stringify({status:'FAIL',samples,error:String(error),scope:'Safe timing/return metadata only; no args/paths/contents'},null,2)+'\n');throw error;}
++finally{childProcess.spawnSync=original;syncBuiltinESMExports();await f.manager.shutdown();f.journal.close();}
+--- /dev/null
++++ b/tests/git-startup-helpers.ts
+@@ -0,0 +1,15 @@
++import childProcess from 'node:child_process';
++import type {SpawnSyncOptionsWithBufferEncoding,SpawnSyncReturns} from 'node:child_process';
++import {syncBuiltinESMExports} from 'node:module';
++import {performance} from 'node:perf_hooks';
++export type HelperResult=SpawnSyncReturns<Buffer>;
++export interface HelperCall {readonly args:readonly string[];readonly options:SpawnSyncOptionsWithBufferEncoding}
++export const helperTimeout=():HelperResult=>({pid:4242,output:[null,Buffer.alloc(0),Buffer.alloc(0)],stdout:Buffer.alloc(0),stderr:Buffer.alloc(0),status:null,signal:'SIGTERM',error:Object.assign(Error('SYNTHETIC_TIMEOUT'),{code:'ETIMEDOUT'})});
++export const helperSuccess=(bytes:Buffer):HelperResult=>({pid:4242,output:[null,bytes,Buffer.alloc(0)],stdout:bytes,stderr:Buffer.alloc(0),status:0,signal:null});
++/** Test-process-only transport interception, never a reader constructor capability. */
++export function withHelperResults<T>(binary:string,handler:(call:HelperCall,index:number)=>HelperResult,body:()=>T,clock?:()=>number):T{
++ const original=childProcess.spawnSync,descriptor=Object.getOwnPropertyDescriptor(performance,'now');let calls=0;
++ childProcess.spawnSync=((command:string,args:readonly string[],options:SpawnSyncOptionsWithBufferEncoding)=>command===binary?handler({args,options},++calls):original(command,args,options)) as typeof childProcess.spawnSync;syncBuiltinESMExports();
++ if(clock)Object.defineProperty(performance,'now',{value:clock,configurable:true});
++ try{return body();}finally{childProcess.spawnSync=original;syncBuiltinESMExports();if(clock){if(descriptor)Object.defineProperty(performance,'now',descriptor);else Reflect.deleteProperty(performance,'now');}}
++}
+--- /dev/null
++++ b/tests/git-startup.test.ts
+@@ -0,0 +1,36 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {copyFileSync,chmodSync,writeFileSync,renameSync,mkdirSync} from 'node:fs';
++import {join} from 'node:path';
++import {GitDescriptorReview} from '@agent-studio/studio/git-reader';
++import {descriptorFixture,readerBinary,readerHash} from './git-reader-helpers.ts';
++import {linkedPackedReviewFixture} from './git-packed-helpers.ts';
++import {temporary} from './helpers.ts';
++import {helperTimeout,helperSuccess,withHelperResults} from './git-startup-helpers.ts';
++import type {HelperCall,HelperResult} from './git-startup-helpers.ts';
++test('only first physical helper timeout retries once with identical immutable request and unchanged limits',async()=>{
++ const f=await descriptorFixture(),calls:HelperCall[]=[];try{const result=withHelperResults(readerBinary(),(call,index)=>{calls.push(call);return index===1?helperTimeout():helperSuccess(f.objects.get(call.args[6]!)!);},()=>f.descriptorReader.review(f.binding));assert.equal(result.status,'snapshot');assert.equal(calls.length,5);assert.equal(calls[0]!.args,calls[1]!.args);assert.equal(Object.isFrozen(calls[0]!.args),true);for(const c of calls){assert.ok(c.options.timeout!>0&&c.options.timeout!<=500);assert.equal(c.options.maxBuffer,262144);assert.equal(c.options.killSignal,'SIGTERM');assert.equal(c.options.encoding,'buffer');}assert.equal(result.mergeEnabled,false);assert.equal(result.artifactVerified,false);}finally{await f.manager.shutdown();f.journal.close();}
++});
++test('second timeout, non-first call and next operation do not receive another startup retry',async()=>{
++ const f=await descriptorFixture();try{let calls=0;const result=withHelperResults(readerBinary(),()=>{calls++;return helperTimeout();},()=>f.descriptorReader.review(f.binding));assert.equal(result.status,'blocked');assert.equal(calls,2);
++  calls=0;assert.equal(withHelperResults(readerBinary(),()=>{calls++;return helperTimeout();},()=>f.descriptorReader.review(f.binding)).status,'blocked');assert.equal(calls,1);
++  const fresh=new GitDescriptorReview(f.projectHost,{projectId:f.binding.projectId,baseCommit:f.baseCommit,helperPath:readerBinary(),helperSha256:readerHash()});calls=0;assert.equal(withHelperResults(readerBinary(),(call,index)=>{calls++;return index===2?helperTimeout():helperSuccess(f.objects.get(call.args[6]!)!);},()=>fresh.review(f.binding)).status,'blocked');assert.equal(calls,2);
++ }finally{await f.manager.shutdown();f.journal.close();}
++});
++test('partial output, absent buffers, wrong error/signal/status and security denial never retry or yield content',async()=>{
++ const f=await descriptorFixture();try{const variants:Partial<HelperResult>[]=[{stdout:Buffer.from('partial')},{stderr:Buffer.from('diagnostic')},{stdout:null as unknown as Buffer},{stderr:null as unknown as Buffer},{stdout:'' as unknown as Buffer},{error:Object.assign(Error('overflow'),{code:'ENOBUFS'})},{signal:'SIGKILL'},{signal:null},{status:2},{status:3},{status:2,signal:null,error:Object.assign(Error('denied'),{code:'EACCES'})}];
++  for(const variant of variants){const reader=new GitDescriptorReview(f.projectHost,{projectId:f.binding.projectId,baseCommit:f.baseCommit,helperPath:readerBinary(),helperSha256:readerHash()});let calls=0;const result=withHelperResults(readerBinary(),()=>{calls++;return {...helperTimeout(),...variant};},()=>reader.review(f.binding));assert.equal(result.status,'blocked');assert.equal(calls,1);}
++ }finally{await f.manager.shutdown();f.journal.close();}
++});
++test('the original 2s deadline includes timeout and identity checks; retry receives only remaining time',async()=>{
++ const f=await descriptorFixture();try{let now=0;const calls:HelperCall[]=[];assert.equal(withHelperResults(readerBinary(),(call,index)=>{calls.push(call);if(index===1){now=1800;return helperTimeout();}return helperSuccess(f.objects.get(call.args[6]!)!);},()=>f.descriptorReader.review(f.binding),()=>now).status,'snapshot');assert.equal(calls[0]!.options.timeout,500);assert.equal(calls[1]!.options.timeout,200);
++  const reader=new GitDescriptorReview(f.projectHost,{projectId:f.binding.projectId,baseCommit:f.baseCommit,helperPath:readerBinary(),helperSha256:readerHash()});now=0;let count=0;assert.equal(withHelperResults(readerBinary(),()=>{count++;now=2001;return helperTimeout();},()=>reader.review(f.binding),()=>now).status,'blocked');assert.equal(count,1);
++  const reader2=new GitDescriptorReview(f.projectHost,{projectId:f.binding.projectId,baseCommit:f.baseCommit,helperPath:readerBinary(),helperSha256:readerHash()}),authorize=f.projectHost.authorize.bind(f.projectHost);let authCalls=0;f.projectHost.authorize=p=>{if(++authCalls===2)now=2001;return authorize(p);};now=0;count=0;assert.equal(withHelperResults(readerBinary(),()=>{count++;return helperTimeout();},()=>reader2.review(f.binding),()=>now).status,'blocked');assert.equal(count,1);f.projectHost.authorize=authorize;
++ }finally{await f.manager.shutdown();f.journal.close();}
++});
++test('changed binary bytes/mode/inode or project identity prevents the second spawn',async()=>{
++ for(const mode of ['bytes','permissions','binary-inode','project-inode']){const f=await descriptorFixture(),directory=temporary('git-startup-host-'),binary=join(directory,'reader');copyFileSync(readerBinary(),binary);chmodSync(binary,0o700);const reader=new GitDescriptorReview(f.projectHost,{projectId:f.binding.projectId,baseCommit:f.baseCommit,helperPath:binary,helperSha256:readerHash()});try{let calls=0;assert.equal(withHelperResults(binary,()=>{calls++;if(mode==='bytes')writeFileSync(binary,'changed');else if(mode==='permissions')chmodSync(binary,0o777);else if(mode==='binary-inode'){renameSync(binary,binary+'-original');copyFileSync(readerBinary(),binary);chmodSync(binary,0o700);}else{renameSync(f.path,f.path+'-original');mkdirSync(f.path,{mode:0o700});}return helperTimeout();},()=>reader.review(f.binding)).status,'blocked');assert.equal(calls,1);}finally{await f.manager.shutdown();f.journal.close();}}
++});
++test('selected linked worktree identity is revalidated before retry, including a read-only diff request',async()=>{
++ const f=await linkedPackedReviewFixture();try{const reader=new GitDescriptorReview(f.projectHost,{projectId:f.current.projectId,baseCommit:f.baseCommit,helperPath:readerBinary(),helperSha256:readerHash(),worktreeId:f.worktreeId}),binding={projectId:f.current.projectId,runId:f.current.runId,proposalHash:f.current.approval!.proposalHash,commitHash:f.targetCommit};let calls=0;const view=withHelperResults(readerBinary(),()=>{calls++;renameSync(f.worktree,f.worktree+'-original');mkdirSync(f.worktree,{mode:0o700});return helperTimeout();},()=>reader.diff(binding,'main.ts'));assert.equal(view.status,'blocked');assert.deepEqual(view.lines,[]);assert.equal(calls,1);}finally{await f.manager.shutdown();f.journal.close();}
++});
+--- /dev/null
++++ b/tests/qa-git-startup-helpers.ts
+@@ -0,0 +1,8 @@
++import {createHash} from 'node:crypto';
++import {deflateSync} from 'node:zlib';
++const sha=(b:Uint8Array)=>createHash('sha1').update(b).digest();
++const crc=(b:Buffer)=>{let n=0xffffffff;for(const x of b){n^=x;for(let i=0;i<8;i++)n=(n>>>1)^((n&1)?0xedb88320:0);}return (n^0xffffffff)>>>0;};
++const header=(type:number,size:number)=>{const result=[type*16+(size&15)];size=Math.floor(size/16);while(size){result[result.length-1]!|=128;result.push(size&127);size=Math.floor(size/128);}return Buffer.from(result);};
++export function startupBudgetFixture(){const rows:{id:string;type:number;body:Buffer}[]=[];const object=(type:number,body:Buffer)=>{const id=sha(Buffer.concat([Buffer.from(({1:'commit',2:'tree',3:'blob'} as Record<number,string>)[type]+' '+body.length+'\0'),body])).toString('hex');rows.push({id,type,body});return id;};const blob=object(3,Buffer.from('synthetic text\n')),baseTree=object(2,Buffer.alloc(0)),children=Array.from({length:62},(_,i)=>({name:'dir-'+String(i).padStart(2,'0'),id:object(2,Buffer.concat([Buffer.from('100644 leaf-'+i+'.ts\0'),Buffer.from(blob,'hex')]))}));const targetTree=object(2,Buffer.concat(children.map(c=>Buffer.concat([Buffer.from('40000 '+c.name+'\0'),Buffer.from(c.id,'hex')]))));const commit=(tree:string)=>object(1,Buffer.from('tree '+tree+'\n\nSynthetic\n')),baseCommit=commit(baseTree),targetCommit=commit(targetTree);
++ function pack(input:typeof rows){const h=Buffer.alloc(12);h.write('PACK');h.writeUInt32BE(2,4);h.writeUInt32BE(input.length,8);let offset=12;const chunks=input.map(r=>{const bytes=Buffer.concat([header(r.type,r.body.length),deflateSync(r.body)]),result={...r,offset,bytes};offset+=bytes.length;return result;});const body=Buffer.concat([h,...chunks.map(c=>c.bytes)]),hash=sha(body),packed=Buffer.concat([body,hash]),sorted=[...chunks].sort((a,b)=>a.id.localeCompare(b.id)),index=Buffer.alloc(1072+input.length*28);index.writeUInt32BE(0xff744f63);index.writeUInt32BE(2,4);for(let i=0;i<256;i++)index.writeUInt32BE(sorted.filter(r=>parseInt(r.id.slice(0,2),16)<=i).length,8+i*4);sorted.forEach((r,i)=>{Buffer.from(r.id,'hex').copy(index,1032+i*20);index.writeUInt32BE(crc(r.bytes),1032+input.length*20+i*4);index.writeUInt32BE(r.offset,1032+input.length*24+i*4);});hash.copy(index,index.length-40);sha(index.subarray(0,-20)).copy(index,index.length-20);return {hash:hash.toString('hex'),index,pack:packed};}
++ const packs=[pack(rows),...Array.from({length:7},(_,i)=>{const body=Buffer.from('filler-'+i),id=sha(Buffer.concat([Buffer.from('blob '+body.length+'\0'),body])).toString('hex');return pack([{id,type:3,body}]);})].sort((a,b)=>a.hash.localeCompare(b.hash));return {baseCommit,targetCommit,packs,path:'dir-00/leaf-0.ts'};}
+--- /dev/null
++++ b/tests/qa-git-startup.test.ts
+@@ -0,0 +1,19 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {chmodSync} from 'node:fs';
++import {GitDescriptorReview} from '@agent-studio/studio/git-reader';
++import {descriptorFixture,readerBinary,readerHash} from './git-reader-helpers.ts';
++import {withHelperResults,helperTimeout,helperSuccess} from './git-startup-helpers.ts';
++import type {HelperResult,HelperCall} from './git-startup-helpers.ts';
++import {startupBudgetFixture} from './qa-git-startup-helpers.ts';
++const missing=():HelperResult=>({...helperSuccess(Buffer.alloc(0)),status:3});
++
++test('QA-GS01 exact first timeout has one identical retry; partialbytes/malformedbuffers/securitydenials never retry',async()=>{const f=await descriptorFixture();try{for(const variant of [{stdout:Buffer.from('SYNTHETIC_PARTIAL')},{stderr:Buffer.from('SYNTHETIC_ERROR')},{stdout:undefined},{stderr:undefined},{error:Object.assign(Error('SYNTHETIC_MAXBUFFER'),{code:'ENOBUFS'})},{status:2},{status:3},{signal:'SIGKILL'}]){const reader=new GitDescriptorReview(f.projectHost,{projectId:f.binding.projectId,baseCommit:f.baseCommit,helperPath:readerBinary(),helperSha256:readerHash()});let calls=0;const result=withHelperResults(readerBinary(),()=>{calls++;return {...helperTimeout(),...variant} as HelperResult;},()=>reader.review(f.binding));assert.equal(result.status,'blocked');assert.equal(result.changes.length,0);assert.equal(calls,1);}const calls:HelperCall[]=[];const result=withHelperResults(readerBinary(),(call,i)=>{calls.push(call);return i===1?helperTimeout():helperSuccess(f.objects.get(call.args[6]!)!);},()=>f.descriptorReader.review(f.binding));assert.equal(result.status,'snapshot');assert.equal(calls.length,5);assert.equal(calls[0]!.args,calls[1]!.args);assert.ok(Object.isFrozen(calls[0]!.args));assert.equal(calls.every(c=>c.options.timeout!<=500&&c.options.maxBuffer===262144),true);}finally{await f.manager.shutdown();f.journal.close();}});
++
++test('QA-GS02 eligibility consumed by first non-timeout call and never resets on next review',async()=>{const f=await descriptorFixture();try{let count=0;assert.equal(withHelperResults(readerBinary(),()=>{count++;return {...helperSuccess(Buffer.alloc(0)),status:2};},()=>f.descriptorReader.review(f.binding)).status,'blocked');assert.equal(count,1);count=0;assert.equal(withHelperResults(readerBinary(),()=>{count++;return helperTimeout();},()=>f.descriptorReader.review(f.binding)).status,'blocked');assert.equal(count,1);}finally{await f.manager.shutdown();f.journal.close();}});
++
++test('QA-GS03 revocation between timeout and retry prevents any second physical helper attempt',async()=>{const f=await descriptorFixture();try{let calls=0;const result=withHelperResults(readerBinary(),()=>{calls++;chmodSync(f.path,0o777);return helperTimeout();},()=>f.descriptorReader.review(f.binding));assert.equal(result.status,'blocked');assert.equal(calls,1);}finally{chmodSync(f.path,0o700);await f.manager.shutdown();f.journal.close();}});
++
++test('QA-GS04 final identity verification time is charged and late successful data is discarded',async()=>{const f=await descriptorFixture();let now=0;const authorize=f.projectHost.authorize.bind(f.projectHost);try{let auth=0;f.projectHost.authorize=id=>{const result=authorize(id);if(++auth===2)now=2001;return result;};const result=withHelperResults(readerBinary(),call=>helperSuccess(f.objects.get(call.args[6]!)!),()=>f.descriptorReader.review(f.binding),()=>now);assert.equal(result.status,'blocked');assert.deepEqual(result.changes,[]);}finally{f.projectHost.authorize=authorize;await f.manager.shutdown();f.journal.close();}});
++
++test('QA-GS05 retry counts toward84physicalcalls;85th blob request blocks without partialdiff',async()=>{const f=await descriptorFixture(),data=startupBudgetFixture(),binding={...f.binding,commitHash:data.targetCommit};try{const make=()=>new GitDescriptorReview(f.projectHost,{projectId:binding.projectId,baseCommit:data.baseCommit,helperPath:readerBinary(),helperSha256:readerHash()});const respond=(call:HelperCall)=>{const op=call.args[6]!;if(op==='pack-list')return helperSuccess(Buffer.from(data.packs.map(p=>p.hash).join('\n')+'\n'));if(op.startsWith('index:'))return helperSuccess(data.packs.find(p=>p.hash===op.slice(6))!.index);if(op.startsWith('pack:'))return helperSuccess(data.packs.find(p=>p.hash===op.slice(5))!.pack);return missing();};let calls=0;const reader=make(),review=withHelperResults(readerBinary(),(call,i)=>{calls++;return i===1?helperTimeout():respond(call);},()=>reader.review(binding),()=>0);assert.equal(review.status,'snapshot');assert.equal(calls,84);calls=0;const diff=withHelperResults(readerBinary(),(call,i)=>{calls++;return i===1?helperTimeout():respond(call);},()=>make().diff(binding,data.path),()=>0);assert.equal(diff.status,'blocked');assert.deepEqual(diff.lines,[]);assert.equal(calls,84);}finally{await f.manager.shutdown();f.journal.close();}});

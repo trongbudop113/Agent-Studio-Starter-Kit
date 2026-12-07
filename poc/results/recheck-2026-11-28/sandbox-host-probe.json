@@ -1,0 +1,25 @@
+{
+  "scope": "OS marker-read mechanism only; not provider credential isolation or network/Keychain isolation",
+  "status": "PASS",
+  "policy": "(version 1) (allow default) (deny file-read* (literal \"/private/var/folders/l7/558gjyh523z_gw_mr62s_2t00000gn/T/agent-studio-isolation-5h4i90ac/other\"))",
+  "unsandboxedControl": {
+    "status": 0,
+    "stdout": "SYNTHETIC_OTHER",
+    "stderr": ""
+  },
+  "allowed": {
+    "status": 0,
+    "stdout": "SYNTHETIC_OWN",
+    "stderr": ""
+  },
+  "denied": {
+    "status": 1,
+    "stdout": "",
+    "stderr": "cat: /private/var/folders/l7/558gjyh523z_gw_mr62s_2t00000gn/T/agent-studio-isolation-5h4i90ac/other: Operation not permitted\n"
+  },
+  "symlinkDenied": {
+    "status": 1,
+    "stdout": "",
+    "stderr": "cat: /private/var/folders/l7/558gjyh523z_gw_mr62s_2t00000gn/T/agent-studio-isolation-5h4i90ac/other-link: Operation not permitted\n"
+  }
+}

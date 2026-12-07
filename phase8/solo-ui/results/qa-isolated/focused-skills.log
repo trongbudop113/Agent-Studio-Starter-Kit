@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: QA-SUI01 exact replay across request key permutation survives reopen and Agent rename without current catalog substitution
+ok 1 - QA-SUI01 exact replay across request key permutation survives reopen and Agent rename without current catalog substitution
+  ---
+  duration_ms: 244.551666
+  type: 'test'
+  ...
+# Subtest: QA-SUI02 two prepared exact requests commit one assignment and no ambient publisher grants survive
+ok 2 - QA-SUI02 two prepared exact requests commit one assignment and no ambient publisher grants survive
+  ---
+  duration_ms: 250.442292
+  type: 'test'
+  ...
+# Subtest: QA-SUI03 revocation between review and commit produces no durable task and read projections deny revoked roots
+ok 3 - QA-SUI03 revocation between review and commit produces no durable task and read projections deny revoked roots
+  ---
+  duration_ms: 266.593
+  type: 'test'
+  ...
+# Subtest: QA-SUI04 grant failure from SQL fault is atomic and same request can retry with a fresh grant
+ok 4 - QA-SUI04 grant failure from SQL fault is atomic and same request can retry with a fresh grant
+  ---
+  duration_ms: 263.236417
+  type: 'test'
+  ...
+# Subtest: QA-SUI05 DTO accessors dense arrays coercible enum objects and transport extra authority are rejected
+ok 5 - QA-SUI05 DTO accessors dense arrays coercible enum objects and transport extra authority are rejected
+  ---
+  duration_ms: 229.812042
+  type: 'test'
+  ...
+# Subtest: QA-SUI06 cancel and same-URL reload during confirmation do not persist any solo assignment
+ok 6 - QA-SUI06 cancel and same-URL reload during confirmation do not persist any solo assignment
+  ---
+  duration_ms: 252.669417
+  type: 'test'
+  ...
+# Subtest: QA-SUI07 untrusted frame never opens native dialog and exact durable retry needs no new confirmation
+ok 7 - QA-SUI07 untrusted frame never opens native dialog and exact durable retry needs no new confirmation
+  ---
+  duration_ms: 265.4115
+  type: 'test'
+  ...
+# Subtest: QA-SUI08 foreign project lookup does not materialize corrupt solo data and solo workflow cannot clone as team
+ok 8 - QA-SUI08 foreign project lookup does not materialize corrupt solo data and solo workflow cannot clone as team
+  ---
+  duration_ms: 251.872458
+  type: 'test'
+  ...
+# Subtest: QA-SUI09 packaged development opt-in is rejected before any journal creation
+ok 9 - QA-SUI09 packaged development opt-in is rejected before any journal creation
+  ---
+  duration_ms: 0.481667
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2113.105709

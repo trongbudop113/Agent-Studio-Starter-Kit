@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-27T16:05:45.520257+00:00",
+  "branch": "codex/phase-0-technical-poc",
+  "qaSourceHashesMatch": true,
+  "textWhitespaceCheck": "PASS",
+  "developerSummary": {
+    "PASS": 17,
+    "FAIL": 0,
+    "BLOCKED": 1
+  },
+  "qaSummary": {
+    "PASS": 17,
+    "FAIL": 0,
+    "BLOCKED": 1
+  },
+  "qaAdversarial": [
+    {
+      "id": "QA-01",
+      "expected": "Reject checkpoint missing mandatory context",
+      "actual": "MANIFEST_FIELD:agentId",
+      "status": "PASS"
+    },
+    {
+      "id": "QA-02",
+      "expected": "Reject Git HEAD mismatch before recovery",
+      "actual": "CONTEXT_MISMATCH:gitHead",
+      "status": "PASS"
+    },
+    {
+      "id": "QA-03",
+      "expected": "Quota remains paused if provider sends contradictory completed event",
+      "actual": "paused_quota",
+      "status": "PASS"
+    },
+    {
+      "id": "QA-04",
+      "expected": "Reject sensitive/malformed metadata rather than persisting arbitrary nested values",
+      "actual": "EVENT_METADATA",
+      "status": "PASS"
+    }
+  ],
+  "baselineDocumentCount": 31,
+  "gate": "BLOCKED",
+  "phase1Started": false
+}

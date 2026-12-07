@@ -1,0 +1,918 @@
+--- /dev/null
++++ b/.gitignore
+@@ -0,0 +1,34 @@
++node_modules/
++dist/
++*.tsbuildinfo
++.test-dist/
++.DS_Store
++.env
++.env.*
++!.env.example
++auth.json
++.codex-home/
++.claude-home/
++*.sqlite-wal
++*.sqlite-shm
++# Synthetic Electron integration profiles/databases are transient, not review artifacts.
++phase6/desktop/results/**/private-profile/
++phase6/desktop/results/**/empty-state/
++
++phase6/projects/results/**/private-profile/
++phase6/projects/results/**/empty-state/
++
++phase6/tasks/results/**/private-profile/
++phase6/tasks/results/**/empty-state/
++
++phase6/git/results/**/private-profile/
++phase6/git/results/**/empty-state/
++
++phase6/git-reader/results/**/private-profile/
++phase6/git-reader/results/**/empty-state/
++
++phase6/git-packed/results/**/private-profile/
++phase6/git-packed/results/**/empty-state/
++
++phase6/git-diff/results/**/private-profile/
++phase6/git-diff/results/**/empty-state/
+--- /dev/null
++++ b/CHANGELOG.md
+@@ -0,0 +1,37 @@
++# Changelog
++- v1.0-spec: initial agreed baseline; no implementation or PoC executed.
++- 2026-11-28 Phase 0: Codex test-profile evidence, fixture sandbox isolation and durable checkpoint candidate recorded under poc/; historical blocker reports retained.
++- 2026-11-28 Phase 1 foundation: owner-authorized Provider SDK/core, injected registry, fake adapter, SQLite execution journal, contract/integration tests and reproducible TypeScript toolchain. Claude tests deferred by owner; real adapters disabled. Independent Phase 1 QA not yet executed.
++- 2026-11-28 Phase 1 Codex candidate: official App Server stdio adapter, pinned managed launcher, native auth/status/stream/cancel/resume, bounded protocol/process cleanup and fail-closed profile locks. Independent foundation/Codex QA now PASS after fixes; authorized test-b live smoke and clean offline reproduction PASS. Default real-provider registry disabled, sandbox unknown; Claude remains deferred. Historical initial QA-unavailable status retained in its evidence.
++- 2026-11-28 Phase 1 integration: explicit runtime composition connects CodexAdapter to ExecutionService/injected SQLite journal; real stdio-process fixtures verify persist-before-delivery, reopen metadata, quota pause across restart without launch/fallback, scoped cancel/peer and cleanup, abort/early return/deadline and auth/provenance errors. No real-provider enablement or Phase 2.
++- 2026-11-28 Phase 2: owner-approved E03 headless UUID role/agent/account metadata registries, optimistic revisions/archive, transactional binding history/approval references, persisted managed-mode admission, role snapshots, explicit injected auth/status and account-operation locks, quota/reassignment guards. SQLite v1→v2 migration and multi-process/Codex-process-fixture tests; real providers remain default-disabled, Claude deferred.
++- 2026-11-28 Phase 2 extension: owner-requested Claude/Gemini headless JSONL adapter candidates with verified-host injection and default-disabled status, explicit local cleanup contract, DB v3 stale-account-operation reconciliation receipts/revision fencing and managed shutdown. No real CLI install/auth/account/model run, API billing or Phase 3.
++- 2026-11-28 Phase 2 managed CLI host candidate: exact version/help/entrypoint SHA verification in empty profiles, canonical private profile/workspace/config guards, explicit env/stdin, cross-instance file locks and scoped Claude native auth-status metadata. Gemini identity remains unknown; fixture-only validation, real provider enablement still gated.
++- 2026-11-28 Phase 2 gate closed in the approved headless/candidate/lifecycle scope: same-reviewer final auth-fencing QA, developer and clean-copy build/typecheck/173 tests PASS. Five independent auth negatives added; no implementation changes in closing run. Real-provider/release gates retained; no Phase 3, merge or deployment.
++- 2026-11-28 Phase 3 started with owner approval (ADR012): immutable scoped context versions/hash/budget, SQLite schema4 checkpoint index/recovery claims, fsynced content-addressed artifacts/manifests and pending-hardlink crash reconciliation, portable recovery readback/receipt and atomic context/source-execution fences. Real providers remain disabled; no Phase4/release.
++- 2026-11-28 Phase 3 backup/retention: allowlisted checkpoint JSON export with external digest/scope/schema/hash verification, exclusive private backup files, clean inspection-only restore without DB/admission/claims, approved plan-hash retention metadata keeping latest/claimed checkpoints. No physical purge or credential/profile/database recursive copy.
++- 2026-11-28 Phase 3 readback/token budget: injected trusted counter/readback orchestration, immutable budget/output reserve, lifecycle cancellation/cleanup and schema6 durable prompt/binding admission proof. Synthetic fixtures only; native tokenizer/model/output enforcement and live adoption remain gated.
++- 2026-11-28 Phase 3 execution controls: optional strict model/config/output/tool support contract, prelease core and journal proof fences, schema7 persistent controls, forbidden event/usage violation detection and cancel-after-launch guard. Fake opt-in fixture byte cap; native candidates explicitly reject unsupported controls before host open. No real-provider enablement/Phase4.
++- 2026-11-28 Phase 3 native qualification: official-doc matrix and empty-profile Codex version/schema evidence; strict native tokenizer/model/output/tool qualification remains BLOCKED. Claude managed host/preset add required deny-all tool argument with existing empty built-ins/strict MCP guards; process-fixture QA only, no account/model/API enablement or Phase4.
++- 2026-11-28 Phase 3 recovery policy: fixed hardcoded trusted-fixture upgrade; schema8 immutable source policy, legacy untrusted defaults, fresh sandbox assertion/current capability checks and source-ID fencing before readback/claim/admission. Historical pre-fix QA FAIL preserved; no native enablement/Phase4.
++- 2026-11-28 Phase 3 headless closed under ADR013: cross-provider process portability, bounded live memory adoption with planCAS/audit/publicationbarrier/semanticreplay guard,293tests + isolated QA PASS. Native gates remain disabled; no full DB/account restore. Phase4 activated under ADR014 with pure immutable rules/effective preview/conflict/pinning foundation; persistence/admission integration pending.
++- 2026-11-28 Phase4 persistence/admission: schema10 immutable rule catalog/taskworkflow/execution snapshots, publishCAS/mandatoryfloor/stickyrequired, authoritative pin check aftercaps in beginTX and checkpoint/recovery fences. Real native rules unsupported/disabled; noPhase5.
++- 2026-11-29 Phase4 lifecycle/migration: schema11 immutable drafts/one-shot approve-or-discard, optional archive CAS/mandatory floor, approved exact-plan memory rule-hash migration with immutable audit and fresh-execution barrier. Native disabled; no Phase5. QA dependency-copy provenance is separate from cold installation.
++- 2026-11-29 Phase4 host gateway: immutable instruction envelope, execution-bound default-deny tools, rule/host policy and allowlist enforcement, private bounded file IO, per-instance effect reservations and unknown-outcome/cleanup fencing. Core/journal synthetic process integration and independent isolated QA; native/merge remain disabled, durable reconciliation pending.
++- 2026-11-29 Phase4 durable actions: schema12 immutable intent/outcome/reconciliation receipts, execution lease/pin/tools checks before committed reservation, permanent per-task effect hashes and unresolved task/recovery gates. SIGKILL, managed core/quota and independent negative QA cover restart/replay/ack failure. No automatic replay or signed supervisor authority; native/merge remain off.
++- 2026-11-29 Phase4 acceptance audit: consolidated E05/AC evidence matrix and remaining native/OS/approval gates; G05 tracks missing general fresh-run memory/decision input binding separately from recovery proof. Verified existing checkpoint/source/evidence hashes and historical383-test results; docs-only review, no new runtime test run or phase-transition approval.
++- 2026-11-29 Phase4 G05: schema13 execution-bound mandatory context framing/preparation metadata and atomic latest-memory/input-hash admission proof; no-memory legacy preserved, full recovery proof keeps exact counted bytes. Developer/isolatedQA400PASS, late admission SQL rollback coverage completed; headless closure satisfies owner conditional Phase5 request, native/product gates remain separate.
++- 2026-11-29 Phase5 foundation candidate: immutable canonical graph/version validation, stable role/agent selectors, explicit failure/approval routes and bounded retry metadata. Three independent negative routing failures fixed; independent candidate418PASS. Final isolated independent sign-off pending reviewer credits; no workflow execution/persistence/XState yet.
++- 2026-11-29 Phase5 foundation final independent isolated418PASS completed by same reviewer; pending checkpoint preserved via foundation-completion checkpoint. Persistence milestone adds schema14 exact run pins/append-only transitions and XState5.33.4 snapshots, CAS/idempotency, monotonic retries and proposal-bound approval metadata. Two snapshot QA findings fixed; no provider/core/Git auto-execution or Phase6.
++- 2026-11-29 Phase5 controlled handoff: schema15 sticky control/unique step reservations, authoritative child admission/context/role/rules/ceiling pins, root-task action namespace, explicit core execution/local cleanup and typed terminal handoff atomic with XState. Developer/independentisolated456PASS; no native/merge/scheduler or operator reset for stale unlaunched reservations.
++- 2026-11-29 Phase5 operator reconciliation: schema16 immutable unlaunched-step tombstone/audit, exact plan CAS, supervised bounded callback and admission/operator race fencing. Same node/counters retained, new plan explicit; admitted/terminal executions excluded. Developer/independentisolated474PASS, no native/merge/automatic retry.
++- 2026-11-29 Phase5 gate audit: existing474/evidence hashes verified; controlled full-flow/three-QA-failure E2E and explicit admitted-interrupted workflow recovery remain before headless closure. Conditional Phase6 not activated; docs-only audit, no new runtime test execution or mandatory scheduler requirement.
++- 2026-11-29 Phase5 headless completion: schema17 immutable interrupted-source recovery entry/resume, structured operator readback, pinned source trust/effects and actual controlled full-flow/three-QA-failure E2E. Worker-revision plan-CAS QA finding fixed; developer/independentisolated489PASS. Conditional Phase6 scope carries native/merge disabled; no portable checkpoint/native restore or real approval/Git claim.
++- 2026-11-29 Phase6 started per ADR016: project-scoped read queries, minimal workflow DTOs and fixed validated read-only bridge. Two object-coercion DTO QA findings fixed; independentisolated502PASS. No Electron/React window, write IPC, native/merge, Phase7 or release enablement.
++- 2026-11-29 Phase6 desktop: pinned Electron/React/esbuild, private sandboxed session, exact local assets/CSP, sender/main-frame-checked read-only IPC and actual workflow loading/data/error/empty views. Developer506regressions +10Electron integration checks PASS; independent final QA recorded separately. Native/merge remain off; not whole Phase6/release.
++- 2026-11-29 Phase6 project registration: schema18 immutable transactional project/worktree metadata, current main-owned root grants, canonical path/inode/owner/mode checks and project read DTO/UI. Registered root revocation/replacement blocks workflow reads without legacy fallback. Sparse DTO and project-error UI findings fixed; developer520tests and15Electron checksPASS; independent QA recorded separately. Native/merge/Git mutation remain off.
++- 2026-11-29 Phase6 task detail: project-scoped transaction snapshot, latest50timeline/steps with totals, distinct execution/cleanup/finish/reconcile facts and exact recorded proposal decisions independent of timeline truncation. Pending-review coherence QA finding fixed; developer534tests+21Electron checksPASS. No Git execution/repository verification/approval IPC; native/merge off.
++- 2026-11-29 Phase6 Git snapshot foundation: bounded memory-only loose commit/tree parser and path/mode/OID comparison, exact proposal-bound read DTO/UI with production filesystem reader disabled. Trailing-zlib QA finding fixed; developer547tests+26Electron checksPASS. OSreader probes BLOCKED (descriptor ENOENT/restrictive reader SIGABRT), not actual Git tooling completion; native/merge off.
++- 2026-11-29 Phase6 descriptor Git reader: trusted bounded C openat transport verifies root/project identities and denies symlink/hardlink/FIFO/race escapes; current-grant/revision fences, opt-in explicit base and repository/memory/none source UI. Approved-root helper-overlap QA finding fixed; developer561tests+32Electron checksPASS. General OS sandbox and pack/blob/content/owner/artifact/merge qualification remain separate.
++- 2026-11-30 Phase6 packed/linked Git acquisition: fixed descriptor pack/index transport, strict checksums/fanout/offset/CRC/zlib and bounded OFS/REF reconstruction; registered nested worktree gitfile/commondir/backlink checks before/after output. Developer583tests+39Electron checksPASS; no content diff/HEAD/blob/artifact/owner/merge authority. Future role skills/office/solo extensions stay deferred.
++- 2026-11-30 Phase6 content diff: exact proposal/path-bound descriptor blob acquisition, UTF8/line/LCS/envelope bounds, newline-preserving plaintext rows, whole-file known-sensitive heuristics and UI generation/root/revision fences. Captured DTO32KiB bypass fixed; developer598tests+46Electron checksPASS. No write/apply/merge authority; deferred extensions untouched.
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,116 @@
++# Agent Studio — Starter Kit v1.0
++Desktop macOS-first, local-first, multi-provider. Includes headless provider/core, durable registries and a read-only Electron/React desktop.
++
++## Current implementation — Phase 6 Studio and project registration
++
++Phase 4 headless now includes G05 fresh-run mandatory memory/decision framing and atomic input admission proof, with400 tests and independent isolated QA. See [status and remaining gates](phase4/STATUS.md), [G05 report](phase4/context/REPORT.md), [QA](phase4/context/QA-REPORT.md) and [checkpoint](phase4/context/results/checkpoint.json). Owner conditionally requested Phase5 after completion; native mapping/OS isolation/real approval authority remain gated and are not reclassified as PASS.
++
++Phase 2 headless/candidate/lifecycle gate is closed after independent auth-fencing QA;
++build, typecheck and 173 tests passed. See [final report](phase2/FINAL-REPORT.md),
++[final QA](phase2/hosts/AUTH-FENCING-QA.md) and [checkpoint](phase2/results/final-checkpoint.json).
++Real-provider enablement remains gated. Owner approved Phase 3 memory/checkpoint/recovery (ADR-012).
++The first headless milestone adds immutable scoped context versions, byte-budget admission, durable checkpoints
++and one-shot portable recovery with readback/reconciliation fences. See [Phase 3 report](phase3/REPORT.md)
++and [independent QA](phase3/QA-REPORT.md).
++The next milestone adds allowlisted portable backup/inspection restore and retention archive plans;
++see [backup/retention report](phase3/backup/REPORT.md).
++
++Owner approved Phase 2 on 2026-11-28 (ADR-010); Claude live-account testing remains deferred; candidate Claude/Gemini adapters and Phase 2 lifecycle follow ADR-011.
++The repository now includes a TypeScript Provider SDK, injected registry, fake provider,
++execution service and SQLite execution journal. This is a headless foundation, not the desktop application.
++An opt-in Codex App Server adapter now has fixture QA and authorized real-account streaming/resume/cancel evidence.
++The default registry keeps real providers disabled. Claude/Gemini JSONL candidates require a verified injected host;
++Managed CLI host candidates now pin executable/version/flags, private profiles and settings with cross-instance locks;
++Claude native-shape status and Gemini unknown identity are covered by fixtures.
++No real CLI installation/auth or account identity is claimed. See the [managed-host report](phase2/hosts/REPORT.md)
++and [provider/lifecycle report](phase2/providers/REPORT.md).
++Explicit composition via `@agent-studio/runtime` connects the Codex adapter to an injected execution journal.
++Process-fixture integration covers durable audit metadata, quota pause across restart and scoped cancellation.
++See [integration report](phase1/INTEGRATION-REPORT.md), [Codex milestone report](phase1/CODEX-REPORT.md)
++and the separate [integration QA](phase1/INTEGRATION-QA.md).
++Phase 2 adds UUID-based account/role/agent registries and transactional binding history in the journal DB,
++with managed execution admission, pinned role snapshots and quota guards.
++See [Phase 2 report](phase2/REPORT.md), [plan](phase2/PLAN.md) and [independent QA](phase2/QA-REPORT.md).
++Phase 0/1 evidence remains in its original locations.
++
++Use Node 24.10+ within the 24.x line. With npm installed:
++
++```sh
++npm ci --ignore-scripts
++npm run check
++npm run demo
++node scripts/demo.mjs quota
++node scripts/demo.mjs cancel
++node scripts/phase2-demo.mjs
++node scripts/phase2-demo.mjs quota
++node scripts/phase2-demo.mjs cancel
++node scripts/phase3-demo.mjs
++node scripts/phase3-backup-demo.mjs
++node scripts/phase3-readback-demo.mjs
++```
++
++If this host has Node but no npm, `python3 scripts/bootstrap-dev.py` installs the pinned
++workspace dev dependencies using integrity-checked npm in a private temporary directory.
++It needs public registry access, reads no user npm configuration and runs no install scripts.
++Then use `node scripts/check.mjs` and `node scripts/demo.mjs` directly.
++
++`check` performs a real compiler build, typechecks tests and runs contract/integration tests.
++The demos use only synthetic profiles/tasks and temporary local databases; no model or account login occurs.
++Plans, results, limitations and the independent-QA status are recorded in [phase1/REPORT.md](phase1/REPORT.md).
++
++## Start
++1. Extract into a new Git repository. Open it in Codex.
++2. Read AGENTS.md, DECISIONS.md and all docs. Paste prompts/MASTER-PROMPT.md.
++3. Execute only Phase 0 in TECHNICAL-POC.md; report evidence and wait for explicit approval.
++4. Never commit credentials or real account identifiers. Use authorized test accounts and a disposable repository.
++Documentation is in Vietnamese with English technical identifiers. Roadmap is indicative, not a delivery commitment.
++
++Phase 3 trusted readback/token-budget orchestration adds frozen budgets, readback cleanup and durable prompt/binding admission proofs. See [report](phase3/readback/REPORT.md), [plan](phase3/readback/PLAN.md) and [independent QA](phase3/readback/QA-REPORT.md). Native tokenizer/model/output enforcement is not enabled; demo counters use synthetic byte units. Legacy byte-budget recovery remains available to trusted callers. This milestone does not close all Phase 3.
++
++Phase 3 execution-controls contracts now pin model/configuration/output/tool mode before admission and persist them in SQLite schema7. Readback recovery requires advertised support; unsupported native candidates reject controls before launch. See [controls report](phase3/controls/REPORT.md), [plan](phase3/controls/PLAN.md) and [independent QA](phase3/controls/QA-REPORT.md). These trusted contracts do not verify a native tokenizer or provide an OS tool sandbox.
++
++Phase 3 native qualification now records an empty-profile Codex schema probe and an [official-documentation matrix](phase3/native/MATRIX.md). Native tokenizer/control enablement remains blocked. Claude managed-host composition adds a required deny-all tool flag alongside empty built-ins/strict MCP configuration; see [report](phase3/native/REPORT.md) and [independent QA](phase3/native/QA-REPORT.md). Fixture sign-off does not certify official CLI enforcement.
++
++Phase 3 recovery now preserves immutable source trust in SQLite schema8 and resets sandbox attestation for each recovery. Unknown legacy policy defaults to untrusted; coordinator preflight and journal admission block trust upgrades or missing current sandbox verification. See [policy report](phase3/policy/REPORT.md), [plan](phase3/policy/PLAN.md) and [independent QA](phase3/policy/QA-REPORT.md). Application assertions still require real external permission enforcement.
++
++See the consolidated [Phase 3 status and remaining gates](phase3/STATUS.md) before planning further work or requesting a phase transition.
++
++Phase 3 headless gate is closed under owner-approved ADR013 with 293 tests and independent isolated QA: [completion report](phase3/completion/REPORT.md), [QA](phase3/completion/QA-REPORT.md), [checkpoint](phase3/completion/results/checkpoint.json). Native qualification remains disabled/blocked; backup adoption is existing-scope memory restore, not full DB/account disaster recovery.
++
++Phase 4 starts with `@agent-studio/rule-engine`: immutable hashed versions, scope selection, deterministic effective preview/pin and fail-closed conflicts/typed permission declarations. That first milestone was a pure foundation; persistence and execution admission are implemented in the next milestone described below. See [plan](phase4/PLAN.md), [report](phase4/REPORT.md) and [QA](phase4/QA-REPORT.md). Demo: `node scripts/phase4-demo.mjs`.
++
++Phase 4 persistence/admission now adds SQLite schema10 immutable rule versions, sticky managed rule admission, agent-derived scope preview and atomic execution pins after capability checks. Checkpoint/recovery enforce source/context rule pins; native adapters reject unsupported rules. See [persistence report](phase4/persistence/REPORT.md), [plan](phase4/persistence/PLAN.md) and [independent QA](phase4/persistence/QA-REPORT.md). Demo: `node scripts/phase4-persistence-demo.mjs`. Host/OS enforcement and signed approval authority remain separate gates.
++
++Phase 4 lifecycle now provides append-only drafts, hash-bound approve/discard decisions, optional rule archival and approved memory rule-hash migration with a fresh-execution publication barrier. Existing pins/claims remain unchanged. See [lifecycle report](phase4/lifecycle/REPORT.md), [plan](phase4/lifecycle/PLAN.md) and [independent QA](phase4/lifecycle/QA-REPORT.md). Demo: `node scripts/phase4-lifecycle-demo.mjs`. Approval references remain trusted application contracts, not signed authority.
++
++Phase 4 host mapping adds an immutable instruction envelope and execution-bound action gateway with default-disabled tools, typed permission/host policy checks, exact allowlists, bounded private file actions and unknown-outcome/cleanup fencing. Core/journal integration uses synthetic JSONL fixtures. See [report](phase4/host/REPORT.md), [independent QA](phase4/host/QA-REPORT.md) and [checkpoint](phase4/host/results/checkpoint.json). Reservations remain per-instance; durable effect reconciliation, OS enforcement and native qualification remain separate gates.
++
++Phase 4 durable actions now adds schema12 append-only intents/outcomes/reconciliation, commit-before-effect dispatch, current lease/pin/tools validation and pending/unknown gates across task admission and recovery. Injected ledger callers can require durability explicitly; legacy gateways remain memory-only. Effect fingerprints stay consumed after reconciliation, including not-applied, so no automatic replay is permitted. See [report](phase4/actions/REPORT.md), [independent QA](phase4/actions/QA-REPORT.md) and [checkpoint](phase4/actions/results/checkpoint.json). Trusted supervisor receipts still require actual worker termination and effect inspection outside the model; native and merge remain disabled.
++
++Phase 5 now has a pure immutable workflow graph/version validator and default role-ID flow, under ADR015. See [plan](phase5/PLAN.md), [report](phase5/REPORT.md), [QA status](phase5/QA-REPORT.md) and [checkpoint](phase5/results/checkpoint.json). Independent final isolated418-test sign-off is now complete; the historical pending checkpoint remains unchanged and is linked by [foundation closure](phase5/foundation-completion/results/checkpoint.json). Native/merge remain disabled.
++
++Phase 5 persistence now adds schema14 immutable workflow versions/run pins and append-only revisions/events, XState5.33.4 persisted snapshots, revision CAS/event idempotency, third-QA-failure owner pause and exact-artifact/commit proposal metadata. See [report](phase5/persistence/REPORT.md), [independent QA](phase5/persistence/QA-REPORT.md) and [checkpoint](phase5/persistence/results/checkpoint.json). This is metadata orchestration; provider/core auto-launch, full handoff integration and real owner/Git authority are not enabled.
++
++Phase 5 controlled handoff now connects explicit workflow work steps to AccountManager/core/journal with unique child-step reservations, authoritative role/context/rule/input admission pins, admitted node permission ceilings and root-task effect dedupe. Terminal events require explicit typed handoff and confirmed cleanup before cursor transition. Developer and independent isolated QA456/456 passed; see [report](phase5/handoff/REPORT.md), [QA](phase5/handoff/QA-REPORT.md) and [checkpoint](phase5/handoff/results/checkpoint.json). Native and merge stay disabled. Stale unlaunched reservations remain fail closed without an operator reset API; no automatic scheduler or whole Phase5 closure.
++
++Phase 5 operator API now reconciles unlaunched reservations with exact plan CAS, trusted supervisor confirmation and immutable tombstones/audit. It keeps the work node and retry counters, fences the old step permanently, and requires a separate explicit plan for any new execution. Any admitted/terminal execution is ineligible. Developer and independent isolated QA474/474 passed; see [report](phase5/reconciliation/REPORT.md), [QA](phase5/reconciliation/QA-REPORT.md) and [checkpoint](phase5/reconciliation/results/checkpoint.json). Native and merge remain disabled; no automatic retry or scheduler.
++
++Phase 5 transition review found two remaining E06 items before Phase6: full controlled core/handoff happy-flow and three-QA-failure E2E evidence, plus an explicit admitted/interrupted-step workflow recovery contract. See [review](phase5/review/REPORT.md), [independent audit](phase5/review/QA-REPORT.md) and [checkpoint](phase5/review/results/checkpoint.json). Latest474-test evidence was hash-audited without rerun; no Phase6 activation or change to native/merge restrictions.
++
++Phase5 headless closure now includes full controlled core/handoff E2E, three real fake-provider development/QA failure loops and explicit interrupted-source workflow recovery/readback/resume. Developer and independent isolated QA489/489 passed; see [completion report](phase5/completion/REPORT.md), [QA](phase5/completion/QA-REPORT.md) and [checkpoint](phase5/completion/results/checkpoint.json). Owner authorized Phase6 after these results; native/merge and real OS/owner/Git/product gates remain disabled/separate.
++
++Phase6 has started under ADR016 with a project-bound read service and fixed read-only Studio bridge/DTO contract. It exposes bounded workflow cursor summaries with native/merge disabled and rejects unexpected request/transport authority fields. Independent isolated QA502/502 passed; see [plan](phase6/PLAN.md), [report](phase6/REPORT.md), [QA](phase6/QA-REPORT.md) and [checkpoint](phase6/results/checkpoint.json). Electron/React UI and actual preload/main IPC integration are next milestones; this contract is not a desktop app or OS sandbox qualification.
++
++Phase6 now includes an Electron/React desktop with project-bound read-only IPC, private sandboxed session and workflow loading/data/error/empty views. Developer506regressions and10actual Electron integration checks passed; see [desktop report](phase6/desktop/REPORT.md), [independent QA](phase6/desktop/QA-REPORT.md) and [current Phase6 status](phase6/STATUS.md). Native/merge remain disabled; project registration, controlled operator UI and Git review remain later Phase6 milestones.
++
++Phase6 project/worktree directory registration now persists in schema18 with main-owned root grants, canonical path/owner/permission and device/inode checks on reads. Registered projects fail closed after revocation or replacement; renderer sees minimal project metadata only. Developer520tests and15actual Electron checks passed; see [project report](phase6/projects/REPORT.md), [independent QA](phase6/projects/QA-REPORT.md) and [Phase6 status](phase6/STATUS.md). No Git worktree creation/verification, native or merge enablement.
++
++Phase6 task detail now projects bounded journal timelines, independent execution/cleanup/step facts and exact recorded proposal decisions through read-only IPC. Refresh retains selection and path revocation clears detail. Developer534tests and21actual Electron checks passed; see [task report](phase6/tasks/REPORT.md), [independent QA](phase6/tasks/QA-REPORT.md) and [Phase6 status](phase6/STATUS.md). Proposal commit hashes are not repository/diff verification; native/merge remain off.
++
++Phase6 Git snapshot review now validates bounded in-memory loose commit/tree objects and shows path/mode/OID differences through read-only IPC. Developer547tests and26Electron checks passed; [report](phase6/git/REPORT.md), [QA](phase6/git/QA-REPORT.md). Direct repository reader remains BLOCKED after OS-boundary probes; production shows unavailable. No blob/content diff, repository/owner/artifact verification, native or merge enablement.
++
++Phase6 now adds opt-in descriptor-based Git loose-object acquisition using a bounded C openat helper outside approved roots. Real repository commit/tree objects reach read-only review UI; default remains off unless trusted main supplies APP_STUDIO_GIT_BASE_COMMIT. Developer561tests+32Electron checks passed; [report](phase6/git-reader/REPORT.md), [QA](phase6/git-reader/QA-REPORT.md). Scope assumes trusted host code and does not qualify general OS sandbox, packs/linked worktrees, blob/content diff, owner/artifact/workingtree verification or merge.
++
++Phase6 Git acquisition now supports bounded SHA1 pack-v2/index-v2 with OFS/REF deltas and registered nested linked-worktree metadata, while retaining explicit main base/worktree configuration and fail-closed descriptor checks. Developer583tests+39Electron checks passed; [report](phase6/git-packed/REPORT.md), [QA](phase6/git-packed/QA-REPORT.md). Content diff/blob/HEAD/workingtree/artifact/owner/merge verification remain unqualified; deferred skills/office/solo extensions are not implemented.
++
++Phase6 content review now reads selected regular text-file blobs from verified Git changes and renders bounded plaintext diffs with exact newline semantics, shared whole-file sensitive-content heuristics and stale-response fences. Developer598tests+46Electron checks passed; [report](phase6/git-diff/REPORT.md), [QA](phase6/git-diff/QA-REPORT.md). This is not universal secret detection, artifact/workingtree/owner/merge verification; native/merge remain off.
+--- /dev/null
++++ b/apps/desktop/git-diff-view.jsx
+@@ -0,0 +1,6 @@
++import React from 'react';
++const reasons={'unavailable':'Chưa thể đọc diff an toàn. Hãy làm mới.','no-merge-proposal':'Chưa có đề xuất merge gắn commit.','not-changed':'Đường dẫn không thuộc thay đổi đã xác minh.','unsupported-file':'Loại file hoặc định dạng nội dung chưa được hỗ trợ.','sensitive-content':'Không hiển thị file có dấu hiệu nội dung nhạy cảm.','limits':'File hoặc diff vượt giới hạn hiển thị. Không xuất nội dung một phần.','invalid-data':'Không thể xác minh dữ liệu để hiển thị diff.'};
++export function GitDiffView({diff,loading,error}){
++ if(!diff&&!loading&&!error)return null;
++ return <section className="git-diff task-detail" aria-label="Diff nội dung"><div className="section-heading"><h2>Diff nội dung</h2><span>Chỉ đọc</span></div><div className="task-section" role="status" aria-live="polite">{loading?<p>Đang đọc diff…</p>:error?<p>Không thể đọc diff. Hãy làm mới trước khi thử lại.</p>:diff&&<><h3>{diff.path}</h3>{diff.status==='blocked'?<p>{reasons[diff.reason]}</p>:<><p>{diff.beforeOid===null?'File mới':`${diff.beforeLines} dòng trước`} → {diff.afterOid===null?'Đã xóa file':`${diff.afterLines} dòng sau`} · Mode {diff.beforeMode??'—'} → {diff.afterMode??'—'}</p><p>Đã kiểm checksum blob trước/sau cho file này.</p><div className="diff-lines" tabIndex={0} aria-label="Các dòng thay đổi">{diff.lines.length===0?<p>File rỗng; xem mode và thông tin tồn tại trước/sau.</p>:diff.lines.map((line,i)=><div className={'diff-row '+line.kind} key={i}><span className="line-number">{line.oldLine??''}</span><span className="line-number">{line.newLine??''}</span><span>{line.kind==='added'?'+':line.kind==='removed'?'−':' '}</span><pre>{line.text}{(line.newEnding??line.oldEnding)==='none'&&<small> [không newline cuối]</small>}{(line.newEnding??line.oldEnding)==='crlf'&&<small> [CRLF]</small>}</pre></div>)}</div><p className="review-warning">Nội dung là dữ liệu từ repository. Bộ dò nội dung nhạy cảm có giới hạn; kết quả này không xác nhận test đạt, artifact, working tree hoặc quyền merge.</p></>}</>}</div></section>;
++}
+--- /dev/null
++++ b/apps/desktop/git-review-view.jsx
+@@ -0,0 +1,6 @@
++import React from 'react';
++const reasons={'sandbox-unverified':'Chưa thể đọc repository trong môi trường cách ly đã kiểm chứng.','no-merge-proposal':'Chưa có đề xuất merge gắn commit để đối chiếu.','objects-unavailable':'Không thể đọc đủ object an toàn để so sánh.','invalid-snapshot':'Snapshot không hợp lệ hoặc vượt giới hạn. Chưa thể so sánh.'};
++export function GitReviewView({review,onOpenDiff,diffLoading}){
++ if(!review)return null;
++ return <section className="git-review task-detail" aria-label="Git review"><div className="section-heading"><h2>Git review</h2><span>{review.status==='snapshot'?(review.source==='repository'?'Object từ repository':'Snapshot bộ nhớ'):'Chưa khả dụng'}</span></div><div className="task-section">{review.status==='blocked'?<p>{reasons[review.reason]}</p>:<><p>Đã kiểm checksum commit và tree trong snapshot; {review.changes.length} đường dẫn thay đổi.</p><dl><dt>Base commit</dt><dd><code>{review.baseCommit}</code></dd><dt>Commit của đề xuất</dt><dd><code>{review.commitHash}</code></dd></dl>{review.changes.length===0?<p>Hai cây không có thay đổi đường dẫn.</p>:<div className="table-wrap"><table><thead><tr><th>Đường dẫn</th><th>Thay đổi</th><th>Mode trước → sau</th></tr></thead><tbody>{review.changes.map(c=><tr key={c.path}><td>{review.source==='repository'&&onOpenDiff?<button className="diff-path" disabled={diffLoading} onClick={()=>onOpenDiff(c.path)}>{c.path}</button>:<code>{c.path}</code>}</td><td>{c.status}</td><td>{c.before?.mode??'—'} → {c.after?.mode??'—'}</td></tr>)}</tbody></table></div>}</>}<p className="review-warning">{review.source==='repository'?'Chọn đường dẫn để xem diff text. Working tree và artifact chưa được đối chiếu; merge vẫn tắt.':'Chưa xác minh nội dung file, working tree hoặc artifact. Chưa có diff nội dung; merge vẫn tắt.'}</p></div></section>;
++}
+--- /dev/null
++++ b/apps/desktop/renderer.jsx
+@@ -0,0 +1,41 @@
++import {GitDiffView} from './git-diff-view.jsx';
++import {GitReviewView} from './git-review-view.jsx';
++import {ProjectView} from './project-view.jsx';
++import {TaskView} from './task-view.jsx';
++import React,{useEffect,useRef,useState} from 'react';
++import {createRoot} from 'react-dom/client';
++const statusNames={start:'Khởi đầu',work:'Công việc',approval:'Chờ phê duyệt',pause:'Tạm dừng',done:'Hoàn tất',recovering:'Đang phục hồi'};
++function App(){
++ const [state,setState]=useState({loading:true,rows:[],error:false,detail:null,project:null,gitReview:null,diff:null,diffLoading:false,diffError:false});
++ const serial=useRef(0),generation=useRef(0),selected=useRef(null),diffGeneration=useRef(0);
++ async function read(runId=selected.current){
++  selected.current=runId;diffGeneration.current++;const epoch=++generation.current;
++  setState(s=>({...s,loading:true,error:false,detail:null,rows:[],gitReview:null,diff:null,diffLoading:false,diffError:false}));
++  const request=body=>window.agentStudio.read({requestId:'ui-'+(++serial.current),...body});
++  const current=()=>epoch===generation.current;
++  const fail=()=>{if(current())setState(s=>({...s,loading:false,error:true,detail:null,rows:[],gitReview:null,diff:null,diffLoading:false,diffError:false}));};
++  try{
++   const project=await request({kind:'project'});if(!current())return;
++   if(!project.ok){setState(s=>({...s,project:null}));fail();return;}
++   setState(s=>({...s,project:project.data}));
++   if(project.data.registration==='unavailable'){fail();return;}
++   const list=await request({kind:'workflows',limit:100});if(!current())return;
++   if(!list.ok){fail();return;}
++   let detail=null,gitReview=null,rows=list.data;
++   if(runId){const task=await request({kind:'task',runId});if(!current())return;if(!task.ok){fail();return;}detail=task.data;const git=await request({kind:'git-review',runId});if(!current())return;if(!git.ok){fail();return;}const proposal=detail.review?.purpose==='merge'?detail.review:null;if(git.data.proposalHash!==(proposal?.proposalHash??null)||git.data.commitHash!==(proposal?.commitHash??null)){fail();return;}gitReview=git.data;rows=rows.map(row=>row.runId===runId?detail.workflow:row);}
++   setState(s=>({...s,loading:false,error:false,rows,detail,gitReview}));
++  }catch{fail();}
++ }
++ async function openDiff(path){const epoch=generation.current,sequence=++diffGeneration.current,review=state.gitReview,runId=selected.current;setState(s=>({...s,diff:null,diffLoading:true,diffError:false}));try{const response=await window.agentStudio.read({requestId:'ui-'+(++serial.current),kind:'git-diff',runId,path});if(epoch!==generation.current||sequence!==diffGeneration.current)return;if(!response.ok||response.data.commitHash!==review?.commitHash||response.data.proposalHash!==review?.proposalHash||response.data.status==='text'&&response.data.baseCommit!==review?.baseCommit){setState(s=>({...s,diff:null,diffLoading:false,diffError:true}));return;}setState(s=>({...s,diff:response.data,diffLoading:false,diffError:false}));}catch{if(epoch===generation.current&&sequence===diffGeneration.current)setState(s=>({...s,diff:null,diffLoading:false,diffError:true}));}}
++ useEffect(()=>{read(null);},[]);
++ return <div className="shell"><aside><div className="brand"><span className="mark">A</span> Agent Studio</div><p className="eyebrow">DEVELOPMENT STUDIO</p><div className="nav active">Workflow / Task</div><div className="sidebar-note">Phase 6 · Chế độ chỉ đọc<p>Dữ liệu từ journal của project đã cấu hình.</p></div></aside><main><header><div><p className="eyebrow">KHÔNG GIAN LÀM VIỆC</p><h1>Workflow</h1><p>Theo dõi trạng thái đã lưu và điểm dừng của từng lượt chạy.</p></div><button disabled={state.loading} onClick={()=>read()}>Làm mới</button></header>
++  <div className="gates"><span>Native <b>Tắt</b></span><span>Merge <b>Tắt</b></span><span className="readonly">Chỉ đọc</span></div>
++  <ProjectView project={state.project} loading={state.loading} error={state.error}/>
++  <section aria-label="Danh sách workflow"><div className="section-heading"><h2>Lượt chạy đã lưu</h2><span>Tối đa 100 lượt</span></div><div role="status" aria-live="polite">{state.loading&&<p className="notice">Đang đọc journal…</p>}{state.error&&<p className="notice error">Không thể đọc dữ liệu. Hãy thử làm mới.</p>}{!state.loading&&!state.error&&state.rows.length===0&&<div className="empty"><div className="empty-icon">◇</div><h3>Chưa có lượt chạy</h3><p>Workflow của project sẽ xuất hiện ở đây khi journal có dữ liệu.</p></div>}</div>
++   {!state.error&&state.rows.length>0&&<table><thead><tr><th>Lượt chạy / Workflow</th><th>Trạng thái đã lưu</th><th>Node</th><th>QA thất bại</th></tr></thead><tbody>{state.rows.map(row=><tr key={row.runId}><td><button className="run" disabled={state.loading} onClick={()=>read(row.runId)}>{row.runId}</button><small>{row.workflowId} · v{row.version}</small></td><td><span className={'status '+row.status}>{statusNames[row.status]}</span></td><td><code>{row.nodeId}</code></td><td>{row.qaFailures} / 3</td></tr>)}</tbody></table>}
++  </section>
++  {state.detail&&!state.loading&&!state.error&&<><TaskView task={state.detail}/><GitReviewView review={state.gitReview} onOpenDiff={openDiff} diffLoading={state.diffLoading}/><GitDiffView diff={state.diff} loading={state.diffLoading} error={state.diffError}/></>}
++  <footer>Trạng thái lưu không biểu thị tiến độ hoặc tình trạng hoạt động hiện tại. Không có thao tác chạy, phê duyệt hoặc merge.</footer>
++ </main></div>;
++}
++createRoot(document.getElementById('root')).render(<App/>);
+--- /dev/null
++++ b/apps/desktop/style.css
+@@ -0,0 +1,6 @@
++:root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#e2e9f4;background:#0d1320;font-synthesis:none}*{box-sizing:border-box}body{margin:0}.shell{display:flex;min-height:100vh}aside{width:225px;flex-shrink:0;background:#111a2a;border-right:1px solid #243044;padding:30px 20px;display:flex;flex-direction:column}.brand{font-size:19px;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:45px}.mark{display:grid;place-items:center;background:#81d4c0;color:#102522;width:30px;height:30px;border-radius:9px}.eyebrow{color:#95a6bf;font-size:10px;letter-spacing:1.8px;font-weight:600}.nav{padding:12px;border-radius:7px;margin-top:10px}.active{background:#203545;color:#9ee7d4}.sidebar-note{margin-top:auto;color:#a1b0c6;font-size:12px;line-height:1.7}.sidebar-note p{color:#788da9}main{padding:38px 36px;flex:1;min-width:0}header{display:flex;justify-content:space-between;align-items:center;gap:20px}h1{font-size:30px;letter-spacing:-.6px;margin:9px 0}header p{color:#9cacc2;font-size:13px;line-height:1.6}button{font:inherit;background:#1b2c40;border:1px solid #38516b;border-radius:7px;color:#dbe8f5;cursor:pointer;padding:10px 16px;white-space:nowrap}button:hover{background:#29415b}button:focus-visible{outline:2px solid #a0e5d2;outline-offset:3px}button:disabled{opacity:.5;cursor:wait}.gates{display:flex;gap:12px;margin:27px 0 32px;font-size:12px}.gates>span{padding:8px 11px;background:#162132;border:1px solid #29384d;border-radius:6px;color:#9fb0c6}.gates b{margin-left:12px;color:#dce5f3}.gates .readonly{margin-left:auto;color:#9ee7d4}section{background:#121c2b;border:1px solid #29364a;border-radius:10px;overflow:hidden}.section-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px;border-bottom:1px solid #29364a}h2{font-size:15px;margin:0}.section-heading span{font-size:11px;color:#93a6c0}.empty{text-align:center;padding:63px 20px 70px}.empty-icon{font-size:46px;color:#7bc8b9}.empty h3{font-size:17px;font-weight:500}.empty p{font-size:13px;color:#94a7c0;line-height:1.8}.notice{padding:20px;color:#a9c1dc}.error{color:#f2bc9f}table{border-collapse:collapse;width:100%;font-size:12px;text-align:left}th{font-size:10px;font-weight:500;color:#92a5bf;background:#152133}th,td{padding:16px 18px;border-bottom:1px solid #253248}small{display:block;margin-top:6px;color:#92a5bf;overflow-wrap:anywhere}.run{border:0;padding:0;background:transparent;color:#b0e6d9;max-width:180px;white-space:normal;overflow-wrap:anywhere;text-align:left}code{font-size:11px;overflow-wrap:anywhere}.status{display:inline-block;padding:5px 8px;border-radius:5px;background:#26364e;color:#b7cee9;white-space:nowrap}.pause,.approval{background:#3a3026;color:#e7c79a}.done{background:#1a3b36;color:#9ee7c8}.detail{margin:20px;padding:16px;border:1px solid #355268;border-radius:7px;font-size:12px;overflow-wrap:anywhere}footer{color:#8497b0;font-size:11px;line-height:1.8;margin-top:22px;max-width:630px}@media(max-width:860px){aside{width:175px;padding:25px 14px}.brand{font-size:16px}main{padding:28px 22px}th,td{padding:12px 10px}.section-heading{align-items:flex-start}.section-heading span{max-width:100px}}
++
++.project-view{padding:18px 20px;margin-bottom:20px;font-size:12px;color:#a5b8ce}.project-view h2{color:#e2e9f4}.project-view strong{color:#e2e9f4}.project-state{margin-left:16px;color:#9ee7d4}.project-view li{margin:7px 0}.project-view li code{margin-left:8px;color:#92a5bf}.project-view small{line-height:1.6}
++.task-detail{margin:20px 0 0;padding:0;font-size:12px}.task-detail .section-heading{padding:18px 20px}.task-identity,.task-section{padding:15px 20px;border-bottom:1px solid #29364a;line-height:1.7}.task-identity h3{font-size:15px;overflow-wrap:anywhere}.task-identity p{color:#a5b8ce;overflow-wrap:anywhere}.task-section h3{font-size:14px;margin:4px 0 12px}.task-section p,.task-section small{color:#a5b8ce}.timeline{list-style:none;padding:0;margin:10px 0;max-height:260px;overflow:auto}.timeline li{display:flex;gap:16px;padding:9px 0;border-top:1px solid #243248}.timeline b{min-width:40px;color:#9ee7d4}.timeline span{color:#a5b8ce;overflow-wrap:anywhere}.table-wrap{overflow-x:auto}.task-detail table{min-width:510px}.task-detail th,.task-detail td{padding:10px 8px}.task-detail td:first-child{max-width:190px;overflow-wrap:anywhere}.review-record dl{margin:15px 0}.review-record dt{color:#97abc6;font-size:11px;margin-top:12px}.review-record dd{margin:3px 0;overflow-wrap:anywhere}.review-record .review-warning{color:#e7c79a}.review-record{border-bottom:0}
++.git-review dl{margin:14px 0}.git-review dt{color:#97abc6;font-size:11px;margin-top:12px}.git-review dd{margin:3px 0;overflow-wrap:anywhere}.git-review .review-warning{color:#e7c79a}.git-review .task-section{border-bottom:0}
++.diff-path{font:inherit;color:#a7e1d4;background:transparent;border:0;padding:0;max-width:230px;white-space:normal;overflow-wrap:anywhere;text-align:left}.git-diff h3{overflow-wrap:anywhere}.diff-lines{max-height:480px;max-width:100%;overflow:auto;background:#0d1624;border:1px solid #31445c;border-radius:6px}.diff-row{display:grid;grid-template-columns:36px 36px 20px minmax(max-content,1fr);min-width:max-content;font-size:11px;line-height:1.7}.diff-row pre{margin:0;padding-right:12px;font:inherit;font-family:monospace;white-space:pre}.diff-row .line-number{color:#7f93ae;text-align:right;padding-right:8px;user-select:none}.diff-row.added{background:#16352e;color:#b1edce}.diff-row.removed{background:#3b2430;color:#edbdc6}.diff-row small{color:#9eaec5;padding-left:5px}.git-diff .review-warning{color:#e7c79a}.git-diff .task-section{border-bottom:0}
+--- /dev/null
++++ b/packages/studio/package.json
+@@ -0,0 +1,36 @@
++{
++  "name": "@agent-studio/studio",
++  "version": "0.1.0",
++  "private": true,
++  "type": "module",
++  "exports": {
++    ".": {
++      "types": "./dist/index.d.ts",
++      "import": "./dist/index.js"
++    },
++    "./projects": {
++      "types": "./dist/projects.d.ts",
++      "import": "./dist/projects.js"
++    },
++    "./git": {
++      "types": "./dist/git.d.ts",
++      "import": "./dist/git.js"
++    },
++    "./git-reader": {
++      "types": "./dist/git-reader.d.ts",
++      "import": "./dist/git-reader.js"
++    },
++    "./git-pack": {
++      "types": "./dist/git-pack.d.ts",
++      "import": "./dist/git-pack.js"
++    },
++    "./git-diff": {
++      "types": "./dist/git-diff.d.ts",
++      "import": "./dist/git-diff.js"
++    }
++  },
++  "dependencies": {
++    "@agent-studio/database": "0.1.0",
++    "@agent-studio/provider-sdk": "0.1.0"
++  }
++}
+--- /dev/null
++++ b/packages/studio/src/git-contract.ts
+@@ -0,0 +1,26 @@
++import type {StudioGitDiff} from './git-diff-contract.js';
++import {validId} from '@agent-studio/provider-sdk';
++export interface GitTreeChange {readonly path:string;readonly status:'added'|'deleted'|'modified';readonly before:Readonly<{mode:'100644'|'100755'|'120000'|'160000';oid:string}>|null;readonly after:Readonly<{mode:'100644'|'100755'|'120000'|'160000';oid:string}>|null}
++export interface GitReviewBinding {readonly projectId:string;readonly runId:string;readonly proposalHash:string|null;readonly commitHash:string|null}
++export type StudioGitReview=Readonly<GitReviewBinding&({status:'blocked';source:'none';reason:'sandbox-unverified'|'no-merge-proposal'|'objects-unavailable'|'invalid-snapshot';baseCommit:null;changes:readonly []}|{status:'snapshot';source:'memory'|'repository';reason:null;baseCommit:string;baseTree:string;targetTree:string;changes:readonly GitTreeChange[]})&{readonly blobContentsVerified:false;readonly workingTreeVerified:false;readonly artifactVerified:false;readonly mergeEnabled:false}>;
++export interface StudioGitReviewReader {review(binding:GitReviewBinding):StudioGitReview;diff?(binding:GitReviewBinding,path:string):StudioGitDiff}
++const oid=(v:unknown):v is string=>typeof v==='string'&&/^[a-f0-9]{40}$/.test(v);
++const digest=(v:unknown):v is string=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
++const modes=['100644','100755','120000','160000'];
++const privatePart=(p:string)=>p.startsWith('.')||/^(auth|credentials?|secrets?|tokens?|id_rsa|id_ed25519)([._-]|$)/i.test(p)||/\.(pem|key|p12|pfx)$/i.test(p);
++export function safeGitPath(value:unknown):value is string{return typeof value==='string'&&value.length<=512&&value.length>0&&value.split('/').every(p=>p.length>0&&p.length<=128&&!privatePart(p)&&!/[\\\x00-\x1f\x7f]/.test(p))&&new TextEncoder().encode(value).length<=1024;}
++function exact(value:unknown,allowed:string[]):asserts value is Record<string,unknown>{if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).length!==allowed.length||Object.keys(value).some(k=>!allowed.includes(k)))throw Error('GIT_REVIEW_INVALID');}
++function side(value:unknown):GitTreeChange['before']{if(value===null)return null;exact(value,['mode','oid']);const v={...value};if(typeof v['mode']!=='string'||!modes.includes(v['mode'])||!oid(v['oid']))throw Error('GIT_REVIEW_INVALID');return Object.freeze({mode:v['mode'] as NonNullable<GitTreeChange['before']>['mode'],oid:v['oid']});}
++export function normalizeGitReview(value:unknown,binding:GitReviewBinding):StudioGitReview{
++ exact(binding,['projectId','runId','proposalHash','commitHash']);binding={...binding};if(!validId(binding.projectId)||!validId(binding.runId)||!(binding.proposalHash===null||digest(binding.proposalHash))||!(binding.commitHash===null||oid(binding.commitHash)))throw Error('GIT_REVIEW_INVALID');
++ const common=['projectId','runId','proposalHash','commitHash','status','source','reason','baseCommit','changes','blobContentsVerified','workingTreeVerified','artifactVerified','mergeEnabled'];
++ if(!value||typeof value!=='object')throw Error('GIT_REVIEW_INVALID');const v={...value} as Record<string,unknown>;exact(v,v['status']==='snapshot'?[...common,'baseTree','targetTree']:common);
++ if(!validId(v['projectId'])||!validId(v['runId'])||v['projectId']!==binding.projectId||v['runId']!==binding.runId||v['proposalHash']!==binding.proposalHash||v['commitHash']!==binding.commitHash||!(v['proposalHash']===null||digest(v['proposalHash']))||!(v['commitHash']===null||oid(v['commitHash']))||['blobContentsVerified','workingTreeVerified','artifactVerified','mergeEnabled'].some(k=>v[k]!==false)||!Array.isArray(v['changes']))throw Error('GIT_REVIEW_INVALID');
++ const flags={blobContentsVerified:false,workingTreeVerified:false,artifactVerified:false,mergeEnabled:false} as const;
++ if(v['status']==='blocked'){if(v['source']!=='none'||v['baseCommit']!==null||v['changes'].length!==0||typeof v['reason']!=='string'||!['sandbox-unverified','no-merge-proposal','objects-unavailable','invalid-snapshot'].includes(v['reason']))throw Error('GIT_REVIEW_INVALID');return Object.freeze({...binding,...flags,status:'blocked',source:'none',reason:v['reason'] as 'sandbox-unverified',baseCommit:null,changes:Object.freeze([]) as readonly []});}
++ if(v['status']!=='snapshot'||!(v['source']==='memory'||v['source']==='repository')||v['reason']!==null||!oid(v['baseCommit'])||!oid(v['baseTree'])||!oid(v['targetTree'])||!oid(binding.commitHash)||!digest(binding.proposalHash))throw Error('GIT_REVIEW_INVALID');
++ const rows=v['changes'],count=rows.length;if(count>100)throw Error('GIT_REVIEW_INVALID');const changes:GitTreeChange[]=[];
++ for(let i=0;i<count;i++){const raw=rows[i];exact(raw,['path','status','before','after']);const r={...raw},before=side(r['before']),after=side(r['after']);if(!safeGitPath(r['path'])||!['added','deleted','modified'].includes(String(r['status']))||typeof r['status']!=='string'||r['status']==='added'&&(before!==null||after===null)||r['status']==='deleted'&&(before===null||after!==null)||r['status']==='modified'&&(before===null||after===null||before.mode===after.mode&&before.oid===after.oid)||i>0&&changes[i-1]!.path>=r['path'])throw Error('GIT_REVIEW_INVALID');changes.push(Object.freeze({path:r['path'],status:r['status'] as GitTreeChange['status'],before,after}));}
++ return Object.freeze({...binding,...flags,status:'snapshot',source:v['source'] as 'memory'|'repository',reason:null,baseCommit:v['baseCommit'],baseTree:v['baseTree'],targetTree:v['targetTree'],changes:Object.freeze(changes)});
++}
++export function blockedGitReview(binding:GitReviewBinding,reason:'sandbox-unverified'|'no-merge-proposal'|'objects-unavailable'|'invalid-snapshot'):StudioGitReview{return normalizeGitReview({...binding,status:'blocked',source:'none',reason,baseCommit:null,changes:[],blobContentsVerified:false,workingTreeVerified:false,artifactVerified:false,mergeEnabled:false},binding);}
+--- /dev/null
++++ b/packages/studio/src/git-diff-contract.ts
+@@ -0,0 +1,26 @@
++import {allowedGitTextPath,assertSafeGitText} from './git-text-policy.js';
++import {safeGitPath,blockedGitReview} from './git-contract.js';
++import type {GitReviewBinding} from './git-contract.js';
++export type GitLineEnding='lf'|'crlf'|'none';
++export interface GitDiffLine {readonly kind:'context'|'added'|'removed';readonly text:string;readonly oldLine:number|null;readonly newLine:number|null;readonly oldEnding:GitLineEnding|null;readonly newEnding:GitLineEnding|null}
++export type GitDiffBlockReason='unavailable'|'no-merge-proposal'|'not-changed'|'unsupported-file'|'sensitive-content'|'limits'|'invalid-data';
++export interface StudioGitDiff extends GitReviewBinding {readonly path:string;readonly status:'text'|'blocked';readonly reason:GitDiffBlockReason|null;readonly baseCommit:string|null;readonly beforeOid:string|null;readonly afterOid:string|null;readonly beforeMode:'100644'|'100755'|null;readonly afterMode:'100644'|'100755'|null;readonly beforeLines:number;readonly afterLines:number;readonly lines:readonly GitDiffLine[];readonly objectsVerified:boolean;readonly artifactVerified:false;readonly workingTreeVerified:false;readonly mergeEnabled:false}
++const oid=(v:unknown):v is string=>typeof v==='string'&&/^[a-f0-9]{40}$/.test(v);
++const mode=(v:unknown):v is '100644'|'100755'|null=>v===null||v==='100644'||v==='100755';
++function exact(value:unknown,allowed:readonly string[]):asserts value is Record<string,unknown>{if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).length!==allowed.length||Object.keys(value).some(k=>!allowed.includes(k)))throw Error('GIT_DIFF_INVALID');}
++function count(v:unknown):asserts v is number{if(!Number.isSafeInteger(v)||Number(v)<0||Number(v)>400)throw Error('GIT_DIFF_INVALID');}
++export function normalizeGitDiff(source:unknown,binding:GitReviewBinding,path:string):StudioGitDiff{
++ blockedGitReview(binding,'invalid-snapshot');binding={...binding};if(!safeGitPath(path))throw Error('GIT_DIFF_INVALID');exact(source,['projectId','runId','proposalHash','commitHash','path','status','reason','baseCommit','beforeOid','afterOid','beforeMode','afterMode','beforeLines','afterLines','lines','objectsVerified','artifactVerified','workingTreeVerified','mergeEnabled']);const v={...source};
++ if(v['projectId']!==binding.projectId||v['runId']!==binding.runId||v['proposalHash']!==binding.proposalHash||v['commitHash']!==binding.commitHash||v['path']!==path||v['artifactVerified']!==false||v['workingTreeVerified']!==false||v['mergeEnabled']!==false||!Array.isArray(v['lines'])||v['lines'].length>800||!mode(v['beforeMode'])||!mode(v['afterMode']))throw Error('GIT_DIFF_INVALID');count(v['beforeLines']);count(v['afterLines']);
++ if(v['status']==='blocked'){if(v['objectsVerified']!==false||v['baseCommit']!==null||v['beforeOid']!==null||v['afterOid']!==null||v['beforeMode']!==null||v['afterMode']!==null||v['beforeLines']!==0||v['afterLines']!==0||v['lines'].length!==0||typeof v['reason']!=='string'||!['unavailable','no-merge-proposal','not-changed','unsupported-file','sensitive-content','limits','invalid-data'].includes(v['reason']))throw Error('GIT_DIFF_INVALID');return Object.freeze({...binding,path,status:'blocked',reason:v['reason'] as GitDiffBlockReason,baseCommit:null,beforeOid:null,afterOid:null,beforeMode:null,afterMode:null,beforeLines:0,afterLines:0,lines:Object.freeze([]),objectsVerified:false,artifactVerified:false,workingTreeVerified:false,mergeEnabled:false});}
++ if(!allowedGitTextPath(path)||v['status']!=='text'||v['reason']!==null||v['objectsVerified']!==true||!oid(v['baseCommit'])||!oid(binding.commitHash)||binding.proposalHash===null||!(v['beforeOid']===null||oid(v['beforeOid']))||!(v['afterOid']===null||oid(v['afterOid']))||v['beforeOid']===null&&v['afterOid']===null||(v['beforeOid']===null)!==(v['beforeMode']===null)||(v['afterOid']===null)!==(v['afterMode']===null)||v['beforeOid']===null&&v['beforeLines']!==0||v['afterOid']===null&&v['afterLines']!==0)throw Error('GIT_DIFF_INVALID');
++ const rows=v['lines'],length=rows.length,lines:GitDiffLine[]=[];let before=0,after=0,oldEnd=false,newEnd=false,beforeBytes=0,afterBytes=0;const beforeParts:string[]=[],afterParts:string[]=[];if((Number(v['beforeLines'])+1)*(Number(v['afterLines'])+1)>160000)throw Error('GIT_DIFF_LIMIT');const encoder=new TextEncoder(),suffix={lf:'\n',crlf:'\r\n',none:''};
++ const ending=(e:unknown):e is GitLineEnding=>typeof e==='string'&&['lf','crlf','none'].includes(e);
++ for(let i=0;i<length;i++){const raw:unknown=rows[i];exact(raw,['kind','text','oldLine','newLine','oldEnding','newEnding']);const r={...raw};if(typeof r['text']!=='string'||/[\x00-\x08\x0a-\x1f\x7f]/.test(r['text'])||typeof r['kind']!=='string'||!['context','added','removed'].includes(r['kind']))throw Error('GIT_DIFF_INVALID');
++  if(r['kind']!=='added'){if(oldEnd||r['oldLine']!==++before||!ending(r['oldEnding']))throw Error('GIT_DIFF_INVALID');oldEnd=r['oldEnding']==='none';const text=r['text']+suffix[r['oldEnding']];beforeBytes+=encoder.encode(text).length;if(beforeBytes>32768)throw Error('GIT_DIFF_LIMIT');beforeParts.push(text);}else if(r['oldLine']!==null||r['oldEnding']!==null)throw Error('GIT_DIFF_INVALID');
++  if(r['kind']!=='removed'){if(newEnd||r['newLine']!==++after||!ending(r['newEnding']))throw Error('GIT_DIFF_INVALID');newEnd=r['newEnding']==='none';const text=r['text']+suffix[r['newEnding']];afterBytes+=encoder.encode(text).length;if(afterBytes>32768)throw Error('GIT_DIFF_LIMIT');afterParts.push(text);}else if(r['newLine']!==null||r['newEnding']!==null)throw Error('GIT_DIFF_INVALID');
++  if(r['kind']==='context'&&r['oldEnding']!==r['newEnding'])throw Error('GIT_DIFF_INVALID');lines.push(Object.freeze({kind:r['kind'] as GitDiffLine['kind'],text:r['text'],oldLine:r['oldLine'] as number|null,newLine:r['newLine'] as number|null,oldEnding:r['oldEnding'] as GitLineEnding|null,newEnding:r['newEnding'] as GitLineEnding|null}));
++ }
++ if(before!==v['beforeLines']||after!==v['afterLines'])throw Error('GIT_DIFF_INVALID');assertSafeGitText(beforeParts.join(''));assertSafeGitText(afterParts.join(''));const result:StudioGitDiff=Object.freeze({...binding,path,status:'text',reason:null,baseCommit:v['baseCommit'],beforeOid:v['beforeOid'] as string|null,afterOid:v['afterOid'] as string|null,beforeMode:v['beforeMode'],afterMode:v['afterMode'],beforeLines:before,afterLines:after,lines:Object.freeze(lines),objectsVerified:true,artifactVerified:false,workingTreeVerified:false,mergeEnabled:false});if(new TextEncoder().encode(JSON.stringify(result)).length>65536)throw Error('GIT_DIFF_LIMIT');return result;
++}
++export function blockedGitDiff(binding:GitReviewBinding,path:string,reason:GitDiffBlockReason):StudioGitDiff{return normalizeGitDiff({...binding,path,status:'blocked',reason,baseCommit:null,beforeOid:null,afterOid:null,beforeMode:null,afterMode:null,beforeLines:0,afterLines:0,lines:[],objectsVerified:false,artifactVerified:false,workingTreeVerified:false,mergeEnabled:false},binding,path);}
+--- /dev/null
++++ b/packages/studio/src/git-diff.ts
+@@ -0,0 +1,24 @@
++import {allowedGitTextPath,assertSafeGitText} from './git-text-policy.js';
++/** Plaintext source diff only; no filesystem, subprocess, rendering or instruction execution. */
++import {decodeGitObject} from './git.js';
++import {normalizeGitReview,safeGitPath} from './git-contract.js';
++import type {StudioGitReview,GitReviewBinding} from './git-contract.js';
++import {blockedGitDiff,normalizeGitDiff} from './git-diff-contract.js';
++import type {StudioGitDiff,GitDiffLine,GitLineEnding} from './git-diff-contract.js';
++const decoder=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true});
++interface Line {text:string;ending:GitLineEnding}
++function split(bytes:Buffer):Line[]{if(bytes.length>32768)throw Error('limits');const text=decoder.decode(bytes);assertSafeGitText(text);const lines:Line[]=[];let at=0;while(at<text.length){const end=text.indexOf('\n',at);if(end<0){lines.push({text:text.slice(at),ending:'none'});break;}const cr=end>at&&text[end-1]==='\r';lines.push({text:text.slice(at,cr?end-1:end),ending:cr?'crlf':'lf'});at=end+1;}if(lines.length>400)throw Error('limits');return lines;}
++export function compareGitText(binding:GitReviewBinding,path:string,source:StudioGitReview,load:(oid:string)=>Uint8Array):StudioGitDiff{
++ if(!safeGitPath(path))return blockedGitDiff(binding,path,'unsupported-file');
++ try{const review=normalizeGitReview(source,binding);if(review.status!=='snapshot')return blockedGitDiff(binding,path,'unavailable');const change=review.changes.find(c=>c.path===path);if(!change)return blockedGitDiff(binding,path,'not-changed');
++  if(!allowedGitTextPath(path))return blockedGitDiff(binding,path,'unsupported-file');
++  if([change.before,change.after].some(side=>side!==null&&!['100644','100755'].includes(side.mode)))return blockedGitDiff(binding,path,'unsupported-file');
++  const cache=new Map<string,Buffer>(),read=(oid:string)=>{let bytes=cache.get(oid);if(!bytes){bytes=decodeGitObject(load(oid),oid,'blob');cache.set(oid,bytes);}return bytes;};
++  // Whole both sides are inspected before constructing any output. No partial or truncated patch.
++  const before=change.before?split(read(change.before.oid)):[],after=change.after?split(read(change.after.oid)):[];const n=before.length,m=after.length,width=m+1;if((n+1)*(m+1)>160000)return blockedGitDiff(binding,path,'limits');
++  const equal=(i:number,j:number)=>before[i]!.text===after[j]!.text&&before[i]!.ending===after[j]!.ending,table=new Uint16Array((n+1)*width);
++  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)table[i*width+j]=equal(i,j)?table[(i+1)*width+j+1]!+1:Math.max(table[(i+1)*width+j]!,table[i*width+j+1]!);
++  const lines:GitDiffLine[]=[];let i=0,j=0;while(i<n||j<m){if(i<n&&j<m&&equal(i,j)){const a=before[i++]!,b=after[j++]!;lines.push({kind:'context',text:a.text,oldLine:i,newLine:j,oldEnding:a.ending,newEnding:b.ending});}else if(j>=m||i<n&&table[(i+1)*width+j]!>=table[i*width+j+1]!){const a=before[i++]!;lines.push({kind:'removed',text:a.text,oldLine:i,newLine:null,oldEnding:a.ending,newEnding:null});}else{const b=after[j++]!;lines.push({kind:'added',text:b.text,oldLine:null,newLine:j,oldEnding:null,newEnding:b.ending});}}
++  return normalizeGitDiff({...binding,path,status:'text',reason:null,baseCommit:review.baseCommit,beforeOid:change.before?.oid??null,afterOid:change.after?.oid??null,beforeMode:change.before?.mode??null,afterMode:change.after?.mode??null,beforeLines:n,afterLines:m,lines,objectsVerified:true,artifactVerified:false,workingTreeVerified:false,mergeEnabled:false},binding,path);
++ }catch(error){const message=error instanceof Error?error.message:'';return blockedGitDiff(binding,path,message==='sensitive-content'?'sensitive-content':message==='limits'||message==='GIT_DIFF_LIMIT'?'limits':message==='unsupported-file'?'unsupported-file':'invalid-data');}
++}
+--- /dev/null
++++ b/packages/studio/src/git-reader.ts
+@@ -0,0 +1,71 @@
++import {compareGitText} from './git-diff.js';
++import {blockedGitDiff} from './git-diff-contract.js';
++import type {StudioGitDiff} from './git-diff-contract.js';
++import {GitPack} from './git-pack.js';
++/** Trusted host composition. No repository config, refs, hooks or Git executable involved. */
++import {openSync,closeSync,fstatSync,readFileSync,constants,lstatSync,realpathSync} from 'node:fs';
++import {spawnSync} from 'node:child_process';
++import {createHash} from 'node:crypto';
++import {dirname,resolve,sep,isAbsolute} from 'node:path';
++import {fileURLToPath} from 'node:url';
++import {performance} from 'node:perf_hooks';
++import {collectGitSnapshot,GitSnapshotReview} from './git.js';
++import {blockedGitReview,normalizeGitReview} from './git-contract.js';
++import type {GitReviewBinding,StudioGitReview,StudioGitReviewReader} from './git-contract.js';
++import type {StudioProjectHost} from './projects.js';
++const sha=(bytes:Uint8Array)=>createHash('sha256').update(bytes).digest('hex');
++const overlap=(a:string,b:string)=>a===b||a.startsWith(b+sep)||b.startsWith(a+sep);
++const packageBinary=fileURLToPath(new URL('./native/git-object-reader',import.meta.url));
++export class GitDescriptorReview implements StudioGitReviewReader {
++ readonly #projectId:string;readonly #runId:string|null;readonly #base:string;readonly #host:StudioProjectHost;readonly #binary:string;readonly #hash:string;readonly #worktreeId:string|undefined;
++ constructor(host:StudioProjectHost,options:{projectId:string;baseCommit:string;helperPath:string;helperSha256:string;runId?:string;worktreeId?:string}){
++  const x={...options};if(Object.keys(x).some(k=>!['projectId','baseCommit','helperPath','helperSha256','runId','worktreeId'].includes(k))||typeof x.projectId!=='string'||!/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(x.projectId)||typeof x.baseCommit!=='string'||!/^[a-f0-9]{40}$/.test(x.baseCommit)||typeof x.helperSha256!=='string'||!/^[a-f0-9]{64}$/.test(x.helperSha256)||!isAbsolute(x.helperPath)||resolve(x.helperPath)!==x.helperPath||x.worktreeId!==undefined&&(typeof x.worktreeId!=='string'||!/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(x.worktreeId))||x.runId!==undefined&&!/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(x.runId))throw Error('GIT_READER_CONFIG_INVALID');
++  this.#host=host;this.#projectId=x.projectId;this.#runId=x.runId??null;this.#base=x.baseCommit;this.#binary=x.helperPath;this.#hash=x.helperSha256;this.#worktreeId=x.worktreeId;
++ }
++ #binaryFd(approvedRootPath:string):number{
++  if(process.platform!=='darwin'||overlap(approvedRootPath,this.#binary))throw Error('GIT_READER_HOST_INVALID');
++  // Host installation is trusted application code and must be outside the repository authority.
++  for(let path=dirname(this.#binary);;path=dirname(path)){const s=lstatSync(path);if(!s.isDirectory()||s.isSymbolicLink()||(s.mode&0o022)!==0&&path!=='/private/tmp'||s.uid!==0&&s.uid!==process.getuid?.())throw Error('GIT_READER_HOST_INVALID');if(dirname(path)===path)break;}
++  if(realpathSync(this.#binary)!==this.#binary)throw Error('GIT_READER_HOST_INVALID');
++  const fd=openSync(this.#binary,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);try{const s=fstatSync(fd);if(!s.isFile()||s.nlink!==1||s.size>1048576||(s.mode&0o022)!==0||!(s.mode&0o100)||s.uid!==process.getuid?.()||sha(readFileSync(fd))!==this.#hash)throw Error('GIT_READER_BINARY_CHANGED');return fd;}catch(error){closeSync(fd);throw error;}
++ }
++ review(binding:GitReviewBinding):StudioGitReview{
++  binding={...binding};blockedGitReview(binding,'invalid-snapshot');if(binding.projectId!==this.#projectId||this.#runId!==null&&binding.runId!==this.#runId)return blockedGitReview(binding,'invalid-snapshot');if(!binding.commitHash||!binding.proposalHash)return blockedGitReview(binding,'no-merge-proposal');try{return this.#perform(binding,review=>review);}catch{return blockedGitReview(binding,'objects-unavailable');}
++ }
++ diff(binding:GitReviewBinding,path:string):StudioGitDiff{
++  binding={...binding};if(!binding.commitHash||!binding.proposalHash)return blockedGitDiff(binding,path,'no-merge-proposal');try{return this.#perform(binding,(review,load)=>compareGitText(binding,path,review,load));}catch{return blockedGitDiff(binding,path,'unavailable');}
++ }
++ #perform<T>(binding:GitReviewBinding,finish:(review:StudioGitReview,load:(id:string)=>Uint8Array)=>T):T{
++  if(binding.projectId!==this.#projectId||this.#runId!==null&&binding.runId!==this.#runId||!binding.commitHash||!binding.proposalHash)throw Error('GIT_READER_SCOPE_INVALID');
++  let fd:number|undefined;
++  try{
++   const project=this.#host.authorize(binding.projectId);fd=this.#binaryFd(project.approvedRoot.path);const selected=this.#worktreeId?this.#host.authorizeWorktree(binding.projectId,this.#worktreeId):undefined;const binaryStat=fstatSync(fd),started=performance.now();let total=0,calls=0;
++   let packs:GitPack[]|undefined;
++   const invoke=(request:string,maximum:number,missingAllowed=false):Buffer|undefined=>{
++    const remaining=2000-(performance.now()-started);if(++calls>84||remaining<1)throw Error('GIT_READER_LIMIT');
++    const args=[project.approvedRoot.path,project.approvedRoot.device,project.approvedRoot.inode,project.directory.path,project.directory.device,project.directory.inode,request,...(selected?[selected.directory.path,selected.directory.device,selected.directory.inode]:[])];
++    const result=spawnSync(this.#binary,args,{env:{PATH:'/usr/bin:/bin'},stdio:['ignore','pipe','pipe'],timeout:Math.max(1,Math.floor(Math.min(remaining,500))),maxBuffer:maximum,windowsHide:true});
++    if(missingAllowed&&result.status===3&&!result.error&&!result.signal&&result.stdout.length===0&&result.stderr.length===0)return undefined;
++    if(result.status!==0||result.signal||result.error||result.stderr.length!==0)throw Error('GIT_OBJECT_UNAVAILABLE');total+=result.stdout.length;if(total>16*1024*1024||performance.now()-started>2000)throw Error('GIT_READER_LIMIT');return result.stdout;
++   };
++   const load=(id:string):Uint8Array=>{
++    const loose=invoke(id,262144,true);if(loose){if(loose.length===0)throw Error('GIT_OBJECT_UNAVAILABLE');return loose;}
++    if(!packs){const names=invoke('pack-list',328,true)?.toString('utf8')??'';if(!/^(?:[a-f0-9]{40}\n){0,8}$/.test(names))throw Error('GIT_PACK_LIST_INVALID');const hashes=names.length===0?[]:names.trimEnd().split('\n');if(hashes.some((hash,i)=>i>0&&hash<=hashes[i-1]!))throw Error('GIT_PACK_LIST_INVALID');packs=[];let inflated=0;for(const hash of hashes){const index=invoke('index:'+hash,1024*1024)!,pack=invoke('pack:'+hash,8*1024*1024)!;const decoded=new GitPack(hash,index,pack);inflated+=decoded.inflatedBytes;if(inflated>16*1024*1024||performance.now()-started>2000)throw Error('GIT_READER_LIMIT');packs.push(decoded);}}
++    for(const pack of packs){const bytes=pack.read(id);if(packs.reduce((n,p)=>n+p.decodeWork,0)>16*1024*1024||performance.now()-started>2000)throw Error('GIT_READER_LIMIT');if(bytes)return bytes;}throw Error('GIT_OBJECT_UNAVAILABLE');
++   };
++   const objects=collectGitSnapshot(this.#base,binding.commitHash,load);
++   const snapshot=new GitSnapshotReview({projectId:binding.projectId,runId:binding.runId,baseCommit:this.#base},objects).review(binding);
++   const review=snapshot.status==='snapshot'?normalizeGitReview({...snapshot,source:'repository'},binding):snapshot;
++   const result=finish(review,load);
++   if(performance.now()-started>2000)throw Error('GIT_READER_LIMIT');
++   const fresh=this.#host.authorize(binding.projectId);if(JSON.stringify(fresh)!==JSON.stringify(project)||selected&&JSON.stringify(this.#host.authorizeWorktree(binding.projectId,selected.id))!==JSON.stringify(selected))throw Error('GIT_READER_SCOPE_CHANGED');
++   const afterFd=this.#binaryFd(project.approvedRoot.path);try{const after=fstatSync(afterFd);if(after.dev!==binaryStat.dev||after.ino!==binaryStat.ino||after.size!==binaryStat.size||after.mtimeMs!==binaryStat.mtimeMs||after.ctimeMs!==binaryStat.ctimeMs)throw Error('GIT_READER_BINARY_CHANGED');}finally{closeSync(afterFd);}
++   return result;
++  }finally{if(fd!==undefined)closeSync(fd);}
++ }
++}
++/** Explicit main-only base enables a compiled trusted helper; absence retains historical blocked UI. */
++export function configureGitDescriptorReview(host:StudioProjectHost,projectId:string,baseCommit:string|undefined,worktreeId?:string):StudioGitReviewReader|undefined{
++ if(baseCommit===undefined)return undefined;
++ const project=host.authorize(projectId);if(overlap(project.approvedRoot.path,packageBinary))throw Error('GIT_READER_HOST_INVALID');const manifestFd=openSync(packageBinary+'.manifest.json',constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);let manifest:{binarySha256:string;platform:string;arch:string};try{const stat=fstatSync(manifestFd);if(!stat.isFile()||stat.nlink!==1||stat.size>4096||stat.uid!==process.getuid?.()||(stat.mode&0o022)!==0)throw Error('GIT_READER_MANIFEST_INVALID');manifest=JSON.parse(readFileSync(manifestFd,'utf8')) as typeof manifest;}finally{closeSync(manifestFd);}if(manifest.platform!==process.platform||manifest.arch!==process.arch)throw Error('GIT_READER_PLATFORM_UNQUALIFIED');return new GitDescriptorReview(host,{projectId,baseCommit,helperPath:packageBinary,helperSha256:manifest.binarySha256,...(worktreeId!==undefined?{worktreeId}:{})});
++}
+--- /dev/null
++++ b/packages/studio/src/git-text-policy.ts
+@@ -0,0 +1,6 @@
++import {safeGitPath} from './git-contract.js';
++export function allowedGitTextPath(path:string):boolean{return safeGitPath(path)&&(/\.(?:tsx?|jsx?|mjs|cjs|json|md|txt|css|scss|html|py|go|rs|java|kt|kts|c|cc|cpp|h|hpp|sh|ya?ml|toml|sql|xml)$/i.test(path)||/(?:^|\/)(?:README|LICENSE|Makefile|Dockerfile)$/.test(path));}
++export function assertSafeGitText(text:string):void{
++ if(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/.test(text)||/[\uFEFF\u202a-\u202e\u2066-\u2069]/.test(text)||/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(text)||text.replace(/\r\n/g,'').includes('\r'))throw Error('unsupported-file');
++ if(/-----BEGIN[^\r\n]*PRIVATE KEY-----|\bBearer\s+[A-Za-z0-9._~+\/-]{12,}|\bsk-[A-Za-z0-9_-]{12,}|\bgh[pousr]_[A-Za-z0-9_]{12,}|\bgithub_pat_[A-Za-z0-9_]{12,}|\bAKIA[A-Z0-9]{16}\b|\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\b/i.test(text)||/["'`]?(?:api[_-]?key|access[_-]?token|refresh[_-]?token|client[_-]?secret|password|passwd|secret)["'`]?\s*[:=]\s*["'`]?[A-Za-z0-9._~+\/-]{8,}/i.test(text))throw Error('sensitive-content');
++}
+--- /dev/null
++++ b/packages/studio/src/git.ts
+@@ -0,0 +1,41 @@
++import {validId} from '@agent-studio/provider-sdk';
++/** Main-only pure snapshot engine: NO filesystem, process, config, ref, network or blob reads. */
++import {inflateSync} from 'node:zlib';
++import {createHash} from 'node:crypto';
++import {safeGitPath,normalizeGitReview,blockedGitReview} from './git-contract.js';
++import type {GitReviewBinding,StudioGitReview,StudioGitReviewReader,GitTreeChange} from './git-contract.js';
++const oid=(v:unknown):v is string=>typeof v==='string'&&/^[a-f0-9]{40}$/.test(v);
++const MAX_OBJECT=262144,MAX_STORE=4194304,MAX_ENTRIES=1000,MAX_TREES=64;
++const utf8=new TextDecoder('utf-8',{fatal:true});
++export function decodeGitObject(bytes:Uint8Array,id:string,type:'commit'|'tree'|'blob'):Buffer{
++ if(!oid(id)||bytes.byteLength>MAX_OBJECT)throw Error('GIT_OBJECT_INVALID');const inflated=inflateSync(bytes,{maxOutputLength:MAX_OBJECT,info:true}) as unknown as {buffer:Buffer;engine:{bytesWritten:number}};if(inflated.engine.bytesWritten!==bytes.byteLength)throw Error('GIT_OBJECT_INVALID');const value=inflated.buffer;if(createHash('sha1').update(value).digest('hex')!==id)throw Error('GIT_OBJECT_INVALID');const nul=value.indexOf(0),header=value.subarray(0,nul).toString('ascii'),body=value.subarray(nul+1);if(nul<0||header!==type+' '+body.length)throw Error('GIT_OBJECT_INVALID');return body;
++}
++/** Bounded acquisition of requested commit/tree OIDs only. Loader must enforce filesystem scope. */
++export function collectGitSnapshot(baseCommit:string,targetCommit:string,load:(id:string)=>Uint8Array):ReadonlyMap<string,Uint8Array>{
++ const objects=new Map<string,Uint8Array>();let total=0,visits=0,entries=0;
++ const object=(id:string,type:'commit'|'tree')=>{if(!oid(id))throw Error('GIT_OBJECT_INVALID');let bytes=objects.get(id);if(!bytes){if(objects.size>=MAX_TREES+2)throw Error('GIT_SNAPSHOT_LIMIT');bytes=Buffer.from(load(id));total+=bytes.byteLength;if(total>MAX_STORE)throw Error('GIT_SNAPSHOT_LIMIT');objects.set(id,bytes);}return decodeGitObject(bytes,id,type);};
++ const walk=(id:string,prefix:string,depth:number)=>{if(depth>16||++visits>MAX_TREES)throw Error('GIT_TREE_LIMIT');const body=object(id,'tree'),names=new Set<string>();let at=0;while(at<body.length){const space=body.indexOf(32,at),nul=body.indexOf(0,space+1);if(space<at||space-at>6||nul<space+2||nul+21>body.length)throw Error('GIT_TREE_INVALID');const mode=body.subarray(at,space).toString('ascii'),name=utf8.decode(body.subarray(space+1,nul)),path=prefix+name,child=body.subarray(nul+1,nul+21).toString('hex');if(!safeGitPath(path)||name.includes('/')||names.has(name)||++entries>MAX_ENTRIES*2)throw Error('GIT_TREE_INVALID');names.add(name);at=nul+21;if(mode==='40000')walk(child,path+'/',depth+1);else if(!['100644','100755','120000','160000'].includes(mode))throw Error('GIT_TREE_INVALID');}};
++ for(const id of [baseCommit,targetCommit]){const commit=object(id,'commit');if(commit.indexOf(10)!==45||commit.subarray(0,5).toString('ascii')!=='tree '||commit.indexOf(Buffer.from('\n\n'))<0)throw Error('GIT_COMMIT_INVALID');const tree=commit.subarray(5,45).toString('ascii');walk(tree,'',0);}
++ return objects;
++}
++export class GitSnapshotReview implements StudioGitReviewReader {
++ readonly #base:string;readonly #projectId:string;readonly #runId:string;readonly #objects:ReadonlyMap<string,Buffer>;
++ /** Caller-owned snapshot only; constructor takes a defensive copy. This engine has no filesystem loader. */
++ constructor(binding:{projectId:string;runId:string;baseCommit:string},objects:ReadonlyMap<string,Uint8Array>){
++  const clean={...binding};if(Object.keys(clean).length!==3||Object.keys(clean).some(k=>!['projectId','runId','baseCommit'].includes(k))||!validId(clean.projectId)||!validId(clean.runId)||!oid(clean.baseCommit)||objects.size>MAX_TREES+2)throw Error('GIT_SNAPSHOT_INVALID');this.#projectId=clean.projectId;this.#runId=clean.runId;this.#base=clean.baseCommit;let total=0,entries=0;const copy=new Map<string,Buffer>();for(const [id,bytes] of objects){if(++entries>MAX_TREES+2||!oid(id)||!(bytes instanceof Uint8Array)||bytes.byteLength>MAX_OBJECT)throw Error('GIT_SNAPSHOT_INVALID');total+=bytes.byteLength;if(total>MAX_STORE)throw Error('GIT_SNAPSHOT_LIMIT');copy.set(id,Buffer.from(bytes));}this.#objects=copy;
++ }
++ #object(id:string,type:'commit'|'tree'):Buffer{
++  if(!oid(id))throw Error('GIT_OBJECT_INVALID');const bytes=this.#objects.get(id);if(!bytes)throw Error('GIT_OBJECT_UNAVAILABLE');return decodeGitObject(bytes,id,type);
++ }
++ #commit(id:string):string{const commit=this.#object(id,'commit'),newline=commit.indexOf(10);if(newline!==45||commit.subarray(0,5).toString('ascii')!=='tree ')throw Error('GIT_COMMIT_INVALID');const tree=commit.subarray(5,45).toString('ascii');if(!oid(tree)||commit.indexOf(Buffer.from('\n\n'))<0)throw Error('GIT_COMMIT_INVALID');return tree;}
++ #tree(root:string):Map<string,NonNullable<GitTreeChange['before']>>{
++  const files=new Map<string,NonNullable<GitTreeChange['before']>>();let trees=0,entries=0;const visited=new Set<string>();
++  const walk=(id:string,prefix:string,depth:number)=>{if(depth>16||++trees>MAX_TREES||visited.has(id))throw Error('GIT_TREE_LIMIT');visited.add(id);const body=this.#object(id,'tree');let at=0;const names=new Set<string>();while(at<body.length){const space=body.indexOf(32,at),nul=body.indexOf(0,space+1);if(space<at||space-at>6||nul<space+2||nul+21>body.length)throw Error('GIT_TREE_INVALID');const mode=body.subarray(at,space).toString('ascii'),name=utf8.decode(body.subarray(space+1,nul)),path=prefix+name,child=body.subarray(nul+1,nul+21).toString('hex');if(!safeGitPath(path)||name.includes('/')||names.has(name)||++entries>MAX_ENTRIES)throw Error('GIT_TREE_INVALID');names.add(name);at=nul+21;if(mode==='40000')walk(child,path+'/',depth+1);else{if(!['100644','100755','120000','160000'].includes(mode))throw Error('GIT_TREE_INVALID');files.set(path,{mode:mode as NonNullable<GitTreeChange['before']>['mode'],oid:child});}}visited.delete(id);};
++  walk(root,'',0);return files;
++ }
++ review(binding:GitReviewBinding):StudioGitReview{
++  binding={...binding};blockedGitReview(binding,'invalid-snapshot');
++  if(binding.projectId!==this.#projectId||binding.runId!==this.#runId)return blockedGitReview(binding,'invalid-snapshot');if(!binding.commitHash||!binding.proposalHash)return blockedGitReview(binding,'no-merge-proposal');
++  try{const baseTree=this.#commit(this.#base),targetTree=this.#commit(binding.commitHash),before=this.#tree(baseTree),after=this.#tree(targetTree),changes:GitTreeChange[]=[];const paths=[...new Set([...before.keys(),...after.keys()])].sort();for(const path of paths){const a=before.get(path)??null,b=after.get(path)??null;if(a?.oid===b?.oid&&a?.mode===b?.mode)continue;changes.push({path,status:a===null?'added':b===null?'deleted':'modified',before:a,after:b});if(changes.length>100)throw Error('GIT_DIFF_LIMIT');}return normalizeGitReview({...binding,status:'snapshot',source:'memory',reason:null,baseCommit:this.#base,baseTree,targetTree,changes,blobContentsVerified:false,workingTreeVerified:false,artifactVerified:false,mergeEnabled:false},binding);}catch(error){return blockedGitReview(binding,error instanceof Error&&error.message==='GIT_OBJECT_UNAVAILABLE'?'objects-unavailable':'invalid-snapshot');}
++ }
++}
+--- /dev/null
++++ b/packages/studio/src/index.ts
+@@ -0,0 +1,83 @@
++import {normalizeGitDiff,blockedGitDiff} from './git-diff-contract.js';
++import type {StudioGitDiff} from './git-diff-contract.js';
++export type {StudioGitDiff,GitDiffLine} from './git-diff-contract.js';
++import {safeGitPath} from './git-contract.js';
++import {normalizeGitReview,blockedGitReview} from './git-contract.js';
++import type {StudioGitReview,StudioGitReviewReader} from './git-contract.js';
++export type {StudioGitReview,StudioGitReviewReader,GitReviewBinding,GitTreeChange} from './git-contract.js';
++import {normalizeTaskView} from './tasks.js';
++import type {StudioTaskView} from './tasks.js';
++export type {StudioTaskView,StudioTaskEvent,StudioTaskStep,StudioTaskReview} from './tasks.js';
++import type {SQLiteExecutionJournal,WorkflowRun} from '@agent-studio/database';
++import {validId} from '@agent-studio/provider-sdk';
++export const STUDIO_READ_CHANNEL='studio:read' as const;
++export type StudioReadRequest=Readonly<{requestId:string;kind:'git-diff';runId:string;path:string}|{requestId:string;kind:'git-review';runId:string}|{requestId:string;kind:'task';runId:string}|{requestId:string;kind:'project'}|{requestId:string;kind:'workflow';runId:string}|{requestId:string;kind:'workflows';limit:number}>;
++export interface StudioProjectView {readonly projectId:string;readonly registration:'unregistered'|'registered'|'unavailable';readonly name:string|null;readonly worktrees:readonly Readonly<{id:string;name:string}>[]}
++export interface StudioProjectReader {view(projectId:string):StudioProjectView}
++export interface StudioWorkflowSummary {readonly runId:string;readonly projectId:string;readonly workflowId:string;readonly version:number;readonly revision:number;readonly nodeId:string;readonly status:'start'|'work'|'approval'|'pause'|'done'|'recovering';readonly pauseReason:'owner'|'failure'|'cancelled'|'quota'|'auth'|null;readonly qaFailures:number;readonly nativeEnabled:false;readonly mergeEnabled:false}
++export type StudioReadResponse=Readonly<{requestId:string;ok:true;kind:'git-diff';data:StudioGitDiff}|{requestId:string;ok:true;kind:'git-review';data:StudioGitReview}|{requestId:string;ok:true;kind:'task';data:StudioTaskView}|{requestId:string;ok:true;kind:'project';data:StudioProjectView}|{requestId:string;ok:true;kind:'workflow';data:StudioWorkflowSummary}|{requestId:string;ok:true;kind:'workflows';data:readonly StudioWorkflowSummary[]}|{requestId:string|null;ok:false;code:'INVALID_REQUEST'|'NOT_FOUND'|'READ_FAILED'}>;
++function keys(v:unknown,allowed:readonly string[]):asserts v is Record<string,unknown>{if(!v||typeof v!=='object'||Array.isArray(v)||Object.keys(v).some(k=>!allowed.includes(k)))throw Error('STUDIO_SCHEMA_INVALID');}
++export function normalizeStudioRequest(source:unknown):StudioReadRequest{
++ keys(source,['requestId','kind','runId','limit','path']);source={...source};keys(source,['requestId','kind','runId','limit','path']);const requestId=source['requestId'];if(!validId(requestId))throw Error('STUDIO_REQUEST_INVALID');
++ if(source['kind']==='project'){keys(source,['requestId','kind']);return Object.freeze({requestId,kind:'project'});}
++ if(source['kind']==='git-diff'){keys(source,['requestId','kind','runId','path']);if(!validId(source['runId'])||!safeGitPath(source['path']))throw Error('STUDIO_REQUEST_INVALID');return Object.freeze({requestId,kind:'git-diff',runId:source['runId'],path:source['path']});}
++ if(source['kind']==='git-review'){keys(source,['requestId','kind','runId']);if(!validId(source['runId']))throw Error('STUDIO_REQUEST_INVALID');return Object.freeze({requestId,kind:'git-review',runId:source['runId']});}
++ if(source['kind']==='task'){keys(source,['requestId','kind','runId']);if(!validId(source['runId']))throw Error('STUDIO_REQUEST_INVALID');return Object.freeze({requestId,kind:'task',runId:source['runId']});}
++ if(source['kind']==='workflow'){keys(source,['requestId','kind','runId']);if(!validId(source['runId']))throw Error('STUDIO_REQUEST_INVALID');return Object.freeze({requestId,kind:'workflow',runId:source['runId']});}
++ if(source['kind']==='workflows'){keys(source,['requestId','kind','limit']);const limit=source['limit'];if(!Number.isSafeInteger(limit)||Number(limit)<1||Number(limit)>100)throw Error('STUDIO_REQUEST_INVALID');return Object.freeze({requestId,kind:'workflows',limit:Number(limit)});}
++ throw Error('STUDIO_REQUEST_INVALID');
++}
++export function decodeStudioRequest(text:string):StudioReadRequest{if(typeof text!=='string'||Buffer.byteLength(text)>2048)throw Error('STUDIO_REQUEST_TOO_LARGE');try{return normalizeStudioRequest(JSON.parse(text) as unknown);}catch{throw Error('STUDIO_REQUEST_INVALID');}}
++function summary(source:unknown,projectId:string):StudioWorkflowSummary{
++ keys(source,['runId','projectId','workflowId','version','revision','nodeId','status','pauseReason','qaFailures','nativeEnabled','mergeEnabled']);const x={...source};
++ if(![x['runId'],x['projectId'],x['workflowId'],x['nodeId']].every(validId)||x['projectId']!==projectId||!Number.isSafeInteger(x['version'])||Number(x['version'])<1||!Number.isSafeInteger(x['revision'])||Number(x['revision'])<0||typeof x['status']!=='string'||!['start','work','approval','pause','done','recovering'].includes(x['status'])||!(x['pauseReason']===null||typeof x['pauseReason']==='string'&&['owner','failure','cancelled','quota','auth'].includes(x['pauseReason']))||!Number.isSafeInteger(x['qaFailures'])||Number(x['qaFailures'])<0||Number(x['qaFailures'])>3||x['nativeEnabled']!==false||x['mergeEnabled']!==false||x['status']==='pause'&&x['pauseReason']===null||x['status']!=='pause'&&x['pauseReason']!==null)throw Error('STUDIO_RESPONSE_INVALID');
++ return Object.freeze({runId:x['runId'] as string,projectId,workflowId:x['workflowId'] as string,version:Number(x['version']),revision:Number(x['revision']),nodeId:x['nodeId'] as string,status:x['status'] as StudioWorkflowSummary['status'],pauseReason:x['pauseReason'] as StudioWorkflowSummary['pauseReason'],qaFailures:Number(x['qaFailures']),nativeEnabled:false,mergeEnabled:false});
++}
++function projectView(value:unknown,projectId:string):StudioProjectView{
++ keys(value,['projectId','registration','name','worktrees']);const v={...value};
++ if(v['projectId']!==projectId||typeof v['registration']!=='string'||!['registered','unregistered','unavailable'].includes(v['registration'])||!Array.isArray(v['worktrees'])||v['worktrees'].length>100)throw Error('STUDIO_RESPONSE_INVALID');
++ const name=(x:unknown):x is string=>typeof x==='string'&&x.length>=1&&x.length<=128&&x.trim()===x&&!/[\x00-\x1f\x7f]/.test(x);
++ if(v['registration']==='registered'?!name(v['name']):v['name']!==null||v['worktrees'].length!==0)throw Error('STUDIO_RESPONSE_INVALID');
++ const rows=v['worktrees'],count=rows.length,worktrees:{id:string;name:string}[]=[];if(count>100)throw Error('STUDIO_RESPONSE_INVALID');for(let i=0;i<count;i++){const raw:unknown=rows[i];keys(raw,['id','name']);const tree={...raw};if(!validId(tree['id'])||!name(tree['name']))throw Error('STUDIO_RESPONSE_INVALID');worktrees.push(Object.freeze({id:tree['id'],name:tree['name']}));}if(new Set(worktrees.map(t=>t.id)).size!==worktrees.length)throw Error('STUDIO_RESPONSE_INVALID');
++ return Object.freeze({projectId,registration:v['registration'] as StudioProjectView['registration'],name:v['name'] as string|null,worktrees:Object.freeze(worktrees)});
++}
++function response(value:unknown,request:StudioReadRequest,projectId:string):StudioReadResponse{
++ keys(value,['requestId','ok','kind','data','code']);value={...value};keys(value,['requestId','ok','kind','data','code']);if(value['requestId']!==request.requestId)throw Error('STUDIO_RESPONSE_INVALID');
++ if(value['ok']===false){keys(value,['requestId','ok','code']);if(typeof value['code']!=='string'||!['INVALID_REQUEST','NOT_FOUND','READ_FAILED'].includes(value['code']))throw Error('STUDIO_RESPONSE_INVALID');return Object.freeze({requestId:request.requestId,ok:false,code:value['code'] as 'INVALID_REQUEST'|'NOT_FOUND'|'READ_FAILED'});}
++ keys(value,['requestId','ok','kind','data']);if(value['ok']!==true||value['kind']!==request.kind)throw Error('STUDIO_RESPONSE_INVALID');
++ if(request.kind==='git-diff'){const raw=value['data'] as StudioGitDiff;if(!raw||raw.runId!==request.runId)return failure(request.requestId,'READ_FAILED');return Object.freeze({requestId:request.requestId,ok:true,kind:'git-diff',data:normalizeGitDiff(raw,{projectId,runId:request.runId,proposalHash:raw.proposalHash,commitHash:raw.commitHash},request.path)});}
++ if(request.kind==='git-review'){const raw=value['data'] as StudioGitReview;if(!raw||raw.runId!==request.runId)return failure(request.requestId,'READ_FAILED');const data=normalizeGitReview(raw,{projectId,runId:request.runId,proposalHash:raw.proposalHash,commitHash:raw.commitHash});return Object.freeze({requestId:request.requestId,ok:true,kind:'git-review',data});}
++ if(request.kind==='task')return Object.freeze({requestId:request.requestId,ok:true,kind:'task',data:normalizeTaskView(value['data'],projectId,request.runId,summary)});
++ if(request.kind==='project')return Object.freeze({requestId:request.requestId,ok:true,kind:'project',data:projectView(value['data'],projectId)});
++ if(request.kind==='workflow'){const data=summary(value['data'],projectId);if(data.runId!==request.runId)throw Error('STUDIO_RESPONSE_INVALID');return Object.freeze({requestId:request.requestId,ok:true,kind:'workflow',data});}
++ const rows=value['data'];if(!Array.isArray(rows))throw Error('STUDIO_RESPONSE_INVALID');const count=rows.length;if(count>request.limit)throw Error('STUDIO_RESPONSE_INVALID');const data:StudioWorkflowSummary[]=[];for(let i=0;i<count;i++)data.push(summary(rows[i],projectId));if(new Set(data.map(d=>d.runId)).size!==data.length)throw Error('STUDIO_RESPONSE_INVALID');return Object.freeze({requestId:request.requestId,ok:true,kind:'workflows',data:Object.freeze(data)});
++}
++const failure=(id:string|null,code:'INVALID_REQUEST'|'NOT_FOUND'|'READ_FAILED'):StudioReadResponse=>Object.freeze({requestId:id,ok:false,code});
++/** Main-process service only. Trusted constructor supplies scope, never renderer. */
++export class StudioReadService {
++ readonly #projectId:string;readonly #journal:SQLiteExecutionJournal;readonly #projectReader:StudioProjectReader|undefined;readonly #gitReader:StudioGitReviewReader|undefined;
++ constructor(journal:SQLiteExecutionJournal,projectId:string,projectReader?:StudioProjectReader,gitReader?:StudioGitReviewReader){if(!validId(projectId))throw Error('STUDIO_PROJECT_INVALID');this.#journal=journal;this.#projectId=projectId;this.#projectReader=projectReader;this.#gitReader=gitReader;}
++ #view(run:WorkflowRun):StudioWorkflowSummary{
++  if(run.projectId!==this.#projectId)throw Error('STUDIO_NOT_FOUND');const version=this.#journal.workflows.version(run.workflowId,run.version),node=version.graph.nodes.find(n=>n.id===run.state.nodeId);if(!node)throw Error('STUDIO_READ_FAILED');
++  return summary({runId:run.runId,projectId:run.projectId,workflowId:run.workflowId,version:run.version,revision:run.revision,nodeId:run.state.nodeId,status:run.state.recovery?'recovering':node.kind,pauseReason:node.kind==='pause'?node.reason:null,qaFailures:run.state.counters.qaFailures,nativeEnabled:false,mergeEnabled:false},this.#projectId);
++ }
++ handle(raw:unknown):StudioReadResponse{
++  let request:StudioReadRequest;try{request=normalizeStudioRequest(raw);}catch{return failure(null,'INVALID_REQUEST');}
++  try{
++   const view=projectView(this.#projectReader?this.#projectReader.view(this.#projectId):{projectId:this.#projectId,registration:this.#journal.projects.get(this.#projectId)?'unavailable':'unregistered',name:null,worktrees:[]},this.#projectId);
++   if(request.kind==='project')return Object.freeze({requestId:request.requestId,ok:true,kind:'project',data:view});
++   if(view.registration==='unavailable')return failure(request.requestId,'READ_FAILED');
++   if(request.kind==='git-diff'){const task=this.#journal.workflows.inspectTask(this.#projectId,request.runId);if(!task)return failure(request.requestId,'NOT_FOUND');const proposal=task.review?.purpose==='merge'?task.review:null,binding={projectId:this.#projectId,runId:request.runId,proposalHash:proposal?.proposalHash??null,commitHash:proposal?.commitHash??null};const data=normalizeGitDiff(!proposal?blockedGitDiff(binding,request.path,'no-merge-proposal'):view.registration!=='registered'||!this.#gitReader?.diff?blockedGitDiff(binding,request.path,'unavailable'):this.#gitReader.diff(binding,request.path),binding,request.path);const after=this.#journal.workflows.getProjectRun(this.#projectId,request.runId);if(!after||after.revision!==task.run.revision||this.#projectReader?.view(this.#projectId).registration==='unavailable')return failure(request.requestId,'READ_FAILED');return Object.freeze({requestId:request.requestId,ok:true,kind:'git-diff',data});}
++   if(request.kind==='git-review'){const task=this.#journal.workflows.inspectTask(this.#projectId,request.runId);if(!task)return failure(request.requestId,'NOT_FOUND');const proposal=task.review?.purpose==='merge'?task.review:null,binding={projectId:this.#projectId,runId:request.runId,proposalHash:proposal?.proposalHash??null,commitHash:proposal?.commitHash??null};const data=normalizeGitReview(!proposal?blockedGitReview(binding,'no-merge-proposal'):view.registration!=='registered'||!this.#gitReader?blockedGitReview(binding,'sandbox-unverified'):this.#gitReader.review(binding),binding);const after=this.#journal.workflows.getProjectRun(this.#projectId,request.runId);if(!after||after.revision!==task.run.revision||this.#projectReader?.view(this.#projectId).registration==='unavailable')return failure(request.requestId,'READ_FAILED');return Object.freeze({requestId:request.requestId,ok:true,kind:'git-review',data});}
++   if(request.kind==='task'){const task=this.#journal.workflows.inspectTask(this.#projectId,request.runId);if(!task)return failure(request.requestId,'NOT_FOUND');const data=normalizeTaskView({workflow:this.#view(task.run),taskId:task.run.taskId,agentId:task.run.agentId,eventTotal:task.eventTotal,stepTotal:task.stepTotal,eventsTruncated:task.eventTotal>50,stepsTruncated:task.stepTotal>50,events:task.events,steps:task.steps,review:task.review,repositoryVerification:'not-checked'},this.#projectId,request.runId,summary);return Object.freeze({requestId:request.requestId,ok:true,kind:'task',data});}
++   if(request.kind==='workflow'){const run=this.#journal.workflows.getProjectRun(this.#projectId,request.runId);if(!run)return failure(request.requestId,'NOT_FOUND');return Object.freeze({requestId:request.requestId,ok:true,kind:'workflow',data:this.#view(run)});}
++   return Object.freeze({requestId:request.requestId,ok:true,kind:'workflows',data:Object.freeze(this.#journal.workflows.listRuns(this.#projectId,request.limit).map(r=>this.#view(r)))});
++  }catch(error){return failure(request.requestId,error instanceof Error&&['WORKFLOW_RUN_NOT_FOUND','STUDIO_NOT_FOUND'].includes(error.message)?'NOT_FOUND':'READ_FAILED');}
++ }
++}
++export interface StudioBridge {read(request:StudioReadRequest):Promise<StudioReadResponse>}
++/** Only fixed read channel; no Node, journal or generic invoke exposed. */
++export function createStudioBridge(projectId:string,send:(channel:typeof STUDIO_READ_CHANNEL,request:StudioReadRequest)=>Promise<unknown>):StudioBridge{
++ if(!validId(projectId)||typeof send!=='function')throw Error('STUDIO_BRIDGE_INVALID');const transport=send;
++ return Object.freeze({async read(raw:StudioReadRequest){let request:StudioReadRequest;try{request=normalizeStudioRequest(raw);}catch{return failure(null,'INVALID_REQUEST');}try{return response(await transport(STUDIO_READ_CHANNEL,request),request,projectId);}catch{return failure(request.requestId,'READ_FAILED');}}});
++}
+--- /dev/null
++++ b/phase6/STATUS.md
+@@ -0,0 +1,15 @@
++# Phase 6 — Trạng thái
++
++Owner đã cho tiếp tục Phase6 theo ADR016 sau Phase5 headless489QA. Native và merge luôn tắt.
++
++- Foundation project-scoped read service/DTO bridge: independent isolated502PASS, checkpoint phase6/results/checkpoint.json.
++- Desktop Electron/React + actual read-only IPC: developer506regressions và10Electron checks PASS; independent final evidence tại desktop/QA-REPORT.md, checkpoint desktop/results/checkpoint.json.
++- Project/worktree directory registration: schema18/main path admission, read-only project view; developer520regressions +15Electron checks PASS, final independent verdict/checkpoint tại projects/QA-REPORT.md và projects/results/checkpoint.json. Chưa Git worktree verification/creation.
++- Task detail và recorded review: bounded timeline/execution facts/exact proposal decisions, selected refresh và path fencing; developer534regressions+21Electron checks PASS, final verdict/checkpoint tại tasks/QA-REPORT.md và tasks/results/checkpoint.json. Chưa repo/diff verification hoặc owner authority.
++- Git snapshot foundation: memory-only commit/tree comparison và read-only IPC/UI; developer547tests+26Electron checks PASS, final QA/checkpoint tại git/QA-REPORT.md và git/results/checkpoint.json. Production filesystem reader vẫn BLOCKED vì chưa qualified OS boundary; chưa actual repo/blob/content diff.
++- Descriptor Git reader: opt-in bundled C openat helper ngoài approved roots, actual loose commit/tree repository acquisition và UI source; developer561regressions+32Electron checks PASS, final QA/checkpoint tại git-reader/QA-REPORT.md và git-reader/results/checkpoint.json. Gỡ gate acquisition trong scope trusted host/helper, không general OS sandbox; packs/linked worktree/blob/content diff chưa có. Historical probe BLOCKED giữ nguyên.
++- Packed/linked Git acquisition: bounded pack-v2/index-v2/OFS/REF và registered nested worktree metadata; developer583regressions+39Electron checks PASS, QA/checkpoint tại git-packed/QA-REPORT.md và git-packed/results/checkpoint.json. Chưa content diff/blob/HEAD/workingtree/artifact/owner verification; large/outside-layout unsupported fail closed.
++- Content diff: selected verified regular text blobs, exact newline-preserving bounded plaintext và whole-file known-sensitive heuristics; developer598regressions+46Electron checks PASS, QA/checkpoint tại git-diff/QA-REPORT.md và git-diff/results/checkpoint.json. Không universal secret/artifact/HEAD/workingtree/owner/merge proof.
++- Còn lại: task creation/acceptance criteria/evidence views, project management UI, controlled approval/operator UI, Git read/review tooling; mỗi milestone cần independent QA/checkpoint. Chưa whole Phase6/Phase7/release/production approval.
++
++Chi tiết giới hạn và cách chạy tại desktop/REPORT.md. Native/OS/credential/owner/Git qualification vẫn gate riêng; không tự đổi account để né quota.
+--- /dev/null
++++ b/phase6/git-diff/CHECKPOINT.md
+@@ -0,0 +1,13 @@
++# Checkpoint — Plaintext content diff
++
++Ngày2026-11-30, Asia/Ho_Chi_Minh; branch codex/phase-6-development-studio. Nối phase6/git-packed/results/checkpoint.json.
++
++SCOPED PASS: exact verified changed-path/blob acquisition, bounded newline-preserving text diff, shared engine/DTO text policy và read-only UI generation/root/proposal fences. Known-sensitive heuristic chặn whole file, không universal credential-proof claim. Native provider/merge tắt; deferred skill/office/solo extensions chưa triển khai.
++
++Developer598/598tests PASS,4records build/Ccompile/typecheck/tests; actual Electron46/46PASS. Independent firstparallel candidate597PASS/1FAIL ở existing positive helper case; focused unchanged retry1PASS. Final same-source node --test --test-concurrency=4 đạt598/598 trong43.77s với180s harness cap, production500ms/helper và2s/global không đổi. Initial check summary giữ FAIL, không rewrite; final command/method ghi riêng. Nguyên nhân initial failure chưa chứng minh; residual load/deadline reliability risk được giữ, không tuyên bố đã sửa production bug.
++
++Independent fresh C/TS/build/typecheck và desktop bundlePASS, actual46/46ElectronPASS; hai ảnh mới được mở xem. Captured DTO32KiB bypass đã sửa và independent focused9PASS; root6 kiểm actual objects/end-to-end gates. Fresh sourcecopy232files/20dependencies1099regular files+14internal symlinks unchanged; own C manifest pin riêng, không coldnpmci/download/publisher/signature/reproducible-binary proof.
++
++Evidence tại results/developer/, results/developer-runtime/, results/developer-*-regression/, results/qa-isolated/. QA-REPORT.md và results/qa-final/source-hashes.json ghi exact final method; candidate/focused logs giữ nguyên. Final checkpoint hashes/predecessor tại results/checkpoint.json; changed-file snapshots tại results/changed-files.txt và results/source.diff. Repo unborn, không commit; additions snapshot không incremental predecessor diff.
++
++Chưa artifact/HEAD/workingtree/test/owner/merge proof, binary/full-repo content qualification hoặc universal secret detection. Còn UI project/task/operator và QA tổng hợp trước wholePhase6; không Phase7/release/deploy.
+--- /dev/null
++++ b/phase6/git-diff/PLAN.md
+@@ -0,0 +1,9 @@
++# Phase 6 — Bounded plaintext content diff
++
++Tiếp tục checkpoint583; chỉ source review đã được owner yêu cầu trong Phase6. Các extension role skills/office dashboard/solo vẫn hoãn. Native provider/merge tắt.
++
++1. Fixed git-diff/runId/path request: path phải từ exact verified comparison, không renderer OID/base/project/filesystem path. Main giữ current proposal/root/revision fences.
++2. Descriptor reader acquisition session dùng chung budgets/pre-post checks cho tree và selected regular-file blob OIDs. Kiểm SHA1/type/size, không follow symlink/gitlink/untracked/workingtree/auth paths.
++3. Chỉ allowlisted UTF8 text,≤32KiB/side,400lines/side,160000LCS cells,800rows và64KiBUTF8 toànDTO. Chặn whole file khi unsupported/binary/known-sensitive-content/limit; không xuất patch một phần.
++4. Line DTO có exact old/new number và endings lf/crlf/none, phân biệt absent với empty, giữ mode-only/newline changes. Shared text policy và reconstruction checks ở engine lẫn bridge.
++5. UI plaintext, click verified path, generation fencing và clear stale content on refresh/root/revision. Independent reconstruction/negative/real object/Electron QA/checkpoint. Không coi blob checksum là artifact/test/owner/merge approval.
+--- /dev/null
++++ b/phase6/git-diff/QA-DESIGN.md
+@@ -0,0 +1,21 @@
++# Independent design review — bounded source-text content diff
++
++Reviewer `/root/phase5_gate_review`, ngày2026-11-30. Baseline583checkpoint30requirements/409source/96artifacts hashes và predecessor match. Newreadscope actualsourceblobcontents rõràngkhác priorreference-onlyreview; không authstores/workingtree/untracked paths/GitCLI/config/hooks/network/native/merge.
++
++## Gates
++
++Trustedmain reader resolves freshlyverifiedbase/targettreecomparison +exactlatestmergeproposal/currentrevision/projectgrant rồi chỉ accepts pathlisted trongchanges. Renderer path không filesystemauthority; rejectforeign/unchanged/private/hidden/absolute/traversal beforeblobload. Do nottrust staleDTO mode/OID/base or suppliedblobhash. Existingglobalacquisition/inflate/work/time/helperrootprepostgates áp dụng cả2blobloads vàdiffoperation, no independentunboundedphase.
++
++Regular100644/100755 only cảsides; anysymlink/gitlinkblocked, khôngfollowtarget. Added/deletedmissing side lànull tách emptyfile; mode-onlydiff, CRLF/no-finalnewline behavior explicit; exactOID SHA1+type/size verified beforetext. StrictUTF8/binaryNUL/control checks, sourceextension allowlist không credential-pathpermission. Size32KiB/side/400lines cap beforeLCS; cellcap includes(n+1)*(m+1), no implicit400×400offbyone. Bounded output800lines/64KiBUTF8 includeslineprefixes/envelope vànumbermetadata; overcapblockedwhole khôngtruncatedsuccess nếu contract khôngnêu.
++
++Secretcheck trên toànbộ BOTHdecodedside texts trướcpatch/truncation, không chỉchangedlines; blockwholefile withsafeconstantreason. Privatekey/Bearer/providerkey/credentialassign patterns là heuristic, không universalcredentialproof. Không promise sourcefiles khôngsecret, không scanlogs/authconfigoutsidequalifiedobjectstore. Content không exception/stdout/stderr/runtimeconsole/QAnegativeassertdiagnostics; tests chỉmarker synthetic. Digests/OIDs bindsmetadata, không artifact/approval/workingtreeverificationupgrade.
++
++DTO exactdensebounded linekinds/context/add/remove +primitiveintegerline numbers; contentvalidUTF8/controlpolicy, noHTML/renderdangerouslySetInnerHTML, Reactplain text/code only. Source/proposal/base/target/path/blob/digest coherence verifiedmain+bridge; blockedresponse nolinecontent. Main returns safeerrors; renderer cannot pickhelper/pack/OID/ranges/limit/command. No genericread/decodeblobIPC.
++
++UI changedpathclick sourceonly; loading/error/blocked binary/private/unsupported clear; refresh/selectedrunchange/projectrevoke/proposalrevision drift removesstalepatch andgenerationfencesoutoforderresponses. Mainafterreadfences cannot become staleapprovalpermission. Longlines escaped/scrollcontainer, no terminalANSI/HTMLinterpretation; keyboardfocus meaningful.
++
++## QA
++
++Independentline-diff reconstruction oracle(before/after), added/deleted/empty/no-finalnewline/CRLF/mode-only, Unicodebytecaps/line/cell/outputbounds, malformedblob/type/hash/binary/privatepatterns unchangedline/bothsides, links/gitlinks/unknownpath rejectbeforeloadercall, staleproposal/rootrevocation/readrace, strictDTOcorruption/pathselector, actualElectronrealblobdiff/blockedsecret+binary/noHTML/refreshclear. No realsecretdata; seed syntheticGitfixtures inemptyHOME only.
++
++No categoricaldesignblocker ifthesehold; notfullPhase6/securityaudit/releaseproof. Futureextensionsdeferred. Native/merge remainoff.
+--- /dev/null
++++ b/phase6/git-diff/QA-REPORT.md
+@@ -0,0 +1,31 @@
++# Independent QA — bounded source-text diff
++
++Reviewer `/root/phase5_gate_review`, ngày2026-11-30. **SCOPED PASS — bounded source-text diff, với initialparallel candidate failure được giữ riêng.** No businessedits, fixturessynthetic, noauthstores/usersecretdata.
++
++Captured actualQA-DIFF01 FAIL: bridge chấp nhận reconstructedside33000bytes dùcontract32KiB, envelopevẫn<64KiB. Evidence results/qa-negative-initial/tests.log+summary pins source/dist/test/log. Mainengine đãblockbytes đúng, findingDTOcoherence khôngfilesystemescape. Developer thêm sharedpuretextpolicy, reconstructedsidebytes/endings+cellcap tạiDTOvalidation; independentexpandedQA9/9PASS/typecheckPASS results/qa-focused-fixed.log/hashJSON.
++
++QA8 initial7PASS/1FAIL rồiQA9finalfocusedPASS; additionaltransport secret/bidi/unpairedsurrogate/ext/cellcap kiểm chungpolicy. Coverage: independentbefore/afterreconstructionoracle64smallpairs, CRLF/noEOF/nullvs empty/mode-only/HTMLplaintext; wholefilebothsides/unchangedcontextsecretblock; unknownpath/ext/symlink/gitlink no loadercall; strictUTF8/control/bidi/hash/type/inputcell/outputlimits; malformedDTOsparse/rawpayload/flags/scope/newline/linenumbers. Secretmarkerssynthetic only; regexheuristic khônguniversalcredentialproof.
++
++Scopecurrentexactproposal/path/fromverifiedchanges, expectedblobtype+SHA1, trusteddescriptorhelper/pinnedproject/worktree, noGitCLI/config/workingtree/untrackedfileaccess. Native/merge remainoff. Fix vàfinalqualification dưới đây; không wholePhase6/releasequalification.
++
++
++## Initial isolated candidate
++
++Fresh copy initialbuild/Ccompile/typecheckPASS, parallelfullsuite **597PASS/1FAIL**: oldhelper trustedtempbinarypositive expectedsnapshot gotblocked. Evidence results/qa-isolated/check-parallel-candidate and reproduction-parallel-candidate.json; no contentdiff assertionfailed. Sameunchangedcopy focusedhelper1/1PASS. Load/deadline interaction plausible but uninstrumented, **rootcause notproven**. Finalretry usesmanual node --test --test-concurrency=4 with180s harnesscap; productionhelper500ms/global2s caps và scripts/check.mjs unchanged. Do not rewrite initialcandidate as allPASS.
++
++
++## Final independent verification
++
++Samefreshprivate sourcecopy232files: initialbuild/Ccompile/typecheck4-stage recordsPASS; manual **node --test --test-concurrency=4 --test-reporter=tap tests/...** actual **598PASS/0FAIL/0skipped/0cancelled** (43.77s), harnesscap180s. Initialdefaultparallel597/1 vàfocused1PASS giữ nguyên; không claim scripts/check.mjs tổngPASS. Production500mshelper/2sglobalcaps khôngnới, source khôngsửa; rootcause initialfailure chưa chứngminh, concurrency-sensitivity là residualtestreliabilityrisk cần theo dõi.
++
++FreshdesktopbundlePASS; actualElectron **46/46PASS** =10desktop+5project+6task+5memoryreview+6descriptor+7packedlinked+7contentdiff. New7 xácnhận realpackedlinkedblob→exactproposal/base/path/OID→plaintextUI, independentexactbyte reconstruction, added/deletednullsides, HTMLescaped/noDOMexecution, wholefilesensitiveblocked/no markeroutput, invalidselectors, lateIPCgenerationdiscard, rootrevoke/restorefreshselection. Root6backend cũng chạyfinalsuite: currentgrant/foreign/defaultoff, staleproposalreadfence, corruptpack/unlistedpath no partialtext, syntheticsecretblock, selectorrejection.
++
++Source232files byteunchanged trước/sau;20installedpinneddependencytrees/1113file-or-in-tree-symlink entries copy/hash/version/size/mode/linkverified, unchanged. FreshChelper source/binarySHA ownmanifest tại results/qa-isolated/isolated-helper.manifest.json. ActualElectron45.5.0/Node24.22.3/macOSarm64/Git2.50.1 syntheticfixture; emptyHOME/envallowlist/hostexecutionapproval, nosecurityoverrides/auth/userrepo/newdeps/networkinstall. Không coldnpmci/signature/notarization/independentElectron-downloadproof.
++
++Independent mở2newPNGs text-diff/sensitive-blocked: plus/minus/lineending markers/plainHTML đúng, sensitiveblock khôngpartialtext, readable/no visualblocker. Old39runtimechecks rerunPASS nhưng không claim reopenedalloldPNGs. Logs/reproduction/focusedfailure/retry tại results/qa-isolated/, finalsource/evidence manifest results/qa-final/source-hashes.json.
++
++## Limits và recommendation
++
++Không blocker còn lại trong scopedboundedtextdiff sauDTOfix vàfinalretest. Review/source/mainbinding kiểmexactproposal/currentrevision/pathfromchanges, regularmodesonly vàexpectedblobchecksum; unknown/private/binary/overbudget files failwhole. LCS/output/UTF8/newline bounds enforce cảengine+bridge, plaintextnoHTMLexecution, refreshclearsstalepatch.
++
++Secretpatterndetection **heuristic, không universalcredentialproof**; ownerauthorizedsource maycontainunknownsecrets. Không authstore/workingtree/untracked/config/hooks reads; no generalOSsandbox/sameUIDhostcompromise/artifact/test/ownerapproval verification. Native/merge remainOFF. Futureextensionsdeferred; chưawholePhase6/Phase7/releaseapproval. Initialparallel598suite reliabilityrisk khôngẩn trong finalPASS.
+--- /dev/null
++++ b/phase6/git-diff/REPORT.md
+@@ -0,0 +1,45 @@
++# Phase 6 — Diff nội dung text từ Git objects
++
++Đã thêm bounded plaintext diff cho đường dẫn trong Git review đã xác minh, nối real packed/linked repository qua main/helper/IPC tới React. Branch codex/phase-6-development-studio, schema18 không đổi. Native provider/merge tắt; không triển khai skill/level/office/solo extensions đã hoãn, không auth/account/model/API/production data/deploy hoặc Phase7.
++
++## Acquisition và authority
++
++Fixed studio:read thêm git-diff với runId/path. Request schema/path/byte bounds, sender/mainFrame/document và trusted main project scope giữ nguyên. Renderer không chọn OID/base/mode/project/pack path/helper/command. Main lấy latest merge proposal từ journal và kiểm current registered root/worktree trước/sau; revision đổi trong lúc đọc thì READ_FAILED, không trả stale source.
++
++GitDescriptorReview dùng chung acquisition session cho commit/tree comparison và requested blob. Path phải đúng một changed path trong freshly verified base/target trees; unsupported extension hoặc mode symlink/gitlink bị chặn trước blob load, kể cả một phía là regular file. Không đọc untracked file, workingtree contents, auth store hoặc resolve đường filesystem từ path request. Chỉ OIDs do verified trees cung cấp đi qua bounded C descriptor loader/pack parser. Expected blob type/size/SHA1 được kiểm, session global deadline/call/bytes/helper/root/metadata checks vẫn áp dụng trước return.
++
++Chỉ selected regular text file có objectsVerified=true. Git review tổng thể vẫn blobContentsVerified=false; không upgrade artifactVerified/workingTreeVerified/mergeEnabled. Không chứng minh HEAD, artifact binding, test đạt, owner identity hoặc merge authorization từ diff. Absent reader/base/project grant vẫn blocked hoặc READ_FAILED.
++
++## Text policy và line algorithm
++
++Allowlist source/text extensions và vài conventional filenames; binary/unsupported extension/UTF8 invalid/control/BOM/bidi bị chặn.32KiBUTF8 mỗi phía,400lines mỗi phía,160000cells gồm hàng/cột0,800output rows và64KiBUTF8 toàn response DTO.400×400lines vượt cell budget và bị block rõ, không silently truncate. Parent reader còn có2s/byte budgets của mốc packed.
++
++Shared git-text-policy kiểm cả engine và bridge: private-key markers, Bearer/provider/token patterns và credential assignments đã biết sẽ chặn toàn file. Kiểm whole decoded sides, kể cả unchanged context, trước tạo patch. Blocked result không có nội dung, line/digest/side metadata được bỏ về safe null/empty; không raw exception hoặc content logs. Đây là **heuristic**, không bảo đảm phát hiện mọi secret bị nhúng, obfuscated hoặc format chưa biết. Approved local source là user data; không coi bộ dò này là credential isolation proof.
++
++LCS có bounded table, deterministic rows context/removed/added. Mỗi row giữ old/new line number và old/new ending lf/crlf/none, để reconstruct exact text; CRLF/no-final-newline/mixed newline/mode-only/empty file/absent side không bị gộp sai. Trước/sau là nội dung Git objects tại explicit commits, không workingtree live files. Chưa syntax highlighting, arbitrary binary diff, rename inference hoặc content patch apply.
++
++Bridge normalize exact DTO/dense rows, side counts/endings/order, allowed modes/extensions, whole-side UTF8 limits/cell budget/text policy và total envelope. Clone/freeze nested results. Binding main/renderer giữ project/run/proposal/commit/path/base correlation; renderer generation fence bỏ late response sau refresh/selection changes.
++
++## UI
++
++Repository-source changed paths có nút đọc diff; memory-only snapshot không giả lập khả năng đọc file. Nội dung render bằng React plaintext pre, không HTML/Markdown/eval/link execution. Hiển thị added/deleted/context, line numbers, CRLF/no-newline markers, modes và absent/empty sides. Unsupported/sensitive/limits/unavailable có trạng thái riêng, không partial content.
++
++Refresh, chuyển task hoặc root revoke xóa diff cũ ngay. In-flight response không làm source text xuất hiện lại sau refresh. UI ghi selected blob checksums, heuristic limitation và chưa artifact/workingtree/test/owner/merge proof. Không nút approve/run/apply/merge hoặc write IPC.
++
++## Tests và findings
++
++Developer build/Ccompile/typecheck598/598tests PASS,0fail/cancel/skip:583baseline+6root+9QA. Root real packed/linked fixture đọc selected blob, reconstruct exact both sides/add/delete, default/foreign/root fences, proposal drift discard, sensitive content whole-file block, corrupt pack/unlisted path và unauthorized selectors denied before transport.
++
++Captured QA-DIFF01 FAIL: bridge nhận một side33000bytes dù output envelope dưới64KiB. Đã sửa bằng reconstruction/cumulativeUTF8 cap và shared text policy, cell/extension/coherence checks tại DTO boundary. Initial logs/source/dist/tests hashes giữ tại results/qa-negative-initial; independent focused9PASS/typecheckPASS sau fix. Không thay expected để che lỗi; không universal secret-proof claim.
++
++Independent oracle reconstructs both exact sides qua64small sequences và CRLF/noEOF/null/empty/mode-only/plain HTML. Negatives kiểm secret ở hai phía/unchanged context, unsupported path/modes trước load, UTF8/binary/hash/type/size/cell/output bounds, sparse/raw/forged fields, transport secret/bidi/unpaired surrogate/extension bypass. Fixtures synthetic, không real credential hoặc user source.
++
++Developer actual Electron46checks PASS:39regressions+7content cases. New7 chạy real packed/linked blob acquisition, exact base/target/proposal diff, plaintext HTML không tạo DOM/script, added/deleted paths, sensitive whole-file response/UI không chứa marker, malformed authority, main-only latency fixture chứng minh generation discard, root revoke/restore yêu cầu chọn file lại. Main test gate không thêm debug capability vào production preload/IPC.
++
++Hai ảnh text-diff/sensitive-blocked đã mở xem; source HTML chỉ là literaltext, newline labels/status rõ. QA độc lập firstparallel candidate597PASS/1FAIL ở existing helper positive case; unchanged focused retry1PASS. Final same-source node --test --test-concurrency=4 đạt598/598 trong43.77s,180s harness cap; không đổi production500ms/helper/2s global hoặc scripts/check.mjs. Nguyên nhân ban đầu chưa chứng minh, không gọi là business fix hoặc xóa initial FAIL. Independent build/Ccompile/typecheck/fresh bundlePASS và actual46/46ElectronPASS;232sourcefiles/20dependency trees unchanged. Exact method/evidence ở QA-REPORT.md; checkpoint nối git-packed/results/checkpoint.json. Residual load/deadline reliability risk cần theo dõi trong QA tổng hợp. Không dependency install/download mới hoặc provider execution; trusted host/main assumption và non-atomic executable-pin limitation giữ nguyên.
++
++## Cách chạy và phần còn lại
++
++Build/check: node scripts/check.mjs <results>; UI: node scripts/build-desktop.mjs. Actual E2E: python3 scripts/test-desktop.py <output> git-diff; các modes cũ vẫn là regression. Main allowed roots/project registration/explicit base/optional registered worktree ID như mốc packed. Chưa packaging/signing/cross-platform/performance hoặc general OS process sandbox qualification.
++
++Diff chỉ có supported text subset và known-sensitive heuristics. Chưa full repository-wide content verification, artifact proof, actual worktree status/HEAD hoặc owner auth. Không hứa phát hiện mọi credential. Task creation/criteria/evidence views, project management và controlled operator UI còn lại trong Phase6; không tự mở Phase7, native provider hoặc merge.
+--- /dev/null
++++ b/scripts/git-diff-desktop-seed.mjs
+@@ -0,0 +1,7 @@
++import {linkedPackedReviewFixture} from '../tests/git-packed-helpers.ts';
++import {writeFileSync} from 'node:fs';
++import {randomUUID} from 'node:crypto';
++const before='const result = 1;\r\nlast',after='const result = 2;\n<img src=x onerror="globalThis.fixtureExecuted=true">\nlast\n',f=await linkedPackedReviewFixture({before,after});
++const unsafeBlob=f.git(['hash-object','-w','--stdin'],'const api_key = "SYNTHETIC_VALUE_123456789";\n'),unsafeTree=f.git(['mktree'],`100644 blob ${unsafeBlob}\tmain.ts\n`),unsafeCommit=f.git(['commit-tree',unsafeTree,'-p',f.baseCommit],'Synthetic content-filter fixture\n');
++let unsafe=f.journal.workflows.createRun({runId:randomUUID(),projectId:f.current.projectId,taskId:randomUUID(),agentId:f.current.agentId,workflowId:f.current.workflowId,version:f.current.version,workflowHash:f.current.workflowHash});unsafe=f.advance(f.advance(unsafe,{type:'next'}),{type:'completed'});unsafe=f.approved(unsafe);unsafe=f.advance(f.advance(unsafe,{type:'completed'}),{type:'completed'});unsafe=f.advance(unsafe,{type:'propose-approval',artifactHash:'a'.repeat(64),commitHash:unsafeCommit});
++await f.manager.shutdown();f.journal.close();writeFileSync(process.argv[2],JSON.stringify({directory:f.directory,root:f.root,path:f.path,worktree:f.worktree,worktreeId:f.worktreeId,projectId:f.current.projectId,runId:f.current.runId,unsafeRunId:unsafe.runId,baseCommit:f.baseCommit,targetCommit:f.targetCommit,proposalHash:f.current.approval.proposalHash,gitVersion:f.version,before,after}));
+--- /dev/null
++++ b/scripts/test-desktop.py
+@@ -0,0 +1,24 @@
++"""Actual Electron integration; separate HOME/profile, bounded runtime, retained logs."""
++import json,os,subprocess,sys,tempfile
++from pathlib import Path
++repository=Path(__file__).resolve().parent.parent
++output=(repository/(sys.argv[1] if len(sys.argv)>1 else 'phase6/desktop/results/developer-runtime')).resolve();output.mkdir(parents=True,exist_ok=True)
++import shutil
++node=shutil.which('node')
++mode=sys.argv[2] if len(sys.argv)>2 else 'desktop'
++if mode not in ['desktop','projects','tasks','git','git-reader','git-packed','git-diff']:raise RuntimeError('Unknown desktop test mode')
++prefix='' if mode=='desktop' else mode+'-'
++seed='scripts/'+prefix+'desktop-seed.mjs'
++launcher='tests/'+prefix+'desktop-launch.mjs'
++with tempfile.TemporaryDirectory(prefix='agent-studio-desktop-home-',dir='/private/tmp') as home:
++ config=Path(home)/'fixture.json'
++ subprocess.run([node,seed,str(config)],cwd=repository,check=True,env={'HOME':home,'PATH':str(Path(node).parent)+':/usr/bin:/bin','TMPDIR':home})
++ try:
++  result=subprocess.run([str(repository/'node_modules/electron/dist/Electron.app/Contents/MacOS/Electron'),launcher,str(config),str(output)],cwd=repository,env={'PATH':'/usr/bin:/bin','HOME':home,'TMPDIR':home,'ELECTRON_ENABLE_LOGGING':'1'},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=50)
++  (output/'runtime.log').write_text(result.stdout);print(result.stdout[-6000:]);
++  summary=output/'summary.json'
++  sys.exit(0 if result.returncode==0 and summary.exists() and json.loads(summary.read_text()).get('status')=='PASS' else 1)
++ except subprocess.TimeoutExpired as error:
++  log=(error.stdout or b'');log=log.decode(errors='replace') if isinstance(log,bytes) else log
++  (output/'runtime.log').write_text(log+'\nTIMEOUT 50s\n')
++  (output/'summary.json').write_text(json.dumps({'status':'BLOCKED','reason':'Electron timed out after 50s'},indent=2)+'\n');print(log[-6000:]);sys.exit(1)
+--- /dev/null
++++ b/tests/git-diff-desktop-launch.mjs
+@@ -0,0 +1,4 @@
++import {app} from 'electron';
++process.on('uncaughtException',error=>{console.error(error.stack);app.exit(1);});
++process.on('unhandledRejection',error=>{console.error(error);app.exit(1);});
++import('./git-diff-desktop-smoke.mjs').catch(error=>{console.error(error.stack);app.exit(1);});
+--- /dev/null
++++ b/tests/git-diff-desktop-smoke.mjs
+@@ -0,0 +1,29 @@
++import {app,protocol,ipcMain} from 'electron';
++import {mkdirSync,readFileSync,writeFileSync,chmodSync} from 'node:fs';
++import {join,resolve} from 'node:path';
++import assert from 'node:assert/strict';
++import {SQLiteExecutionJournal} from '@agent-studio/database';
++import {StudioReadService} from '@agent-studio/studio';
++import {configureGitDescriptorReview} from '@agent-studio/studio/git-reader';
++import {createStudioWindow} from '../apps/desktop/window.mjs';
++import {createReadHandler} from '../apps/desktop/policy.mjs';
++import {configureStudioProject} from '../apps/desktop/project-config.mjs';
++const config=JSON.parse(readFileSync(process.argv[2],'utf8')),output=resolve(process.argv[3]);mkdirSync(output,{recursive:true});app.setPath('userData',join(output,'private-profile'));app.on('window-all-closed',()=>{});protocol.registerSchemesAsPrivileged([{scheme:'studio-app',privileges:{standard:true,secure:true,supportFetchAPI:true,corsEnabled:true}}]);app.enableSandbox();const checks=[];
++async function check(name,fn){await fn();checks.push(name);}
++async function until(fn){for(let i=0;i<100;i++){if(await fn())return;await new Promise(r=>setTimeout(r,50));}throw Error('DIFF_UI_WAIT_TIMEOUT');}
++async function run(){try{await app.whenReady();const journal=new SQLiteExecutionJournal(config.directory),projectHost=configureStudioProject(journal,config.projectId,{approvedRoots:JSON.stringify([config.root])}),gitReviewReader=configureGitDescriptorReview(projectHost,config.projectId,config.baseCommit,config.worktreeId),window=await createStudioWindow({journal,projectId:config.projectId,projectHost,gitReviewReader,show:true}),wc=window.webContents,js=source=>wc.executeJavaScript(source);
++ async function select(id){await until(()=>js('!!document.querySelector("button.run")'));await js('Array.from(document.querySelectorAll("button.run")).find(b=>b.textContent==='+JSON.stringify(id)+').click()');await until(()=>js('!!document.querySelector(".git-review")&&!document.querySelector("header button").disabled'));}
++ async function open(path='main.ts'){await js('Array.from(document.querySelectorAll("button.diff-path")).find(b=>b.textContent==='+JSON.stringify(path)+').click()');await until(()=>js('!!document.querySelector(".git-diff")&&!document.querySelector(".git-diff").innerText.includes("Đang đọc diff")'));}
++ const read=(runId,path='main.ts')=>js('window.agentStudio.read('+JSON.stringify({requestId:'diff-ui',kind:'git-diff',runId,path})+')');
++ async function refresh(){await js('scrollTo(0,0);document.querySelector("header button").click()');await until(()=>js('!document.querySelector("header button").disabled'));}
++ async function screenshot(name){await js('document.querySelector(".git-diff").scrollIntoView({block:"start"})');await js('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))');await new Promise(r=>setTimeout(r,100));writeFileSync(join(output,name+'.png'),(await wc.capturePage()).toPNG());}
++ await check('real packed linked blob acquisition -> exact proposal-bound diff IPC and UI with per-file checksums',async()=>{await select(config.runId);await open();const result=await read(config.runId);assert.equal(result.data.status,'text');assert.equal(result.data.objectsVerified,true);assert.equal(result.data.baseCommit,config.baseCommit);assert.equal(result.data.commitHash,config.targetCommit);assert.equal(result.data.proposalHash,config.proposalHash);const reconstruct=side=>result.data.lines.filter(l=>side==='old'?l.kind!=='added':l.kind!=='removed').map(l=>l.text+({lf:'\n',crlf:'\r\n',none:''})[side==='old'?l.oldEnding:l.newEnding]).join('');assert.equal(reconstruct('old'),config.before);assert.equal(reconstruct('new'),config.after);await screenshot('text-diff');});
++ await check('untrusted HTML remains plaintext and newline labels do not execute repository source',async()=>{assert.equal(await js('document.querySelector(".git-diff img")===null'),true);assert.equal(await js('globalThis.fixtureExecuted===true'),false);assert.equal(await js('document.querySelector(".git-diff").innerText.includes("<img")'),true);assert.equal(await js('document.querySelector(".git-diff").innerText.includes("CRLF")'),true);});
++ await check('added and deleted file paths distinguish absent sides and never upgrade merge permission',async()=>{for(const path of ['added.ts','delete.txt']){await open(path);const result=await read(config.runId,path);assert.equal(result.data.status,'text');assert.equal(path==='added.ts'?result.data.beforeOid:result.data.afterOid,null);assert.equal(result.data.mergeEnabled,false);assert.equal(result.data.artifactVerified,false);assert.equal(result.data.workingTreeVerified,false);}});
++ await check('whole-file sensitive-content gate removes all text from actual renderer and response',async()=>{await select(config.unsafeRunId);await open();const result=await read(config.unsafeRunId);assert.equal(result.data.status,'blocked');assert.equal(result.data.reason,'sensitive-content');assert.deepEqual(result.data.lines,[]);assert.equal(await js('document.querySelector(".git-diff").innerText.includes("SYNTHETIC_VALUE")'),false);assert.equal(await js('document.querySelector(".git-diff").innerText.includes("nhạy cảm")'),true);await screenshot('sensitive-blocked');});
++ await check('renderer path/OID/command authority is rejected before any blob output',async()=>{for(const extra of [{path:'../outside'},{oid:'a'.repeat(40)},{baseCommit:config.baseCommit},{command:'git show'},{projectId:'foreign'}])assert.equal((await js('window.agentStudio.read('+JSON.stringify({requestId:'bad',kind:'git-diff',runId:config.runId,path:'main.ts',...extra})+')')).code,'INVALID_REQUEST');});
++ await check('refresh generation discards in-flight old diff instead of resurrecting source text',async()=>{await select(config.runId);const handler=createReadHandler(window,new StudioReadService(journal,config.projectId,projectHost,gitReviewReader));let release;const gate=new Promise(resolve=>release=resolve);ipcMain.removeHandler('studio:read');ipcMain.handle('studio:read',async(event,wire)=>{if(JSON.parse(wire).kind==='git-diff')await gate;return handler(event,wire);});await js('Array.from(document.querySelectorAll("button.diff-path")).find(b=>b.textContent==="main.ts").click()');await until(()=>js('document.querySelector(".git-diff")?.innerText.includes("Đang đọc diff")'));await refresh();assert.equal(await js('document.querySelector(".git-diff")===null'),true);release();await new Promise(r=>setTimeout(r,100));assert.equal(await js('document.querySelector(".git-diff")===null'),true);ipcMain.removeHandler('studio:read');ipcMain.handle('studio:read',handler);});
++ await check('root grant revoke clears content view and restored grant requires a fresh file selection',async()=>{await open();chmodSync(config.worktree,0o777);await refresh();assert.equal((await read(config.runId)).code,'READ_FAILED');assert.equal(await js('document.querySelector(".git-diff")===null'),true);chmodSync(config.worktree,0o755);await refresh();assert.equal(await js('document.querySelector(".git-diff")===null'),true);await open();assert.equal((await read(config.runId)).data.status,'text');});
++ writeFileSync(join(output,'summary.json'),JSON.stringify({status:'PASS',electron:process.versions.electron,node:process.versions.node,gitVersion:config.gitVersion,checks,scope:'Bounded plaintext diff with known-sensitive-content heuristic; no universal secret detection, artifact/workingtree/owner/merge approval'},null,2)+'\n');console.log('GIT CONTENT UI PASS '+checks.length);app.exit(0);
++}catch(error){writeFileSync(join(output,'summary.json'),JSON.stringify({status:'FAIL',checks,error:String(error),stack:error.stack},null,2)+'\n');console.error(error);app.exit(1);}}
++run();
+--- /dev/null
++++ b/tests/git-diff.test.ts
+@@ -0,0 +1,21 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {chmodSync,readFileSync,writeFileSync} from 'node:fs';
++import {StudioReadService,createStudioBridge} from '@agent-studio/studio';
++import type {StudioReadRequest,StudioGitDiff} from '@agent-studio/studio';
++import {configureGitDescriptorReview} from '@agent-studio/studio/git-reader';
++import {linkedPackedReviewFixture} from './git-packed-helpers.ts';
++const request=(runId:string,path='main.ts')=>({requestId:'diff',kind:'git-diff' as const,runId,path});
++const reconstruct=(view:StudioGitDiff,side:'old'|'new')=>view.lines.filter(line=>side==='old'?line.kind!=='added':line.kind!=='removed').map(line=>line.text+({lf:'\n',crlf:'\r\n',none:''})[(side==='old'?line.oldEnding:line.newEnding)!]).join('');
++
++test('real packed and linked descriptor diff reconstructs exact before/after bytes and added/deleted sides',async()=>{const before='const value = 1;\r\nlast',after='const value = 2;\nlast\n',f=await linkedPackedReviewFixture({before,after});try{const reader=configureGitDescriptorReview(f.projectHost,f.current.projectId,f.baseCommit,f.worktreeId)!,service=new StudioReadService(f.journal,f.current.projectId,f.projectHost,reader),bridge=createStudioBridge(f.current.projectId,async(_c,r)=>service.handle(r));for(const path of ['main.ts','added.ts','delete.txt']){const response=await bridge.read(request(f.current.runId,path));assert.equal(response.ok,true);if(!response.ok||response.kind!=='git-diff')throw Error('EXPECTED_DIFF');const view=response.data;assert.equal(view.status,'text');assert.equal(reconstruct(view,'old'),path==='added.ts'?'':before);assert.equal(reconstruct(view,'new'),path==='delete.txt'?'':after);assert.equal(view.beforeOid,path==='added.ts'?null:f.blobA);assert.equal(view.afterOid,path==='delete.txt'?null:f.blobB);assert.equal(view.objectsVerified,true);assert.equal(view.artifactVerified,false);assert.equal(view.workingTreeVerified,false);assert.equal(view.mergeEnabled,false);assert.equal(Object.isFrozen(view.lines[0]),true);}}finally{await f.manager.shutdown();f.journal.close();}});
++
++test('default missing reader, foreign scope and current worktree grant stay fail closed for content',async()=>{const f=await linkedPackedReviewFixture();try{const base=new StudioReadService(f.journal,f.current.projectId,f.projectHost),blocked=base.handle(request(f.current.runId));assert.equal(blocked.ok,true);if(blocked.ok&&blocked.kind==='git-diff'){assert.equal(blocked.data.status,'blocked');assert.deepEqual(blocked.data.lines,[]);}assert.deepEqual(new StudioReadService(f.journal,'foreign').handle(request(f.current.runId)),{requestId:'diff',ok:false,code:'NOT_FOUND'});const reader=configureGitDescriptorReview(f.projectHost,f.current.projectId,f.baseCommit,f.worktreeId)!;chmodSync(f.worktree,0o777);assert.deepEqual(new StudioReadService(f.journal,f.current.projectId,f.projectHost,reader).handle(request(f.current.runId)),{requestId:'diff',ok:false,code:'READ_FAILED'});}finally{await f.manager.shutdown();f.journal.close();}});
++
++test('main binds diff to exact current proposal and discards content if journal revision changes during read',async()=>{const f=await linkedPackedReviewFixture();try{const reader=configureGitDescriptorReview(f.projectHost,f.current.projectId,f.baseCommit,f.worktreeId)!,wrapped={review:reader.review.bind(reader),diff:(binding:Parameters<NonNullable<typeof reader.diff>>[0],path:string)=>{const view=reader.diff!(binding,path);assert.equal(view.status,'text');f.advance(f.current,{type:'approved',proposalHash:f.current.approval!.proposalHash,artifactHash:f.current.approval!.artifactHash,commitHash:f.current.approval!.commitHash!,approvalRef:'fixture-main-owner'});return view;}};const response=new StudioReadService(f.journal,f.current.projectId,f.projectHost,wrapped).handle(request(f.current.runId));assert.deepEqual(response,{requestId:'diff',ok:false,code:'READ_FAILED'});}finally{await f.manager.shutdown();f.journal.close();}});
++
++test('sensitive material anywhere in real object text blocks whole file with no text or diagnostics',async()=>{const f=await linkedPackedReviewFixture({before:'safe\n',after:'unchanged\nconst api_key = "SYNTHETIC_VALUE_123456789";\n'});try{const reader=configureGitDescriptorReview(f.projectHost,f.current.projectId,f.baseCommit,f.worktreeId)!,response=new StudioReadService(f.journal,f.current.projectId,f.projectHost,reader).handle(request(f.current.runId));assert.equal(response.ok,true);if(!response.ok||response.kind!=='git-diff')throw Error('EXPECTED_DIFF');assert.equal(response.data.status,'blocked');assert.equal(response.data.reason,'sensitive-content');assert.deepEqual(response.data.lines,[]);assert.equal(JSON.stringify(response).includes('SYNTHETIC_VALUE'),false);}finally{await f.manager.shutdown();f.journal.close();}});
++
++test('corrupt pack or unlisted path cannot produce any partial file content',async()=>{const f=await linkedPackedReviewFixture();try{const reader=configureGitDescriptorReview(f.projectHost,f.current.projectId,f.baseCommit,f.worktreeId)!,service=new StudioReadService(f.journal,f.current.projectId,f.projectHost,reader),notChanged=service.handle(request(f.current.runId,'untracked.ts'));assert.equal(notChanged.ok,true);if(notChanged.ok&&notChanged.kind==='git-diff')assert.equal(notChanged.data.reason,'not-changed');const file=f.prefix+'-'+f.hash+'.pack',bytes=readFileSync(file);bytes[15]!^=1;chmodSync(file,0o600);writeFileSync(file,bytes);const response=service.handle(request(f.current.runId));assert.equal(response.ok,true);if(response.ok&&response.kind==='git-diff'){assert.equal(response.data.status,'blocked');assert.deepEqual(response.data.lines,[]);}}finally{await f.manager.shutdown();f.journal.close();}});
++
++test('malformed path and extra OID, command, base or project authority are rejected before transport',async()=>{let calls=0;const bridge=createStudioBridge('project',async()=>{calls++;});for(const bad of [{...request('run'),path:'../outside'},{...request('run'),path:'/absolute'},{...request('run'),path:'.ssh/id_rsa'},{...request('run'),oid:'a'.repeat(40)},{...request('run'),baseCommit:'a'.repeat(40)},{...request('run'),projectId:'foreign'},{...request('run'),command:'git show'}])assert.deepEqual(await bridge.read(bad as unknown as StudioReadRequest),{requestId:null,ok:false,code:'INVALID_REQUEST'});assert.equal(calls,0);});
+--- /dev/null
++++ b/tests/git-packed-helpers.ts
+@@ -0,0 +1,6 @@
++import {readFileSync,unlinkSync} from 'node:fs';
++import {join} from 'node:path';
++import {gitReviewFixture,realGitSnapshot} from './git-review-helpers.ts';
++export function packSnapshot(f:ReturnType<typeof realGitSnapshot>,ofs=true){const ids=[f.baseTree,f.targetTree,f.baseCommit,f.targetCommit,f.blobA,f.blobB],prefix=join(f.path,'.git','objects','pack','pack'),hash=f.git(['pack-objects','--window=50','--depth=16',...(ofs?['--delta-base-offset']:[]),prefix],ids.join('\n')+'\n');const index=readFileSync(prefix+'-'+hash+'.idx'),pack=readFileSync(prefix+'-'+hash+'.pack');for(const id of ids)unlinkSync(join(f.path,'.git','objects',id.slice(0,2),id.slice(2)));return {hash,index,pack,prefix};}
++export async function packedReviewFixture(contents:{before?:string;after?:string}={}){const f=await gitReviewFixture(contents);const packed=packSnapshot(f);return {...f,...packed};}
++export async function linkedPackedReviewFixture(contents:{before?:string;after?:string}={}){const f=await packedReviewFixture(contents),worktree=join(f.path,'worktrees','task-tree');f.git(['worktree','add','--quiet','--detach',worktree,f.targetCommit]);const worktreeId='linked-task-tree';f.projectHost.register(f.current.projectId,{name:'Git snapshot fixture',path:f.path,worktrees:[{id:worktreeId,name:'Linked task tree',path:worktree}]});return {...f,worktree,worktreeId};}
+--- /dev/null
++++ b/tests/git-review-helpers.ts
+@@ -0,0 +1,18 @@
++import {spawnSync} from 'node:child_process';
++import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
++import {join} from 'node:path';
++import {temporary} from './helpers.ts';
++import {workflowFixture} from './workflow-persistence-helpers.ts';
++import {StudioProjectHost} from '@agent-studio/studio/projects';
++import {GitSnapshotReview} from '@agent-studio/studio/git';
++/** Real Git format fixture, empty HOME/env/config and a disposable repository only. */
++export function realGitSnapshot(contents:{before?:string;after?:string}={}){
++ const root=temporary('agent-studio-git-root-'),home=temporary('agent-studio-git-home-'),path=join(root,'project');mkdirSync(path,{mode:0o700});const empty=join(home,'empty');mkdirSync(empty,{mode:0o700});
++ const env={PATH:'/usr/bin:/bin',HOME:home,XDG_CONFIG_HOME:home,GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:'/dev/null',GIT_AUTHOR_NAME:'Synthetic fixture',GIT_AUTHOR_EMAIL:'fixture@example.invalid',GIT_COMMITTER_NAME:'Synthetic fixture',GIT_COMMITTER_EMAIL:'fixture@example.invalid',GIT_AUTHOR_DATE:'2026-11-29T00:00:00Z',GIT_COMMITTER_DATE:'2026-11-29T00:00:00Z',GIT_TERMINAL_PROMPT:'0'};
++ const git=(args:string[],input?:string)=>{const r=spawnSync('/usr/bin/git',['-c','core.hooksPath='+empty,'-c','core.fsmonitor=false',...args],{cwd:path,env,encoding:'utf8',input,timeout:10000,maxBuffer:1048576});if(r.status!==0)throw Error('SYNTHETIC_GIT_FAILED '+r.stderr);return r.stdout.trim();};
++ const version=git(['--version']);git(['init','--quiet','--template='+empty]);const blobA=git(['hash-object','-w','--stdin'],contents.before??'synthetic before\n'),blobB=git(['hash-object','-w','--stdin'],contents.after??'synthetic after\n');
++ const baseTree=git(['mktree'],`100644 blob ${blobA}\tdelete.txt\n100644 blob ${blobA}\tmain.ts\n`),targetTree=git(['mktree'],`100644 blob ${blobB}\tadded.ts\n100755 blob ${blobB}\tmain.ts\n`),baseCommit=git(['commit-tree',baseTree], 'Synthetic base\n'),targetCommit=git(['commit-tree',targetTree,'-p',baseCommit],'Synthetic target\n');
++ const objects=new Map([baseTree,targetTree,baseCommit,targetCommit].map(id=>[id,readFileSync(join(path,'.git','objects',id.slice(0,2),id.slice(2)))]));
++ return {root,path,home,git,version,baseTree,targetTree,baseCommit,targetCommit,blobA,blobB,objects};
++}
++export async function gitReviewFixture(contents:{before?:string;after?:string}={}){const f=await workflowFixture(),snapshot=realGitSnapshot(contents);let run=f.development();run=f.advance(f.advance(run,{type:'completed'}),{type:'completed'});run=f.advance(run,{type:'propose-approval',artifactHash:'f'.repeat(64),commitHash:snapshot.targetCommit});const projectHost=new StudioProjectHost(f.journal,[snapshot.root]);projectHost.register(run.projectId,{name:'Git snapshot fixture',path:snapshot.path,worktrees:[]});const reader=new GitSnapshotReview({projectId:run.projectId,runId:run.runId,baseCommit:snapshot.baseCommit},snapshot.objects);return {...f,...snapshot,current:run,projectHost,reader};}
+--- /dev/null
++++ b/tests/qa-git-diff.test.ts
+@@ -0,0 +1,29 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {createHash} from 'node:crypto';
++import {deflateSync} from 'node:zlib';
++import {compareGitText} from '@agent-studio/studio/git-diff';
++import {createStudioBridge} from '@agent-studio/studio';
++import type {StudioGitReview,StudioGitDiff} from '@agent-studio/studio';
++const binding={projectId:'qa-project',runId:'qa-run',proposalHash:'b'.repeat(64),commitHash:'c'.repeat(40)};
++function fixture(before:Buffer|null,after:Buffer|null,path='source.ts',modes:['100644'|'100755'|'120000'|'160000','100644'|'100755'|'120000'|'160000']=['100644','100644']){const objects=new Map<string,Buffer>();const add=(body:Buffer|null)=>{if(body===null)return null;const raw=Buffer.concat([Buffer.from('blob '+body.length+'\0'),body]),id=createHash('sha1').update(raw).digest('hex');objects.set(id,deflateSync(raw));return id;};const a=add(before),b=add(after),review:StudioGitReview={...binding,status:'snapshot',source:'repository',reason:null,baseCommit:'d'.repeat(40),baseTree:'e'.repeat(40),targetTree:'f'.repeat(40),changes:[{path,status:a===null?'added':b===null?'deleted':'modified',before:a?{mode:modes[0],oid:a}:null,after:b?{mode:modes[1],oid:b}:null}],blobContentsVerified:false,artifactVerified:false,workingTreeVerified:false,mergeEnabled:false};let calls=0;const load=(id:string)=>{calls++;const b=objects.get(id);if(!b)throw Error('PRIVATE_SYNTHETIC_DIAGNOSTIC');return b;};return {review,objects,path,load,calls:()=>calls,diff:()=>compareGitText(binding,path,review,load)};}
++const request={requestId:'qa-diff',kind:'git-diff' as const,runId:binding.runId,path:'source.ts'};
++const reconstructed=(view:StudioGitDiff,side:'old'|'new')=>view.lines.filter(line=>side==='old'?line.kind!=='added':line.kind!=='removed').map(line=>line.text+(({lf:'\n',crlf:'\r\n',none:''})[(side==='old'?line.oldEnding:line.newEnding)!])).join('');
++
++test('QA-DIFF01 bridge rejects reconstructedside above32KiB even if envelope below64KiB',async()=>{const f=fixture(null,Buffer.from('safe\n')),good=f.diff();assert.equal(good.status,'text');const data={...good,lines:[{kind:'added',text:'x'.repeat(33000),oldLine:null,newLine:1,oldEnding:null,newEnding:'none'}]};assert.deepEqual(await createStudioBridge(binding.projectId,async()=>({requestId:request.requestId,ok:true,kind:'git-diff',data})).read(request),{requestId:request.requestId,ok:false,code:'READ_FAILED'});});
++
++test('QA-DIFF02 diff rows independently reconstruct both exacttexts including CRLF/no-finalnewline/null/empty/modeonly',()=>{for(const [old,newer] of [['alpha\nbeta\n','alpha\ngamma\n'],['same\r\nlast','same\nlast\n'],['','added\n'],['removed',''],['\n','\r\n'],['same','same'],['<b>plain</b>\n','<script>text only</script>\n']]){const f=fixture(Buffer.from(old!),Buffer.from(newer!),undefined,old===newer?['100644','100755']:undefined),view=f.diff();assert.equal(view.status,'text');assert.equal(reconstructed(view,'old'),old);assert.equal(reconstructed(view,'new'),newer);}for(const old of [null,Buffer.alloc(0)]){const view=fixture(old,Buffer.from('new')).diff();assert.equal(view.status,'text');assert.equal(view.beforeOid===null,old===null);assert.equal(reconstructed(view,'old'),'');}const deleted=fixture(Buffer.from('old\n'),null).diff();assert.equal(deleted.status,'text');assert.equal(deleted.afterOid,null);assert.equal(reconstructed(deleted,'old'),'old\n');assert.equal(reconstructed(deleted,'new'),'');});
++
++test('QA-DIFF03 exhaustive small line sequences reconstruct without inventing or losing bytes',()=>{const values=['','a','b','a\n','b\n','a\nb','b\na\n','a\na\n'];for(const old of values)for(const newer of values){const view=fixture(Buffer.from(old),Buffer.from(newer),undefined,old===newer?['100644','100755']:undefined).diff();assert.equal(view.status,'text');assert.equal(reconstructed(view,'old'),old);assert.equal(reconstructed(view,'new'),newer);}});
++
++test('QA-DIFF04 wholefile secret detection blocks bothsides including unchanged context without partialtext',()=>{for(const marker of ['-----BEGIN PRIVATE KEY-----','Bearer '+'a'.repeat(20),'sk-'+'b'.repeat(20),'password = "'+'c'.repeat(12)+'"'])for(const secretBefore of [true,false]){const old=Buffer.from((secretBefore?marker:'safe')+'\nunchanged\n'),newer=Buffer.from((secretBefore?'safe':marker)+'\nunchanged\n'),view=fixture(old,newer).diff();assert.equal(view.status,'blocked');assert.equal(view.reason,'sensitive-content');assert.equal(view.lines.length,0);assert.equal(JSON.stringify(view).includes(marker),false);}});
++
++test('QA-DIFF05 unlistedpath, unsupportedextension and symlink/gitlink reject before any blobload',()=>{const f=fixture(Buffer.from('old'),Buffer.from('new'));assert.equal(compareGitText(binding,'missing.ts',f.review,f.load).status,'blocked');assert.equal(f.calls(),0);for(const mode of ['120000','160000'] as const){const g=fixture(Buffer.from('old'),Buffer.from('new'),'source.ts',['100644',mode]);assert.equal(g.diff().status,'blocked');assert.equal(g.calls(),0);}const h=fixture(Buffer.from('old'),Buffer.from('new'),'image.bin');assert.equal(h.diff().status,'blocked');assert.equal(h.calls(),0);});
++
++test('QA-DIFF06 invalid UTF8/control bytes/hash/type and size/cell limits never yield text',()=>{for(const body of [Buffer.from([255]),Buffer.from('nul\0byte'),Buffer.from('bare\rcarriage'),Buffer.from('\u202evisual'),Buffer.alloc(32769,65)]){const view=fixture(Buffer.from('old'),body).diff();assert.equal(view.status,'blocked');assert.equal(view.lines.length,0);}const cells=fixture(Buffer.from('x\n'.repeat(400)),Buffer.from('y\n'.repeat(400))).diff();assert.equal(cells.status,'blocked');assert.equal(cells.reason,'limits');const f=fixture(Buffer.from('old'),Buffer.from('new'));f.objects.set(f.review.changes[0]!.after!.oid,deflateSync(Buffer.from('blob 3\0BAD')));assert.equal(f.diff().status,'blocked');});
++
++test('QA-DIFF07 bridge denies sparse/rawpayload/forged flags/crossscope and incoherent newline/number rows',async()=>{const good=fixture(Buffer.from('old\n'),Buffer.from('new')).diff();assert.equal(good.status,'text');for(const data of [{...good,mergeEnabled:true},{...good,artifactVerified:true},{...good,projectId:'foreign'},{...good,rawPayload:'PRIVATE'},{...good,lines:new Array(2)},{...good,lines:good.lines.map((row,i)=>i===0?{...row,oldLine:7}:row)},{...good,lines:good.lines.map((row,i)=>i===0?{...row,text:'injected\nline'}:row)}])assert.deepEqual(await createStudioBridge(binding.projectId,async()=>({requestId:request.requestId,ok:true,kind:'git-diff',data})).read(request),{requestId:request.requestId,ok:false,code:'READ_FAILED'});});
++
++test('QA-DIFF08 secret in unchangedcontext blocks file, Unicodebytescount and outputenvelope limits are UTF8bounded',()=>{const marker='client_secret = "'+'s'.repeat(16)+'"';const view=fixture(Buffer.from(marker+'\nold\n'),Buffer.from(marker+'\nnew\n')).diff();assert.equal(view.status,'blocked');assert.equal(view.reason,'sensitive-content');assert.equal(view.lines.length,0);const unicode=fixture(null,Buffer.from('😀'.repeat(9000))).diff();assert.equal(unicode.status,'blocked');assert.equal(unicode.reason,'limits');const output=fixture(Buffer.from('a'.repeat(32700)),Buffer.from('b'.repeat(32700))).diff();assert.equal(output.status,'blocked');assert.equal(output.reason,'limits');});
++
++test('QA-DIFF09 transport cannot bypass wholetext policy with secret, bidi, surrogate, unsupportedextension or overcell rows',async()=>{const good=fixture(null,Buffer.from('safe\n')).diff();for(const text of ['Bearer '+'z'.repeat(24),'\u202evisual','\ud800','client_secret = "'+'t'.repeat(16)+'"']){const data={...good,lines:[{kind:'added',text,oldLine:null,newLine:1,oldEnding:null,newEnding:'none'}]};assert.deepEqual(await createStudioBridge(binding.projectId,async()=>({requestId:request.requestId,ok:true,kind:'git-diff',data})).read(request),{requestId:request.requestId,ok:false,code:'READ_FAILED'});}const unsupported={...good,path:'image.bin'};assert.deepEqual(await createStudioBridge(binding.projectId,async()=>({requestId:request.requestId,ok:true,kind:'git-diff',data:unsupported})).read({...request,path:'image.bin'}),{requestId:request.requestId,ok:false,code:'READ_FAILED'});const mode=fixture(Buffer.from('a'),Buffer.from('a'),undefined,['100644','100755']).diff(),cells={...mode,beforeLines:400,afterLines:400,lines:Array.from({length:400},(_,i)=>({kind:'context',text:'a',oldLine:i+1,newLine:i+1,oldEnding:'lf',newEnding:'lf'}))};assert.deepEqual(await createStudioBridge(binding.projectId,async()=>({requestId:request.requestId,ok:true,kind:'git-diff',data:cells})).read(request),{requestId:request.requestId,ok:false,code:'READ_FAILED'});});

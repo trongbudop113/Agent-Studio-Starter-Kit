@@ -1,0 +1,74 @@
+TAP version 13
+# Subtest: review default is unavailable; no dialog or cursor transition without trusted host
+ok 1 - review default is unavailable; no dialog or cursor transition without trusted host
+  ---
+  duration_ms: 190.117791
+  type: 'test'
+  ...
+# Subtest: exact analysis approve/reject persists once and receipt survives new connection, no provider launch
+ok 2 - exact analysis approve/reject persists once and receipt survives new connection, no provider launch
+  ---
+  duration_ms: 412.781292
+  type: 'test'
+  ...
+# Subtest: foreign frame, renderer authority injection, cancellation and merge target never authorize
+ok 3 - foreign frame, renderer authority injection, cancellation and merge target never authorize
+  ---
+  duration_ms: 175.817542
+  type: 'test'
+  ...
+# Subtest: document, root, proposal change and expiry during native confirmation discard plan
+not ok 4 - document, root, proposal change and expiry during native confirmation discard plan
+  ---
+  duration_ms: 504.487959
+  type: 'test'
+  location: '/Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/review-control.test.ts:22:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    3 !== 5
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 5
+  actual: 3
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/review-control.test.ts:22:686)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: sync hook cannot upgrade stale root/document or async result, prepared object consumed once
+ok 5 - sync hook cannot upgrade stale root/document or async result, prepared object consumed once
+  ---
+  duration_ms: 897.765834
+  type: 'test'
+  ...
+# Subtest: journal receipt rejects changed event JSON even when hash column is unchanged
+ok 6 - journal receipt rejects changed event JSON even when hash column is unchanged
+  ---
+  duration_ms: 206.70525
+  type: 'test'
+  ...
+# Subtest: read/bridge scopes control snapshot and rejects forged capability/receipts before transport
+ok 7 - read/bridge scopes control snapshot and rejects forged capability/receipts before transport
+  ---
+  duration_ms: 185.834583
+  type: 'test'
+  ...
+# Subtest: recovery preview calls real plan validation for enter/resume and blocks changed context
+ok 8 - recovery preview calls real plan validation for enter/resume and blocks changed context
+  ---
+  duration_ms: 184.545208
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 7
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2859.633333

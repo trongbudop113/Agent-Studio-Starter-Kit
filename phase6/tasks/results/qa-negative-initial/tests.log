@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: QA-T01 pending proposal must belong to the current approval node, never a work cursor
+not ok 1 - QA-T01 pending proposal must belong to the current approval node, never a work cursor
+  ---
+  duration_ms: 72.351167
+  type: 'test'
+  location: '/Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-task-view.test.ts:15:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+    +   data: {
+    +     agentId: 'c1a1f91e-266a-4619-895f-5396a11d202d',
+    +     eventTotal: 1,
+    +     events: [
+    +       {
+    +         nodeId: 'analysis',
+    +         revision: 1,
+    +         type: 'next'
+    +       }
+    +     ],
+    +     eventsTruncated: false,
+    +     repositoryVerification: 'not-checked',
+    +     review: {
+    +       artifactHash: 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+    +       commitHash: null,
+    +       decision: 'pending',
+    +       nodeId: 'analysis-review',
+    +       proposalHash: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+    +       purpose: 'analysis',
+    +       revision: 1
+    +     },
+    +     stepTotal: 0,
+    +     steps: [],
+    +     stepsTruncated: false,
+    +     taskId: '9b403cc2-f066-4acd-9f6c-5d98e7c5f1ca',
+    +     workflow: {
+    +       mergeEnabled: false,
+    +       nativeEnabled: false,
+    +       nodeId: 'analysis',
+    +       pauseReason: null,
+    +       projectId: 'fixture-project',
+    +       qaFailures: 0,
+    +       revision: 1,
+    +       runId: '250aae2a-bb81-4a06-8a62-7767e364508a',
+    +       status: 'work',
+    +       version: 1,
+    +       workflowId: 'workflow-fixture'
+    +     }
+    +   },
+    +   kind: 'task',
+    +   ok: true,
+    -   code: 'READ_FAILED',
+    -   ok: false,
+        requestId: 'qa-task'
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    requestId: 'qa-task'
+    ok: false
+    code: 'READ_FAILED'
+  actual:
+    requestId: 'qa-task'
+    ok: true
+    kind: 'task'
+    data:
+      workflow:
+        runId: '250aae2a-bb81-4a06-8a62-7767e364508a'
+        projectId: 'fixture-project'
+        workflowId: 'workflow-fixture'
+        version: 1
+        revision: 1
+        nodeId: 'analysis'
+        status: 'work'
+        pauseReason: ~
+        qaFailures: 0
+        nativeEnabled: false
+        mergeEnabled: false
+      taskId: '9b403cc2-f066-4acd-9f6c-5d98e7c5f1ca'
+      agentId: 'c1a1f91e-266a-4619-895f-5396a11d202d'
+      eventTotal: 1
+      stepTotal: 0
+      eventsTruncated: false
+      stepsTruncated: false
+      events:
+        0:
+          revision: 1
+          type: 'next'
+          nodeId: 'analysis'
+      steps:
+      review:
+        proposalHash: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+        artifactHash: 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'
+        commitHash: ~
+        nodeId: 'analysis-review'
+        revision: 1
+        purpose: 'analysis'
+        decision: 'pending'
+      repositoryVerification: 'not-checked'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-task-view.test.ts:16:341)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 155.354416

@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: global registry read is explicit, absent mutation authorization denies before confirmation
+ok 1 - global registry read is explicit, absent mutation authorization denies before confirmation
+  ---
+  duration_ms: 130.879625
+  type: 'test'
+  ...
+# Subtest: global create/update/archive role and agent atomically preserve stable IDs and durable receipts
+ok 2 - global create/update/archive role and agent atomically preserve stable IDs and durable receipts
+  ---
+  duration_ms: 183.312709
+  type: 'test'
+  ...
+# Subtest: registry CAS detects selected role and target changes; receipt insert fault rolls back entity
+ok 3 - registry CAS detects selected role and target changes; receipt insert fault rolls back entity
+  ---
+  duration_ms: 163.364042
+  type: 'test'
+  ...
+# Subtest: cancel, foreign frame, authority extras and navigation/expiry reject without a global mutation
+ok 4 - cancel, foreign frame, authority extras and navigation/expiry reject without a global mutation
+  ---
+  duration_ms: 410.337292
+  type: 'test'
+  ...
+# Subtest: synchronous global hook cannot bypass current project grant, async hook never authorizes
+ok 5 - synchronous global hook cannot bypass current project grant, async hook never authorizes
+  ---
+  duration_ms: 423.500167
+  type: 'test'
+  ...
+# Subtest: paginated catalog covers all roles and agents once with bounded pages and frozen DTOs
+ok 6 - paginated catalog covers all roles and agents once with bounded pages and frozen DTOs
+  ---
+  duration_ms: 1281.163
+  type: 'test'
+  ...
+# Subtest: agent detail filters project before memory/rule metadata and never exposes account/profile/context text
+ok 7 - agent detail filters project before memory/rule metadata and never exposes account/profile/context text
+  ---
+  duration_ms: 97.441166
+  type: 'test'
+  ...
+# Subtest: registry bridge fixes channels, snapshots canonical request and rejects forged scope/flags/receipt fields
+ok 8 - registry bridge fixes channels, snapshots canonical request and rejects forged scope/flags/receipt fields
+  ---
+  duration_ms: 76.043458
+  type: 'test'
+  ...
+# Subtest: QA-AR01 agent detail rejects sparse transport collections and sparse rule hash references
+ok 9 - QA-AR01 agent detail rejects sparse transport collections and sparse rule hash references
+  ---
+  duration_ms: 131.613167
+  type: 'test'
+  ...
+# Subtest: QA-AR02 global write authority absent or invalid cannot be substituted by project grant
+ok 10 - QA-AR02 global write authority absent or invalid cannot be substituted by project grant
+  ---
+  duration_ms: 131.936458
+  type: 'test'
+  ...
+# Subtest: QA-AR03 exact create/update/archive history stable UUID and replay after later revisions
+ok 11 - QA-AR03 exact create/update/archive history stable UUID and replay after later revisions
+  ---
+  duration_ms: 146.865167
+  type: 'test'
+  ...
+# Subtest: QA-AR04 receipt body tamper with old hash never becomes authoritative dedupe
+ok 12 - QA-AR04 receipt body tamper with old hash never becomes authoritative dedupe
+  ---
+  duration_ms: 139.02775
+  type: 'test'
+  ...
+# Subtest: QA-AR05 selected role revision and active auth operation checked again at transaction admission
+ok 13 - QA-AR05 selected role revision and active auth operation checked again at transaction admission
+  ---
+  duration_ms: 140.782208
+  type: 'test'
+  ...
+# Subtest: QA-AR06 receipt insertion SQL fault rolls back global entity and same request can retry
+ok 14 - QA-AR06 receipt insertion SQL fault rolls back global entity and same request can retry
+  ---
+  duration_ms: 181.209667
+  type: 'test'
+  ...
+# Subtest: QA-AR07 same-document reload denies dialog commit; committed replay avoids second confirmation
+ok 15 - QA-AR07 same-document reload denies dialog commit; committed replay avoids second confirmation
+  ---
+  duration_ms: 138.05525
+  type: 'test'
+  ...
+# Subtest: QA-AR08 detail filters foreign corrupt memory before materialization and redacts account/profile data
+ok 16 - QA-AR08 detail filters foreign corrupt memory before materialization and redacts account/profile data
+  ---
+  duration_ms: 119.402459
+  type: 'test'
+  ...
+# Subtest: QA-AR09 global keyset catalog bounded and pagination coherent without account mutation APIs
+ok 17 - QA-AR09 global keyset catalog bounded and pagination coherent without account mutation APIs
+  ---
+  duration_ms: 859.302084
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2849.477416

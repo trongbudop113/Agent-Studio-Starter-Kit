@@ -1,0 +1,161 @@
+TAP version 13
+# Subtest: QA-EV01 admitted input revision must match exact historical child context revision
+not ok 1 - QA-EV01 admitted input revision must match exact historical child context revision
+  ---
+  duration_ms: 190.114
+  type: 'test'
+  location: '/Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-evidence.test.ts:10:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+    +   data: {
+    +     artifactsVerified: false,
+    +     handoffTotal: 1,
+    +     handoffs: [
+    +       {
+    +         agentId: 'b1d8698d-3b72-46af-9835-77d75e8378dd',
+    +         appliedCondition: 'completed',
+    +         appliedRevision: 2,
+    +         blockers: {
+    +           items: [],
+    +           total: 0,
+    +           truncated: false
+    +         },
+    +         changes: {
+    +           items: [
+    +             {
+    +               ref: 'fixture-change',
+    +               sha256: '65a0d97491024a11117bf815af0dee3d70bdc7a39d8bce520a1b8cf4843325c5'
+    +             }
+    +           ],
+    +           total: 1,
+    +           truncated: false
+    +         },
+    +         contextHash: '12f02bae45da27ad5d88c39f0e1accf235b384c3d230b1d64a585f87507bbb01',
+    +         executionId: 'e00973dc-bd66-4b6d-918e-2c1cf6144521',
+    +         executionState: 'completed',
+    +         nextActions: {
+    +           items: [
+    +             'fixture-next'
+    +           ],
+    +           total: 1,
+    +           truncated: false
+    +         },
+    +         nodeId: 'analysis',
+    +         receiptHash: '22e8cd8efdb07b468813d83f1fe239156fa350cf97bc5668c48b6ec2bf78bf23',
+    +         requestedDecision: 'completed',
+    +         requirementsHash: '4ff72554e072bd3d075e108b9c1fef22902b37c6e31264879c1156e045e2cfed',
+    +         roleId: 'aef5f9ff-54aa-48c3-9fe3-fa8d0f96c9d9',
+    +         sequence: 3,
+    +         sourceRevision: 1,
+    +         tests: {
+    +           items: [
+    +             {
+    +               ref: 'fixture-test',
+    +               sha256: 'da85a96e863300b7912943535bf625e296500a13f7407545fef9d38220ceccb0'
+    +             }
+    +           ],
+    +           total: 1,
+    +           truncated: false
+    +         }
+    +       }
+    +     ],
+    +     handoffsTruncated: false,
+    +     mergeEnabled: false,
+    +     ownerVerified: false,
+    +     projectId: 'fixture-project',
+    +     recoveryControlTotal: 0,
+    +     revision: 2,
+    +     runId: '314a0aed-17c1-4bf0-aefc-02a9ee050aa4',
+    +     source: 'journal',
+    +     taskId: 'be4b13ca-fe9d-455b-9e7b-968f886aca12',
+    +     testResultsVerified: false,
+    +     validation: 'journal-links-checked'
+    +   },
+    +   kind: 'task-evidence',
+    +   ok: true,
+    -   code: 'READ_FAILED',
+    -   ok: false,
+        requestId: 'qa-evidence'
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    requestId: 'qa-evidence'
+    ok: false
+    code: 'READ_FAILED'
+  actual:
+    requestId: 'qa-evidence'
+    ok: true
+    kind: 'task-evidence'
+    data:
+      projectId: 'fixture-project'
+      runId: '314a0aed-17c1-4bf0-aefc-02a9ee050aa4'
+      taskId: 'be4b13ca-fe9d-455b-9e7b-968f886aca12'
+      revision: 2
+      handoffTotal: 1
+      handoffsTruncated: false
+      recoveryControlTotal: 0
+      handoffs:
+        0:
+          executionId: 'e00973dc-bd66-4b6d-918e-2c1cf6144521'
+          nodeId: 'analysis'
+          agentId: 'b1d8698d-3b72-46af-9835-77d75e8378dd'
+          roleId: 'aef5f9ff-54aa-48c3-9fe3-fa8d0f96c9d9'
+          sourceRevision: 1
+          appliedRevision: 2
+          sequence: 3
+          receiptHash: '22e8cd8efdb07b468813d83f1fe239156fa350cf97bc5668c48b6ec2bf78bf23'
+          contextHash: '12f02bae45da27ad5d88c39f0e1accf235b384c3d230b1d64a585f87507bbb01'
+          requirementsHash: '4ff72554e072bd3d075e108b9c1fef22902b37c6e31264879c1156e045e2cfed'
+          executionState: 'completed'
+          requestedDecision: 'completed'
+          appliedCondition: 'completed'
+          changes:
+            total: 1
+            truncated: false
+            items:
+              0:
+                ref: 'fixture-change'
+                sha256: '65a0d97491024a11117bf815af0dee3d70bdc7a39d8bce520a1b8cf4843325c5'
+          tests:
+            total: 1
+            truncated: false
+            items:
+              0:
+                ref: 'fixture-test'
+                sha256: 'da85a96e863300b7912943535bf625e296500a13f7407545fef9d38220ceccb0'
+          blockers:
+            total: 0
+            truncated: false
+            items:
+          nextActions:
+            total: 1
+            truncated: false
+            items:
+              0: 'fixture-next'
+      source: 'journal'
+      validation: 'journal-links-checked'
+      artifactsVerified: false
+      testResultsVerified: false
+      ownerVerified: false
+      mergeEnabled: false
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-evidence.test.ts:10:573)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 268.703833

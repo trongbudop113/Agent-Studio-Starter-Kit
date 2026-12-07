@@ -1,0 +1,69 @@
+TAP version 13
+# Subtest: QA-OF01 corrupted archived flags are rejected rather than coerced into active Agent
+not ok 1 - QA-OF01 corrupted archived flags are rejected rather than coerced into active Agent
+  ---
+  duration_ms: 229.970958
+  type: 'test'
+  location: '/Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-office.test.ts:2:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-office.test.ts:3:185)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: QA-OF02 list truncation preserves full counts and never converts absence into idle or live status
+ok 2 - QA-OF02 list truncation preserves full counts and never converts absence into idle or live status
+  ---
+  duration_ms: 372.398792
+  type: 'test'
+  ...
+# Subtest: QA-OF03 foreign corrupt workflow metadata is excluded by project before materialization
+ok 3 - QA-OF03 foreign corrupt workflow metadata is excluded by project before materialization
+  ---
+  duration_ms: 213.767417
+  type: 'test'
+  ...
+# Subtest: QA-OF04 event future time is labelled provider-recorded future, polling does not rewrite terminal state
+ok 4 - QA-OF04 event future time is labelled provider-recorded future, polling does not rewrite terminal state
+  ---
+  duration_ms: 270.142334
+  type: 'test'
+  ...
+# Subtest: QA-OF05 current execution/step worker mismatch and missing event sequence fail whole read
+ok 5 - QA-OF05 current execution/step worker mismatch and missing event sequence fail whole read
+  ---
+  duration_ms: 576.059708
+  type: 'test'
+  ...
+# Subtest: QA-OF06 DTO count and lease/liveness forgeries plus sparse/getter rows never survive bridge
+ok 6 - QA-OF06 DTO count and lease/liveness forgeries plus sparse/getter rows never survive bridge
+  ---
+  duration_ms: 219.791625
+  type: 'test'
+  ...
+# Subtest: QA-OF07 project grant revoked during materialization is caught by post-read fence without provider work
+ok 7 - QA-OF07 project grant revoked during materialization is caught by post-read fence without provider work
+  ---
+  duration_ms: 223.936667
+  type: 'test'
+  ...
+# Subtest: QA-OF08 observation is read-only and full pagination returns archived identity without treating it assignable
+ok 8 - QA-OF08 observation is read-only and full pagination returns archived identity without treating it assignable
+  ---
+  duration_ms: 231.786416
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 7
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2426.458083

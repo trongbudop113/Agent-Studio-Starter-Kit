@@ -1,0 +1,27 @@
+✔ each solo role runs only its selected Agent through core with skill pin and role ceiling, completion means output only (352.732375ms)
+✔ wrong Agent or live role change is blocked at planning and admission without provider launch (243.018875ms)
+✖ completed solo handoff atomically creates one controlled team run and never auto dispatches (274.19175ms)
+✔ solo quota routes to durable pause and cannot hand off or rotate workers (237.145209ms)
+✔ solo hang routes to durable pause and cannot hand off or rotate workers (251.119916ms)
+✔ solo creation SQL fault rolls back workflow/context/enrollment and schema25 refuses older readers byte-identical (219.663ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1666.580834
+
+✖ failing tests:
+
+test at tests/solo.test.ts:4:1
+✖ completed solo handoff atomically creates one controlled team run and never auto dispatches (274.19175ms)
+  Error: SOLO_HANDOFF_CORRUPT
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/solo.js:124:23
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:313:27)
+      at SQLiteExecutionJournal.solo [as tx] (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:288:105)
+      at SoloRepository.handoff (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/solo.js:105:21)
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/solo.test.ts:4:380)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

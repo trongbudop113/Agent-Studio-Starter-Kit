@@ -1,0 +1,60 @@
+TAP version 13
+# Subtest: Rules scoped catalog/history/detail verify versions and redact approval refs
+ok 1 - Rules scoped catalog/history/detail verify versions and redact approval refs
+  ---
+  duration_ms: 204.143542
+  type: 'test'
+  ...
+# Subtest: current parent preview differs from immutable child worker pin without migrating context
+ok 2 - current parent preview differs from immutable child worker pin without migrating context
+  ---
+  duration_ms: 192.40675
+  type: 'test'
+  ...
+# Subtest: conflicting and mandatory current rules block parent preview whole but preserve historical pin
+ok 3 - conflicting and mandatory current rules block parent preview whole but preserve historical pin
+  ---
+  duration_ms: 385.030208
+  type: 'test'
+  ...
+# Subtest: malformed unclassifiable catalog blocks instead of dropping potential mandatory rule; foreign run/pin scoped first
+not ok 4 - malformed unclassifiable catalog blocks instead of dropping potential mandatory rule; foreign run/pin scoped first
+  ---
+  duration_ms: 177.758167
+  type: 'test'
+  location: '/Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/rules-ui.test.ts:19:1'
+  failureType: 'testCodeFailure'
+  error: 'no such trigger: rule_versions_no_update'
+  code: 'ERR_SQLITE_ERROR'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/rules-ui.test.ts:19:479)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: keyset catalog and version history enforce100 rows with explicit cursors
+ok 5 - keyset catalog and version history enforce100 rows with explicit cursors
+  ---
+  duration_ms: 587.44125
+  type: 'test'
+  ...
+# Subtest: readonly handler and bridge reject write shapes/authority/sparse or forged parent-pin DTOs
+ok 6 - readonly handler and bridge reject write shapes/authority/sparse or forged parent-pin DTOs
+  ---
+  duration_ms: 184.677666
+  type: 'test'
+  ...
+# Subtest: root revocation and journal reopen preserve read scope and historical pin without new authority
+ok 7 - root revocation and journal reopen preserve read scope and historical pin without new authority
+  ---
+  duration_ms: 206.809
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 6
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2019.733084

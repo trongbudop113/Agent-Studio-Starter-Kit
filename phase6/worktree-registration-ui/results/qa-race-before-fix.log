@@ -1,0 +1,25 @@
+✖ QA-WT09 registered-list CAS occurs inside append transaction and preserves only concurrent winner (81.803458ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 172.346459
+
+✖ failing tests:
+
+test at tests/qa-worktree-registration.test.ts:33:1
+✖ QA-WT09 registered-list CAS occurs inside append transaction and preserves only concurrent winner (81.803458ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-worktree-registration.test.ts:33:759)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /IDENTITY_CHANGED|WORKTREE.*CHANGED|REGISTRATION_CONFLICT/,
+    operator: 'throws',
+    diff: 'simple'
+  }

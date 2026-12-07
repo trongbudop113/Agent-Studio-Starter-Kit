@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: QA-T01 pending proposal must belong to the current approval node, never a work cursor
+ok 1 - QA-T01 pending proposal must belong to the current approval node, never a work cursor
+  ---
+  duration_ms: 79.7045
+  type: 'test'
+  ...
+# Subtest: QA-T02 task SQL scope hides corrupt foreign run before materializing its state
+ok 2 - QA-T02 task SQL scope hides corrupt foreign run before materializing its state
+  ---
+  duration_ms: 72.505125
+  type: 'test'
+  ...
+# Subtest: QA-T03 reserved, completed execution and consumed handoff remain separate journal facts
+ok 3 - QA-T03 reserved, completed execution and consumed handoff remain separate journal facts
+  ---
+  duration_ms: 180.508625
+  type: 'test'
+  ...
+# Subtest: QA-T04 latest recorded proposal is pending/rejected for its exact visit, not an earlier approved analysis
+ok 4 - QA-T04 latest recorded proposal is pending/rejected for its exact visit, not an earlier approved analysis
+  ---
+  duration_ms: 116.557958
+  type: 'test'
+  ...
+# Subtest: QA-T05 task DTO rejects sparse/out-of-order events, wrong totals, impossible steps, raw payload and fake verification
+ok 5 - QA-T05 task DTO rejects sparse/out-of-order events, wrong totals, impossible steps, raw payload and fake verification
+  ---
+  duration_ms: 74.106959
+  type: 'test'
+  ...
+# Subtest: QA-T06 current root revocation gates task detail before workflow/step reads
+ok 6 - QA-T06 current root revocation gates task detail before workflow/step reads
+  ---
+  duration_ms: 77.915916
+  type: 'test'
+  ...
+# Subtest: QA-T07 bounded latest50 reservations preserve total and reconciliation facts after55 operator withdrawals
+ok 7 - QA-T07 bounded latest50 reservations preserve total and reconciliation facts after55 operator withdrawals
+  ---
+  duration_ms: 775.31425
+  type: 'test'
+  ...
+# Subtest: QA-T08 exact recorded review remains available when proposal and decision are older than the50-event window
+ok 8 - QA-T08 exact recorded review remains available when proposal and decision are older than the50-event window
+  ---
+  duration_ms: 575.016
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2031.702083

@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: QA-WC01 role revision mutation invalidates an approved recovery plan before state changes
+ok 1 - QA-WC01 role revision mutation invalidates an approved recovery plan before state changes
+  ---
+  duration_ms: 289.841042
+  type: 'test'
+  ...
+# Subtest: full controlled analysis/review/development/QA/exact-commit approval/done through actual fake core executions
+ok 2 - full controlled analysis/review/development/QA/exact-commit approval/done through actual fake core executions
+  ---
+  duration_ms: 392.954958
+  type: 'test'
+  ...
+# Subtest: three controlled development/QA failure loops survive reopen and cannot launch a fourth fix attempt
+ok 3 - three controlled development/QA failure loops survive reopen and cannot launch a fourth fix attempt
+  ---
+  duration_ms: 379.088208
+  type: 'test'
+  ...
+# Subtest: actual SIGKILL enters explicit persisted recovery, validates readback then separately continues same work node
+ok 4 - actual SIGKILL enters explicit persisted recovery, validates readback then separately continues same work node
+  ---
+  duration_ms: 247.427625
+  type: 'test'
+  ...
+# Subtest: untrusted recovery cannot upgrade trust and new execution needs fresh explicit sandbox assertion
+ok 5 - untrusted recovery cannot upgrade trust and new execution needs fresh explicit sandbox assertion
+  ---
+  duration_ms: 165.934166
+  type: 'test'
+  ...
+# Subtest: recovery entry SQL failure rolls back source consumption/cursor and source/readback changes fence resume
+ok 6 - recovery entry SQL failure rolls back source consumption/cursor and source/readback changes fence resume
+  ---
+  duration_ms: 165.2355
+  type: 'test'
+  ...
+# Subtest: genuine schema16 upgrade preserves legacy snapshots and creates no recovery history retroactively
+ok 7 - genuine schema16 upgrade preserves legacy snapshots and creates no recovery history retroactively
+  ---
+  duration_ms: 142.632917
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1577.926916

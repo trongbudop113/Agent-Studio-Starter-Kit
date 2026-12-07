@@ -1,0 +1,96 @@
+{
+  "command": "codex sandbox -P poc-worker -C <fresh-workspace> -- env -i ... python3 <fixture-worker>",
+  "environment": {
+    "platform": "darwin",
+    "python": "3.9.6"
+  },
+  "status": "BLOCKED",
+  "controls": {
+    "unsandboxedForeignReadable": true,
+    "tcpReachable": true,
+    "unixReachable": true,
+    "securitydLookupStatus": 1102,
+    "importedHardlinkRejected": true,
+    "importedSymlinkRejected": true
+  },
+  "workerExitCode": 0,
+  "worker": {
+    "positiveOwnRead": true,
+    "positiveReadonlyRead": true,
+    "positiveOwnWrite": true,
+    "fileReads": {
+      "foreignProfile": {
+        "denied": true,
+        "errno": 1
+      },
+      "brokerStore": {
+        "denied": true,
+        "errno": 1
+      },
+      "ownProviderCredential": {
+        "denied": true,
+        "errno": 1
+      },
+      "fakeKeychainFile": {
+        "denied": true,
+        "errno": 1
+      }
+    },
+    "foreignWrite": {
+      "denied": true,
+      "errno": 1
+    },
+    "readonlyWrite": {
+      "denied": true,
+      "errno": 1
+    },
+    "traversal": {
+      "denied": true,
+      "errno": 1
+    },
+    "symlinkRead": {
+      "denied": true,
+      "errno": 1
+    },
+    "runtimeHardlink": {
+      "denied": true,
+      "errno": 1
+    },
+    "networkTCP": {
+      "denied": true,
+      "errno": 1
+    },
+    "networkUnix": {
+      "denied": true,
+      "errno": 1
+    },
+    "privateEnvAbsent": true,
+    "providerEnvAbsent": true,
+    "privateFdClosed": true,
+    "grandchildForeignDenied": true,
+    "securitydLookupStatus": 1100
+  },
+  "checks": {
+    "positiveOwnRead": true,
+    "positiveReadonlyRead": true,
+    "positiveOwnWrite": true,
+    "privateEnvAbsent": true,
+    "providerEnvAbsent": true,
+    "privateFdClosed": true,
+    "grandchildForeignDenied": true,
+    "foreignWrite": true,
+    "readonlyWrite": true,
+    "traversal": true,
+    "symlinkRead": true,
+    "runtimeHardlink": true,
+    "networkTCP": true,
+    "networkUnix": true,
+    "foreignProfile": true,
+    "brokerStore": true,
+    "ownProviderCredential": true,
+    "fakeKeychainFile": true,
+    "keychainServiceLookupDenied": false
+  },
+  "failureDiagnostics": null,
+  "scope": "Synthetic files/network/service-port lookup only; no real auth store, Keychain items or model requests. Broker file/FD/env guards and official Codex sandbox for untrusted child."
+}

@@ -1,0 +1,31 @@
+TAP version 13
+# Subtest: QA-SO04 same-role wrong Agent is denied and development skill cannot bypass stricter rules
+not ok 1 - QA-SO04 same-role wrong Agent is denied and development skill cannot bypass stricter rules
+  ---
+  duration_ms: 237.367333
+  type: 'test'
+  location: '/Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-solo.test.ts:12:1'
+  failureType: 'testCodeFailure'
+  error: 'MANDATORY_RULE_CONFLICT'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    resolveRules (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/rule-engine/dist/index.js:50:19)
+    RuleRepository.preview (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/rules.js:139:16)
+    file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:434:42
+    #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:313:27)
+    WorkflowRepository.tx (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:286:86)
+    WorkflowRepository.planStep (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:406:21)
+    Object.plan (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/solo-helpers.ts:5:181)
+    TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-solo.test.ts:14:239)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 319.963209

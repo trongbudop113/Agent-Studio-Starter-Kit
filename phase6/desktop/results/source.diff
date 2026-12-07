@@ -1,0 +1,1578 @@
+--- /dev/null
++++ b/.gitignore
+@@ -0,0 +1,16 @@
++node_modules/
++dist/
++*.tsbuildinfo
++.test-dist/
++.DS_Store
++.env
++.env.*
++!.env.example
++auth.json
++.codex-home/
++.claude-home/
++*.sqlite-wal
++*.sqlite-shm
++# Synthetic Electron integration profiles/databases are transient, not review artifacts.
++phase6/desktop/results/**/private-profile/
++phase6/desktop/results/**/empty-state/
+--- /dev/null
++++ b/CHANGELOG.md
+@@ -0,0 +1,31 @@
++# Changelog
++- v1.0-spec: initial agreed baseline; no implementation or PoC executed.
++- 2026-11-28 Phase 0: Codex test-profile evidence, fixture sandbox isolation and durable checkpoint candidate recorded under poc/; historical blocker reports retained.
++- 2026-11-28 Phase 1 foundation: owner-authorized Provider SDK/core, injected registry, fake adapter, SQLite execution journal, contract/integration tests and reproducible TypeScript toolchain. Claude tests deferred by owner; real adapters disabled. Independent Phase 1 QA not yet executed.
++- 2026-11-28 Phase 1 Codex candidate: official App Server stdio adapter, pinned managed launcher, native auth/status/stream/cancel/resume, bounded protocol/process cleanup and fail-closed profile locks. Independent foundation/Codex QA now PASS after fixes; authorized test-b live smoke and clean offline reproduction PASS. Default real-provider registry disabled, sandbox unknown; Claude remains deferred. Historical initial QA-unavailable status retained in its evidence.
++- 2026-11-28 Phase 1 integration: explicit runtime composition connects CodexAdapter to ExecutionService/injected SQLite journal; real stdio-process fixtures verify persist-before-delivery, reopen metadata, quota pause across restart without launch/fallback, scoped cancel/peer and cleanup, abort/early return/deadline and auth/provenance errors. No real-provider enablement or Phase 2.
++- 2026-11-28 Phase 2: owner-approved E03 headless UUID role/agent/account metadata registries, optimistic revisions/archive, transactional binding history/approval references, persisted managed-mode admission, role snapshots, explicit injected auth/status and account-operation locks, quota/reassignment guards. SQLite v1→v2 migration and multi-process/Codex-process-fixture tests; real providers remain default-disabled, Claude deferred.
++- 2026-11-28 Phase 2 extension: owner-requested Claude/Gemini headless JSONL adapter candidates with verified-host injection and default-disabled status, explicit local cleanup contract, DB v3 stale-account-operation reconciliation receipts/revision fencing and managed shutdown. No real CLI install/auth/account/model run, API billing or Phase 3.
++- 2026-11-28 Phase 2 managed CLI host candidate: exact version/help/entrypoint SHA verification in empty profiles, canonical private profile/workspace/config guards, explicit env/stdin, cross-instance file locks and scoped Claude native auth-status metadata. Gemini identity remains unknown; fixture-only validation, real provider enablement still gated.
++- 2026-11-28 Phase 2 gate closed in the approved headless/candidate/lifecycle scope: same-reviewer final auth-fencing QA, developer and clean-copy build/typecheck/173 tests PASS. Five independent auth negatives added; no implementation changes in closing run. Real-provider/release gates retained; no Phase 3, merge or deployment.
++- 2026-11-28 Phase 3 started with owner approval (ADR012): immutable scoped context versions/hash/budget, SQLite schema4 checkpoint index/recovery claims, fsynced content-addressed artifacts/manifests and pending-hardlink crash reconciliation, portable recovery readback/receipt and atomic context/source-execution fences. Real providers remain disabled; no Phase4/release.
++- 2026-11-28 Phase 3 backup/retention: allowlisted checkpoint JSON export with external digest/scope/schema/hash verification, exclusive private backup files, clean inspection-only restore without DB/admission/claims, approved plan-hash retention metadata keeping latest/claimed checkpoints. No physical purge or credential/profile/database recursive copy.
++- 2026-11-28 Phase 3 readback/token budget: injected trusted counter/readback orchestration, immutable budget/output reserve, lifecycle cancellation/cleanup and schema6 durable prompt/binding admission proof. Synthetic fixtures only; native tokenizer/model/output enforcement and live adoption remain gated.
++- 2026-11-28 Phase 3 execution controls: optional strict model/config/output/tool support contract, prelease core and journal proof fences, schema7 persistent controls, forbidden event/usage violation detection and cancel-after-launch guard. Fake opt-in fixture byte cap; native candidates explicitly reject unsupported controls before host open. No real-provider enablement/Phase4.
++- 2026-11-28 Phase 3 native qualification: official-doc matrix and empty-profile Codex version/schema evidence; strict native tokenizer/model/output/tool qualification remains BLOCKED. Claude managed host/preset add required deny-all tool argument with existing empty built-ins/strict MCP guards; process-fixture QA only, no account/model/API enablement or Phase4.
++- 2026-11-28 Phase 3 recovery policy: fixed hardcoded trusted-fixture upgrade; schema8 immutable source policy, legacy untrusted defaults, fresh sandbox assertion/current capability checks and source-ID fencing before readback/claim/admission. Historical pre-fix QA FAIL preserved; no native enablement/Phase4.
++- 2026-11-28 Phase 3 headless closed under ADR013: cross-provider process portability, bounded live memory adoption with planCAS/audit/publicationbarrier/semanticreplay guard,293tests + isolated QA PASS. Native gates remain disabled; no full DB/account restore. Phase4 activated under ADR014 with pure immutable rules/effective preview/conflict/pinning foundation; persistence/admission integration pending.
++- 2026-11-28 Phase4 persistence/admission: schema10 immutable rule catalog/taskworkflow/execution snapshots, publishCAS/mandatoryfloor/stickyrequired, authoritative pin check aftercaps in beginTX and checkpoint/recovery fences. Real native rules unsupported/disabled; noPhase5.
++- 2026-11-29 Phase4 lifecycle/migration: schema11 immutable drafts/one-shot approve-or-discard, optional archive CAS/mandatory floor, approved exact-plan memory rule-hash migration with immutable audit and fresh-execution barrier. Native disabled; no Phase5. QA dependency-copy provenance is separate from cold installation.
++- 2026-11-29 Phase4 host gateway: immutable instruction envelope, execution-bound default-deny tools, rule/host policy and allowlist enforcement, private bounded file IO, per-instance effect reservations and unknown-outcome/cleanup fencing. Core/journal synthetic process integration and independent isolated QA; native/merge remain disabled, durable reconciliation pending.
++- 2026-11-29 Phase4 durable actions: schema12 immutable intent/outcome/reconciliation receipts, execution lease/pin/tools checks before committed reservation, permanent per-task effect hashes and unresolved task/recovery gates. SIGKILL, managed core/quota and independent negative QA cover restart/replay/ack failure. No automatic replay or signed supervisor authority; native/merge remain off.
++- 2026-11-29 Phase4 acceptance audit: consolidated E05/AC evidence matrix and remaining native/OS/approval gates; G05 tracks missing general fresh-run memory/decision input binding separately from recovery proof. Verified existing checkpoint/source/evidence hashes and historical383-test results; docs-only review, no new runtime test run or phase-transition approval.
++- 2026-11-29 Phase4 G05: schema13 execution-bound mandatory context framing/preparation metadata and atomic latest-memory/input-hash admission proof; no-memory legacy preserved, full recovery proof keeps exact counted bytes. Developer/isolatedQA400PASS, late admission SQL rollback coverage completed; headless closure satisfies owner conditional Phase5 request, native/product gates remain separate.
++- 2026-11-29 Phase5 foundation candidate: immutable canonical graph/version validation, stable role/agent selectors, explicit failure/approval routes and bounded retry metadata. Three independent negative routing failures fixed; independent candidate418PASS. Final isolated independent sign-off pending reviewer credits; no workflow execution/persistence/XState yet.
++- 2026-11-29 Phase5 foundation final independent isolated418PASS completed by same reviewer; pending checkpoint preserved via foundation-completion checkpoint. Persistence milestone adds schema14 exact run pins/append-only transitions and XState5.33.4 snapshots, CAS/idempotency, monotonic retries and proposal-bound approval metadata. Two snapshot QA findings fixed; no provider/core/Git auto-execution or Phase6.
++- 2026-11-29 Phase5 controlled handoff: schema15 sticky control/unique step reservations, authoritative child admission/context/role/rules/ceiling pins, root-task action namespace, explicit core execution/local cleanup and typed terminal handoff atomic with XState. Developer/independentisolated456PASS; no native/merge/scheduler or operator reset for stale unlaunched reservations.
++- 2026-11-29 Phase5 operator reconciliation: schema16 immutable unlaunched-step tombstone/audit, exact plan CAS, supervised bounded callback and admission/operator race fencing. Same node/counters retained, new plan explicit; admitted/terminal executions excluded. Developer/independentisolated474PASS, no native/merge/automatic retry.
++- 2026-11-29 Phase5 gate audit: existing474/evidence hashes verified; controlled full-flow/three-QA-failure E2E and explicit admitted-interrupted workflow recovery remain before headless closure. Conditional Phase6 not activated; docs-only audit, no new runtime test execution or mandatory scheduler requirement.
++- 2026-11-29 Phase5 headless completion: schema17 immutable interrupted-source recovery entry/resume, structured operator readback, pinned source trust/effects and actual controlled full-flow/three-QA-failure E2E. Worker-revision plan-CAS QA finding fixed; developer/independentisolated489PASS. Conditional Phase6 scope carries native/merge disabled; no portable checkpoint/native restore or real approval/Git claim.
++- 2026-11-29 Phase6 started per ADR016: project-scoped read queries, minimal workflow DTOs and fixed validated read-only bridge. Two object-coercion DTO QA findings fixed; independentisolated502PASS. No Electron/React window, write IPC, native/merge, Phase7 or release enablement.
++- 2026-11-29 Phase6 desktop: pinned Electron/React/esbuild, private sandboxed session, exact local assets/CSP, sender/main-frame-checked read-only IPC and actual workflow loading/data/error/empty views. Developer506regressions +10Electron integration checks PASS; independent final QA recorded separately. Native/merge remain off; not whole Phase6/release.
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,104 @@
++# Agent Studio — Starter Kit v1.0
++Desktop macOS-first, local-first, multi-provider. Specification with headless provider/core and Phase 2 registry implementation; desktop UI is not implemented.
++
++## Current implementation — Phase 6 Studio read-only foundation
++
++Phase 4 headless now includes G05 fresh-run mandatory memory/decision framing and atomic input admission proof, with400 tests and independent isolated QA. See [status and remaining gates](phase4/STATUS.md), [G05 report](phase4/context/REPORT.md), [QA](phase4/context/QA-REPORT.md) and [checkpoint](phase4/context/results/checkpoint.json). Owner conditionally requested Phase5 after completion; native mapping/OS isolation/real approval authority remain gated and are not reclassified as PASS.
++
++Phase 2 headless/candidate/lifecycle gate is closed after independent auth-fencing QA;
++build, typecheck and 173 tests passed. See [final report](phase2/FINAL-REPORT.md),
++[final QA](phase2/hosts/AUTH-FENCING-QA.md) and [checkpoint](phase2/results/final-checkpoint.json).
++Real-provider enablement remains gated. Owner approved Phase 3 memory/checkpoint/recovery (ADR-012).
++The first headless milestone adds immutable scoped context versions, byte-budget admission, durable checkpoints
++and one-shot portable recovery with readback/reconciliation fences. See [Phase 3 report](phase3/REPORT.md)
++and [independent QA](phase3/QA-REPORT.md).
++The next milestone adds allowlisted portable backup/inspection restore and retention archive plans;
++see [backup/retention report](phase3/backup/REPORT.md).
++
++Owner approved Phase 2 on 2026-11-28 (ADR-010); Claude live-account testing remains deferred; candidate Claude/Gemini adapters and Phase 2 lifecycle follow ADR-011.
++The repository now includes a TypeScript Provider SDK, injected registry, fake provider,
++execution service and SQLite execution journal. This is a headless foundation, not the desktop application.
++An opt-in Codex App Server adapter now has fixture QA and authorized real-account streaming/resume/cancel evidence.
++The default registry keeps real providers disabled. Claude/Gemini JSONL candidates require a verified injected host;
++Managed CLI host candidates now pin executable/version/flags, private profiles and settings with cross-instance locks;
++Claude native-shape status and Gemini unknown identity are covered by fixtures.
++No real CLI installation/auth or account identity is claimed. See the [managed-host report](phase2/hosts/REPORT.md)
++and [provider/lifecycle report](phase2/providers/REPORT.md).
++Explicit composition via `@agent-studio/runtime` connects the Codex adapter to an injected execution journal.
++Process-fixture integration covers durable audit metadata, quota pause across restart and scoped cancellation.
++See [integration report](phase1/INTEGRATION-REPORT.md), [Codex milestone report](phase1/CODEX-REPORT.md)
++and the separate [integration QA](phase1/INTEGRATION-QA.md).
++Phase 2 adds UUID-based account/role/agent registries and transactional binding history in the journal DB,
++with managed execution admission, pinned role snapshots and quota guards.
++See [Phase 2 report](phase2/REPORT.md), [plan](phase2/PLAN.md) and [independent QA](phase2/QA-REPORT.md).
++Phase 0/1 evidence remains in its original locations.
++
++Use Node 24.10+ within the 24.x line. With npm installed:
++
++```sh
++npm ci --ignore-scripts
++npm run check
++npm run demo
++node scripts/demo.mjs quota
++node scripts/demo.mjs cancel
++node scripts/phase2-demo.mjs
++node scripts/phase2-demo.mjs quota
++node scripts/phase2-demo.mjs cancel
++node scripts/phase3-demo.mjs
++node scripts/phase3-backup-demo.mjs
++node scripts/phase3-readback-demo.mjs
++```
++
++If this host has Node but no npm, `python3 scripts/bootstrap-dev.py` installs the pinned
++workspace dev dependencies using integrity-checked npm in a private temporary directory.
++It needs public registry access, reads no user npm configuration and runs no install scripts.
++Then use `node scripts/check.mjs` and `node scripts/demo.mjs` directly.
++
++`check` performs a real compiler build, typechecks tests and runs contract/integration tests.
++The demos use only synthetic profiles/tasks and temporary local databases; no model or account login occurs.
++Plans, results, limitations and the independent-QA status are recorded in [phase1/REPORT.md](phase1/REPORT.md).
++
++## Start
++1. Extract into a new Git repository. Open it in Codex.
++2. Read AGENTS.md, DECISIONS.md and all docs. Paste prompts/MASTER-PROMPT.md.
++3. Execute only Phase 0 in TECHNICAL-POC.md; report evidence and wait for explicit approval.
++4. Never commit credentials or real account identifiers. Use authorized test accounts and a disposable repository.
++Documentation is in Vietnamese with English technical identifiers. Roadmap is indicative, not a delivery commitment.
++
++Phase 3 trusted readback/token-budget orchestration adds frozen budgets, readback cleanup and durable prompt/binding admission proofs. See [report](phase3/readback/REPORT.md), [plan](phase3/readback/PLAN.md) and [independent QA](phase3/readback/QA-REPORT.md). Native tokenizer/model/output enforcement is not enabled; demo counters use synthetic byte units. Legacy byte-budget recovery remains available to trusted callers. This milestone does not close all Phase 3.
++
++Phase 3 execution-controls contracts now pin model/configuration/output/tool mode before admission and persist them in SQLite schema7. Readback recovery requires advertised support; unsupported native candidates reject controls before launch. See [controls report](phase3/controls/REPORT.md), [plan](phase3/controls/PLAN.md) and [independent QA](phase3/controls/QA-REPORT.md). These trusted contracts do not verify a native tokenizer or provide an OS tool sandbox.
++
++Phase 3 native qualification now records an empty-profile Codex schema probe and an [official-documentation matrix](phase3/native/MATRIX.md). Native tokenizer/control enablement remains blocked. Claude managed-host composition adds a required deny-all tool flag alongside empty built-ins/strict MCP configuration; see [report](phase3/native/REPORT.md) and [independent QA](phase3/native/QA-REPORT.md). Fixture sign-off does not certify official CLI enforcement.
++
++Phase 3 recovery now preserves immutable source trust in SQLite schema8 and resets sandbox attestation for each recovery. Unknown legacy policy defaults to untrusted; coordinator preflight and journal admission block trust upgrades or missing current sandbox verification. See [policy report](phase3/policy/REPORT.md), [plan](phase3/policy/PLAN.md) and [independent QA](phase3/policy/QA-REPORT.md). Application assertions still require real external permission enforcement.
++
++See the consolidated [Phase 3 status and remaining gates](phase3/STATUS.md) before planning further work or requesting a phase transition.
++
++Phase 3 headless gate is closed under owner-approved ADR013 with 293 tests and independent isolated QA: [completion report](phase3/completion/REPORT.md), [QA](phase3/completion/QA-REPORT.md), [checkpoint](phase3/completion/results/checkpoint.json). Native qualification remains disabled/blocked; backup adoption is existing-scope memory restore, not full DB/account disaster recovery.
++
++Phase 4 starts with `@agent-studio/rule-engine`: immutable hashed versions, scope selection, deterministic effective preview/pin and fail-closed conflicts/typed permission declarations. That first milestone was a pure foundation; persistence and execution admission are implemented in the next milestone described below. See [plan](phase4/PLAN.md), [report](phase4/REPORT.md) and [QA](phase4/QA-REPORT.md). Demo: `node scripts/phase4-demo.mjs`.
++
++Phase 4 persistence/admission now adds SQLite schema10 immutable rule versions, sticky managed rule admission, agent-derived scope preview and atomic execution pins after capability checks. Checkpoint/recovery enforce source/context rule pins; native adapters reject unsupported rules. See [persistence report](phase4/persistence/REPORT.md), [plan](phase4/persistence/PLAN.md) and [independent QA](phase4/persistence/QA-REPORT.md). Demo: `node scripts/phase4-persistence-demo.mjs`. Host/OS enforcement and signed approval authority remain separate gates.
++
++Phase 4 lifecycle now provides append-only drafts, hash-bound approve/discard decisions, optional rule archival and approved memory rule-hash migration with a fresh-execution publication barrier. Existing pins/claims remain unchanged. See [lifecycle report](phase4/lifecycle/REPORT.md), [plan](phase4/lifecycle/PLAN.md) and [independent QA](phase4/lifecycle/QA-REPORT.md). Demo: `node scripts/phase4-lifecycle-demo.mjs`. Approval references remain trusted application contracts, not signed authority.
++
++Phase 4 host mapping adds an immutable instruction envelope and execution-bound action gateway with default-disabled tools, typed permission/host policy checks, exact allowlists, bounded private file actions and unknown-outcome/cleanup fencing. Core/journal integration uses synthetic JSONL fixtures. See [report](phase4/host/REPORT.md), [independent QA](phase4/host/QA-REPORT.md) and [checkpoint](phase4/host/results/checkpoint.json). Reservations remain per-instance; durable effect reconciliation, OS enforcement and native qualification remain separate gates.
++
++Phase 4 durable actions now adds schema12 append-only intents/outcomes/reconciliation, commit-before-effect dispatch, current lease/pin/tools validation and pending/unknown gates across task admission and recovery. Injected ledger callers can require durability explicitly; legacy gateways remain memory-only. Effect fingerprints stay consumed after reconciliation, including not-applied, so no automatic replay is permitted. See [report](phase4/actions/REPORT.md), [independent QA](phase4/actions/QA-REPORT.md) and [checkpoint](phase4/actions/results/checkpoint.json). Trusted supervisor receipts still require actual worker termination and effect inspection outside the model; native and merge remain disabled.
++
++Phase 5 now has a pure immutable workflow graph/version validator and default role-ID flow, under ADR015. See [plan](phase5/PLAN.md), [report](phase5/REPORT.md), [QA status](phase5/QA-REPORT.md) and [checkpoint](phase5/results/checkpoint.json). Independent final isolated418-test sign-off is now complete; the historical pending checkpoint remains unchanged and is linked by [foundation closure](phase5/foundation-completion/results/checkpoint.json). Native/merge remain disabled.
++
++Phase 5 persistence now adds schema14 immutable workflow versions/run pins and append-only revisions/events, XState5.33.4 persisted snapshots, revision CAS/event idempotency, third-QA-failure owner pause and exact-artifact/commit proposal metadata. See [report](phase5/persistence/REPORT.md), [independent QA](phase5/persistence/QA-REPORT.md) and [checkpoint](phase5/persistence/results/checkpoint.json). This is metadata orchestration; provider/core auto-launch, full handoff integration and real owner/Git authority are not enabled.
++
++Phase 5 controlled handoff now connects explicit workflow work steps to AccountManager/core/journal with unique child-step reservations, authoritative role/context/rule/input admission pins, admitted node permission ceilings and root-task effect dedupe. Terminal events require explicit typed handoff and confirmed cleanup before cursor transition. Developer and independent isolated QA456/456 passed; see [report](phase5/handoff/REPORT.md), [QA](phase5/handoff/QA-REPORT.md) and [checkpoint](phase5/handoff/results/checkpoint.json). Native and merge stay disabled. Stale unlaunched reservations remain fail closed without an operator reset API; no automatic scheduler or whole Phase5 closure.
++
++Phase 5 operator API now reconciles unlaunched reservations with exact plan CAS, trusted supervisor confirmation and immutable tombstones/audit. It keeps the work node and retry counters, fences the old step permanently, and requires a separate explicit plan for any new execution. Any admitted/terminal execution is ineligible. Developer and independent isolated QA474/474 passed; see [report](phase5/reconciliation/REPORT.md), [QA](phase5/reconciliation/QA-REPORT.md) and [checkpoint](phase5/reconciliation/results/checkpoint.json). Native and merge remain disabled; no automatic retry or scheduler.
++
++Phase 5 transition review found two remaining E06 items before Phase6: full controlled core/handoff happy-flow and three-QA-failure E2E evidence, plus an explicit admitted/interrupted-step workflow recovery contract. See [review](phase5/review/REPORT.md), [independent audit](phase5/review/QA-REPORT.md) and [checkpoint](phase5/review/results/checkpoint.json). Latest474-test evidence was hash-audited without rerun; no Phase6 activation or change to native/merge restrictions.
++
++Phase5 headless closure now includes full controlled core/handoff E2E, three real fake-provider development/QA failure loops and explicit interrupted-source workflow recovery/readback/resume. Developer and independent isolated QA489/489 passed; see [completion report](phase5/completion/REPORT.md), [QA](phase5/completion/QA-REPORT.md) and [checkpoint](phase5/completion/results/checkpoint.json). Owner authorized Phase6 after these results; native/merge and real OS/owner/Git/product gates remain disabled/separate.
++
++Phase6 has started under ADR016 with a project-bound read service and fixed read-only Studio bridge/DTO contract. It exposes bounded workflow cursor summaries with native/merge disabled and rejects unexpected request/transport authority fields. Independent isolated QA502/502 passed; see [plan](phase6/PLAN.md), [report](phase6/REPORT.md), [QA](phase6/QA-REPORT.md) and [checkpoint](phase6/results/checkpoint.json). Electron/React UI and actual preload/main IPC integration are next milestones; this contract is not a desktop app or OS sandbox qualification.
++
++Phase6 now includes an Electron/React desktop with project-bound read-only IPC, private sandboxed session and workflow loading/data/error/empty views. Developer506regressions and10actual Electron integration checks passed; see [desktop report](phase6/desktop/REPORT.md), [independent QA](phase6/desktop/QA-REPORT.md) and [current Phase6 status](phase6/STATUS.md). Native/merge remain disabled; project registration, controlled operator UI and Git review remain later Phase6 milestones.
+--- /dev/null
++++ b/apps/desktop/index.html
+@@ -0,0 +1 @@
++<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agent Studio</title><link rel="stylesheet" href="/style.css"></head><body><div id="root"></div><script src="/renderer.js" defer></script></body></html>
+--- /dev/null
++++ b/apps/desktop/main.mjs
+@@ -0,0 +1,15 @@
++import {app,protocol} from 'electron';
++import {join,isAbsolute} from 'node:path';
++import {SQLiteExecutionJournal} from '@agent-studio/database';
++import {createStudioWindow} from './window.mjs';
++protocol.registerSchemesAsPrivileged([{scheme:'studio-app',privileges:{standard:true,secure:true,supportFetchAPI:true,corsEnabled:true}}]);
++app.enableSandbox();
++app.whenReady().then(async()=>{
++const projectId=process.env.APP_STUDIO_PROJECT_ID??'local-project';
++const stateDirectory=process.env.APP_STUDIO_STATE_DIR??join(app.getPath('userData'),'studio-state');
++if(!isAbsolute(stateDirectory))throw Error('DESKTOP_STATE_DIRECTORY_INVALID');
++const journal=new SQLiteExecutionJournal(stateDirectory);
++await createStudioWindow({journal,projectId});
++app.on('window-all-closed',()=>app.quit());
++app.on('will-quit',()=>journal.close());
++}).catch(()=>{console.error('DESKTOP_START_FAILED');app.exit(1);});
+--- /dev/null
++++ b/apps/desktop/package.json
+@@ -0,0 +1,16 @@
++{
++  "name": "@agent-studio/desktop",
++  "version": "0.1.0",
++  "private": true,
++  "type": "module",
++  "dependencies": {
++    "@agent-studio/studio": "0.1.0",
++    "@agent-studio/database": "0.1.0",
++    "react": "19.3.1",
++    "react-dom": "19.3.1"
++  },
++  "devDependencies": {
++    "electron": "45.5.0",
++    "esbuild": "0.28.2"
++  }
++}
+--- /dev/null
++++ b/apps/desktop/policy.mjs
+@@ -0,0 +1,24 @@
++import {decodeStudioRequest} from '@agent-studio/studio';
++export const DOCUMENT_URL='studio-app://ui/index.html';
++export const ASSETS=Object.freeze({'/index.html':'text/html; charset=utf-8','/renderer.js':'text/javascript; charset=utf-8','/style.css':'text/css; charset=utf-8'});
++export const CSP="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
++export function assetPath(url,method='GET'){
++ if(method!=='GET'||typeof url!=='string')return null;
++ for(const path of Object.keys(ASSETS))if(url===`studio-app://ui${path}`)return path;
++ return null;
++}
++export function createReadHandler(window,service){
++ return (event,wire)=>{
++  try{
++   if(window.isDestroyed()||event.sender!==window.webContents||event.sender.isDestroyed()||event.senderFrame!==window.webContents.mainFrame||event.senderFrame.url!==DOCUMENT_URL)return {requestId:null,ok:false,code:'INVALID_REQUEST'};
++   const request=decodeStudioRequest(wire);
++   return service.handle(request);
++  }catch{return {requestId:null,ok:false,code:'INVALID_REQUEST'};}
++ };
++}
++export function fenceSession(session){
++ session.setPermissionRequestHandler((_contents,_permission,callback)=>callback(false));
++ session.setPermissionCheckHandler(()=>false);
++ session.webRequest.onBeforeRequest((details,callback)=>callback({cancel:assetPath(details.url,details.method)===null}));
++ session.on('will-download',(event,item)=>{event.preventDefault();item.cancel();});
++}
+--- /dev/null
++++ b/apps/desktop/preload.mjs
+@@ -0,0 +1,5 @@
++import {contextBridge,ipcRenderer} from 'electron';
++import {createStudioBridge} from '@agent-studio/studio';
++const projectId=process.argv.find(value=>value.startsWith('--studio-project-id='))?.slice('--studio-project-id='.length);
++const bridge=createStudioBridge(projectId,(channel,request)=>ipcRenderer.invoke(channel,JSON.stringify(request)));
++contextBridge.exposeInMainWorld('agentStudio',bridge);
+--- /dev/null
++++ b/apps/desktop/renderer.jsx
+@@ -0,0 +1,16 @@
++import React,{useEffect,useRef,useState} from 'react';
++import {createRoot} from 'react-dom/client';
++const statusNames={start:'Khởi đầu',work:'Công việc',approval:'Chờ phê duyệt',pause:'Tạm dừng',done:'Hoàn tất',recovering:'Đang phục hồi'};
++function App(){
++ const [state,setState]=useState({loading:true,rows:[],error:false,detail:null}),serial=useRef(0),generation=useRef(0);
++ async function read(kind,runId){const epoch=++generation.current;setState(s=>({...s,loading:true,error:false,detail:null}));
++  try{const result=await window.agentStudio.read(kind==='workflows'?{requestId:'ui-'+(++serial.current),kind,limit:100}:{requestId:'ui-'+(++serial.current),kind,runId});
++   if(epoch!==generation.current)return;
++   if(!result.ok){setState(s=>({...s,loading:false,error:true}));return;}
++   setState(s=>({...s,loading:false,error:false,...(kind==='workflows'?{rows:result.data}:{detail:result.data})}));
++  }catch{if(epoch===generation.current)setState(s=>({...s,loading:false,error:true}));}
++ }
++ useEffect(()=>{read('workflows');},[]);
++ return <div className="shell"><aside><div className="brand"><span className="mark">A</span> Agent Studio</div><p className="eyebrow">DEVELOPMENT STUDIO</p><div className="nav active">Workflow</div><div className="sidebar-note">Phase 6 · Chế độ chỉ đọc<p>Dữ liệu từ journal của project đã cấu hình.</p></div></aside><main><header><div><p className="eyebrow">KHÔNG GIAN LÀM VIỆC</p><h1>Workflow</h1><p>Theo dõi trạng thái đã lưu và điểm dừng của từng lượt chạy.</p></div><button disabled={state.loading} onClick={()=>read('workflows')}>Làm mới</button></header><div className="gates"><span>Native <b>Tắt</b></span><span>Merge <b>Tắt</b></span><span className="readonly">Chỉ đọc</span></div><section aria-label="Danh sách workflow"><div className="section-heading"><h2>Lượt chạy đã lưu</h2><span>Tối đa 100 lượt</span></div><div role="status" aria-live="polite">{state.loading&&<p className="notice">Đang đọc journal…</p>}{state.error&&<p className="notice error">Không thể đọc dữ liệu. Hãy thử làm mới.</p>}{!state.loading&&!state.error&&state.rows.length===0&&<div className="empty"><div className="empty-icon">◇</div><h3>Chưa có lượt chạy</h3><p>Workflow của project sẽ xuất hiện ở đây khi journal có dữ liệu.</p></div>}</div>{!state.error&&state.rows.length>0&&<table><thead><tr><th>Lượt chạy / Workflow</th><th>Trạng thái đã lưu</th><th>Node</th><th>QA thất bại</th></tr></thead><tbody>{state.rows.map(row=><tr key={row.runId}><td><button className="run" disabled={state.loading} onClick={()=>read('workflow',row.runId)}>{row.runId}</button><small>{row.workflowId} · v{row.version}</small></td><td><span className={'status '+row.status}>{statusNames[row.status]}</span></td><td><code>{row.nodeId}</code></td><td>{row.qaFailures} / 3</td></tr>)}</tbody></table>}{state.detail&&!state.loading&&!state.error&&<div className="detail"><h3>{state.detail.runId}</h3><p>Project: {state.detail.projectId} · Revision: {state.detail.revision}</p><p>Node: {state.detail.nodeId} · {statusNames[state.detail.status]}{state.detail.pauseReason&&' · '+state.detail.pauseReason}</p></div>}</section><footer>Trạng thái lưu không biểu thị tiến độ hoặc tình trạng hoạt động hiện tại. Không có thao tác chạy, phê duyệt hoặc merge.</footer></main></div>;
++}
++createRoot(document.getElementById('root')).render(<App/>);
+--- /dev/null
++++ b/apps/desktop/style.css
+@@ -0,0 +1 @@
++:root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#e2e9f4;background:#0d1320;font-synthesis:none}*{box-sizing:border-box}body{margin:0}.shell{display:flex;min-height:100vh}aside{width:225px;flex-shrink:0;background:#111a2a;border-right:1px solid #243044;padding:30px 20px;display:flex;flex-direction:column}.brand{font-size:19px;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:45px}.mark{display:grid;place-items:center;background:#81d4c0;color:#102522;width:30px;height:30px;border-radius:9px}.eyebrow{color:#95a6bf;font-size:10px;letter-spacing:1.8px;font-weight:600}.nav{padding:12px;border-radius:7px;margin-top:10px}.active{background:#203545;color:#9ee7d4}.sidebar-note{margin-top:auto;color:#a1b0c6;font-size:12px;line-height:1.7}.sidebar-note p{color:#788da9}main{padding:38px 36px;flex:1;min-width:0}header{display:flex;justify-content:space-between;align-items:center;gap:20px}h1{font-size:30px;letter-spacing:-.6px;margin:9px 0}header p{color:#9cacc2;font-size:13px;line-height:1.6}button{font:inherit;background:#1b2c40;border:1px solid #38516b;border-radius:7px;color:#dbe8f5;cursor:pointer;padding:10px 16px;white-space:nowrap}button:hover{background:#29415b}button:focus-visible{outline:2px solid #a0e5d2;outline-offset:3px}button:disabled{opacity:.5;cursor:wait}.gates{display:flex;gap:12px;margin:27px 0 32px;font-size:12px}.gates>span{padding:8px 11px;background:#162132;border:1px solid #29384d;border-radius:6px;color:#9fb0c6}.gates b{margin-left:12px;color:#dce5f3}.gates .readonly{margin-left:auto;color:#9ee7d4}section{background:#121c2b;border:1px solid #29364a;border-radius:10px;overflow:hidden}.section-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px;border-bottom:1px solid #29364a}h2{font-size:15px;margin:0}.section-heading span{font-size:11px;color:#93a6c0}.empty{text-align:center;padding:63px 20px 70px}.empty-icon{font-size:46px;color:#7bc8b9}.empty h3{font-size:17px;font-weight:500}.empty p{font-size:13px;color:#94a7c0;line-height:1.8}.notice{padding:20px;color:#a9c1dc}.error{color:#f2bc9f}table{border-collapse:collapse;width:100%;font-size:12px;text-align:left}th{font-size:10px;font-weight:500;color:#92a5bf;background:#152133}th,td{padding:16px 18px;border-bottom:1px solid #253248}small{display:block;margin-top:6px;color:#92a5bf;overflow-wrap:anywhere}.run{border:0;padding:0;background:transparent;color:#b0e6d9;max-width:180px;white-space:normal;overflow-wrap:anywhere;text-align:left}code{font-size:11px;overflow-wrap:anywhere}.status{display:inline-block;padding:5px 8px;border-radius:5px;background:#26364e;color:#b7cee9;white-space:nowrap}.pause,.approval{background:#3a3026;color:#e7c79a}.done{background:#1a3b36;color:#9ee7c8}.detail{margin:20px;padding:16px;border:1px solid #355268;border-radius:7px;font-size:12px;overflow-wrap:anywhere}footer{color:#8497b0;font-size:11px;line-height:1.8;margin-top:22px;max-width:630px}@media(max-width:860px){aside{width:175px;padding:25px 14px}.brand{font-size:16px}main{padding:28px 22px}th,td{padding:12px 10px}.section-heading{align-items:flex-start}.section-heading span{max-width:100px}}
+--- /dev/null
++++ b/apps/desktop/window.mjs
+@@ -0,0 +1,31 @@
++import {BrowserWindow,ipcMain,session} from 'electron';
++import {readFile,lstat} from 'node:fs/promises';
++import {fileURLToPath} from 'node:url';
++import {randomUUID} from 'node:crypto';
++import {StudioReadService,STUDIO_READ_CHANNEL} from '@agent-studio/studio';
++import {ASSETS,CSP,DOCUMENT_URL,assetPath,createReadHandler,fenceSession} from './policy.mjs';
++export async function createStudioWindow({journal,projectId,show=true}){
++ const service=new StudioReadService(journal,projectId);
++ const assets=new Map();
++ for(const [path,type] of Object.entries(ASSETS)){
++  const url=new URL('./dist'+path,import.meta.url),stat=await lstat(url);
++  if(!stat.isFile()||stat.isSymbolicLink()||stat.size>4*1024*1024)throw Error('DESKTOP_ASSET_INVALID');
++  assets.set(path,{body:await readFile(url),type});
++ }
++ const privateSession=session.fromPartition('studio-'+randomUUID());fenceSession(privateSession);
++ privateSession.protocol.handle('studio-app',request=>{
++  const path=assetPath(request.url,request.method),asset=assets.get(path);
++  if(!asset)return new Response(null,{status:404});
++  return new Response(asset.body,{headers:{'content-type':asset.type,'content-security-policy':CSP,'x-content-type-options':'nosniff','cache-control':'no-store'}});
++ });
++ const window=new BrowserWindow({width:1100,height:760,minWidth:760,minHeight:540,show,title:'Agent Studio',backgroundColor:'#0d1320',autoHideMenuBar:true,
++  webPreferences:{session:privateSession,preload:fileURLToPath(new URL('./dist/preload.cjs',import.meta.url)),additionalArguments:['--studio-project-id='+projectId],sandbox:true,contextIsolation:true,nodeIntegration:false,nodeIntegrationInWorker:false,nodeIntegrationInSubFrames:false,webSecurity:true,allowRunningInsecureContent:false,webviewTag:false,navigateOnDragDrop:false,devTools:false}});
++ window.webContents.setWindowOpenHandler(()=>({action:'deny'}));
++ for(const eventName of ['will-navigate','will-frame-navigate','will-redirect','will-attach-webview'])window.webContents.on(eventName,event=>event.preventDefault());
++ const handler=createReadHandler(window,service);
++ // One owner window per app; no renderer-selected project or generic command IPC.
++ ipcMain.handle(STUDIO_READ_CHANNEL,handler);
++ window.once('closed',()=>{ipcMain.removeHandler(STUDIO_READ_CHANNEL);privateSession.protocol.unhandle('studio-app');});
++ await window.loadURL(DOCUMENT_URL);
++ return window;
++}
+--- /dev/null
++++ b/package-lock.json
+@@ -0,0 +1,925 @@
++{
++  "name": "agent-studio",
++  "version": "0.1.0",
++  "lockfileVersion": 3,
++  "requires": true,
++  "packages": {
++    "": {
++      "name": "agent-studio",
++      "version": "0.1.0",
++      "workspaces": [
++        "packages/provider-sdk",
++        "packages/agent-core",
++        "packages/database",
++        "packages/providers/fake",
++        "packages/providers/codex",
++        "packages/runtime",
++        "packages/account-manager",
++        "packages/providers/headless",
++        "packages/providers/claude-code",
++        "packages/providers/gemini",
++        "packages/memory-engine",
++        "packages/checkpoint-engine",
++        "packages/rule-engine",
++        "packages/workflow-engine",
++        "packages/studio",
++        "apps/desktop"
++      ],
++      "devDependencies": {
++        "@types/node": "24.10.1",
++        "typescript": "5.9.3"
++      },
++      "engines": {
++        "node": ">=24.10.0 <25"
++      }
++    },
++    "apps/desktop": {
++      "name": "@agent-studio/desktop",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/database": "0.1.0",
++        "@agent-studio/studio": "0.1.0",
++        "react": "19.3.1",
++        "react-dom": "19.3.1"
++      },
++      "devDependencies": {
++        "electron": "45.5.0",
++        "esbuild": "0.28.2"
++      }
++    },
++    "node_modules/@agent-studio/account-manager": {
++      "resolved": "packages/account-manager",
++      "link": true
++    },
++    "node_modules/@agent-studio/agent-core": {
++      "resolved": "packages/agent-core",
++      "link": true
++    },
++    "node_modules/@agent-studio/checkpoint-engine": {
++      "resolved": "packages/checkpoint-engine",
++      "link": true
++    },
++    "node_modules/@agent-studio/database": {
++      "resolved": "packages/database",
++      "link": true
++    },
++    "node_modules/@agent-studio/desktop": {
++      "resolved": "apps/desktop",
++      "link": true
++    },
++    "node_modules/@agent-studio/memory-engine": {
++      "resolved": "packages/memory-engine",
++      "link": true
++    },
++    "node_modules/@agent-studio/provider-claude-code": {
++      "resolved": "packages/providers/claude-code",
++      "link": true
++    },
++    "node_modules/@agent-studio/provider-codex": {
++      "resolved": "packages/providers/codex",
++      "link": true
++    },
++    "node_modules/@agent-studio/provider-fake": {
++      "resolved": "packages/providers/fake",
++      "link": true
++    },
++    "node_modules/@agent-studio/provider-gemini": {
++      "resolved": "packages/providers/gemini",
++      "link": true
++    },
++    "node_modules/@agent-studio/provider-headless": {
++      "resolved": "packages/providers/headless",
++      "link": true
++    },
++    "node_modules/@agent-studio/provider-sdk": {
++      "resolved": "packages/provider-sdk",
++      "link": true
++    },
++    "node_modules/@agent-studio/rule-engine": {
++      "resolved": "packages/rule-engine",
++      "link": true
++    },
++    "node_modules/@agent-studio/runtime": {
++      "resolved": "packages/runtime",
++      "link": true
++    },
++    "node_modules/@agent-studio/studio": {
++      "resolved": "packages/studio",
++      "link": true
++    },
++    "node_modules/@agent-studio/workflow-engine": {
++      "resolved": "packages/workflow-engine",
++      "link": true
++    },
++    "node_modules/@electron-internal/extract-zip": {
++      "version": "1.0.10",
++      "resolved": "https://registry.npmjs.org/@electron-internal/extract-zip/-/extract-zip-1.0.10.tgz",
++      "integrity": "sha512-3ZpfrVbqRKZ1/K0BjUfziapy3aZQzDeJX70SbsO8tc+gGlzJYnFAgZGE8LtxMV19RsoF8+Uwvd04FtIiMD4KyA==",
++      "dev": true,
++      "license": "MIT",
++      "engines": {
++        "node": ">=22.12.0"
++      }
++    },
++    "node_modules/@electron/get": {
++      "version": "5.1.0",
++      "resolved": "https://registry.npmjs.org/@electron/get/-/get-5.1.0.tgz",
++      "integrity": "sha512-3kSBtG8ObcTVfXanm5vVJ6UnBLEVmVsRk1M+vGqCuMBV+XLCbJYuWQful+yIy0GQDsSlK0kHEriEHn7SPk4EnA==",
++      "dev": true,
++      "license": "MIT",
++      "dependencies": {
++        "debug": "^4.1.1",
++        "env-paths": "^3.0.0",
++        "graceful-fs": "^4.2.11",
++        "progress": "^2.0.3",
++        "semver": "^7.6.3",
++        "sumchecker": "^3.0.1"
++      },
++      "engines": {
++        "node": ">=22.12.0"
++      },
++      "optionalDependencies": {
++        "undici": "^7.24.4"
++      }
++    },
++    "node_modules/@esbuild/aix-ppc64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/aix-ppc64/-/aix-ppc64-0.28.2.tgz",
++      "integrity": "sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ==",
++      "cpu": [
++        "ppc64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "aix"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/android-arm": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/android-arm/-/android-arm-0.28.2.tgz",
++      "integrity": "sha512-kXXoiPVVGQcnIYGOeaovwOURpniDBpSq4A03qkQ+BMQqtGG6HYap3xne9C1O1yo4TR3qxlCX5IqqmX6fFo2Lqg==",
++      "cpu": [
++        "arm"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "android"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/android-arm64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/android-arm64/-/android-arm64-0.28.2.tgz",
++      "integrity": "sha512-5YfKeeI8qWfBZIX+u2xZC3Zlb3Os/gLS2sbEKM+I4ZOcsWmHS2WLysCcQZDAFRslDUU5Oiq44gf6PYN1vGwG5A==",
++      "cpu": [
++        "arm64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "android"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/android-x64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/android-x64/-/android-x64-0.28.2.tgz",
++      "integrity": "sha512-O387ite7SzUyCcy3JQX4P4bLtEA7bLLkx+esve5JHnyYfNTxcVpXZo9jhdB0lTKN44gztELTdU7nS8Nr16Fs1Q==",
++      "cpu": [
++        "x64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "android"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/darwin-arm64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/darwin-arm64/-/darwin-arm64-0.28.2.tgz",
++      "integrity": "sha512-n4KqkOQrraxHJcgjM1RvwbigfQKIKJVpM7xp+KsxiyUSrRdIXnt73VhrPAx0fV44hgfmIVKjxMN9J1t5jySVkw==",
++      "cpu": [
++        "arm64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "darwin"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/darwin-x64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/darwin-x64/-/darwin-x64-0.28.2.tgz",
++      "integrity": "sha512-uq6suIWYP37qzGddBKPw5QEQPi6HiLGsO7UmkpfyaYNQ3D+rN6w6WfwH+nuqcGXWvawGwxOEroO4YGnFh95azw==",
++      "cpu": [
++        "x64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "darwin"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/freebsd-arm64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/freebsd-arm64/-/freebsd-arm64-0.28.2.tgz",
++      "integrity": "sha512-n+I0BTSRIoy+d6RPKnEVwql5UwBJolytvY4mAOIEJorKlqgPII8ix6slVVrfZ5Tnj7glIZvloylbB/EJPMWEXw==",
++      "cpu": [
++        "arm64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "freebsd"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/freebsd-x64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/freebsd-x64/-/freebsd-x64-0.28.2.tgz",
++      "integrity": "sha512-78XJTJkvPs0kz2w61301PJjXl4g7q3JqiYMZ/M/yVI73EHBrCRTgkhu9oqG7vPqq+a/yadEW8aD+agKlk5xrmg==",
++      "cpu": [
++        "x64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "freebsd"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/linux-arm": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/linux-arm/-/linux-arm-0.28.2.tgz",
++      "integrity": "sha512-XlDnu2q5yoqems+xay6wSAcg9DDD7K9RLKZEBOMZm3ckNpJBvOX20tSfby8KfrrhINDyv9V2YVZKY/SpoGJI8w==",
++      "cpu": [
++        "arm"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/linux-arm64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/linux-arm64/-/linux-arm64-0.28.2.tgz",
++      "integrity": "sha512-pW4AC0P3it8c7do9MVM4p51FzHzdM/TZrerurgRcHJ2WTa1VQ1CIq18xncfpBJw4ojkiZZrKW2yIBWBP92j6Ug==",
++      "cpu": [
++        "arm64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/linux-ia32": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/linux-ia32/-/linux-ia32-0.28.2.tgz",
++      "integrity": "sha512-CYbnj78HsIeA+DhgUKgFCfvNsTHFhMMrinUrMZpDXJXKN8T3XViTZ/+wtHeVxEWY8ewSzTFN+nRmSwO2tZaLUQ==",
++      "cpu": [
++        "ia32"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/linux-loong64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/linux-loong64/-/linux-loong64-0.28.2.tgz",
++      "integrity": "sha512-buwkd8nsph4R+ajRvw0qM5Hja/TXQow3ptzWO2EbG/cqcIkHloRrdlBtQlshyYGTNFvfkfJ5tpPLVkY4DtsPfQ==",
++      "cpu": [
++        "loong64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/linux-mips64el": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/linux-mips64el/-/linux-mips64el-0.28.2.tgz",
++      "integrity": "sha512-ZVykbDyk7519VwiNb9Lcj9m8XM6v5V9uKPvrEMkkEedVewf+0itkhahp4HDpgERXhwLRpWFypsGbG/J8s0QjJA==",
++      "cpu": [
++        "mips64el"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/linux-ppc64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/linux-ppc64/-/linux-ppc64-0.28.2.tgz",
++      "integrity": "sha512-CAXl+Dtd9UUuJd8pKKdwh6MLm3MUMiqMPmhZ3tTSXPqfyQ3vDl6R5hZdZ/kYojK4ofXtdfSv1tFq8XzWx3heNQ==",
++      "cpu": [
++        "ppc64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/linux-riscv64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/linux-riscv64/-/linux-riscv64-0.28.2.tgz",
++      "integrity": "sha512-GeXCej4IQtU1B+QlDV8W/RRvbzI3O/Stss+/bCXv4lZls5WGRtu2a+3JkA3i4qIUlMXpcHebWpF8AkJhATowuA==",
++      "cpu": [
++        "riscv64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/linux-s390x": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/linux-s390x/-/linux-s390x-0.28.2.tgz",
++      "integrity": "sha512-3H1weTYZPxt/WOhByszQZybS9w5lKzUn1FDMsgEChbHWQwHYQQRfBxgCcZvPhjHfKyJjIievvMmEUawJrdY9Dg==",
++      "cpu": [
++        "s390x"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/linux-x64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/linux-x64/-/linux-x64-0.28.2.tgz",
++      "integrity": "sha512-4xTZr1FUmSoQW4XIWmit3tzQrUTZM+N3P0XV8xROKYF50XfI7xeO90+1bZvNwxIufQ9hDQVRJH5YhgPVF8A/HQ==",
++      "cpu": [
++        "x64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/netbsd-arm64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/netbsd-arm64/-/netbsd-arm64-0.28.2.tgz",
++      "integrity": "sha512-sSATRjPeDBg3pdgHoQfoYBob11Kk1FGa9lui5RIHZCoCkJa9QKlvl3/vKz2usCmYYjs7ymJR/2Nnsqe+Hjt5nw==",
++      "cpu": [
++        "arm64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "netbsd"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/netbsd-x64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/netbsd-x64/-/netbsd-x64-0.28.2.tgz",
++      "integrity": "sha512-lqnzCV+mM0gIADaKihiCg6ifgfU2L3h5E33rNQBN1Y4MaVGnzryzmvvf7UHxprpQdE8hpqLolJ9Rl+SkIRDpyw==",
++      "cpu": [
++        "x64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "netbsd"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/openbsd-arm64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/openbsd-arm64/-/openbsd-arm64-0.28.2.tgz",
++      "integrity": "sha512-AL2qJILH7lNjrDmCQDvdxMfAUIv8KMNZOvrwAQ8i8//ntL9FflhOyMJ8OZSMBb8/AWXe3/5v5S20y3zCoZWKoQ==",
++      "cpu": [
++        "arm64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "openbsd"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/openbsd-x64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/openbsd-x64/-/openbsd-x64-0.28.2.tgz",
++      "integrity": "sha512-QtiuPytchRyC4rwUKhexJdQKvDuZ6hWloi3igqPQNUJCS1/v9EiO3UTOXR6A3FoMo4fnAKbWJdqaIwhOzh8qEw==",
++      "cpu": [
++        "x64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "openbsd"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/openharmony-arm64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/openharmony-arm64/-/openharmony-arm64-0.28.2.tgz",
++      "integrity": "sha512-WkhYDmpTjLvGlScA1rwjRUmhl4k8oXR3cIbtqWmELgU/dFeHHlEllxDvdWcNJV9rbzCexB5vz8gtNewWLgCT7Q==",
++      "cpu": [
++        "arm64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "openharmony"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/sunos-x64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/sunos-x64/-/sunos-x64-0.28.2.tgz",
++      "integrity": "sha512-GPMSkTOtMnv2U2F8gxe4Io6qmVs+YKyp832Etqqxr0hFngmXQ3rzwytelm3GIn7T4VviRUlf3sOgBOiTdvaf7g==",
++      "cpu": [
++        "x64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "sunos"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/win32-arm64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/win32-arm64/-/win32-arm64-0.28.2.tgz",
++      "integrity": "sha512-PIhhEkE9uPBleRBrQEJpUn7MBnibZzbGzYWPmY3x+YoVg/95zbjB4CxPPOQ8l5tYYM4mMaCthF8/1DIfBQQyWQ==",
++      "cpu": [
++        "arm64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "win32"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/win32-ia32": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/win32-ia32/-/win32-ia32-0.28.2.tgz",
++      "integrity": "sha512-YmJbfTlvU7Sdn9BB+4PRES4oB6pxgS37MAONj+hBr/cpXS1aBPKXxNnDbu+QCWPj0o9dgyxeq79g6c5P8KeuYA==",
++      "cpu": [
++        "ia32"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "win32"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/win32-x64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/win32-x64/-/win32-x64-0.28.2.tgz",
++      "integrity": "sha512-5ebpxr3nWMzrL/rnUI755Jkuee0bHL/Gq0WTF9lvcpv73wAp5eu8MfBUgWK9bhWvZjj7yX8etf/8tI8Ney695g==",
++      "cpu": [
++        "x64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "win32"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@types/node": {
++      "version": "24.10.1",
++      "resolved": "https://registry.npmjs.org/@types/node/-/node-24.10.1.tgz",
++      "integrity": "sha512-GNWcUTRBgIRJD5zj+Tq0fKOJ5XZajIiBroOF0yvj2bSU1WvNdYS/dn9UxwsujGW4JX06dnHyjV2y9rRaybH0iQ==",
++      "dev": true,
++      "license": "MIT",
++      "dependencies": {
++        "undici-types": "~7.16.0"
++      }
++    },
++    "node_modules/debug": {
++      "version": "4.4.3",
++      "resolved": "https://registry.npmjs.org/debug/-/debug-4.4.3.tgz",
++      "integrity": "sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA==",
++      "dev": true,
++      "license": "MIT",
++      "dependencies": {
++        "ms": "^2.1.3"
++      },
++      "engines": {
++        "node": ">=6.0"
++      },
++      "peerDependenciesMeta": {
++        "supports-color": {
++          "optional": true
++        }
++      }
++    },
++    "node_modules/electron": {
++      "version": "45.5.0",
++      "resolved": "https://registry.npmjs.org/electron/-/electron-45.5.0.tgz",
++      "integrity": "sha512-rBQ0Czu1Qrtrs6Fygq7Qtfcgkhpt79SylMkaFb1AhtXItdxh0Wq3ERQoPfBYECYf+FxptAiXKCZ7p+H/39CWIA==",
++      "dev": true,
++      "license": "MIT",
++      "dependencies": {
++        "@electron-internal/extract-zip": "^1.0.1",
++        "@electron/get": "^5.0.0",
++        "@types/node": "^24.9.0"
++      },
++      "bin": {
++        "electron": "cli.js",
++        "install-electron": "install.js"
++      },
++      "engines": {
++        "node": ">= 22.12.0"
++      }
++    },
++    "node_modules/env-paths": {
++      "version": "3.0.0",
++      "resolved": "https://registry.npmjs.org/env-paths/-/env-paths-3.0.0.tgz",
++      "integrity": "sha512-dtJUTepzMW3Lm/NPxRf3wP4642UWhjL2sQxc+ym2YMj1m/H2zDNQOlezafzkHwn6sMstjHTwG6iQQsctDW/b1A==",
++      "dev": true,
++      "license": "MIT",
++      "engines": {
++        "node": "^12.20.0 || ^14.13.1 || >=16.0.0"
++      },
++      "funding": {
++        "url": "https://github.com/sponsors/sindresorhus"
++      }
++    },
++    "node_modules/esbuild": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/esbuild/-/esbuild-0.28.2.tgz",
++      "integrity": "sha512-HKVLS8dvII+xoKW9kmqxbRKrnWEXfJJr/FZhhJmiqIB0e053QNYFqOBouTMO/k5sID4MvCiUCvv8b9M4h32wIA==",
++      "dev": true,
++      "hasInstallScript": true,
++      "license": "MIT",
++      "bin": {
++        "esbuild": "bin/esbuild"
++      },
++      "engines": {
++        "node": ">=18"
++      },
++      "optionalDependencies": {
++        "@esbuild/aix-ppc64": "0.28.2",
++        "@esbuild/android-arm": "0.28.2",
++        "@esbuild/android-arm64": "0.28.2",
++        "@esbuild/android-x64": "0.28.2",
++        "@esbuild/darwin-arm64": "0.28.2",
++        "@esbuild/darwin-x64": "0.28.2",
++        "@esbuild/freebsd-arm64": "0.28.2",
++        "@esbuild/freebsd-x64": "0.28.2",
++        "@esbuild/linux-arm": "0.28.2",
++        "@esbuild/linux-arm64": "0.28.2",
++        "@esbuild/linux-ia32": "0.28.2",
++        "@esbuild/linux-loong64": "0.28.2",
++        "@esbuild/linux-mips64el": "0.28.2",
++        "@esbuild/linux-ppc64": "0.28.2",
++        "@esbuild/linux-riscv64": "0.28.2",
++        "@esbuild/linux-s390x": "0.28.2",
++        "@esbuild/linux-x64": "0.28.2",
++        "@esbuild/netbsd-arm64": "0.28.2",
++        "@esbuild/netbsd-x64": "0.28.2",
++        "@esbuild/openbsd-arm64": "0.28.2",
++        "@esbuild/openbsd-x64": "0.28.2",
++        "@esbuild/openharmony-arm64": "0.28.2",
++        "@esbuild/sunos-x64": "0.28.2",
++        "@esbuild/win32-arm64": "0.28.2",
++        "@esbuild/win32-ia32": "0.28.2",
++        "@esbuild/win32-x64": "0.28.2"
++      }
++    },
++    "node_modules/graceful-fs": {
++      "version": "4.2.12",
++      "resolved": "https://registry.npmjs.org/graceful-fs/-/graceful-fs-4.2.12.tgz",
++      "integrity": "sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw==",
++      "dev": true,
++      "license": "BlueOak-1.0.0"
++    },
++    "node_modules/ms": {
++      "version": "2.1.3",
++      "resolved": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz",
++      "integrity": "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==",
++      "dev": true,
++      "license": "MIT"
++    },
++    "node_modules/progress": {
++      "version": "2.0.3",
++      "resolved": "https://registry.npmjs.org/progress/-/progress-2.0.3.tgz",
++      "integrity": "sha512-7PiHtLll5LdnKIMw100I+8xJXR5gW2QwWYkT6iJva0bXitZKa/XMrSbdmg3r2Xnaidz9Qumd0VPaMrZlF9V9sA==",
++      "dev": true,
++      "license": "MIT",
++      "engines": {
++        "node": ">=0.4.0"
++      }
++    },
++    "node_modules/react": {
++      "version": "19.3.1",
++      "resolved": "https://registry.npmjs.org/react/-/react-19.3.1.tgz",
++      "integrity": "sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==",
++      "license": "MIT",
++      "peer": true,
++      "engines": {
++        "node": ">=0.10.0"
++      }
++    },
++    "node_modules/react-dom": {
++      "version": "19.3.1",
++      "resolved": "https://registry.npmjs.org/react-dom/-/react-dom-19.3.1.tgz",
++      "integrity": "sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ==",
++      "license": "MIT",
++      "dependencies": {
++        "scheduler": "^0.28.0"
++      },
++      "peerDependencies": {
++        "react": "^19.3.1"
++      }
++    },
++    "node_modules/scheduler": {
++      "version": "0.28.0",
++      "resolved": "https://registry.npmjs.org/scheduler/-/scheduler-0.28.0.tgz",
++      "integrity": "sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==",
++      "license": "MIT"
++    },
++    "node_modules/semver": {
++      "version": "7.8.6",
++      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
++      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
++      "dev": true,
++      "license": "ISC",
++      "bin": {
++        "semver": "bin/semver.js"
++      },
++      "engines": {
++        "node": ">=10"
++      }
++    },
++    "node_modules/sumchecker": {
++      "version": "3.0.1",
++      "resolved": "https://registry.npmjs.org/sumchecker/-/sumchecker-3.0.1.tgz",
++      "integrity": "sha512-MvjXzkz/BOfyVDkG0oFOtBxHX2u3gKbMHIF/dXblZsgD3BWOFLmHovIpZY7BykJdAjcqRCBi1WYBNdEC9yI7vg==",
++      "dev": true,
++      "license": "Apache-2.0",
++      "dependencies": {
++        "debug": "^4.1.0"
++      },
++      "engines": {
++        "node": ">= 8.0"
++      }
++    },
++    "node_modules/typescript": {
++      "version": "5.9.3",
++      "resolved": "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz",
++      "integrity": "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==",
++      "dev": true,
++      "license": "Apache-2.0",
++      "bin": {
++        "tsc": "bin/tsc",
++        "tsserver": "bin/tsserver"
++      },
++      "engines": {
++        "node": ">=14.17"
++      }
++    },
++    "node_modules/undici": {
++      "version": "7.30.2",
++      "resolved": "https://registry.npmjs.org/undici/-/undici-7.30.2.tgz",
++      "integrity": "sha512-mLyPQnHwUxaM/rideoK/+KL8DaAJLRl4aBCfmX444aCSLnIaomqPLtNRe2jdCYcsk5wZzXrDIQC8ZeYNRAYyIA==",
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "engines": {
++        "node": ">=20.18.1"
++      }
++    },
++    "node_modules/undici-types": {
++      "version": "7.16.0",
++      "resolved": "https://registry.npmjs.org/undici-types/-/undici-types-7.16.0.tgz",
++      "integrity": "sha512-Zz+aZWSj8LE6zoxD+xrjh4VfkIG8Ya6LvYkZqtUQGJPZjYl53ypCaUwWqo7eI0x66KBGeRo+mlBEkMSeSZ38Nw==",
++      "dev": true,
++      "license": "MIT"
++    },
++    "node_modules/xstate": {
++      "version": "5.33.4",
++      "resolved": "https://registry.npmjs.org/xstate/-/xstate-5.33.4.tgz",
++      "integrity": "sha512-eGNMu3BNqU0Z85P+ouYG5OCZqIABU+QsW6vUieFt9p9gOGs3C+BL10Exg7XdRPSXPQKlP6XoYpYf93r9VmW8mQ==",
++      "license": "MIT"
++    },
++    "packages/account-manager": {
++      "name": "@agent-studio/account-manager",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/agent-core": "0.1.0",
++        "@agent-studio/database": "0.1.0",
++        "@agent-studio/provider-sdk": "0.1.0",
++        "@agent-studio/rule-engine": "0.1.0"
++      }
++    },
++    "packages/agent-core": {
++      "name": "@agent-studio/agent-core",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/provider-sdk": "0.1.0",
++        "@agent-studio/rule-engine": "0.1.0"
++      }
++    },
++    "packages/checkpoint-engine": {
++      "name": "@agent-studio/checkpoint-engine",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/account-manager": "0.1.0",
++        "@agent-studio/database": "0.1.0",
++        "@agent-studio/memory-engine": "0.1.0",
++        "@agent-studio/provider-sdk": "0.1.0",
++        "@agent-studio/rule-engine": "0.1.0"
++      }
++    },
++    "packages/database": {
++      "name": "@agent-studio/database",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/agent-core": "0.1.0",
++        "@agent-studio/memory-engine": "0.1.0",
++        "@agent-studio/provider-sdk": "0.1.0",
++        "@agent-studio/rule-engine": "0.1.0",
++        "@agent-studio/workflow-engine": "0.1.0"
++      }
++    },
++    "packages/memory-engine": {
++      "name": "@agent-studio/memory-engine",
++      "version": "0.1.0"
++    },
++    "packages/provider-sdk": {
++      "name": "@agent-studio/provider-sdk",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/rule-engine": "0.1.0"
++      }
++    },
++    "packages/providers/claude-code": {
++      "name": "@agent-studio/provider-claude-code",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/provider-headless": "0.1.0"
++      }
++    },
++    "packages/providers/codex": {
++      "name": "@agent-studio/provider-codex",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/provider-sdk": "0.1.0"
++      }
++    },
++    "packages/providers/fake": {
++      "name": "@agent-studio/provider-fake",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/provider-sdk": "0.1.0",
++        "@agent-studio/rule-engine": "0.1.0"
++      }
++    },
++    "packages/providers/gemini": {
++      "name": "@agent-studio/provider-gemini",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/provider-headless": "0.1.0"
++      }
++    },
++    "packages/providers/headless": {
++      "name": "@agent-studio/provider-headless",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/provider-sdk": "0.1.0",
++        "@agent-studio/rule-engine": "0.1.0"
++      }
++    },
++    "packages/rule-engine": {
++      "name": "@agent-studio/rule-engine",
++      "version": "0.1.0"
++    },
++    "packages/runtime": {
++      "name": "@agent-studio/runtime",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/account-manager": "0.1.0",
++        "@agent-studio/agent-core": "0.1.0",
++        "@agent-studio/database": "0.1.0",
++        "@agent-studio/provider-codex": "0.1.0",
++        "@agent-studio/provider-sdk": "0.1.0"
++      }
++    },
++    "packages/studio": {
++      "name": "@agent-studio/studio",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/database": "0.1.0",
++        "@agent-studio/provider-sdk": "0.1.0"
++      }
++    },
++    "packages/workflow-engine": {
++      "name": "@agent-studio/workflow-engine",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/rule-engine": "0.1.0",
++        "xstate": "5.33.4"
++      }
++    }
++  }
++}
+--- /dev/null
++++ b/package.json
+@@ -0,0 +1,47 @@
++{
++  "name": "agent-studio",
++  "version": "0.1.0",
++  "private": true,
++  "type": "module",
++  "engines": {
++    "node": ">=24.10.0 <25"
++  },
++  "packageManager": "npm@11.6.2",
++  "workspaces": [
++    "packages/provider-sdk",
++    "packages/agent-core",
++    "packages/database",
++    "packages/providers/fake",
++    "packages/providers/codex",
++    "packages/runtime",
++    "packages/account-manager",
++    "packages/providers/headless",
++    "packages/providers/claude-code",
++    "packages/providers/gemini",
++    "packages/memory-engine",
++    "packages/checkpoint-engine",
++    "packages/rule-engine",
++    "packages/workflow-engine",
++    "packages/studio",
++    "apps/desktop"
++  ],
++  "scripts": {
++    "build": "node node_modules/typescript/lib/tsc.js -b",
++    "typecheck": "node node_modules/typescript/lib/tsc.js -p tsconfig.tests.json --noEmit",
++    "pretypecheck": "node node_modules/typescript/lib/tsc.js -b",
++    "pretest": "node node_modules/typescript/lib/tsc.js -b",
++    "test": "node --test tests/*.test.ts",
++    "check": "node scripts/check.mjs",
++    "demo": "node scripts/demo.mjs",
++    "demo:phase2": "node scripts/phase2-demo.mjs",
++    "demo:phase3": "node scripts/phase3-demo.mjs",
++    "demo:backup": "node scripts/phase3-backup-demo.mjs",
++    "demo:readback": "node scripts/phase3-readback-demo.mjs",
++    "build:desktop": "node scripts/build-desktop.mjs",
++    "desktop": "electron apps/desktop/main.mjs"
++  },
++  "devDependencies": {
++    "@types/node": "24.10.1",
++    "typescript": "5.9.3"
++  }
++}
+--- /dev/null
++++ b/phase6/STATUS.md
+@@ -0,0 +1,9 @@
++# Phase 6 — Trạng thái
++
++Owner đã cho tiếp tục Phase6 theo ADR016 sau Phase5 headless489QA. Native và merge luôn tắt.
++
++- Foundation project-scoped read service/DTO bridge: independent isolated502PASS, checkpoint phase6/results/checkpoint.json.
++- Desktop Electron/React + actual read-only IPC: developer506regressions và10Electron checks PASS; independent final evidence tại desktop/QA-REPORT.md, checkpoint desktop/results/checkpoint.json.
++- Còn lại: project/worktree registry, actual project/task views, controlled approval/operator UI, Git read/review tooling; mỗi milestone cần independent QA/checkpoint. Chưa whole Phase6/Phase7/release/production approval.
++
++Chi tiết giới hạn và cách chạy tại desktop/REPORT.md. Native/OS/credential/owner/Git qualification vẫn gate riêng; không tự đổi account để né quota.
+--- /dev/null
++++ b/phase6/desktop/CHECKPOINT.md
+@@ -0,0 +1,9 @@
++# Checkpoint — Electron/React read-only desktop
++
++Ngày2026-11-29 (Asia/Ho_Chi_Minh), branch codex/phase-6-development-studio. Mốc nối phase6/results/checkpoint.json; giữ nguyên evidence502 trước đó.
++
++SCOPED PASS: Electron/React shell và main/preload/renderer IPC chỉ đọc, project-bound service, private session, sandbox/contextIsolation và policy default-deny. Developer và independent QA build/typecheck506/506PASS, actual Electron10/10PASS và4ảnh workflow/loading/error/empty đã kiểm trực quan. Không còn blocker trong scope này.
++
++Independent QA sourcecopy178files +20installed dependency trees; file/mode/size/symlink targets kiểm trước/sau. Harness chụp ảnh được refresh riêng sau fullsuite và chạy lại runtime; source business/TS tests không đổi. Không coldnpmci hoặc publisher signature proof. QA manifest: results/qa-final/source-hashes.json. Kết quả: results/developer/, results/developer-runtime-visual/, results/qa-isolated/. Final checkpoint hash source/requirements/evidence: results/checkpoint.json; changed files và current snapshots trong results/changed-files.txt, results/source.diff (repo chưa có commit nên không phải incrementaldiff).
++
++Native/merge/provider thật tắt; không auth/token/production data, deploy hoặc Phase7. Chưa wholePhase6: còn project/worktree registry, task/operator views và Git read/review theo milestone/QA riêng. Packaging/crossplatform/OS/owner/nativeCLI gates vẫn tách biệt. Chi tiết tại REPORT.md và QA-REPORT.md.
+--- /dev/null
++++ b/phase6/desktop/PLAN.md
+@@ -0,0 +1,9 @@
++# Phase 6 — Desktop Electron/React chỉ đọc
++
++Phạm vi được tiếp tục từ ADR016 và checkpoint502. Native/merge tắt; không mở Phase7, đăng nhập, provider thật hoặc Git mutation.
++
++1. Pin Electron45.5.0, React/ReactDOM19.3.1, esbuild0.28.2 trong workspace/lock. Cài npm với HOME/config trống, bỏ install scripts. Tải binary macOS arm64 từ release Electron chính thức và đối chiếu SHA256 trước giải nén.
++2. Main giữ journal/project authority. Private nonpersistent session, sandbox/contextIsolation/webSecurity bật, Node renderer tắt. Chỉ GET ba asset cố định qua custom protocol; CSP và session mặc định chặn mạng, permissions, navigation, popup, webview và download.
++3. IPC studio:read kiểm đúng webContents/mainFrame/document URL trước decode2048byte và read service. Preload CJS chỉ expose read, validate DTO hai chiều. React chỉ hiển thị trạng thái lưu và gate native/merge; loading/error/empty rõ ràng.
++4. Kiểm policy âm tính, chạy toàn bộ regression, actual Electron journal→IPC→React và capturePage. Independent QA chạy fresh source copy/build, ghi provenance dependency reuse và các lần FAIL.
++5. Lập checkpoint nối phase6/results/checkpoint.json. Mốc này chưa đóng toàn Phase6: project/worktree registry, approval/operator UI có kiểm soát và Git read/review cần mốc riêng.
+--- /dev/null
++++ b/phase6/desktop/QA-DESIGN.md
+@@ -0,0 +1,17 @@
++# Independent design review — Electron/React read-only desktop
++
++Ngày2026-11-29; reviewer `/root/phase5_gate_review`. Trước business edits, checkpoint502:30requirements/317source/30artifact hashes và predecessor hash đều match. Phạm vi mới tiếp nối ADR016, không mở native/merge/provider/auth/Git mutation.
++
++Thiết kế đề xuất phù hợp docs04/13: BrowserWindow sandbox/contextIsolation/webSecurity bật, Node renderer tắt; dedicated private session; custom scheme exact assets; CSP default-none; project scope từ trusted main; preload chỉ read typed DTO qua fixed channel. Tuy nhiên review thiết kế chưa là runtime PASS.
++
++## Gate triển khai và QA
++
++- Session permissions request/check đều deny trước first load; deny external requests/redirects/navigation/subframes/new windows/webviews/downloads. Custom protocol chỉ GET và exact host/path/query allowlist, không path join từ untrusted URL hoặc file fallback. Static assets cố định; không remote fonts/scripts/images.
++- IPC kiểm sender identity, mainFrame identity, exact document URL và destroyed state trước decode/read. Payload JSON bounded bytes và DTO strict; unknown sender/malformed input chỉ fixed redacted errors. Không generic invoke, Electron event, Node/journal/config exposed qua bridge.
++- Preload sandboxed CJS bundle không transitive Node SDK/runtime. Main/renderer split bằng type-only DTO hoặc safe pure validation; React renderer không nhận raw XState/context/actor/approval/account fields. Không thêm debug/test IPC route vào production.
++- Actual Electron integration phải observe getLastWebPreferences, main-world require/process absence, actual journal cursor/empty/error/recovery states, fixed bridge, denial mạng/window/frame/foreign sender/invalid payload. DevTools executeJavaScript dùng riêng fixture không phải renderer-exposed privilege. Không --no-sandbox hay security override để đổi BLOCKED thành PASS.
++- Parent compile/unit fixture và independent fresh-source tests, screenshot/capturepage thực tế riêng. Nếu host không launch được Electron, ghi BLOCKED actual desktop, không substitute pure contract PASS. Dependency lock/official binary checksum provenance phải pin; no claim publisher signature/cold install nếu chỉ reuse installed trees.
++
++Official references đã đọc qua web: [Electron security](https://www.electronjs.org/docs/latest/tutorial/security), [Context isolation](https://www.electronjs.org/docs/latest/tutorial/context-isolation/), [Session](https://www.electronjs.org/docs/latest/api/session), [WebRequest](https://www.electronjs.org/docs/latest/api/web-request/). Chúng khuyến nghị sender validation, sandbox/context isolation, restrictive CSP và navigation/window control; session permission handling cần cả request/check handlers. Exact asset/project/read-only restrictions ở trên là áp dụng cho scope repository này.
++
++Không blocker thiết kế hiện tại nếu giữ các gate này. QA implementation/runtime vẫn pending; chưa whole Phase6/release security qualification.
+--- /dev/null
++++ b/phase6/desktop/QA-REPORT.md
+@@ -0,0 +1,32 @@
++# Independent QA — Electron/React read-only desktop
++
++Reviewer `/root/phase5_gate_review`, ngày2026-11-29. **SCOPED PASS — Electron/React read-only shell và IPC.** Không whole Phase6/release qualification.
++
++## Source review và captured checks
++
++Checkpoint predecessor502 được verify trước edits:30requirements/317source/30artifact hashes và predecessor match. Business implementation do developer; QA không sửa business source. `tests/desktop-qa.test.ts` gồm4negative tests, actual4PASS và strict test typecheckPASS, log `results/qa-policy-tests.log`.
++
++- IPC từ foreign renderer/subframe/wrong URL/destroyed window bị từ chối trước journal read; malformed/extra privileged request/oversized UTF8 wire chỉ fixed errors.
++- Exact custom URL assets không nhận traversal/alias/credentials/query/fragment/port/foreign scheme hoặc nonGET.
++- Permission request/check, network và download default-deny; fixed session allowlist không expose privileged endpoint.
++- Generated sandbox preload inspected: chỉ require electron, Node SDK imports tree-shaken; source production không thêm test/debug IPC.
++
++Finding source-review: copy “100 lượt gần nhất” không phản ánh query ORDER BY run_id; developer đã sửa copy thành “Tối đa100 lượt”; source retest phù hợp, không yêu cầu sorting mới. Không claim runtimeFAIL cho text này.
++
++Runtime harness review: direct invocation ipcMain._invokeHandlers với actual foreign webContents là handler integration, chưa actual IPC transport. Developer đổi thành foreign BrowserWindow dùng sandbox preload gọi IPC thật; source hiện tại đúng, không thêm production IPC. CSP fixture hiện tại đợi actual securitypolicyviolation frame-src và did-fail-load ERR_BLOCKED_BY_CSP; bỏ giả định frame-count/URL ngay lập tức. Actual runtime cuối dùng main-only fixture handler latency cho loading và will-frame-navigate cho navigation; không thêm renderer capability vào production. Developer startup deadlock fix và các fixture assertions sai giữ evidence riêng, không independently captured QA business failures.
++
++## Independent final verification
++
++Fresh private source copy178files, workspace links/build mới, không developer dist. Actual fullsuite **506PASS/0FAIL/0skipped/0cancelled**, strict build/typecheckPASS; fresh esbuild desktopPASS. Có20installed pinned dependency trees/1113file-or-symlink entries, lock versions/file SHA/mode/size/in-tree symlink targets được verify source-copy trước/sau. Reused official-checksum Electron45.5.0 installation; không independent binary download/publisher signature/coldnpmci claim. Empty HOME/env allowlist; không auth stores/network install.
++
++Actual Electron runtime **10/10 PASS** trên macOS arm64, Electron45.5.0/Node24.22.3: real journal→IPC→React list/detail; observed sandbox/contextIsolation/webSecurity true và nodeIntegration false; main-world require/process/Buffer absent; nonpersistent session; malformed/mutation/unknown IDs denied; actual foreign same-session preload IPC denied; CSP frame-src violation/ERR_BLOCKED_BY_CSP, external fetch/popup/session fetch blocked; renderer navigation prevented; loading/error/empty states. Frame/source policy unit tests bổ sung direct subframe/destroyed/URL cases; không claim đã thực hiện subframe IPC transport hoặc mọi permission API trên OS.
++
++Initial wrapper command dùng /usr/bin/python3 shim dưới emptyenv lỗi trước Electron launch; retry resolved Xcode Python dưới host sandbox thoát trước assertions. Sau host execution approval, exact copied Electron chạy PASS, không tắt Chromium sandbox hay security flags. Logs giữ trong qa-isolated; đây là runner/host-launch issues, không business test failures.
++
++Independent visual review phát hiện initial loading.png là compositor frame cũ dù DOMassert PASS. Developer thêm2requestAnimationFrames+100ms trước capture; chỉ recopy/hash-refresh `tests/desktop-smoke.mjs`, rerun actual runtime10 (không repeat unchanged506suite). Final4PNG workflow/loading/error/empty được QA mở xem: đúng trạng thái, text rõ và không overflow tại1100×760. Initialruntime evidence/reproduction vẫn giữ. Fresh source/dependencies unchanged sau finalruntime. Manifest ghi riêng harness change để không gán fullsuite cho một source chưa được chạy.
++
++Reproduction/logs `results/qa-isolated/`; source/evidence manifest `results/qa-final/source-hashes.json`. Không blocker còn lại trong scope shell/IPC này.
++
++## Limits
++
++Native/merge/provider/auth/Git mutation không enable. Phạm vi shell/IPC chỉ đọc; chưa project registration/worktree/Git tooling, owner authority hoặc toàn Phase6/release security qualification. Không --no-sandbox/security overrides để bypass runtime gate. Dependency/binary provenance giới hạn như trên; chưa packaged/distributed app signing/notarization hoặc exhaustive OS/process isolation proof.
+--- /dev/null
++++ b/phase6/desktop/REPORT.md
+@@ -0,0 +1,37 @@
++# Phase 6 — Desktop Electron/React chỉ đọc
++
++Đã xây desktop shell theo ADR001/016 trên branch codex/phase-6-development-studio. Native và merge vẫn tắt. Không gọi CLI/model, đăng nhập, đọc token, dùng dữ liệu production, deploy hoặc mở Phase7.
++
++## Triển khai và phát hiện kỹ thuật
++
++apps/desktop chứa main/window/policy, sandbox preload và React renderer. Main dùng SQLiteExecutionJournal/StudioReadService hiện có với project từ cấu hình host; renderer không có lựa chọn project authority hoặc write route. Cấu hình APP_STUDIO_STATE_DIR phải là đường dẫn tuyệt đối/private hợp lệ; APP_STUDIO_PROJECT_ID mặc định local-project. Chưa có project registry hoặc UI tạo/chuyển project.
++
++Mỗi cửa sổ được tạo với session riêng không persistent, sandbox/contextIsolation/webSecurity bật và Node integration tắt. Custom protocol chỉ cho GET đúng ba URL asset; không nối path từ renderer. File asset phải regular, không symlink, bounded4MiB. CSP default-none và session filter chặn kết nối ngoài; permissions request/check đều deny. Navigation/frame navigation/redirect/webview/popup/download bị chặn trước khi cấp quyền. Handler chỉ cho đúng webContents và mainFrame với document URL chính xác, trước decode và journal access. Payload JSON tối đa2048 UTF8byte; lỗi fixed/redacted.
++
++Preload được bundle CJS cho sandbox; bundle chỉ require('electron'), các runtime SDK không cần thiết đã tree-shake. Bridge chỉ expose read và giữ validation hai chiều của mốc502. Renderer bundle chỉ React/ReactDOM/scheduler và source JSX, không Node/database/workspace runtime. UI hiển thị run/workflow/version/node/cursor/QA count, detail project/revision, trạng thái loading/error/empty. Không biểu diễn cursor là liveness hoặc phần trăm tiến độ.
++
++Chính sách áp dụng theo [Electron security](https://www.electronjs.org/docs/latest/tutorial/security), [context isolation](https://www.electronjs.org/docs/latest/tutorial/context-isolation), [IPC](https://www.electronjs.org/docs/latest/tutorial/ipc) và [React createRoot](https://react.dev/reference/react-dom/client/createRoot). Runtime assertions kiểm các flag và Node absence; đây không phải chứng nhận toàn OS sandbox hoặc authority của owner.
++
++## Dependency và cách chạy
++
++Electron45.5.0, React/ReactDOM19.3.1 và esbuild0.28.2 pin trong package-lock.json. Dependency npm được cài bằng npm11.6.2 bootstrap đã pin/integrity-check, HOME/config trống, --ignore-scripts --no-audit --no-fund. Binary Electron tải từ release chính thức, SHA256 khớp SHASUMS256.txt; evidence results/electron-install.json. Không tuyên bố publisher-signature/notarization hoặc cold-install QA nếu chỉ reuse cây đã cài.
++
++Trên macOS arm64 với Node24: python3 scripts/install-desktop-dev.py để cài dev bằng network đã cho phép; node node_modules/typescript/lib/tsc.js -b; node scripts/build-desktop.mjs; node_modules/.bin/electron apps/desktop/main.mjs. Có thể đặt APP_STUDIO_STATE_DIR và APP_STUDIO_PROJECT_ID từ trusted host. Lệnh khởi động app cần quyền filesystem phù hợp; không dùng auth/profile thật trong integration.
++
++Regression: node scripts/check.mjs phase6/desktop/results/developer. Actual integration: python3 scripts/test-desktop.py <output-directory>. Harness dùng fixture journal, HOME/profile riêng và Electron sandbox bật; không thêm debug IPC vào app. Main-process fixture executeJavaScript và controlled IPC latency phục vụ QA, không expose cho renderer production.
++
++## Kiểm thử và các lần sửa
++
++Developer regression build/typecheck và506/506tests PASS,0fail/cancel/skip:502baseline+4independent policy negatives. Actual Electron45.5.0/Node24.22.3 integration10checks PASS tại results/developer-runtime-visual/summary.json. Ảnh workflow/loading/error/empty được capturePage và kiểm trực quan. Independent final QA và checkpoint được ghi riêng tại QA-REPORT.md và results/checkpoint.json sau khi reviewer hoàn tất.
++
++Source review bắt copy 'gần nhất' sai vì listRuns sắp run_id, đã sửa thành 'Tối đa100 lượt'. Actual startup lần đầu timeout do chờ app.ready trong top-level module; chuyển sang readiness callback/async fixture không chặn module initialization. Electron --version probe PASS; giữ evidence timeout/probe. Hai assertion test CSP sai ban đầu (cho rằng frame không tồn tại hoặc URL sẽ khác target khi bị chặn); sửa kiểm actual securitypolicyviolation và did-fail-load ERR_BLOCKED_BY_CSP. Navigation test cần nghe will-frame-navigate vì policy đã chặn trước will-navigate. Không hạ sandbox hoặc mở quyền để đổi FAIL thành PASS. Visual QA còn phát hiện capturePage có thể lấy frame cũ dù DOM assertion đúng; thêm chờ hai animation frames và100ms trước capture, chạy lại riêng integration10checks và kiểm ảnh cuối tại results/developer-runtime-visual.
++
++Runner yêu cầu summary PASS cùng exit0: một lần app thoát khi fixture chuyển cửa sổ đã phát hiện exit0 không đủ evidence. Fixture giữ window-all-closed listener; final10checks chạy đủ. Các log FAIL giữ nguyên dưới results/developer-runtime-*; profile/cache/empty fixtureDB là transient và được gitignore, không là deliverable.
++
++## Giới hạn, rủi ro và bước tiếp
++
++Chỉ chứng minh trên macOS arm64/Node24, chưa packaging, Windows/Linux hoặc release hardening. Trusted host hiện chọn project bằng config; chưa authenticated project/worktree registry. Chỉ có workflow read view, chưa task dashboard đầy đủ hoặc approval/operator actions. Một owner window/IPC registration mỗi app; multiwindow cần thiết kế lifecycle riêng. Asset service cấm symlink cuối file; distribution integrity và filesystem access của main vẫn thuộc trusted host.
++
++Read service không gây mutation workflow; journal initialization hiện vẫn mở SQLite/migration theo backend sẵn có, không phải OS-level read-only DB handle. Permissions và CSP ở desktop không thay cho sandbox CLI/tool enforcement. Native tokenizer/CLI/credential/real-provider/owner/Git gates vẫn giữ riêng và native/merge tắt. Chưa blocker cho milestone read-only khi QA độc lập đạt; các giới hạn trên không được gọi là whole Phase6 PASS.
++
++Bước tiếp: project/worktree registration và read view dựa dữ liệu thật, với path validation và permission boundary tại main; sau đó approval/operator UI và Git read/review theo milestone/QA riêng. Không tự mở mutation hoặc phase tiếp theo.
+--- /dev/null
++++ b/scripts/build-desktop.mjs
+@@ -0,0 +1,10 @@
++import {build} from 'esbuild';
++import {mkdir,copyFile} from 'node:fs/promises';
++await mkdir('apps/desktop/dist',{recursive:true});
++await build({entryPoints:['apps/desktop/renderer.jsx'],outfile:'apps/desktop/dist/renderer.js',bundle:true,platform:'browser',format:'iife',minify:true,define:{'process.env.NODE_ENV':'"production"'},metafile:true}).then(async result=>{
++ const forbidden=Object.keys(result.metafile.inputs).filter(path=>path.startsWith('packages/'));
++ if(forbidden.length)throw Error('RENDERER_PRIVILEGED_IMPORT');
++});
++await build({entryPoints:['apps/desktop/preload.mjs'],outfile:'apps/desktop/dist/preload.cjs',bundle:true,platform:'browser',format:'cjs',external:['electron'],minify:true});
++await Promise.all(['index.html','style.css'].map(name=>copyFile('apps/desktop/'+name,'apps/desktop/dist/'+name)));
++console.log('Desktop renderer and sandbox preload built');
+--- /dev/null
++++ b/scripts/desktop-seed.mjs
+@@ -0,0 +1,8 @@
++// Synthetic journal preparation in host Node; never invokes native providers.
++import {workflowFixture} from '../tests/workflow-persistence-helpers.ts';
++import {writeFileSync} from 'node:fs';
++const f=await workflowFixture();
++const second=f.journal.workflows.createRun({runId:'desktop-second',projectId:f.run.projectId,taskId:'desktop-task',agentId:f.agent.id,workflowId:f.version.id,version:1,workflowHash:f.version.hash});
++f.advance(second,{type:'next'});
++await f.manager.shutdown();f.journal.close();
++writeFileSync(process.argv[2],JSON.stringify({directory:f.directory,projectId:f.run.projectId,runId:f.run.runId}));
+--- /dev/null
++++ b/scripts/install-desktop-dev.py
+@@ -0,0 +1,38 @@
++"""Pinned public-registry dev install plus checksum-verified official macOS arm64 Electron.
++Run explicitly with network permission. No npm scripts, user configs or credentials.
++"""
++import platform
++
++import urllib.request,hashlib,zipfile,tempfile,subprocess,json
++from pathlib import Path
++import runpy
++if platform.system()!='Darwin' or platform.machine()!='arm64':raise RuntimeError('Desktop runtime verified only on macOS arm64')
++bootstrap=runpy.run_path(str(Path(__file__).with_name('bootstrap-dev.py')))
++if bootstrap['main']()!=0:raise RuntimeError('npm ci failed')
++repository=Path(__file__).resolve().parent.parent
++v='45.5.0'; name=f'electron-v{v}-darwin-arm64.zip'; base=f'https://github.com/electron/electron/releases/download/v{v}/'
++with tempfile.TemporaryDirectory(prefix='agent-studio-electron-',dir='/private/tmp') as t:
++ p=Path(t); sums=urllib.request.urlopen(base+'SHASUMS256.txt',timeout=60).read().decode(); expected=next(line.split()[0] for line in sums.splitlines() if line.split()[-1].lstrip('*')==name)
++ h=hashlib.sha256(); size=0
++ with urllib.request.urlopen(base+name,timeout=60) as r, (p/name).open('wb') as f:
++  while True:
++   b=r.read(1024*1024)
++   if not b:break
++   size+=len(b)
++   if size>512*1024*1024:raise RuntimeError('archive oversized')
++   h.update(b);f.write(b)
++ if h.hexdigest()!=expected:raise RuntimeError('SHA256 mismatch')
++ with zipfile.ZipFile(p/name) as z:
++  for entry in z.infolist():
++   (p/'dist'/entry.filename).resolve().relative_to(p/'dist')
++ subprocess.run(['/usr/bin/ditto','-x','-k',str(p/name),str(p/'dist')],check=True)
++ for entry in (p/'dist').rglob('*'):
++  if entry.is_symlink():entry.resolve().relative_to(p/'dist')
++ dest=repository/'node_modules/electron/dist'
++ if dest.exists():raise RuntimeError('dist already exists')
++ import shutil
++ shutil.move(str(p/'dist'),dest)
++ (dest.parent/'path.txt').write_text('Electron.app/Contents/MacOS/Electron')
++ out=repository/'phase6/desktop/results';out.mkdir(parents=True,exist_ok=True)
++ (out/'electron-install.json').write_text(json.dumps({'version':v,'source':base+name,'checksumSource':base+'SHASUMS256.txt','sha256':expected,'bytes':size,'installScripts':False},indent=2)+'\n')
++ print('Verified Electron '+v+' '+expected)
+--- /dev/null
++++ b/scripts/test-desktop.py
+@@ -0,0 +1,19 @@
++"""Actual Electron integration; separate HOME/profile, bounded runtime, retained logs."""
++import json,os,subprocess,sys,tempfile
++from pathlib import Path
++repository=Path(__file__).resolve().parent.parent
++output=(repository/(sys.argv[1] if len(sys.argv)>1 else 'phase6/desktop/results/developer-runtime')).resolve();output.mkdir(parents=True,exist_ok=True)
++import shutil
++node=shutil.which('node')
++with tempfile.TemporaryDirectory(prefix='agent-studio-desktop-home-',dir='/private/tmp') as home:
++ config=Path(home)/'fixture.json'
++ subprocess.run([node,'scripts/desktop-seed.mjs',str(config)],cwd=repository,check=True,env={'HOME':home,'PATH':str(Path(node).parent)+':/usr/bin:/bin','TMPDIR':home})
++ try:
++  result=subprocess.run([str(repository/'node_modules/electron/dist/Electron.app/Contents/MacOS/Electron'),'tests/desktop-launch.mjs',str(config),str(output)],cwd=repository,env={'PATH':'/usr/bin:/bin','HOME':home,'TMPDIR':home,'ELECTRON_ENABLE_LOGGING':'1'},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=50)
++  (output/'runtime.log').write_text(result.stdout);print(result.stdout[-6000:]);
++  summary=output/'summary.json'
++  sys.exit(0 if result.returncode==0 and summary.exists() and json.loads(summary.read_text()).get('status')=='PASS' else 1)
++ except subprocess.TimeoutExpired as error:
++  log=(error.stdout or b'');log=log.decode(errors='replace') if isinstance(log,bytes) else log
++  (output/'runtime.log').write_text(log+'\nTIMEOUT 50s\n')
++  (output/'summary.json').write_text(json.dumps({'status':'BLOCKED','reason':'Electron timed out after 50s'},indent=2)+'\n');print(log[-6000:]);sys.exit(1)
+--- /dev/null
++++ b/tests/desktop-launch.mjs
+@@ -0,0 +1,4 @@
++import {app} from 'electron';
++process.on('uncaughtException',error=>{console.error(error.stack);app.exit(1);});
++process.on('unhandledRejection',error=>{console.error(error);app.exit(1);});
++import('./desktop-smoke.mjs').catch(error=>{console.error(error.stack);app.exit(1);});
+--- /dev/null
++++ b/tests/desktop-qa.test.ts
+@@ -0,0 +1,38 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++// @ts-expect-error Desktop host policy is a runtime .mjs entry point, tested without importing Electron.
++import {assetPath,createReadHandler,fenceSession,DOCUMENT_URL,ASSETS,CSP} from '../apps/desktop/policy.mjs';
++
++const denied={requestId:null,ok:false,code:'INVALID_REQUEST'};
++const wire=JSON.stringify({requestId:'qa-desktop',kind:'workflows',limit:1});
++function fixture(){let calls=0;const frame={url:DOCUMENT_URL};const contents={mainFrame:frame,isDestroyed:()=>false};const window={webContents:contents,isDestroyed:()=>false};const service={handle:(request:unknown)=>{calls++;return {requestId:'qa-desktop',ok:true,kind:'workflows',data:[],request};}};return {window,contents,frame,service,calls:()=>calls};}
++
++test('QA-D01 IPC denies foreign renderer, subframe, navigated or destroyed source before decoding/reading',()=>{
++ const f=fixture(),read=createReadHandler(f.window,f.service);
++ for(const event of [{sender:{...f.contents},senderFrame:f.frame},{sender:f.contents,senderFrame:{url:DOCUMENT_URL}},{sender:f.contents,senderFrame:null},null])assert.deepEqual(read(event,wire),denied);
++ f.frame.url=DOCUMENT_URL+'?same-origin';assert.deepEqual(read({sender:f.contents,senderFrame:f.frame},wire),denied);f.frame.url=DOCUMENT_URL;
++ f.contents.isDestroyed=()=>true;assert.deepEqual(read({sender:f.contents,senderFrame:f.frame},wire),denied);f.contents.isDestroyed=()=>false;
++ f.window.isDestroyed=()=>true;assert.deepEqual(read({sender:f.contents,senderFrame:f.frame},wire),denied);assert.equal(f.calls(),0);
++});
++
++test('QA-D02 only bounded exact JSON read request reaches host service and errors are redacted',()=>{
++ const f=fixture(),read=createReadHandler(f.window,f.service),event={sender:f.contents,senderFrame:f.frame};
++ for(const bad of [undefined,{},'{bad','é'.repeat(1025),JSON.stringify({requestId:'qa-desktop',kind:'execute',limit:1}),JSON.stringify({requestId:'qa-desktop',kind:'workflows',limit:1,projectId:'foreign'})])assert.deepEqual(read(event,bad),denied);
++ assert.equal(f.calls(),0);assert.equal(read(event,wire).ok,true);assert.equal(f.calls(),1);
++ const broken=createReadHandler(f.window,{handle(){throw Error('SYNTHETIC_PRIVATE_DIAGNOSTIC');}});assert.deepEqual(broken(event,wire),denied);
++});
++
++test('QA-D03 custom scheme exact allowlist rejects traversal, aliases, query, fragment, credentials and methods',()=>{
++ for(const path of Object.keys(ASSETS))assert.equal(assetPath('studio-app://ui'+path,'GET'),path);
++ for(const url of [DOCUMENT_URL+'?x',DOCUMENT_URL+'#x','studio-app://ui:80/index.html','studio-app://user@ui/index.html','studio-app://UI/index.html','studio-app://ui//index.html','studio-app://ui/../index.html','studio-app://ui/%2e%2e/index.html','studio-app://ui/%69ndex.html','file:///index.html','https://ui/index.html','studio-app://ui/preload.cjs','studio-app://ui/'])assert.equal(assetPath(url),null);
++ for(const method of ['POST','HEAD','OPTIONS','get',''])assert.equal(assetPath(DOCUMENT_URL,method),null);
++ assert.match(CSP,/default-src 'none'/);assert.match(CSP,/connect-src 'none'/);assert.match(CSP,/frame-src 'none'/);assert.equal(CSP.includes('unsafe-'),false);
++});
++
++test('QA-D04 session defaults deny permission/network/download and allows only local fixed assets',()=>{
++ let permission:Function|undefined,check:Function|undefined,before:Function|undefined,download:Function|undefined;
++ const session={setPermissionRequestHandler:(f:Function)=>permission=f,setPermissionCheckHandler:(f:Function)=>check=f,webRequest:{onBeforeRequest:(f:Function)=>before=f},on:(name:string,f:Function)=>{assert.equal(name,'will-download');download=f;}};fenceSession(session);
++ let granted:unknown;permission!({},'media',(value:unknown)=>granted=value);assert.equal(granted,false);assert.equal(check!({},'geolocation','https://foreign'),false);
++ for(const [url,method,cancel] of [[DOCUMENT_URL,'GET',false],['https://example.invalid/','GET',true],['ws://127.0.0.1/','GET',true],['file:///private/data','GET',true],[DOCUMENT_URL,'POST',true]] as const){let result:unknown;before!({url,method},(value:unknown)=>result=value);assert.deepEqual(result,{cancel});}
++ let prevented=0,cancelled=0;download!({preventDefault:()=>prevented++},{cancel:()=>cancelled++});assert.equal(prevented,1);assert.equal(cancelled,1);
++});
+--- /dev/null
++++ b/tests/desktop-smoke.mjs
+@@ -0,0 +1,38 @@
++// Main-process integration fixture. No test hooks or privileged renderer APIs shipped.
++import {app,protocol,BrowserWindow,ipcMain} from 'electron';
++import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
++import {join,resolve} from 'node:path';
++import assert from 'node:assert/strict';
++import {SQLiteExecutionJournal} from '@agent-studio/database';
++import {createStudioWindow} from '../apps/desktop/window.mjs';
++import {fileURLToPath} from 'node:url';
++import {StudioReadService} from '@agent-studio/studio';
++import {DOCUMENT_URL,createReadHandler} from '../apps/desktop/policy.mjs';
++const config=JSON.parse(readFileSync(process.argv[2],'utf8')),output=resolve(process.argv[3]);mkdirSync(output,{recursive:true});
++app.on('window-all-closed',()=>{});
++app.setPath('userData',join(output,'private-profile'));
++protocol.registerSchemesAsPrivileged([{scheme:'studio-app',privileges:{standard:true,secure:true,supportFetchAPI:true,corsEnabled:true}}]);app.enableSandbox();
++const checks=[];let journal,window;
++async function check(name,fn){await fn();checks.push(name);}
++async function capture(contents,name){await contents.executeJavaScript('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))');await new Promise(resolve=>setTimeout(resolve,100));writeFileSync(join(output,name+'.png'),(await contents.capturePage()).toPNG());}
++async function until(predicate){for(let i=0;i<100;i++){if(await predicate())return;await new Promise(r=>setTimeout(r,50));}throw Error('DESKTOP_WAIT_TIMEOUT');}
++async function run(){try{
++ await app.whenReady();journal=new SQLiteExecutionJournal(config.directory);window=await createStudioWindow({journal,projectId:config.projectId,show:true});const wc=window.webContents;
++ const js=code=>wc.executeJavaScript(code);
++ await until(()=>js('document.body.innerText.includes("desktop-second")'));
++ await check('actual sandbox preferences and main-world absence of Node',async()=>{const p=wc.getLastWebPreferences();assert.equal(p.sandbox,true);assert.equal(p.contextIsolation,true);assert.equal(p.nodeIntegration,false);assert.equal(p.webSecurity,true);assert.deepEqual(await js('[typeof require,typeof process,typeof Buffer,Object.keys(window.agentStudio)]'),['undefined','undefined','undefined',['read']]);assert.equal(wc.session.isPersistent(),false);});
++ await check('real journal -> IPC -> frozen bridge -> React list/detail',async()=>{const rows=await js('window.agentStudio.read({requestId:"smoke",kind:"workflows",limit:100})');assert.equal(rows.ok,true);assert.equal(rows.data.length,2);assert.equal(rows.data.find(r=>r.runId==='desktop-second').status,'work');assert.equal(rows.data[0].nativeEnabled,false);assert.equal(rows.data[0].mergeEnabled,false);await js('document.querySelector("button.run").click()');await until(()=>js('!!document.querySelector(".detail")'));});
++ await check('malformed, mutation and foreign run denied',async()=>{for(const request of [{requestId:'deny',kind:'merge'},{requestId:'deny',kind:'workflows',limit:101},{requestId:'deny',kind:'workflows',limit:1,projectId:'foreign'}])assert.equal((await js('window.agentStudio.read('+JSON.stringify(request)+')')).code,'INVALID_REQUEST');assert.equal((await js('window.agentStudio.read({requestId:"foreign",kind:"workflow",runId:"unknown-run"})')).code,'NOT_FOUND');});
++ await check('CSP blocks external fetch/frame and popup',async()=>{assert.equal(await js('fetch("https://example.invalid").then(()=>false,()=>true)'),true);assert.equal(await js('window.open("https://example.invalid")===null'),true);const failures=[];wc.on('did-fail-load',(_e,code,description,url,main)=>failures.push({code,description,url,main}));await js('globalThis.fixtureViolations=[];addEventListener("securitypolicyviolation",e=>fixtureViolations.push(e.effectiveDirective));document.body.appendChild(Object.assign(document.createElement("iframe"),{src:"https://example.invalid"}))');await until(()=>js('fixtureViolations.includes("frame-src")'));await until(()=>failures.some(f=>f.description==='ERR_BLOCKED_BY_CSP'&&!f.main));await js('document.querySelectorAll("iframe").forEach(frame=>frame.remove())');});
++ await check('session network filter blocks host initiated external request',async()=>{await assert.rejects(wc.session.fetch('https://example.invalid'));});
++ await check('foreign webContents actual preload IPC denied',async()=>{const foreign=new BrowserWindow({show:false,webPreferences:{session:wc.session,preload:fileURLToPath(new URL('../apps/desktop/dist/preload.cjs',import.meta.url)),additionalArguments:['--studio-project-id='+config.projectId],sandbox:true,contextIsolation:true,nodeIntegration:false}});try{await foreign.loadURL(DOCUMENT_URL);const reply=await foreign.webContents.executeJavaScript('window.agentStudio.read({requestId:"cross",kind:"workflows",limit:1})');assert.deepEqual(reply,{requestId:'cross',ok:false,code:'READ_FAILED'});}finally{foreign.destroy();}});
++ await check('renderer navigation blocked before commit',async()=>{let attempted=false;wc.once('will-frame-navigate',()=>{attempted=true;});await js('location.href="studio-app://ui/style.css"');await until(()=>attempted);assert.equal(wc.getURL(),DOCUMENT_URL);});
++ await check('actual loading state under controlled main-process IPC latency',async()=>{const handler=createReadHandler(window,new StudioReadService(journal,config.projectId));let release;const gate=new Promise(resolve=>{release=resolve;});ipcMain.removeHandler('studio:read');ipcMain.handle('studio:read',async(event,wire)=>{await gate;return handler(event,wire);});await js('Array.from(document.querySelectorAll("button")).find(x=>x.textContent==="Làm mới").click()');await until(()=>js('document.body.innerText.includes("Đang đọc journal")'));await capture(wc,'loading');release();await until(()=>js('!document.body.innerText.includes("Đang đọc journal")'));ipcMain.removeHandler('studio:read');ipcMain.handle('studio:read',handler);});
++ await check('actual screenshot and safe error state after journal closes',async()=>{await capture(wc,'workflow');journal.close();journal=null;await js('Array.from(document.querySelectorAll("button")).find(x=>x.textContent==="Làm mới").click()');await until(()=>js('document.body.innerText.includes("Không thể đọc dữ liệu")'));await capture(wc,'error');});
++ window.destroy();window=null;
++ await check('actual empty journal renders no synthetic progress',async()=>{journal=new SQLiteExecutionJournal(join(output,'empty-state'));window=await createStudioWindow({journal,projectId:config.projectId,show:true});await until(()=>window.webContents.executeJavaScript('document.body.innerText.includes("Chưa có lượt chạy")'));await capture(window.webContents,'empty');});
++ writeFileSync(join(output,'summary.json'),JSON.stringify({status:'PASS',electron:process.versions.electron,node:process.versions.node,checks},null,2)+'\n');console.log('DESKTOP PASS '+checks.length);app.exit(0);
++}catch(error){writeFileSync(join(output,'summary.json'),JSON.stringify({status:'FAIL',checks,error:String(error),stack:error.stack},null,2)+'\n');console.error(error);app.exit(1);}
++
++}
++run();

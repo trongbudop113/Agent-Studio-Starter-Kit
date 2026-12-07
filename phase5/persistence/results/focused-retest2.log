@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: QA-WP01 exported XState snapshots freeze nested persisted actor data
+ok 1 - QA-WP01 exported XState snapshots freeze nested persisted actor data
+  ---
+  duration_ms: 117.622291
+  type: 'test'
+  ...
+# Subtest: QA-WP02 invalid persisted counter values cannot become valid retry history by matching actor and outer wrapper
+ok 2 - QA-WP02 invalid persisted counter values cannot become valid retry history by matching actor and outer wrapper
+  ---
+  duration_ms: 111.980041
+  type: 'test'
+  ...
+# Subtest: workflow versions persist with CAS and active run stays exactly pinned after new Designer version
+ok 3 - workflow versions persist with CAS and active run stays exactly pinned after new Designer version
+  ---
+  duration_ms: 135.751
+  type: 'test'
+  ...
+# Subtest: XState restored counters stop on third QA failure and duplicate event never increments twice
+ok 4 - XState restored counters stop on third QA failure and duplicate event never increments twice
+  ---
+  duration_ms: 175.998625
+  type: 'test'
+  ...
+# Subtest: approval needs published exact proposal and cannot reuse an old node visit or different artifact/commit
+ok 5 - approval needs published exact proposal and cannot reuse an old node visit or different artifact/commit
+  ---
+  duration_ms: 122.737708
+  type: 'test'
+  ...
+# Subtest: explicit quota pause persists and does not auto resume on restore
+ok 6 - explicit quota pause persists and does not auto resume on restore
+  ---
+  duration_ms: 78.735459
+  type: 'test'
+  ...
+# Subtest: explicit cancelled pause persists and does not auto resume on restore
+ok 7 - explicit cancelled pause persists and does not auto resume on restore
+  ---
+  duration_ms: 77.741125
+  type: 'test'
+  ...
+# Subtest: explicit error pause persists and does not auto resume on restore
+ok 8 - explicit error pause persists and does not auto resume on restore
+  ---
+  duration_ms: 73.212458
+  type: 'test'
+  ...
+# Subtest: explicit auth-required pause persists and does not auto resume on restore
+ok 9 - explicit auth-required pause persists and does not auto resume on restore
+  ---
+  duration_ms: 74.985041
+  type: 'test'
+  ...
+# Subtest: transition receipt SQL failure rolls back run snapshot and allows exact same event retry
+ok 10 - transition receipt SQL failure rolls back run snapshot and allows exact same event retry
+  ---
+  duration_ms: 71.208166
+  type: 'test'
+  ...
+# Subtest: SIGKILL after committed transition restores once without replay or actor side effects
+ok 11 - SIGKILL after committed transition restores once without replay or actor side effects
+  ---
+  duration_ms: 135.638625
+  type: 'test'
+  ...
+# Subtest: genuine schema13 migration creates immutable workflow tables and preserves existing execution policy
+ok 12 - genuine schema13 migration creates immutable workflow tables and preserves existing execution policy
+  ---
+  duration_ms: 80.732792
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1098.603459

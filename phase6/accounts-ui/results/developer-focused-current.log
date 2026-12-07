@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: account catalog projects explicit recorded metadata and no profile/auth refs or live proof
+ok 1 - account catalog projects explicit recorded metadata and no profile/auth refs or live proof
+  ---
+  duration_ms: 131.146833
+  type: 'test'
+  ...
+# Subtest: recorded auth/quota/running and pending operation metadata never mutates journal or claims quota remaining
+ok 2 - recorded auth/quota/running and pending operation metadata never mutates journal or claims quota remaining
+  ---
+  duration_ms: 78.797333
+  type: 'test'
+  ...
+# Subtest: catalog keyset100 covers archived/unassigned/unknown statuses without duplicate records
+ok 3 - catalog keyset100 covers archived/unassigned/unknown statuses without duplicate records
+  ---
+  duration_ms: 518.517833
+  type: 'test'
+  ...
+# Subtest: read-only IPC denies foreign frames, writes and renderer authority extras before service calls
+ok 4 - read-only IPC denies foreign frames, writes and renderer authority extras before service calls
+  ---
+  duration_ms: 74.731958
+  type: 'test'
+  ...
+# Subtest: current root grant fences reads, reopen preserves metadata without restoring grants or calling provider
+ok 5 - current root grant fences reads, reopen preserves metadata without restoring grants or calling provider
+  ---
+  duration_ms: 82.922333
+  type: 'test'
+  ...
+# Subtest: strict account DTO rejects sparse rows, false freshness/auth authority and inconsistent assignment history
+ok 6 - strict account DTO rejects sparse rows, false freshness/auth authority and inconsistent assignment history
+  ---
+  duration_ms: 70.961666
+  type: 'test'
+  ...
+# Subtest: fixed accounts bridge binds correlation/scope and redacts unsafe transport errors
+ok 7 - fixed accounts bridge binds correlation/scope and redacts unsafe transport errors
+  ---
+  duration_ms: 74.692458
+  type: 'test'
+  ...
+# Subtest: QA-AC01 corrupt orphan binding fails closed instead of reporting account unassigned
+ok 8 - QA-AC01 corrupt orphan binding fails closed instead of reporting account unassigned
+  ---
+  duration_ms: 131.532
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1129.746667

@@ -1,0 +1,37 @@
+✔ QA-AR01 agent detail rejects sparse transport collections and sparse rule hash references (166.446625ms)
+✔ QA-AR02 global write authority absent or invalid cannot be substituted by project grant (168.003542ms)
+✔ QA-AR03 exact create/update/archive history stable UUID and replay after later revisions (186.344ms)
+✔ QA-AR04 receipt body tamper with old hash never becomes authoritative dedupe (178.658333ms)
+✖ QA-AR05 selected role revision and active auth operation checked again at transaction admission (101.622875ms)
+✔ QA-AR06 receipt insertion SQL fault rolls back global entity and same request can retry (72.81875ms)
+✔ QA-AR07 same-document reload denies dialog commit; committed replay avoids second confirmation (69.042625ms)
+✔ QA-AR08 detail filters foreign corrupt memory before materialization and redacts account/profile data (70.961167ms)
+✔ QA-AR09 global keyset catalog bounded and pagination coherent without account mutation APIs (479.002917ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 8
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1573.104417
+
+✖ failing tests:
+
+test at tests/qa-agent-role.test.ts:26:1
+✖ QA-AR05 selected role revision and active auth operation checked again at transaction admission (101.622875ms)
+  Error: no such column: "$.agentId" - should this be a string literal in single-quotes?
+      at #guard (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/registry-management.js:29:337)
+      at #plan (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/registry-management.js:52:105)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/registry-management.js:55:57
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:234:27)
+      at RegistryManagementRepository.tx (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:215:105)
+      at RegistryManagementRepository.plan (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/registry-management.js:55:38)
+      at StudioRegistryService.prepare (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/studio/dist/registry-service.js:33:119)
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-agent-role.test.ts:26:729)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'ERR_SQLITE_ERROR',
+    errcode: 1,
+    errstr: 'SQL logic error'
+  }

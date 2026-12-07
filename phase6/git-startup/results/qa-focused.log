@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: QA-GS01 exact first timeout has one identical retry; partialbytes/malformedbuffers/securitydenials never retry
+ok 1 - QA-GS01 exact first timeout has one identical retry; partialbytes/malformedbuffers/securitydenials never retry
+  ---
+  duration_ms: 248.504458
+  type: 'test'
+  ...
+# Subtest: QA-GS02 eligibility consumed by first non-timeout call and never resets on next review
+ok 2 - QA-GS02 eligibility consumed by first non-timeout call and never resets on next review
+  ---
+  duration_ms: 224.528166
+  type: 'test'
+  ...
+# Subtest: QA-GS03 revocation between timeout and retry prevents any second physical helper attempt
+ok 3 - QA-GS03 revocation between timeout and retry prevents any second physical helper attempt
+  ---
+  duration_ms: 234.095666
+  type: 'test'
+  ...
+# Subtest: QA-GS04 final identity verification time is charged and late successful data is discarded
+ok 4 - QA-GS04 final identity verification time is charged and late successful data is discarded
+  ---
+  duration_ms: 221.834209
+  type: 'test'
+  ...
+# Subtest: QA-GS05 retry counts toward84physicalcalls;85th blob request blocks without partialdiff
+ok 5 - QA-GS05 retry counts toward84physicalcalls;85th blob request blocks without partialdiff
+  ---
+  duration_ms: 236.072
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1239.192625

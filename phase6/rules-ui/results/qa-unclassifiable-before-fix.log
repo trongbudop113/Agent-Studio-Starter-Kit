@@ -1,0 +1,25 @@
+✖ QA-RU01 valid JSON with unclassifiable scope fails whole read rather than hiding mandatory rule (85.159833ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 172.71625
+
+✖ failing tests:
+
+test at tests/qa-rules-ui.test.ts:17:1
+✖ QA-RU01 valid JSON with unclassifiable scope fails whole read rather than hiding mandatory rule (85.159833ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-rules-ui.test.ts:17:598)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }

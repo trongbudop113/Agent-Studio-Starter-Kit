@@ -1,0 +1,25 @@
+✔ actual core output is graded with immutable skill/evaluation pins and progress survives reopen per Agent (241.834833ms)
+✔ wrong actual output cannot be replaced by caller score and nonterminal outcomes never earn level (765.034583ms)
+✔ attempt must be before launch and match benchmark prompt, duplicate sample cannot farm progress (273.895958ms)
+✔ schema24 requires explicit evaluation and skills opt-in, older readers refuse before changing bytes (229.331333ms)
+✔ distinct cases cross exact configured thresholds while new policy and repeated sample cannot inflate level (398.899959ms)
+✖ result SQL fault atomically rolls back terminal journal append and can safely retry the same event (264.6715ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2263.481833
+
+✖ failing tests:
+
+test at tests/evaluation.test.ts:8:1
+✖ result SQL fault atomically rolls back terminal journal append and can safely retry the same event (264.6715ms)
+  Error: EVENT_IDEMPOTENCY_CONFLICT
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:388:27
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:294:27)
+      at SQLiteExecutionJournal.append (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:379:26)
+      at record (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/agent-core/dist/index.js:100:27)
+      at ExecutionService.execute (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/agent-core/dist/index.js:204:17)

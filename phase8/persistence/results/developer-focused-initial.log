@@ -1,0 +1,26 @@
+✖ approved role skill pins persist across reopen and reach actual provider input before execution (227.808334ms)
+✔ catalog and role profile updates do not hot-rewrite enrolled runs and new runs select latest approved profile (248.149625ms)
+✔ omitted or forged skill reference fails before provider opens and leaves no execution row (206.266417ms)
+✔ SQL fault during execution skill insertion rolls back execution, epoch and related admission atomically (226.912833ms)
+✔ schema23 is explicit opt-in and old managed22/default constructors refuse without mode changes (159.10375ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1147.796458
+
+✖ failing tests:
+
+test at tests/skill-persistence.test.ts:4:1
+✖ approved role skill pins persist across reopen and reach actual provider input before execution (227.808334ms)
+  Error: database is not open
+      at StudioRegistry.pendingAccountOperations (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/registry.js:184:32)
+      at AccountManager.shutdown (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/account-manager/dist/index.js:201:122)
+      at async TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/skill-persistence.test.ts:4:1146)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    code: 'ERR_INVALID_STATE'
+  }

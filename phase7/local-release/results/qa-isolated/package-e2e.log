@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/private/tmp/agent-studio-qa-phase7-local-l0mgxh9m/source/scripts/test-local-release.py", line 5, in <module>
+    out=Path(sys.argv[1]).resolve();out.mkdir(parents=True,exist_ok=False);artifacts=ROOT/'phase7/local-release/artifacts'/sys.argv[2];artifacts.mkdir(mode=0o700,exist_ok=False)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1313, in mkdir
+    self._accessor.mkdir(self, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/agent-studio-qa-phase7-local-l0mgxh9m/source/phase7/local-release/artifacts/qa-isolated-fresh'

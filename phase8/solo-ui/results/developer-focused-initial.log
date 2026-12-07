@@ -1,0 +1,41 @@
+✖ native-approved service creates durable solo definition exactly once with no ambient mutation grants or execution (208.725ms)
+✔ role/Agent/config and project authority changes after review fence exact plan before mutation (249.720417ms)
+✔ SQL assignment fault rolls back native metadata grant and allows exact retry without grants escaping (282.422125ms)
+✔ browser wire rejects authority injection, accessors and sparse catalog; packaged dev opt-in rejected (239.715ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1072.946542
+
+✖ failing tests:
+
+test at tests/solo-ui.test.ts:3:1
+✖ native-approved service creates durable solo definition exactly once with no ambient mutation grants or execution (208.725ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /AUTHORITY_UNAVAILABLE|SOLO_AUTHORITY|SOLO_ID/. Input:
+  
+  'Error: SOLO_FIELDS'
+  
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/solo-ui.test.ts:3:304)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: SOLO_FIELDS
+        at fields (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/solo.js:12:11)
+        at SoloRepository.approve (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/solo.js:94:7)
+        at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/solo.js:116:70
+        at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:313:27)
+        at SQLiteExecutionJournal.solo [as tx] (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:288:105)
+        at SoloRepository.create (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/solo.js:108:250)
+        at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/solo-ui.test.ts:3:331
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/solo-ui.test.ts:3:304),
+    expected: /AUTHORITY_UNAVAILABLE|SOLO_AUTHORITY|SOLO_ID/,
+    operator: 'throws',
+    diff: 'simple'
+  }

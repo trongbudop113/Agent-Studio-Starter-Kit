@@ -1,0 +1,39 @@
+{
+  "command": "Official App Server lifecycle with dedicated test profiles",
+  "results": [
+    {
+      "profile": "test-b",
+      "firstTurnStartedMonotonic": 0.090959291,
+      "firstTurnEndedMonotonic": 6.694018875,
+      "stream": {
+        "status": "completed",
+        "deltaCount": 3,
+        "toolObserved": false,
+        "fixedReplyMatched": true
+      },
+      "status": "PASS",
+      "cleanupCompleted": true
+    },
+    {
+      "profile": "test-c",
+      "firstTurnStartedMonotonic": 0.091068083,
+      "firstTurnEndedMonotonic": 5.207683833,
+      "stream": {
+        "status": "completed",
+        "deltaCount": 3,
+        "toolObserved": false,
+        "fixedReplyMatched": true
+      },
+      "status": "PASS",
+      "cleanupCompleted": true
+    }
+  ],
+  "testedProfiles": [
+    "test-b",
+    "test-c"
+  ],
+  "clientRequestIntervalsOverlap": true,
+  "allThreeFirstTurnsOverlap": false,
+  "status": "PASS",
+  "scope": "Trusted synthetic prompts, read-only thread sandbox, OS denial of other profiles; no credential content reads, no quota rotation, no logout yet. Not full credential/Keychain/network isolation."
+}

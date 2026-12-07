@@ -1,0 +1,30 @@
+✔ QA-PC01 workflow publication canonical replay, version2 and old run pins survive reopen (87.4625ms)
+✔ QA-PC02 competing version and archived selector role invalidate prepared publication (133.11575ms)
+✔ QA-PC03 receipt SQL fault rolls back published graph and leaves request retryable (72.899833ms)
+✖ QA-PC04 foreign workflow body, logs and recovery never materialize outside current project (74.019458ms)
+✔ QA-PC05 recovery shows verified recorded binding/unknown checkpoint age and rejects corrupted source step (191.59325ms)
+✔ QA-PC06 timestamp, sparse overview and privileged settings flags are rejected by strict bridge (83.728125ms)
+✔ QA-PC07 graph validation rejects unreachable nodes and QA retries beyond three without publishing (84.511291ms)
+✔ QA-PC08 default authority, same-URL reload and current-root revocation never authorize workflow writes (83.15575ms)
+✔ QA-PC09 workflow receipt corruption and read-only projections do not leak owner refs or mutate cursor (102.811125ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 8
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1010.937958
+
+✖ failing tests:
+
+test at tests/qa-phase6-completion.test.ts:25:1
+✖ QA-PC04 foreign workflow body, logs and recovery never materialize outside current project (74.019458ms)
+  Error: no such column: graph_json
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-phase6-completion.test.ts:25:393)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'ERR_SQLITE_ERROR',
+    errcode: 1,
+    errstr: 'SQL logic error'
+  }

@@ -1,0 +1,28 @@
+{"type":"started","sequence":1}
+{"type":"error","sequence":2}
+{
+  "state": "cancelled",
+  "retryAfterSeconds": null,
+  "agentId": "stable-fixture-agent",
+  "providerId": "fake",
+  "providers": [
+    {
+      "id": "fake",
+      "state": "enabled",
+      "policy": "verified",
+      "reason": "Local synthetic demonstration"
+    },
+    {
+      "id": "codex",
+      "state": "disabled",
+      "policy": "unverified",
+      "reason": "Production adapter integration not implemented"
+    },
+    {
+      "id": "claude-code",
+      "state": "disabled",
+      "policy": "unverified",
+      "reason": "Owner deferred Claude testing; no test account"
+    }
+  ]
+}

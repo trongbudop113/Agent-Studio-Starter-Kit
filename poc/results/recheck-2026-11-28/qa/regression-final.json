@@ -1,0 +1,185 @@
+{
+  "recordedAt": "2026-11-28T03:24:34.130Z",
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "command": "node poc/test.mjs poc/results/recheck-2026-11-28/qa/regression-final.json",
+  "fixtureRepository": "disposable temporary Git repository; synthetic data only",
+  "records": [
+    {
+      "id": "P02",
+      "ac": "AC02",
+      "expected": "Designer added dynamically; active workflow snapshot stays pinned",
+      "actual": "Designer registered; old workflow role list/version unchanged",
+      "status": "PASS",
+      "durationMs": 0
+    },
+    {
+      "id": "P03",
+      "ac": "AC03",
+      "expected": "Stable agent UUID/history, rebind needs approval and no active lease",
+      "actual": "Two historical bindings, one active; UUID stable",
+      "status": "PASS",
+      "durationMs": 1
+    },
+    {
+      "id": "P06",
+      "ac": "AC06",
+      "expected": "Fake stream ordered; unsupported nativeResume/usage fail closed; errors explicit",
+      "actual": "started/message/completed with sequence 1,2,3; error→failed; unsupported rejected",
+      "status": "PASS",
+      "durationMs": 11
+    },
+    {
+      "id": "P06C",
+      "ac": "AC06",
+      "expected": "Cancel after started yields cancelled without completed",
+      "actual": "Cancellation observed between started and message",
+      "status": "PASS",
+      "durationMs": 6
+    },
+    {
+      "id": "P06CID",
+      "ac": "AC06",
+      "expected": "cancel(runId) cancels only selected concurrent execution",
+      "actual": "Selected run cancelled, concurrent peer completed; run state cleaned",
+      "status": "PASS",
+      "durationMs": 12
+    },
+    {
+      "id": "P10R",
+      "ac": "AC10",
+      "expected": "Retry-after preserves provider value or unknown; malformed value rejected",
+      "actual": "3600 and 0 preserved; missing→null, never invented 60; negative rejected",
+      "status": "PASS",
+      "durationMs": 0
+    },
+    {
+      "id": "P10",
+      "ac": "AC10",
+      "expected": "Rate limit pauses, retains binding and retry-after; quota rebind denied",
+      "actual": "paused_quota; retryAfter=60; fake-b retained; no rotation",
+      "status": "PASS",
+      "durationMs": 6
+    },
+    {
+      "id": "P10T",
+      "ac": "AC10",
+      "expected": "Provider completed after quota cannot override pause",
+      "actual": "Terminal quota error stops consumption; later completed ignored",
+      "status": "PASS",
+      "durationMs": 0
+    },
+    {
+      "id": "P07",
+      "ac": "AC07",
+      "expected": "Three QA failures pause for owner",
+      "actual": "development, development, paused_owner",
+      "status": "PASS",
+      "durationMs": 0
+    },
+    {
+      "id": "P08",
+      "ac": "AC08",
+      "expected": "Merge denied absent or wrong hash approval",
+      "actual": "Exact hash guard exercised; no merge executed",
+      "status": "PASS",
+      "durationMs": 0
+    },
+    {
+      "id": "P04",
+      "ac": "AC04",
+      "expected": "Kill worker after committed effect, fresh worker recovers without duplicate",
+      "actual": "SIGKILL confirmed; new execution epoch=2; pending step-2 reconciled, not inserted twice",
+      "status": "PASS",
+      "durationMs": 81
+    },
+    {
+      "id": "P04F",
+      "ac": "AC04",
+      "expected": "Stale worker epoch and effect content mismatch rejected transactionally",
+      "actual": "Stale write and inconsistent replay rejected; effects count remains 2",
+      "status": "PASS",
+      "durationMs": 1
+    },
+    {
+      "id": "P05",
+      "ac": "AC05",
+      "expected": "Pinned requirements/rules/decisions and structured readback mismatch block",
+      "actual": "All pinned context fields and all readback fields checked; mismatches rejected",
+      "status": "PASS",
+      "durationMs": 1
+    },
+    {
+      "id": "P04I",
+      "ac": "AC04",
+      "expected": "Incomplete writes ignored; corrupt manifest/artifact rejected",
+      "actual": "Pending write ignored; corrupt artifact/manifest both blocked",
+      "status": "PASS",
+      "durationMs": 1
+    },
+    {
+      "id": "P05S",
+      "ac": "AC05",
+      "expected": "Incomplete manifest rejected even with valid checksum and empty expected context",
+      "actual": "Valid checksum cannot bypass required manifest fields",
+      "status": "PASS",
+      "durationMs": 0
+    },
+    {
+      "id": "P04A",
+      "ac": "AC04",
+      "expected": "Empty artifact map is rejected before replacing existing checkpoint",
+      "actual": "Invalid save rejected; previous valid checkpoint remains recoverable",
+      "status": "PASS",
+      "durationMs": 0
+    },
+    {
+      "id": "P04G",
+      "ac": "AC04",
+      "expected": "Changed Git working tree blocks fresh worker restore",
+      "actual": "Altered fixture diff rejected before provider run/effect replay",
+      "status": "PASS",
+      "durationMs": 44
+    },
+    {
+      "id": "P11",
+      "ac": "AC11",
+      "expected": "Backup allowlist excludes profile marker; restore validates",
+      "actual": "Only manifest and referenced artifacts exported; marker excluded; restore succeeded",
+      "status": "PASS",
+      "durationMs": 1
+    },
+    {
+      "id": "P09P",
+      "ac": "AC09",
+      "expected": "Canonical path denies traversal and symlink to other profile",
+      "actual": "Traversal and symlink denied by helper; not a sandbox security claim",
+      "status": "PASS",
+      "durationMs": 0
+    },
+    {
+      "id": "P09L",
+      "ac": "AC09",
+      "expected": "Audit allowlist discards arbitrary provider payload and synthetic sensitive fields",
+      "actual": "Arbitrary message text/nested payload dropped; not a universal secret detector",
+      "status": "PASS",
+      "durationMs": 0
+    },
+    {
+      "id": "P09S",
+      "ac": "AC09",
+      "expected": "Actual sandbox permits own marker and denies other-profile read",
+      "actual": "BLOCKED: sandbox positive control could not execute: sandbox-exec: sandbox_apply: Operation not permitted",
+      "status": "BLOCKED"
+    }
+  ],
+  "summary": {
+    "PASS": 20,
+    "FAIL": 0,
+    "BLOCKED": 1
+  },
+  "gate": "BLOCKED"
+}

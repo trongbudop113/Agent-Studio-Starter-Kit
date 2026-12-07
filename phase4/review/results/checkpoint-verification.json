@@ -1,0 +1,44 @@
+{
+  "recordedAt": "2026-11-29T08:38:31.669763+00:00",
+  "auditStatus": "PASS_WITH_OPEN_GATES",
+  "newRuntimeTestsExecuted": false,
+  "businessSourceAndTestsUnchanged": true,
+  "approvedRequirementsUnchanged": true,
+  "qaDocumentAndEvidenceHashesMatch": true,
+  "priorSnapshotChangedPaths": [
+    "CHANGELOG.md",
+    "README.md"
+  ],
+  "existingRuntimeEvidence": {
+    "developer": {
+      "path": "phase4/actions/results/developer-final",
+      "status": "PASS",
+      "tests": 383,
+      "pass": 383,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "independentIsolatedQA": {
+      "path": "phase4/actions/results/qa-isolated-final/check",
+      "status": "PASS",
+      "tests": 383,
+      "pass": 383,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  },
+  "existingRuntimeEvidenceSource": "phase4/actions/results/checkpoint.json",
+  "openGates": [
+    "G01 native mapping/control qualification",
+    "G02 OS/process/credential isolation",
+    "G03 owner/exact-commit approval authority",
+    "G04 explicit owner phase transition",
+    "G05 fresh-run mandatory memory/decision input binding"
+  ],
+  "wholePhase4Closed": false,
+  "phase5Started": false,
+  "nativeEnabled": false,
+  "mergeEnabled": false
+}

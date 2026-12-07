@@ -1,0 +1,26 @@
+✖ actual core output is graded with immutable skill/evaluation pins and progress survives reopen per Agent (265.304541ms)
+✔ wrong actual output cannot be replaced by caller score and nonterminal outcomes never earn level (781.128959ms)
+✔ attempt must be before launch and match benchmark prompt, duplicate sample cannot farm progress (238.016708ms)
+✔ schema24 requires explicit evaluation and skills opt-in, older readers refuse before changing bytes (225.685292ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1596.7495
+
+✖ failing tests:
+
+test at tests/evaluation.test.ts:3:1
+✖ actual core output is graded with immutable skill/evaluation pins and progress survives reopen per Agent (265.304541ms)
+  Error: database is not open
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:291:18)
+      at StudioRegistry.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:269:81)
+      at StudioRegistry.createAgent (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/registry.js:82:33)
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/evaluation.test.ts:3:472)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    code: 'ERR_INVALID_STATE'
+  }

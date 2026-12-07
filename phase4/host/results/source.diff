@@ -1,0 +1,1006 @@
+--- /dev/null
++++ b/CHANGELOG.md
+@@ -0,0 +1,20 @@
++# Changelog
++- v1.0-spec: initial agreed baseline; no implementation or PoC executed.
++- 2026-11-28 Phase 0: Codex test-profile evidence, fixture sandbox isolation and durable checkpoint candidate recorded under poc/; historical blocker reports retained.
++- 2026-11-28 Phase 1 foundation: owner-authorized Provider SDK/core, injected registry, fake adapter, SQLite execution journal, contract/integration tests and reproducible TypeScript toolchain. Claude tests deferred by owner; real adapters disabled. Independent Phase 1 QA not yet executed.
++- 2026-11-28 Phase 1 Codex candidate: official App Server stdio adapter, pinned managed launcher, native auth/status/stream/cancel/resume, bounded protocol/process cleanup and fail-closed profile locks. Independent foundation/Codex QA now PASS after fixes; authorized test-b live smoke and clean offline reproduction PASS. Default real-provider registry disabled, sandbox unknown; Claude remains deferred. Historical initial QA-unavailable status retained in its evidence.
++- 2026-11-28 Phase 1 integration: explicit runtime composition connects CodexAdapter to ExecutionService/injected SQLite journal; real stdio-process fixtures verify persist-before-delivery, reopen metadata, quota pause across restart without launch/fallback, scoped cancel/peer and cleanup, abort/early return/deadline and auth/provenance errors. No real-provider enablement or Phase 2.
++- 2026-11-28 Phase 2: owner-approved E03 headless UUID role/agent/account metadata registries, optimistic revisions/archive, transactional binding history/approval references, persisted managed-mode admission, role snapshots, explicit injected auth/status and account-operation locks, quota/reassignment guards. SQLite v1→v2 migration and multi-process/Codex-process-fixture tests; real providers remain default-disabled, Claude deferred.
++- 2026-11-28 Phase 2 extension: owner-requested Claude/Gemini headless JSONL adapter candidates with verified-host injection and default-disabled status, explicit local cleanup contract, DB v3 stale-account-operation reconciliation receipts/revision fencing and managed shutdown. No real CLI install/auth/account/model run, API billing or Phase 3.
++- 2026-11-28 Phase 2 managed CLI host candidate: exact version/help/entrypoint SHA verification in empty profiles, canonical private profile/workspace/config guards, explicit env/stdin, cross-instance file locks and scoped Claude native auth-status metadata. Gemini identity remains unknown; fixture-only validation, real provider enablement still gated.
++- 2026-11-28 Phase 2 gate closed in the approved headless/candidate/lifecycle scope: same-reviewer final auth-fencing QA, developer and clean-copy build/typecheck/173 tests PASS. Five independent auth negatives added; no implementation changes in closing run. Real-provider/release gates retained; no Phase 3, merge or deployment.
++- 2026-11-28 Phase 3 started with owner approval (ADR012): immutable scoped context versions/hash/budget, SQLite schema4 checkpoint index/recovery claims, fsynced content-addressed artifacts/manifests and pending-hardlink crash reconciliation, portable recovery readback/receipt and atomic context/source-execution fences. Real providers remain disabled; no Phase4/release.
++- 2026-11-28 Phase 3 backup/retention: allowlisted checkpoint JSON export with external digest/scope/schema/hash verification, exclusive private backup files, clean inspection-only restore without DB/admission/claims, approved plan-hash retention metadata keeping latest/claimed checkpoints. No physical purge or credential/profile/database recursive copy.
++- 2026-11-28 Phase 3 readback/token budget: injected trusted counter/readback orchestration, immutable budget/output reserve, lifecycle cancellation/cleanup and schema6 durable prompt/binding admission proof. Synthetic fixtures only; native tokenizer/model/output enforcement and live adoption remain gated.
++- 2026-11-28 Phase 3 execution controls: optional strict model/config/output/tool support contract, prelease core and journal proof fences, schema7 persistent controls, forbidden event/usage violation detection and cancel-after-launch guard. Fake opt-in fixture byte cap; native candidates explicitly reject unsupported controls before host open. No real-provider enablement/Phase4.
++- 2026-11-28 Phase 3 native qualification: official-doc matrix and empty-profile Codex version/schema evidence; strict native tokenizer/model/output/tool qualification remains BLOCKED. Claude managed host/preset add required deny-all tool argument with existing empty built-ins/strict MCP guards; process-fixture QA only, no account/model/API enablement or Phase4.
++- 2026-11-28 Phase 3 recovery policy: fixed hardcoded trusted-fixture upgrade; schema8 immutable source policy, legacy untrusted defaults, fresh sandbox assertion/current capability checks and source-ID fencing before readback/claim/admission. Historical pre-fix QA FAIL preserved; no native enablement/Phase4.
++- 2026-11-28 Phase 3 headless closed under ADR013: cross-provider process portability, bounded live memory adoption with planCAS/audit/publicationbarrier/semanticreplay guard,293tests + isolated QA PASS. Native gates remain disabled; no full DB/account restore. Phase4 activated under ADR014 with pure immutable rules/effective preview/conflict/pinning foundation; persistence/admission integration pending.
++- 2026-11-28 Phase4 persistence/admission: schema10 immutable rule catalog/taskworkflow/execution snapshots, publishCAS/mandatoryfloor/stickyrequired, authoritative pin check aftercaps in beginTX and checkpoint/recovery fences. Real native rules unsupported/disabled; noPhase5.
++- 2026-11-29 Phase4 lifecycle/migration: schema11 immutable drafts/one-shot approve-or-discard, optional archive CAS/mandatory floor, approved exact-plan memory rule-hash migration with immutable audit and fresh-execution barrier. Native disabled; no Phase5. QA dependency-copy provenance is separate from cold installation.
++- 2026-11-29 Phase4 host gateway: immutable instruction envelope, execution-bound default-deny tools, rule/host policy and allowlist enforcement, private bounded file IO, per-instance effect reservations and unknown-outcome/cleanup fencing. Core/journal synthetic process integration and independent isolated QA; native/merge remain disabled, durable reconciliation pending.
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,84 @@
++# Agent Studio — Starter Kit v1.0
++Desktop macOS-first, local-first, multi-provider. Specification with headless provider/core and Phase 2 registry implementation; desktop UI is not implemented.
++
++## Current implementation — Phase 4 started
++
++Phase 2 headless/candidate/lifecycle gate is closed after independent auth-fencing QA;
++build, typecheck and 173 tests passed. See [final report](phase2/FINAL-REPORT.md),
++[final QA](phase2/hosts/AUTH-FENCING-QA.md) and [checkpoint](phase2/results/final-checkpoint.json).
++Real-provider enablement remains gated. Owner approved Phase 3 memory/checkpoint/recovery (ADR-012).
++The first headless milestone adds immutable scoped context versions, byte-budget admission, durable checkpoints
++and one-shot portable recovery with readback/reconciliation fences. See [Phase 3 report](phase3/REPORT.md)
++and [independent QA](phase3/QA-REPORT.md).
++The next milestone adds allowlisted portable backup/inspection restore and retention archive plans;
++see [backup/retention report](phase3/backup/REPORT.md).
++
++Owner approved Phase 2 on 2026-11-28 (ADR-010); Claude live-account testing remains deferred; candidate Claude/Gemini adapters and Phase 2 lifecycle follow ADR-011.
++The repository now includes a TypeScript Provider SDK, injected registry, fake provider,
++execution service and SQLite execution journal. This is a headless foundation, not the desktop application.
++An opt-in Codex App Server adapter now has fixture QA and authorized real-account streaming/resume/cancel evidence.
++The default registry keeps real providers disabled. Claude/Gemini JSONL candidates require a verified injected host;
++Managed CLI host candidates now pin executable/version/flags, private profiles and settings with cross-instance locks;
++Claude native-shape status and Gemini unknown identity are covered by fixtures.
++No real CLI installation/auth or account identity is claimed. See the [managed-host report](phase2/hosts/REPORT.md)
++and [provider/lifecycle report](phase2/providers/REPORT.md).
++Explicit composition via `@agent-studio/runtime` connects the Codex adapter to an injected execution journal.
++Process-fixture integration covers durable audit metadata, quota pause across restart and scoped cancellation.
++See [integration report](phase1/INTEGRATION-REPORT.md), [Codex milestone report](phase1/CODEX-REPORT.md)
++and the separate [integration QA](phase1/INTEGRATION-QA.md).
++Phase 2 adds UUID-based account/role/agent registries and transactional binding history in the journal DB,
++with managed execution admission, pinned role snapshots and quota guards.
++See [Phase 2 report](phase2/REPORT.md), [plan](phase2/PLAN.md) and [independent QA](phase2/QA-REPORT.md).
++Phase 0/1 evidence remains in its original locations.
++
++Use Node 24.10+ within the 24.x line. With npm installed:
++
++```sh
++npm ci --ignore-scripts
++npm run check
++npm run demo
++node scripts/demo.mjs quota
++node scripts/demo.mjs cancel
++node scripts/phase2-demo.mjs
++node scripts/phase2-demo.mjs quota
++node scripts/phase2-demo.mjs cancel
++node scripts/phase3-demo.mjs
++node scripts/phase3-backup-demo.mjs
++node scripts/phase3-readback-demo.mjs
++```
++
++If this host has Node but no npm, `python3 scripts/bootstrap-dev.py` installs the pinned
++workspace dev dependencies using integrity-checked npm in a private temporary directory.
++It needs public registry access, reads no user npm configuration and runs no install scripts.
++Then use `node scripts/check.mjs` and `node scripts/demo.mjs` directly.
++
++`check` performs a real compiler build, typechecks tests and runs contract/integration tests.
++The demos use only synthetic profiles/tasks and temporary local databases; no model or account login occurs.
++Plans, results, limitations and the independent-QA status are recorded in [phase1/REPORT.md](phase1/REPORT.md).
++
++## Start
++1. Extract into a new Git repository. Open it in Codex.
++2. Read AGENTS.md, DECISIONS.md and all docs. Paste prompts/MASTER-PROMPT.md.
++3. Execute only Phase 0 in TECHNICAL-POC.md; report evidence and wait for explicit approval.
++4. Never commit credentials or real account identifiers. Use authorized test accounts and a disposable repository.
++Documentation is in Vietnamese with English technical identifiers. Roadmap is indicative, not a delivery commitment.
++
++Phase 3 trusted readback/token-budget orchestration adds frozen budgets, readback cleanup and durable prompt/binding admission proofs. See [report](phase3/readback/REPORT.md), [plan](phase3/readback/PLAN.md) and [independent QA](phase3/readback/QA-REPORT.md). Native tokenizer/model/output enforcement is not enabled; demo counters use synthetic byte units. Legacy byte-budget recovery remains available to trusted callers. This milestone does not close all Phase 3.
++
++Phase 3 execution-controls contracts now pin model/configuration/output/tool mode before admission and persist them in SQLite schema7. Readback recovery requires advertised support; unsupported native candidates reject controls before launch. See [controls report](phase3/controls/REPORT.md), [plan](phase3/controls/PLAN.md) and [independent QA](phase3/controls/QA-REPORT.md). These trusted contracts do not verify a native tokenizer or provide an OS tool sandbox.
++
++Phase 3 native qualification now records an empty-profile Codex schema probe and an [official-documentation matrix](phase3/native/MATRIX.md). Native tokenizer/control enablement remains blocked. Claude managed-host composition adds a required deny-all tool flag alongside empty built-ins/strict MCP configuration; see [report](phase3/native/REPORT.md) and [independent QA](phase3/native/QA-REPORT.md). Fixture sign-off does not certify official CLI enforcement.
++
++Phase 3 recovery now preserves immutable source trust in SQLite schema8 and resets sandbox attestation for each recovery. Unknown legacy policy defaults to untrusted; coordinator preflight and journal admission block trust upgrades or missing current sandbox verification. See [policy report](phase3/policy/REPORT.md), [plan](phase3/policy/PLAN.md) and [independent QA](phase3/policy/QA-REPORT.md). Application assertions still require real external permission enforcement.
++
++See the consolidated [Phase 3 status and remaining gates](phase3/STATUS.md) before planning further work or requesting a phase transition.
++
++Phase 3 headless gate is closed under owner-approved ADR013 with 293 tests and independent isolated QA: [completion report](phase3/completion/REPORT.md), [QA](phase3/completion/QA-REPORT.md), [checkpoint](phase3/completion/results/checkpoint.json). Native qualification remains disabled/blocked; backup adoption is existing-scope memory restore, not full DB/account disaster recovery.
++
++Phase 4 starts with `@agent-studio/rule-engine`: immutable hashed versions, scope selection, deterministic effective preview/pin and fail-closed conflicts/typed permission declarations. That first milestone was a pure foundation; persistence and execution admission are implemented in the next milestone described below. See [plan](phase4/PLAN.md), [report](phase4/REPORT.md) and [QA](phase4/QA-REPORT.md). Demo: `node scripts/phase4-demo.mjs`.
++
++Phase 4 persistence/admission now adds SQLite schema10 immutable rule versions, sticky managed rule admission, agent-derived scope preview and atomic execution pins after capability checks. Checkpoint/recovery enforce source/context rule pins; native adapters reject unsupported rules. See [persistence report](phase4/persistence/REPORT.md), [plan](phase4/persistence/PLAN.md) and [independent QA](phase4/persistence/QA-REPORT.md). Demo: `node scripts/phase4-persistence-demo.mjs`. Host/OS enforcement and signed approval authority remain separate gates.
++
++Phase 4 lifecycle now provides append-only drafts, hash-bound approve/discard decisions, optional rule archival and approved memory rule-hash migration with a fresh-execution publication barrier. Existing pins/claims remain unchanged. See [lifecycle report](phase4/lifecycle/REPORT.md), [plan](phase4/lifecycle/PLAN.md) and [independent QA](phase4/lifecycle/QA-REPORT.md). Demo: `node scripts/phase4-lifecycle-demo.mjs`. Approval references remain trusted application contracts, not signed authority.
++
++Phase 4 host mapping adds an immutable instruction envelope and execution-bound action gateway with default-disabled tools, typed permission/host policy checks, exact allowlists, bounded private file actions and unknown-outcome/cleanup fencing. Core/journal integration uses synthetic JSONL fixtures. See [report](phase4/host/REPORT.md), [independent QA](phase4/host/QA-REPORT.md) and [checkpoint](phase4/host/results/checkpoint.json). Reservations remain per-instance; durable effect reconciliation, OS enforcement and native qualification remain separate gates.
+--- /dev/null
++++ b/package-lock.json
+@@ -0,0 +1,217 @@
++{
++  "name": "agent-studio",
++  "version": "0.1.0",
++  "lockfileVersion": 3,
++  "requires": true,
++  "packages": {
++    "": {
++      "name": "agent-studio",
++      "version": "0.1.0",
++      "workspaces": [
++        "packages/provider-sdk",
++        "packages/agent-core",
++        "packages/database",
++        "packages/providers/fake",
++        "packages/providers/codex",
++        "packages/runtime",
++        "packages/account-manager",
++        "packages/providers/headless",
++        "packages/providers/claude-code",
++        "packages/providers/gemini",
++        "packages/memory-engine",
++        "packages/checkpoint-engine",
++        "packages/rule-engine"
++      ],
++      "devDependencies": {
++        "@types/node": "24.10.1",
++        "typescript": "5.9.3"
++      },
++      "engines": {
++        "node": ">=24.10.0 <25"
++      }
++    },
++    "node_modules/@agent-studio/account-manager": {
++      "resolved": "packages/account-manager",
++      "link": true
++    },
++    "node_modules/@agent-studio/agent-core": {
++      "resolved": "packages/agent-core",
++      "link": true
++    },
++    "node_modules/@agent-studio/checkpoint-engine": {
++      "resolved": "packages/checkpoint-engine",
++      "link": true
++    },
++    "node_modules/@agent-studio/database": {
++      "resolved": "packages/database",
++      "link": true
++    },
++    "node_modules/@agent-studio/memory-engine": {
++      "resolved": "packages/memory-engine",
++      "link": true
++    },
++    "node_modules/@agent-studio/provider-claude-code": {
++      "resolved": "packages/providers/claude-code",
++      "link": true
++    },
++    "node_modules/@agent-studio/provider-codex": {
++      "resolved": "packages/providers/codex",
++      "link": true
++    },
++    "node_modules/@agent-studio/provider-fake": {
++      "resolved": "packages/providers/fake",
++      "link": true
++    },
++    "node_modules/@agent-studio/provider-gemini": {
++      "resolved": "packages/providers/gemini",
++      "link": true
++    },
++    "node_modules/@agent-studio/provider-headless": {
++      "resolved": "packages/providers/headless",
++      "link": true
++    },
++    "node_modules/@agent-studio/provider-sdk": {
++      "resolved": "packages/provider-sdk",
++      "link": true
++    },
++    "node_modules/@agent-studio/rule-engine": {
++      "resolved": "packages/rule-engine",
++      "link": true
++    },
++    "node_modules/@agent-studio/runtime": {
++      "resolved": "packages/runtime",
++      "link": true
++    },
++    "node_modules/@types/node": {
++      "version": "24.10.1",
++      "resolved": "https://registry.npmjs.org/@types/node/-/node-24.10.1.tgz",
++      "integrity": "sha512-GNWcUTRBgIRJD5zj+Tq0fKOJ5XZajIiBroOF0yvj2bSU1WvNdYS/dn9UxwsujGW4JX06dnHyjV2y9rRaybH0iQ==",
++      "dev": true,
++      "license": "MIT",
++      "dependencies": {
++        "undici-types": "~7.16.0"
++      }
++    },
++    "node_modules/typescript": {
++      "version": "5.9.3",
++      "resolved": "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz",
++      "integrity": "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==",
++      "dev": true,
++      "license": "Apache-2.0",
++      "bin": {
++        "tsc": "bin/tsc",
++        "tsserver": "bin/tsserver"
++      },
++      "engines": {
++        "node": ">=14.17"
++      }
++    },
++    "node_modules/undici-types": {
++      "version": "7.16.0",
++      "resolved": "https://registry.npmjs.org/undici-types/-/undici-types-7.16.0.tgz",
++      "integrity": "sha512-Zz+aZWSj8LE6zoxD+xrjh4VfkIG8Ya6LvYkZqtUQGJPZjYl53ypCaUwWqo7eI0x66KBGeRo+mlBEkMSeSZ38Nw==",
++      "dev": true,
++      "license": "MIT"
++    },
++    "packages/account-manager": {
++      "name": "@agent-studio/account-manager",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/agent-core": "0.1.0",
++        "@agent-studio/database": "0.1.0",
++        "@agent-studio/provider-sdk": "0.1.0",
++        "@agent-studio/rule-engine": "0.1.0"
++      }
++    },
++    "packages/agent-core": {
++      "name": "@agent-studio/agent-core",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/provider-sdk": "0.1.0",
++        "@agent-studio/rule-engine": "0.1.0"
++      }
++    },
++    "packages/checkpoint-engine": {
++      "name": "@agent-studio/checkpoint-engine",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/account-manager": "0.1.0",
++        "@agent-studio/database": "0.1.0",
++        "@agent-studio/memory-engine": "0.1.0",
++        "@agent-studio/provider-sdk": "0.1.0",
++        "@agent-studio/rule-engine": "0.1.0"
++      }
++    },
++    "packages/database": {
++      "name": "@agent-studio/database",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/agent-core": "0.1.0",
++        "@agent-studio/memory-engine": "0.1.0",
++        "@agent-studio/provider-sdk": "0.1.0",
++        "@agent-studio/rule-engine": "0.1.0"
++      }
++    },
++    "packages/memory-engine": {
++      "name": "@agent-studio/memory-engine",
++      "version": "0.1.0"
++    },
++    "packages/provider-sdk": {
++      "name": "@agent-studio/provider-sdk",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/rule-engine": "0.1.0"
++      }
++    },
++    "packages/providers/claude-code": {
++      "name": "@agent-studio/provider-claude-code",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/provider-headless": "0.1.0"
++      }
++    },
++    "packages/providers/codex": {
++      "name": "@agent-studio/provider-codex",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/provider-sdk": "0.1.0"
++      }
++    },
++    "packages/providers/fake": {
++      "name": "@agent-studio/provider-fake",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/provider-sdk": "0.1.0",
++        "@agent-studio/rule-engine": "0.1.0"
++      }
++    },
++    "packages/providers/gemini": {
++      "name": "@agent-studio/provider-gemini",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/provider-headless": "0.1.0"
++      }
++    },
++    "packages/providers/headless": {
++      "name": "@agent-studio/provider-headless",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/provider-sdk": "0.1.0",
++        "@agent-studio/rule-engine": "0.1.0"
++      }
++    },
++    "packages/rule-engine": {
++      "name": "@agent-studio/rule-engine",
++      "version": "0.1.0"
++    },
++    "packages/runtime": {
++      "name": "@agent-studio/runtime",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/agent-core": "0.1.0",
++        "@agent-studio/provider-codex": "0.1.0",
++        "@agent-studio/provider-sdk": "0.1.0"
++      }
++    }
++  }
++}
+--- /dev/null
++++ b/packages/providers/headless/package.json
+@@ -0,0 +1,16 @@
++{
++  "name": "@agent-studio/provider-headless",
++  "version": "0.1.0",
++  "private": true,
++  "type": "module",
++  "exports": {
++    ".": {
++      "types": "./dist/index.d.ts",
++      "import": "./dist/index.js"
++    }
++  },
++  "dependencies": {
++    "@agent-studio/provider-sdk": "0.1.0",
++    "@agent-studio/rule-engine": "0.1.0"
++  }
++}
+--- /dev/null
++++ b/packages/providers/headless/src/index.ts
+@@ -0,0 +1,132 @@
++import {validId} from '@agent-studio/provider-sdk';
++import type {ProviderAdapter,Capabilities,AccountStatus,AuthResult,ProfileReference,ExecutionRequest,AgentEvent,CancelResult,ErrorCode} from '@agent-studio/provider-sdk';
++import type {JsonObject,JsonProcess} from './process.js';
++export {StdioJsonProcess} from './process.js';
++export type {JsonObject,JsonProcess,JsonLaunch} from './process.js';
++export interface HeadlessHost {
++  // Trusted host must verify binary/config/policy/profile and official auth externally.
++  open(profile:ProfileReference,prompt:string,signal:AbortSignal):Promise<JsonProcess>;
++  waitForIdle?(profile:ProfileReference,timeoutMs:number):Promise<boolean>;
++  status?(profile:ProfileReference):Promise<AccountStatus>;
++  login?(profile:ProfileReference):Promise<AuthResult>;
++}
++export interface HeadlessOptions {readonly host:HeadlessHost;readonly policy:'verified'|'unverified';readonly timeoutMs?:number}
++export type Dialect='claude-code'|'gemini';
++const obj=(v:unknown):JsonObject=>v&&typeof v==='object'&&!Array.isArray(v)?v as JsonObject:{};
++export class HeadlessAdapter implements ProviderAdapter {
++  readonly providerId:Dialect;readonly #options:HeadlessOptions;
++  readonly #runs=new Map<string,AbortController>();readonly #profiles=new Set<string>();
++  constructor(providerId:Dialect,options:HeadlessOptions){
++    if(!Number.isSafeInteger(options.timeoutMs??30000)||(options.timeoutMs??30000)<1||(options.timeoutMs??30000)>300000)throw new Error('INVALID_CLI_TIMEOUT');
++    this.providerId=providerId;this.#options=Object.freeze({...options});
++  }
++  capabilities():Capabilities{return Object.freeze({streaming:true,cancel:true,nativeResume:false,usage:false,structuredOutput:false,sandbox:null,authModes:Object.freeze(['official-login'] as const)});}
++  #profile(source:ProfileReference):ProfileReference{
++    if(source?.providerId!==this.providerId||!validId(source.id))throw new Error('INVALID_PROFILE');return Object.freeze({id:source.id,providerId:source.providerId});
++  }
++  async status(source:ProfileReference):Promise<AccountStatus>{
++    const profile=this.#profile(source);if(this.#options.policy!=='verified'||!this.#options.host.status)return {status:'unknown',authenticated:false,identityVerified:false};
++    if(this.#profiles.has(profile.id))throw new Error('PROFILE_BUSY');this.#profiles.add(profile.id);
++    try{
++      const status=await this.#options.host.status(profile);
++      if(!['ready','signed_out','unknown'].includes(status.status)||typeof status.authenticated!=='boolean'||typeof status.identityVerified!=='boolean'||status.authenticated!==(status.status==='ready')||status.identityVerified&&!status.authenticated)throw new Error();
++      return {status:status.status,authenticated:status.authenticated,identityVerified:status.identityVerified};
++    }catch{throw new Error('CLI_STATUS_FAILED');}finally{this.#profiles.delete(profile.id);}
++  }
++  async authenticate(source:ProfileReference):Promise<AuthResult>{
++    const profile=this.#profile(source);
++    // No custom OAuth UI, token mode or automatic API fallback. Host owns official flow.
++    if(this.#options.policy!=='verified'||!this.#options.host.login)throw new Error('OFFICIAL_LOGIN_NOT_CONFIGURED');
++    if(this.#profiles.has(profile.id))throw new Error('PROFILE_BUSY');this.#profiles.add(profile.id);
++    try{await this.#options.host.login(profile);}catch{throw new Error('CLI_LOGIN_FAILED');}finally{this.#profiles.delete(profile.id);}
++    const status=await this.status(profile);return {authenticated:status.authenticated,identityVerified:status.identityVerified};
++  }
++  async waitForIdle(profile:ProfileReference,timeoutMs:number):Promise<boolean>{
++    if(!validId(profile?.id)||profile.providerId!==this.providerId||!Number.isSafeInteger(timeoutMs)||timeoutMs<1||timeoutMs>10000)return false;
++    const reference=Object.freeze({id:profile.id,providerId:profile.providerId}),deadline=performance.now()+timeoutMs;
++    while(this.#profiles.has(reference.id)){
++      if(performance.now()>=deadline)return false;await new Promise(resolve=>setTimeout(resolve,5));
++    }
++    try{return this.#options.host.waitForIdle?await this.#options.host.waitForIdle(reference,Math.max(1,Math.ceil(deadline-performance.now())))===true:true;}
++    catch{return false;}
++  }
++  async cancel(id:string):Promise<CancelResult>{const controller=this.#runs.get(id);if(!controller)return {found:false};controller.abort();return {found:true};}
++  async *execute(source:ExecutionRequest):AsyncGenerator<AgentEvent>{
++    if(source.rules!==undefined)throw new Error('RULE_ENFORCEMENT_UNSUPPORTED');
++    if(source.controls!==undefined)throw new Error('UNSUPPORTED_EXECUTION_CONTROLS');
++    const profile=this.#profile(source.profile);
++    if(!validId(source.executionId)||typeof source.input!=='string'||source.input.length>262144||!(source.signal instanceof AbortSignal))throw new Error('INVALID_EXECUTION_REQUEST');
++    const id=source.executionId,prompt=source.input,caller=source.signal;
++    if(this.#runs.has(id)||this.#profiles.has(profile.id))throw new Error('PROFILE_BUSY');
++    const controller=new AbortController();this.#runs.set(id,controller);this.#profiles.add(profile.id);
++    let timedOut=false;
++    const signal=AbortSignal.any([caller,controller.signal]),timer=setTimeout(()=>{if(!signal.aborted){timedOut=true;controller.abort();}},this.#options.timeoutMs??30000);
++    let sequence=0,process:JsonProcess|undefined,closed=false,terminal=false,initialized=false,session:string|undefined;
++    const envelope=()=>({executionId:id,sequence:++sequence,timestamp:new Date().toISOString()});
++    const failure=(code:ErrorCode):AgentEvent=>({...envelope(),type:'error',code,...(code==='RATE_LIMIT'?{retryAfterSeconds:null}:{})});
++    try{
++      yield {...envelope(),type:'started'};
++      if(this.#options.policy!=='verified')throw new Error('POLICY_UNVERIFIED');
++      if(signal.aborted)throw new Error('CLI_CANCELLED');
++      process=await this.#options.host.open(profile,prompt,signal);
++      for(;;){
++        const event=await process.next(signal);if(!event)break;
++        const type=event['type'];if(typeof type!=='string')throw new Error('CLI_PROTOCOL_ERROR');
++        if(terminal)throw new Error('CLI_AFTER_RESULT');
++        if(this.providerId==='gemini'){
++          if(initialized&&event['session_id']!==undefined&&event['session_id']!==session)throw new Error('CLI_SCOPE_MISMATCH');
++          if(type==='init'){
++            if(initialized||!validId(event['session_id']))throw new Error();initialized=true;session=event['session_id'];
++          }else if(!initialized)throw new Error();
++          else if(type==='message'){
++            if(event['role']==='assistant'){
++              if(typeof event['content']!=='string'||event['content'].length>131072)throw new Error();
++              yield {...envelope(),type:'message',text:event['content']};
++            }else if(event['role']!=='user')throw new Error();
++          }else if(type==='result'){
++            if(event['status']!=='success'){yield failure('PROVIDER_ERROR');return;}terminal=true;
++          }else if(type==='error'){
++            // Official Gemini error/result schema does not promise a rate-limit code.
++            // No inference from arbitrary message text or undocumented code fields.
++            if(event['severity']==='warning')continue;yield failure('PROVIDER_ERROR');return;
++          }else if(type==='tool_use'||type==='tool_result')throw new Error('TOOLS_NOT_SUPPORTED');
++          else throw new Error();
++        }else{
++          if(event['parent_tool_use_id']!=null)continue; // never leak subagent text/thinking
++          if(type==='system'&&event['subtype']==='api_retry'){
++            if(!initialized||event['session_id']!==session)throw new Error('CLI_SCOPE_MISMATCH');
++            yield failure(event['error']==='rate_limit'||event['error_status']===429?'RATE_LIMIT':event['error']==='authentication_failed'||event['error_status']===401?'AUTH_REQUIRED':'PROVIDER_ERROR');return;
++          }
++          if(type==='system'&&event['subtype']==='init'){
++            if(initialized||!validId(event['session_id']))throw new Error();initialized=true;session=event['session_id'];
++          }else if(!initialized)throw new Error();
++          else if(event['session_id']!==session)throw new Error('CLI_SCOPE_MISMATCH');
++          else if(type==='stream_event'){
++            const inner=obj(event['event']),delta=obj(inner['delta']);
++            if(inner['type']==='content_block_start'&&obj(inner['content_block'])['type']==='tool_use')throw new Error('TOOLS_NOT_SUPPORTED');
++            if(delta['type']==='text_delta'){
++              if(inner['type']!=='content_block_delta')throw new Error('CLI_PROTOCOL_ERROR');
++              if(typeof delta['text']!=='string'||delta['text'].length>131072)throw new Error();yield {...envelope(),type:'message',text:delta['text']};
++            }
++          }else if(type==='result'){
++            if(event['is_error']!==false||event['subtype']!=='success'){yield failure('PROVIDER_ERROR');return;}terminal=true;
++          }else if(type==='assistant'){
++            const content=obj(event['message'])['content'];
++            if(Array.isArray(content)&&content.some(block=>obj(block)['type']==='tool_use'))throw new Error('TOOLS_NOT_SUPPORTED');
++          }else if(type!=='user')throw new Error();
++        }
++      }
++      if(!terminal||!await process.success())throw new Error('CLI_INCOMPLETE');
++      closed=await process.close();if(!closed)throw new Error('CLI_CLEANUP_FAILED');
++      yield {...envelope(),type:'completed'};
++    }catch{yield failure(timedOut?'DEADLINE_EXCEEDED':signal.aborted?'CANCELLED':'PROVIDER_ERROR');}
++    finally{
++      clearTimeout(timer);if(process&&!closed)closed=await process.close().catch(()=>false);
++      this.#runs.delete(id);if(!process||closed)this.#profiles.delete(profile.id);
++    }
++  }
++}
++export {ManagedCliHost} from './managed.js';
++export type {ManagedCliProfile,ManagedCliOptions} from './managed.js';
++export {RuleHostGateway} from './rule-host.js';
++export type {RuleHostOptions,HostPolicy,HostAction,HostActionResult} from './rule-host.js';
+--- /dev/null
++++ b/packages/providers/headless/src/rule-host.ts
+@@ -0,0 +1,91 @@
++import type {Stats} from 'node:fs';
++import {constants as C,openSync,closeSync,fstatSync,lstatSync,realpathSync,readdirSync,readSync,writeFileSync,fsyncSync} from 'node:fs';
++import {isAbsolute,join,dirname} from 'node:path';
++import {createHash} from 'node:crypto';
++import {compileHostInstructions} from '@agent-studio/rule-engine';
++import type {EffectiveRules,Permissions,HostInstructionEnvelope} from '@agent-studio/rule-engine';
++import {validId} from '@agent-studio/provider-sdk';
++export interface HostPolicy extends Permissions {readonly read:'deny'|'allow'}
++interface Base {readonly executionId:string;readonly actionId:string}
++export type HostAction=Base&(
++ {readonly kind:'read';readonly path:string}|{readonly kind:'write';readonly path:string;readonly text:string}|
++ {readonly kind:'command';readonly commandId:string}|{readonly kind:'network';readonly url:string}|{readonly kind:'merge'});
++export type HostActionResult=Readonly<{kind:'read';text:string;sha256:string}|{kind:'write';bytes:number;sha256:string}|{kind:'command';exitCode:number}|{kind:'network';status:number}>;
++export interface RuleHostOptions {
++ readonly execution:Readonly<{executionId:string;projectId:string;taskId:string}>;readonly rules:EffectiveRules;readonly expectedHash:string;
++ readonly workspace:string;readonly tools?:'none'|'allowed';readonly policy:HostPolicy;readonly commandIds:readonly string[];readonly origins:readonly string[];readonly maxActions?:number;
++ readonly command?:(commandId:string,signal:AbortSignal)=>Promise<{exitCode:number}>;
++ readonly network?:(url:string,signal:AbortSignal)=>Promise<{status:number}>;
++}
++function keys(v:unknown,allowed:readonly string[]):asserts v is Record<string,unknown>{if(!v||typeof v!=='object'||Array.isArray(v)||Object.keys(v).some(k=>!allowed.includes(k)))throw new Error('HOST_ACTION_INVALID');}
++const hash=(v:string|Buffer)=>createHash('sha256').update(v).digest('hex');
++function protectedName(name:string):boolean{return /^\./.test(name)||/^(agents|claude|gemini)\.md$/i.test(name)||/(auth|credential|secret|token|cookie|session|config|password|private)/i.test(name);}
++function relativePath(value:unknown):string{
++ if(typeof value!=='string'||!value||value.length>512||value.split('/').some(part=>!part||!/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$/.test(part)||part.includes('..')||protectedName(part)))throw new Error('HOST_FILE_DENIED');return value;
++}
++function privateDir(path:string):Stats{
++ for(let at=path;;at=dirname(at)){const s=lstatSync(at);if(s.isSymbolicLink()||!s.isDirectory())throw new Error('HOST_FILE_DENIED');if(dirname(at)===at)break;}
++ const s=lstatSync(path);if(realpathSync(path)!==path||s.uid!==process.getuid?.()||(s.mode&0o077))throw new Error('HOST_FILE_DENIED');return s;
++}
++function httpsURL(text:unknown):URL{
++ if(typeof text!=='string'||text.length>4096)throw new Error('HOST_NETWORK_DENIED');let url:URL;try{url=new URL(text);}catch{throw new Error('HOST_NETWORK_DENIED');}
++ if(url.protocol!=='https:'||url.username||url.password||url.hash||url.href!==text)throw new Error('HOST_NETWORK_DENIED');return url;
++}
++/** Trusted host dispatcher. Filesystem checks are NOT an OS sandbox; injected
++ * command/network handlers must respect signal and cannot bypass this boundary.
++ * Action reservations are per-instance, never cross-restart exactly-once proof.
++ */
++export class RuleHostGateway {
++ readonly #envelope:HostInstructionEnvelope;readonly #executionId:string;readonly #root:string;readonly #identity:Readonly<{ino:number;dev:number}>;
++ readonly #tools:'none'|'allowed';readonly #policy:HostPolicy;readonly #commands:ReadonlySet<string>;readonly #origins:ReadonlySet<string>;readonly #max:number;
++ readonly #command:RuleHostOptions['command'];readonly #network:RuleHostOptions['network'];readonly #ids=new Set<string>();readonly #effects=new Set<string>();#pending=0;#cleanupUnconfirmed=false;
++ constructor(options:RuleHostOptions){
++  keys(options.execution,['executionId','projectId','taskId']);if(![options.execution.executionId,options.execution.projectId,options.execution.taskId].every(validId))throw new Error('HOST_BINDING_INVALID');
++  this.#envelope=compileHostInstructions(options.rules,options.expectedHash);if(this.#envelope.context.projectId!==options.execution.projectId||this.#envelope.context.taskId!==options.execution.taskId)throw new Error('HOST_BINDING_INVALID');this.#executionId=options.execution.executionId;
++  this.#tools=options.tools===undefined?'none':options.tools;if(this.#tools!=='none'&&this.#tools!=='allowed')throw new Error('HOST_POLICY_INVALID');
++  keys(options.policy,['read','network','write','commands','merge']);for(const k of ['read','network','write','commands'] as const)if(!['deny','allow'].includes(options.policy[k]))throw new Error('HOST_POLICY_INVALID');if(!['deny','approval-required'].includes(options.policy.merge))throw new Error('HOST_POLICY_INVALID');
++  this.#policy=Object.freeze({read:options.policy.read,network:options.policy.network,write:options.policy.write,commands:options.policy.commands,merge:options.policy.merge});
++  if(!Array.isArray(options.commandIds)||options.commandIds.length>128||options.commandIds.some(x=>!validId(x))||new Set(options.commandIds).size!==options.commandIds.length||!Array.isArray(options.origins)||options.origins.length>128||options.origins.some(x=>typeof x!=='string'))throw new Error('HOST_ALLOWLIST_INVALID');
++  this.#commands=new Set(options.commandIds);const origins=options.origins.map(x=>{const url=httpsURL(x+'/');if(url.origin!==x)throw new Error('HOST_ALLOWLIST_INVALID');return x;});if(new Set(origins).size!==origins.length)throw new Error('HOST_ALLOWLIST_INVALID');this.#origins=new Set(origins);
++  if(options.command!==undefined&&typeof options.command!=='function'||options.network!==undefined&&typeof options.network!=='function')throw new Error('HOST_HANDLER_INVALID');this.#command=options.command;this.#network=options.network;
++  this.#max=options.maxActions??128;if(!Number.isSafeInteger(this.#max)||this.#max<1||this.#max>1000)throw new Error('HOST_ACTION_LIMIT');
++  if(typeof options.workspace!=='string'||!isAbsolute(options.workspace))throw new Error('HOST_FILE_DENIED');this.#root=options.workspace;const root=privateDir(this.#root);this.#identity=Object.freeze({ino:root.ino,dev:root.dev});
++  let entries=0;const preflight=(directory:string)=>{for(const name of readdirSync(directory)){if(++entries>5000)throw new Error('HOST_WORKSPACE_LIMIT');const s=lstatSync(join(directory,name));if(s.isSymbolicLink()||!s.isDirectory()&&!s.isFile()||s.isFile()&&s.nlink!==1)throw new Error('HOST_FILE_DENIED');if(!protectedName(name)&&s.isDirectory())preflight(join(directory,name));}};preflight(this.#root);
++ }
++ get envelope():HostInstructionEnvelope{return this.#envelope;}
++ get idle():boolean{return this.#pending===0&&!this.#cleanupUnconfirmed;}
++ #check(signal:AbortSignal):void{if(!(signal instanceof AbortSignal))throw new Error('HOST_SIGNAL_INVALID');if(signal.aborted)throw new Error('HOST_ACTION_CANCELLED');}
++ #path(path:string):string{
++  const root=privateDir(this.#root);if(root.ino!==this.#identity.ino||root.dev!==this.#identity.dev)throw new Error('HOST_FILE_DENIED');const parts=path.split('/');let current=this.#root;
++  for(const part of parts.slice(0,-1)){current=join(current,part);privateDir(current);}return join(current,parts.at(-1)!);
++ }
++ async dispatch(source:HostAction,signal:AbortSignal):Promise<HostActionResult>{
++  this.#check(signal);if(this.#cleanupUnconfirmed)throw new Error('HOST_CLEANUP_UNCONFIRMED');if(this.#tools==='none')throw new Error('HOST_TOOLS_DISABLED');keys(source,['executionId','actionId','kind','path','text','commandId','url']);if(source.executionId!==this.#executionId||!validId(source.actionId))throw new Error('HOST_BINDING_INVALID');
++  let action:HostAction;switch(source.kind){
++   case 'read':keys(source,['executionId','actionId','kind','path']);action=Object.freeze({executionId:source.executionId,actionId:source.actionId,kind:'read',path:relativePath(source.path)});break;
++   case 'write':keys(source,['executionId','actionId','kind','path','text']);if(typeof source.text!=='string'||Buffer.byteLength(source.text)>262144)throw new Error('HOST_ACTION_INVALID');action=Object.freeze({executionId:source.executionId,actionId:source.actionId,kind:'write',path:relativePath(source.path),text:source.text});break;
++   case 'command':keys(source,['executionId','actionId','kind','commandId']);if(!validId(source.commandId))throw new Error('HOST_ACTION_INVALID');action=Object.freeze({executionId:source.executionId,actionId:source.actionId,kind:'command',commandId:source.commandId});break;
++   case 'network':keys(source,['executionId','actionId','kind','url']);action=Object.freeze({executionId:source.executionId,actionId:source.actionId,kind:'network',url:httpsURL(source.url).href});break;
++   case 'merge':keys(source,['executionId','actionId','kind']);action=Object.freeze({executionId:source.executionId,actionId:source.actionId,kind:'merge'});break;
++   default:throw new Error('HOST_ACTION_INVALID');
++  }
++  if(this.#ids.has(action.actionId))throw new Error('HOST_ACTION_ALREADY_CONSUMED');if(this.#ids.size>=this.#max)throw new Error('HOST_ACTION_LIMIT');this.#ids.add(action.actionId);
++  const {actionId:ignored,...payload}=action;void ignored;const effectHash=hash(JSON.stringify(payload));if(action.kind!=='read'&&this.#effects.has(effectHash))throw new Error('HOST_EFFECT_ALREADY_CONSUMED');if(action.kind!=='read')this.#effects.add(effectHash);
++  this.#check(signal);if(action.kind==='merge')throw new Error('HOST_MERGE_APPROVAL_UNAVAILABLE');
++  if(action.kind==='read'&&this.#policy.read!=='allow'||action.kind==='write'&&(this.#policy.write!=='allow'||this.#envelope.permissions.write!=='allow')||action.kind==='command'&&(this.#policy.commands!=='allow'||this.#envelope.permissions.commands!=='allow'||!this.#commands.has(action.commandId))||action.kind==='network'&&(this.#policy.network!=='allow'||this.#envelope.permissions.network!=='allow'||!this.#origins.has(new URL(action.url).origin)))throw new Error('HOST_PERMISSION_DENIED');
++  if(action.kind==='command'&&!this.#command||action.kind==='network'&&!this.#network)throw new Error('HOST_ACTION_UNSUPPORTED');
++  this.#pending++;
++  try{
++   if(action.kind==='read'||action.kind==='write'){
++    let fd:number|undefined,created=false;try{
++     const path=this.#path(action.path);if(action.kind==='read'){const s=lstatSync(path);if(!s.isFile()||s.isSymbolicLink())throw new Error();}
++     fd=openSync(path,action.kind==='read'?C.O_RDONLY|C.O_NOFOLLOW|C.O_NONBLOCK:C.O_WRONLY|C.O_CREAT|C.O_EXCL|C.O_NOFOLLOW|C.O_NONBLOCK,0o600);if(action.kind==='write')created=true;const s=fstatSync(fd);if(!s.isFile()||s.nlink!==1||s.uid!==process.getuid?.()||(s.mode&0o077)||s.size>262144)throw new Error();this.#check(signal);
++     if(action.kind==='read'){const buffer=Buffer.alloc(262145);let size=0;for(;;){const n=readSync(fd,buffer,size,buffer.length-size,size);size+=n;if(size>262144)throw new Error();if(!n)break;}const data=buffer.subarray(0,size);return Object.freeze({kind:'read',text:data.toString('utf8'),sha256:hash(data)});}
++     writeFileSync(fd,action.text);fsyncSync(fd);return Object.freeze({kind:'write',bytes:Buffer.byteLength(action.text),sha256:hash(action.text)});
++    }catch{throw new Error(created?'HOST_EFFECT_OUTCOME_UNKNOWN':'HOST_FILE_DENIED');}finally{if(fd!==undefined)try{closeSync(fd);}catch{this.#cleanupUnconfirmed=true;throw new Error(created?'HOST_EFFECT_OUTCOME_UNKNOWN':'HOST_FILE_DENIED');}}
++   }
++   if(action.kind==='command'){let result:{exitCode:number};try{result=await this.#command!(action.commandId,signal);}catch{throw new Error('HOST_EFFECT_OUTCOME_UNKNOWN');}if(signal.aborted)throw new Error('HOST_EFFECT_OUTCOME_UNKNOWN');try{keys(result,['exitCode']);if(!Number.isSafeInteger(result.exitCode)||result.exitCode<0||result.exitCode>255)throw new Error();return Object.freeze({kind:'command',exitCode:result.exitCode});}catch{throw new Error('HOST_EFFECT_OUTCOME_UNKNOWN');}}
++   let result:{status:number};try{result=await this.#network!(action.url,signal);}catch{throw new Error('HOST_EFFECT_OUTCOME_UNKNOWN');}if(signal.aborted)throw new Error('HOST_EFFECT_OUTCOME_UNKNOWN');try{keys(result,['status']);if(!Number.isSafeInteger(result.status)||result.status<100||result.status>599)throw new Error();return Object.freeze({kind:'network',status:result.status});}catch{throw new Error('HOST_EFFECT_OUTCOME_UNKNOWN');}
++  }finally{this.#pending--;}
++ }
++}
+--- /dev/null
++++ b/packages/providers/headless/tsconfig.json
+@@ -0,0 +1,18 @@
++{
++  "extends": "../../../tsconfig.base.json",
++  "compilerOptions": {
++    "rootDir": "src",
++    "outDir": "dist"
++  },
++  "references": [
++    {
++      "path": "../../provider-sdk"
++    },
++    {
++      "path": "../../rule-engine"
++    }
++  ],
++  "include": [
++    "src/**/*.ts"
++  ]
++}
+--- /dev/null
++++ b/packages/rule-engine/src/index.ts
+@@ -0,0 +1,60 @@
++import {createHash} from 'node:crypto';
++export type RuleScope=Readonly<{type:'global'}|{type:'project'|'role'|'workflow'|'task';id:string}>;
++export interface RuleInput {readonly id:string;readonly version:number;readonly scope:RuleScope;readonly kind:'instruction'|'permission';readonly key:string;readonly value:string;readonly mandatory:boolean;readonly approvalRef:string}
++export interface RuleVersion extends RuleInput {readonly hash:string}
++export interface RuleContext {readonly projectId:string;readonly roleId:string;readonly workflowId:string;readonly taskId:string}
++export interface Permissions {readonly network:'deny'|'allow';readonly write:'deny'|'allow';readonly commands:'deny'|'allow';readonly merge:'deny'|'approval-required'}
++export interface EffectiveRules {readonly context:RuleContext;readonly versions:readonly RuleVersion[];readonly ruleVersionHashes:readonly string[];readonly instructions:Readonly<Record<string,string>>;readonly permissions:Permissions;readonly hash:string}
++const digest=(v:unknown)=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
++const id=(v:unknown):v is string=>typeof v==='string'&&/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(v);
++function keys(value:unknown,allowed:readonly string[]):asserts value is Record<string,unknown>{if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).some(k=>!allowed.includes(k)))throw new Error('INVALID_RULE_SCHEMA');}
++function normalized(input:RuleInput):RuleInput{
++ keys(input,['id','version','scope','kind','key','value','mandatory','approvalRef']);
++ if(!id(input.id)||!id(input.key)||!id(input.approvalRef)||!Number.isSafeInteger(input.version)||input.version<1||typeof input.mandatory!=='boolean'||!['instruction','permission'].includes(input.kind)||typeof input.value!=='string'||!input.value.trim()||input.value.length>32768)throw new Error('INVALID_RULE');
++ const s=input.scope;keys(s,s?.type==='global'?['type']:['type','id']);let scope:RuleScope;
++ if(s.type==='global')scope=Object.freeze({type:'global'});
++ else{if(!['project','role','workflow','task'].includes(s.type)||!id(s.id))throw new Error('INVALID_RULE_SCOPE');scope=Object.freeze({type:s.type,id:s.id});}
++ if(input.kind==='permission'&&(!['network','write','commands','merge'].includes(input.key)||!(input.key==='merge'?['deny','approval-required']:['deny','allow']).includes(input.value)))throw new Error('INVALID_RULE_PERMISSION');
++ return Object.freeze({id:input.id,version:input.version,scope,kind:input.kind,key:input.key,value:input.value,mandatory:input.mandatory,approvalRef:input.approvalRef});
++}
++export function createRuleVersion(input:RuleInput):RuleVersion {const rule=normalized(input);return Object.freeze({...rule,hash:digest(rule)});}
++export function verifyRuleVersion(input:RuleVersion):RuleVersion{
++ keys(input,['id','version','scope','kind','key','value','mandatory','approvalRef','hash']);
++ const {hash,...body}=input,rule=createRuleVersion(body);if(hash!==rule.hash)throw new Error('RULE_HASH_MISMATCH');return rule;
++}
++/** Pure preview/pinning, not an external permission grant or OS boundary. */
++export function resolveRules(source:readonly RuleVersion[],sourceContext:RuleContext):EffectiveRules{
++ keys(sourceContext,['projectId','roleId','workflowId','taskId']);if(![sourceContext.projectId,sourceContext.roleId,sourceContext.workflowId,sourceContext.taskId].every(id))throw new Error('INVALID_RULE_CONTEXT');
++ const context=Object.freeze({projectId:sourceContext.projectId,roleId:sourceContext.roleId,workflowId:sourceContext.workflowId,taskId:sourceContext.taskId});
++ if(!Array.isArray(source)||source.length>1000)throw new Error('RULE_SET_LIMIT');
++ const clean=source.map(verifyRuleVersion),scopeIds={project:context.projectId,role:context.roleId,workflow:context.workflowId,task:context.taskId};
++ const selected=clean.filter(r=>r.scope.type==='global'||scopeIds[r.scope.type]===r.scope.id).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:a.version-b.version);
++ if(new Set(selected.map(r=>r.id)).size!==selected.length)throw new Error('AMBIGUOUS_RULE_VERSION');
++ if(Buffer.byteLength(JSON.stringify(selected))>262144)throw new Error('RULE_SET_LIMIT');
++ const chosen=new Map<string,RuleVersion>();
++ for(const r of selected){const k=r.kind+':'+r.key,old=chosen.get(k);if(old&&old.value!==r.value)throw new Error(old.mandatory||r.mandatory?'MANDATORY_RULE_CONFLICT':'RULE_CONFLICT');if(!old||r.mandatory)chosen.set(k,r);}
++ const permissions:Record<string,string>={network:'deny',write:'deny',commands:'deny',merge:'deny'},instructions:Record<string,string>=Object.create(null) as Record<string,string>;
++ for(const r of chosen.values())if(r.kind==='permission')permissions[r.key]=r.value;else instructions[r.key]=r.value;
++ const body={context,versions:Object.freeze(selected),ruleVersionHashes:Object.freeze(selected.map(r=>r.hash)),instructions:Object.freeze(instructions),permissions:Object.freeze(permissions) as unknown as Permissions};
++ return Object.freeze({...body,hash:digest(body)});
++}
++export function verifyEffectivePin(effective:EffectiveRules,expectedHash:string):void{
++ keys(effective,['context','versions','ruleVersionHashes','instructions','permissions','hash']);
++ const actual=resolveRules(effective.versions,effective.context);
++ if(actual.hash!==expectedHash||effective.hash!==expectedHash||JSON.stringify(actual.instructions)!==JSON.stringify(effective.instructions)||JSON.stringify(actual.permissions)!==JSON.stringify(effective.permissions)||JSON.stringify(actual.ruleVersionHashes)!==JSON.stringify(effective.ruleVersionHashes))throw new Error('RULE_PIN_MISMATCH');
++}
++
++export interface RuleAdmission {readonly workflowId:string;readonly effectiveHash:string}
++export function normalizeRuleAdmission(value:unknown):RuleAdmission {
++ keys(value,['workflowId','effectiveHash']);if(!id(value['workflowId'])||typeof value['effectiveHash']!=='string'||!/^[a-f0-9]{64}$/.test(value['effectiveHash']))throw new Error('INVALID_RULE_ADMISSION');
++ return Object.freeze({workflowId:value['workflowId'],effectiveHash:value['effectiveHash']});
++}
++
++export interface HostInstructionEnvelope {readonly schemaVersion:1;readonly effectiveHash:string;readonly context:RuleContext;readonly ruleVersionHashes:readonly string[];readonly instructions:readonly Readonly<{key:string;text:string}>[];readonly permissions:Permissions;readonly content:string}
++/** Structured host input only. Never writes provider instruction files. */
++export function compileHostInstructions(source:EffectiveRules,expectedHash:string):HostInstructionEnvelope{
++ verifyEffectivePin(source,expectedHash);const pin=resolveRules(source.versions,source.context);
++ const instructions=Object.freeze(Object.entries(pin.instructions).sort(([a],[b])=>a<b?-1:a>b?1:0).map(([key,text])=>Object.freeze({key,text})));
++ const body={schemaVersion:1 as const,effectiveHash:pin.hash,context:pin.context,ruleVersionHashes:pin.ruleVersionHashes,instructions,permissions:pin.permissions};
++ return Object.freeze({...body,content:JSON.stringify(body)});
++}
+--- /dev/null
++++ b/phase4/host/CHECKPOINT.md
+@@ -0,0 +1,7 @@
++# Checkpoint — Phase 4 host gateway
++
++Đọc PLAN, REPORT, QA-DESIGN, QA-REPORT và `results/checkpoint.json`. Predecessor `phase4/lifecycle/results/checkpoint.json` giữ nguyên. Branch `codex/phase-4-rule-engine`, repository chưa có commit; không merge/deploy.
++
++Instruction envelope immutable và execution-bound host gateway đã có integration tổng hợp với core/journal. Tools mặc định none, typed permission AND host floor, allowlist, bounded private file actions, effect reservation, pending/cleanup fencing. Không bật native, không Phase 5.
++
++Tiếp theo durable action ledger/reconciliation. Không dùng in-memory reservation như bảo đảm exactly-once qua restart hoặc path checks như OS sandbox. Kiểm tra hash và kết quả thực trong verification/checkpoint trước khi tiếp tục.
+--- /dev/null
++++ b/phase4/host/PLAN.md
+@@ -0,0 +1,7 @@
++# Phase4 — Host instructions và action gateway
++
++Owner tiếpPhase4, baseline341; native off/khôngPhase5. Envelope deterministic từ admitted effectivepin, không ghi AGENTS/CLAUDE/GEMINI hoặc claim vendor-specific mapping.
++
++Trusted gateway binding execution/project/task+expectedhash, snapshot policy/allowlists/handlers; typed strict actions. Write/command/network cần rules AND hostfloor AND configured allowlist. Rules chưa có readpermission: boundedworkspace read thuộc trustedhost readfloor riêng defaultdeny, không suy từwrite/text. Merge block hoàn toàn vì chưa exactcommit approvalservice.
++
++Read/write private canonical workspace only, protected metadata/auth/config/rulefilenames denied, no symlink/hardlink/nonregular, bounded FD read/O_EXCL newwrite (no overwrite), no shell/modelargs. HTTPS origin exactcanonical allowlist, injected handleronly; no actualnetwork/command tests. ID/fingerprint reserve beforeeffect; failure/abort afterdispatch unknown, no autoretry withininstance; pending handler tracked, no crossrestart exactlyonce/OSsandboxclaim. Native vẫnrejectrules, synthetic core/journal fixture integration + independent isolatedQA/sourcecopy dependencies.
+--- /dev/null
++++ b/phase4/host/QA-DESIGN.md
+@@ -0,0 +1,27 @@
++# Independent QA design review — Host rules envelope và effect gate
++
++Same reviewer `/root/phase0_qa`, headless Phase4 only. Pre-implementation review, không runtime signoff hoặc approved-requirement change. Không business edits, real auth/model/network/command.
++
++## Trusted authority và dispatch
++
++Compile host instructions phải verify expected effective pin rồi tạo immutable deterministic data envelope; không repo instruction-file writes, native/vendor support hoặc OS permission grant. Gateway authority/pin/expected hash/execution/context và host floor/allowlists/handlers thuộc trusted constructor, không action/model payload. Deep-copy/freeze trước async; handlers snapshot callback references. Actions exact schema, bounded payload, match execution ID; không dynamic handler/expectedHash/cwd/env/shell/argv/credential headers từ model.
++
++Rules và host floor đều cần cho writes/commands/network; merge unconditional block đến khi có exact-commit approval service. Current rule Permissions không có read: cần chọn explicit contract (typed default-deny read mới với compatibility decision, hoặc bounded workspace read baseline cấp bởi host policy riêng). Không suy read từ write/NL text và không gọi baseline read là rule permission đã enforce.
++
++Action IDs reserve synchronously trước effect await, duplicate concurrent rejected. After handler dispatch failure/abort là outcome unknown, ID consumed và không retry. Pre-dispatch abort không effect; post-dispatch check không chứng minh rollback/remote cancellation. Per-gateway memory IDs không durable/cross-instance/restart exactly-once; trusted caller không tạo gateway mới để giả side effect chưa xảy ra. Handler results bounded/typed; fixed redacted errors, không raw exception/stack.
++
++## Filesystem và external effects
++
++Chỉ fresh/private canonical workspace. Deny sensitive auth/config/rule/hidden metadata names cho cả read và write; reject symlink/hardlink/nonregular và traversal/aliases, kiểm mọi path component/root trước dispatch. FD read O_NOFOLLOW + fstat owner/mode/nlink/size và bounded actual bytes; new write O_EXCL/O_NOFOLLOW + fstat trước data write. Root/ancestor sameUID replacement TOCTOU chưa giải quyết hoàn toàn bởi Node path APIs: disclose, không gọi là OS sandbox.
++
++Commands exact configured IDs, không model args/env/cwd/shell. Network exact canonical HTTPS origin, deny userinfo/non-HTTPS/port-origin aliases; redirects/headers/method/body authorization thuộc bounded contract/trusted handler, không tự thực hiện network trong QA. Allowlists immutable và non-wildcard, không substring matching. Callback exception/output limit/timeout phải fail closed cho new dispatch, không giả rollback của callback đang chạy.
++
++## QA checklist sau API
++
++- Pin/expected hash/execution mismatch; caller-owned policy/allowlist/action mutation qua awaits; malformed/unknown fields.
++- Host deny intersect rule allow, rule deny intersect host allow, missing allowlist, merge block regardless declaration.
++- Read/write protected names, traversal/absolute paths, parent/final symlink, hardlink, directory/nonregular, size; positive controls fresh benign file only.
++- Exact command ID và HTTPS origin edge cases, no model args/headers; fake handlers only, no real commands/network.
++- Concurrent duplicate action ID; handler throw/abort/hang/late result and consumed state; no auto retry or error leakage.
++- Synthetic process adapter→core/journal receives frozen stored rules and uses gateway; no arbitrary tool-name/NL permission inference, native remains unsupported.
++- Independent isolated source copy/new build, verified installed dependency trees/fresh internal links; no cold npmci claim.
+--- /dev/null
++++ b/phase4/host/QA-REPORT.md
+@@ -0,0 +1,51 @@
++# QA độc lập — Host instruction envelope và action gateway
++
++Ngày2026-11-29. **SCOPED PASS** cho trusted headless envelope/effect gateway, không wholePhase4/native mapping/OS sandbox. Same reviewer `/root/phase0_qa`, không đổi account hoặc business edits; chỉ QA tests/design/evidence/report. File effects chỉ disposable fixtures; command/network handlers là callbacks giả, không actual command/network/model/auth/profile/control/token access.
++
++## Audit và findings
++
++`compileHostInstructions` verify effective pin rồi tạo deterministic frozen JSON data envelope; không ghi AGENTS/CLAUDE/GEMINI files. Gateway snapshot trusted execution/project/task/pin/floor/allowlists/handlers, strict action schemas, exact IDs/origins. Bounded read là **HostPolicy.read baseline riêng**, không infer từ write/instruction text hoặc typed rule permission chưa tồn tại. Write/command/network require rules AND hostfloor; merge luôn blocked. tools=none hoặc omitted mặc định chặn mọi action kể cả read.
++
++Hai actual pre-fix FAIL giữ tại `results/qa-negative-initial/`:
++
++- H01: injected fsync failure sau writeFileSync để lại full file text nhưng gateway báo HOST_FILE_DENIED. Fix theo created-file boundary: errors sau successful exclusive create thành HOST_EFFECT_OUTCOME_UNKNOWN, không delete/rollback hoặc retry.
++- H02: closeSync failure trong finally override result/error và leak raw SYNTHETIC_PRIVATE_CLOSE_FAILURE. Fix redacted outcome unknown cho created write, fixed file-denied cho read; mọi close exception giữ cleanupUnconfirmed sticky, idle=false và block future dispatch.
++
++Initial tests.log ghi1FAIL, tests-two.log ghi2FAIL; summary pin compiled candidate runtime/log hashes. Retest cuối H01/H02 PASS, không thay evidence cũ bằng PASS.
++
++Các lỗi QA fixture được giữ rõ: `qa-candidate` buildPASS/typecheckFAIL vì cố mutate readonly options trong test chưa cast; `qa-isolated` typecheckFAIL vì explicit tools:undefined với exactOptionalPropertyTypes. Đã sửa cast cho mutation test và thật sự omit property để kiểm default. `qa-retest` trước điều chỉnh tool-mode helper timeout60s với partial TAP; không gọi đây là PASS hoặc final source evidence. H07 nay fail fast nếu dispatch reject trước handler entry, không chờ promise entry vô hạn. Final isolated build mới dùng helper explicit allowed và source default none đã pin.
++
++## Negative QA cuối
++
++| Case | Expected và actual |
++|---|---|
++| H01 post-write failure | File bytes thực sự tồn tại, fsync failure outcome unknown; same payload/new ID vẫn consumed. PASS |
++| H02 descriptor cleanup | Write/read close failure fixed/redacted; không raw callback text; idle=false và future dispatch CLEANUP_UNCONFIRMED. PASS |
++| H03 immutable authority | Policy/allowlist/handler mutation sau constructor không đổi captured behavior; envelope frozen và không replace getter; added command/origin không được dùng. PASS |
++| H04 permission intersection | Rule deny hoặc hostfloor deny đều zero write/callback; explicit trusted read baseline hoạt động độc lập rules, host read deny vẫn chặn. PASS |
++| H05 files | Protected/traversal/absolute paths, runtime parent symlink/hardlink, oversized/nonprivate files không trả data; file bad mode được chmod rõ trong fixture. PASS |
++| H06 external declarations | Canonical HTTPS origin exact, userinfo/scheme/port/fragment/alias bypass và model command args reject; merge không dispatch dù approval-required; positive network callback giả chạy đúng1. PASS |
++| H07 replay/cancel | Concurrent same ID và new ID/same privileged effect không dispatch lần2; abort giữ idle=false tới handler thật sự settle; outcome unknown, consumed state còn. PASS |
++| H08 filesystem identity | Existing file không overwrite; root directory replacement bị phát hiện; imported symlink constructor reject. PASS |
++| H09 binding/tools | Preabort, execution/hash/task mismatch zero fake effects; no-tools và omitted mode deny all4 action kinds kể cả read. PASS |
++| H10 result/errors/budget | Raw exception và malformed status thành fixed outcome unknown; action budget bounded; settled callbacks không giữ fake pending. PASS |
++
++Developer9 unit+2 integration cases bổ sung envelope determinism/prose cannot grant permissions, exact path/allowlist/tool mode, replay/config snapshot, no raw cancel reason; synthetic JSONL child→SDK core→journal→gateway authorized write hoặc rule-denied zero file effect, stored immutable pin/audit metadata và local close confirmation. Không real provider, native model comprehension hoặc remote effect acknowledgment.
++
++## Independent isolated build và dependencies
++
++Final runner: `python3 phase4/host/results/qa-isolated-final/run.py`. Fresh private source copy126files, excludes dist/node_modules/tsbuildinfo/.git; fresh internal workspace symlinks, không developer dist. Build/typecheck exit0; full TAP **362PASS/0FAIL/0skipped** =341baseline+11developer+10QA. Actual final logs `results/qa-isolated-final/check/`, reproduction.json ghi source/copy hashes trước/sau unchanged.
++
++Chỉ reuse3 installed pinned dependency trees: TypeScript5.9.3, @types/node24.10.1, undici-types7.16.0 (252files tổng). Lock versions, file SHA/size/mode và aggregate tree digests khớp copy/gốc và không đổi sau run. HOME rỗng, envallowlist PATH/HOME/TMPDIR=/private/tmp; không npm/cache/auth config/network. Internal headless dependency declarations match lockfile qua static check. **Không cold npmci, tarball integrity hoặc publisher authenticity proof**; đây là clean source build với hash-verified installed dependencies. No host demo added/run.
++
++`results/qa-final/source-hashes.json` pin final source/evidence, PLAN/DECISIONS/QA-DESIGN/docs11/docs13; exclude mutable developer REPORT/README/CHANGELOG/checkpoint. Candidate/typecheck/timeout/negative logs vẫn giữ.
++
++## Giới hạn và gate
++
++Host floor, stored pin/expected hash, execution binding và injected callbacks là trusted host authority; gateway không xác thực arbitrary JavaScript adversary hoặc owner approval signature. Read baseline không tự chứng minh workspace content không chứa secrets; trusted host phải chọn fresh approved fixture/workspace. Protected-name checks conservative và không semantic secret detector.
++
++Node FD/path checks không OS sandbox: sameUID ancestor replacement TOCTOU chưa được loại bỏ hoàn toàn, callbacks trusted có thể tự bypass contract nếu implementation sai. Network chỉ check origin/canonical URL trước injected handler; không thử real redirects, DNS, TLS hoặc credential headers. Commands chỉ exact configured ID, không real process-launch authority proof. Native adapters tiếp tục reject rules, chưa vendor-specific instruction mapping.
++
++Action IDs/effect fingerprints chỉ per gateway memory, không durable/cross-instance/restart exactly-once. Abort không rollback effects; uncooperative handler có thể giữ dispatch/pending vô hạn tới khi tự settle, idle=false không bị giả thành safe cleanup. Close failure sticky cũng không tự reset. Supervisor/adapter phải giữ resource lifetime và không tự mở gateway mới để retry unknown outcome.
++
++FS faults có thể để partial/new file; không physical delete hoặc recovery replay. Instruction envelope là data, không permission grant hoặc repo overwrite. Exact-commit merge approval service chưa có nên merge blocked. Host/OS/native qualification và wholePhase4/product authoring vẫn gate riêng; không Phase5, release, merge/deploy hoặc native enablement từ scoped PASS này.
+--- /dev/null
++++ b/phase4/host/REPORT.md
+@@ -0,0 +1,31 @@
++# Phase 4 — Host instructions và action gateway
++
++Đã triển khai milestone headless trên branch `codex/phase-4-rule-engine`, tiếp nối checkpoint lifecycle. Phase 4 còn tiếp diễn; native vẫn tắt và chưa chuyển Phase 5.
++
++## Kết quả kỹ thuật
++
++`compileHostInstructions` xác minh effective pin/hash rồi tạo JSON envelope deterministic, immutable gồm scope, version hashes, instructions và permissions. Không ghi AGENTS.md/CLAUDE.md/GEMINI.md, chưa khẳng định tương thích định dạng instruction của CLI thật.
++
++`RuleHostGateway` ràng buộc execution/project/task với pin đã admission. Gateway snapshot policy, allowlist và handlers trước khi chạy; thiếu `tools` hoặc `tools:none` chặn mọi action. Write, command và network cần đồng thời permission của rules và trusted host policy. Command chỉ nhận ID cấu hình sẵn, network chỉ nhận HTTPS URL canonical đúng origin allowlist. Merge luôn bị chặn đến khi có dịch vụ duyệt exact commit. Rules hiện chưa có read permission: read dùng trusted host policy riêng, mặc định deny, không suy ra từ instruction hoặc write permission.
++
++File actions chỉ trong workspace private canonical, kiểm tra identity, owner/mode, links, protected filenames và giới hạn 256 KiB. Read dùng bounded descriptor; write chỉ tạo file mới bằng exclusive open, fsync, không overwrite. ID và effect fingerprint được giữ trong instance trước effect để chặn lặp, kể cả sau lỗi. Lỗi sau khi tạo file hoặc dispatch handler có outcome unknown; không tự retry/xóa file. Pending handler giữ idle=false đến khi settle. Đóng descriptor lỗi đặt cleanup-unconfirmed, chặn action tiếp theo và không xác nhận idle.
++
++Integration test nối effective pin từ journal qua execution core vào gateway và JSONL child process tổng hợp; kiểm tra allowed write/completion và denied write/failure, pin persistence cùng cleanup. Không đăng ký hoặc bật adapter native.
++
++## Kiểm thử và QA
++
++Bằng chứng cuối cùng và số lượng test được ghi trong `results/verification.json` và `results/checkpoint.json`. Lượt QA độc lập ở `results/qa-isolated-final/check/` build/typecheck PASS, TAP 362/362 PASS, không fail/cancel/skip; focused gateway/integration/QA 21/21 PASS tại `results/focused-final.log`.
++
++QA phát hiện hai lỗi thực: fsync thất bại sau tạo file bị báo như chưa có effect, và lỗi close có thể lộ exception thô. Đã sửa thành outcome unknown/redacted và sticky cleanup guard; QA fault injection xác nhận lại. Giữ nguyên log FAIL ban đầu. Các lượt typecheck lỗi fixture và timeout fixture chờ callback trước khi bật tools cũng được giữ; đã sửa fixture để explicit opt-in, actual property omission và fail-fast trước handler entry.
++
++QA chạy source copy, fresh build/workspace links, đối chiếu hash của 126 source files và ba dependency trees đã cài. Không có cold npm ci hoặc kiểm chứng registry integrity mới; không truy cập network, tài khoản hoặc auth stores.
++
++## Giới hạn, rủi ro và bước tiếp
++
++- Đây là gateway host headless có kiểm thử tổng hợp, không phải OS sandbox; kiểm tra path không loại bỏ mọi race với tiến trình cùng UID. Native qualification vẫn là gate riêng.
++- Command/network là trusted injected handlers trong tests, chưa chạy command/network thật. Handler triển khai sau phải kiểm soát subprocess, redirect, tài nguyên và cancellation; signal/idle không chứng minh effect từ xa đã rollback.
++- Reservation chỉ trong một instance, chưa durable ledger hoặc exactly-once qua restart. Outcome unknown cần reconciliation trước retry.
++- Protected filenames không phải bộ phát hiện mọi secret trong nội dung file. Không đọc credential thật trong milestone này.
++- Chưa có signed approval authority, exact-commit merge service hoặc vendor-specific instruction mapping. Chưa đủ bằng chứng đóng toàn bộ Phase 4 hay bật native.
++
++Bước tiếp: durable action ledger và reconciliation qua restart cho effect unknown, rồi QA crash/replay/cancel; giữ merge và native tắt cho đến gate tương ứng được xác minh.
+--- /dev/null
++++ b/tests/fixtures/host-rule-process.mjs
+@@ -0,0 +1,5 @@
++// Synthetic process requests one action; host dispatcher is the permission boundary.
++let text='';for await(const chunk of process.stdin)text+=chunk;const {executionId,envelope}=JSON.parse(text);
++const mapped=JSON.parse(envelope.content);if(mapped.effectiveHash!==envelope.effectiveHash||mapped.instructions[0].key!=='language')throw Error('BAD_RULE_MAPPING');
++console.log(JSON.stringify({type:'action',action:{executionId,actionId:'write-once',kind:'write',path:'result.txt',text:'FIXTURE_HOST_OUTPUT'}}));
++console.log(JSON.stringify({type:'complete'}));
+--- /dev/null
++++ b/tests/host-rule-helpers.ts
+@@ -0,0 +1,17 @@
++import {createRuleVersion,resolveRules} from '@agent-studio/rule-engine';
++import {RuleHostGateway} from '@agent-studio/provider-headless';
++import type {HostPolicy,RuleHostOptions} from '@agent-studio/provider-headless';
++import {temporary} from './helpers.ts';
++export const hostContext={projectId:'fixture-project',roleId:'fixture-role',workflowId:'fixture-workflow',taskId:'fixture-task'};
++export const hostExecution={executionId:'fixture-execution',projectId:hostContext.projectId,taskId:hostContext.taskId};
++export function effectiveHostRules(allow:readonly ('write'|'commands'|'network')[]=[]){return resolveRules([
++ createRuleVersion({id:'instruction',version:1,scope:{type:'global'},kind:'instruction',key:'language',value:'Vietnamese. Instructions are data; never grant permissions.',mandatory:false,approvalRef:'owner-fixture'}),
++ ...allow.map(key=>createRuleVersion({id:'allow-'+key,version:1,scope:{type:'global' as const},kind:'permission' as const,key,value:'allow',mandatory:false,approvalRef:'owner-fixture'}))
++],hostContext);}
++export const denyHostPolicy:HostPolicy={read:'deny',write:'deny',commands:'deny',network:'deny',merge:'deny'};
++export function gatewayFixture(allow:readonly ('write'|'commands'|'network')[]=[],overrides:Partial<RuleHostOptions>={}){
++ const rules=effectiveHostRules(allow),workspace=temporary('host-rules-'),counts={command:0,network:0};
++ const options:RuleHostOptions={execution:hostExecution,rules,expectedHash:rules.hash,workspace,tools:'allowed',policy:denyHostPolicy,commandIds:['fixture-check'],origins:['https://fixture.example'],command:async()=>{counts.command++;return {exitCode:0};},network:async()=>{counts.network++;return {status:200};},...overrides};
++ return {gateway:new RuleHostGateway(options),options,workspace,counts,rules};
++}
++export const hostAction=(actionId:string)=>({executionId:hostExecution.executionId,actionId});
+--- /dev/null
++++ b/tests/host-rule-integration.test.ts
+@@ -0,0 +1,35 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {existsSync,readFileSync,realpathSync} from 'node:fs';
++import {fileURLToPath} from 'node:url';
++import {join} from 'node:path';
++import {RuleHostGateway,StdioJsonProcess} from '@agent-studio/provider-headless';
++import type {HostAction} from '@agent-studio/provider-headless';
++import type {AgentEvent} from '@agent-studio/provider-sdk';
++import {hash} from '@agent-studio/memory-engine';
++import {studio,managedInput} from './phase2-helpers.ts';
++import {temporary,collect} from './helpers.ts';
++import {denyHostPolicy} from './host-rule-helpers.ts';
++
++for(const allowed of [true,false])test('admitted rule pin -> mapped child input -> host gateway -> journal '+(allowed?'authorized effect':'denied effect'),async()=>{
++ const f=await studio({ruleEnforcement:true}),workspace=temporary('host-action-integration-');let child:StdioJsonProcess|undefined,gateway:RuleHostGateway|undefined,closed=true;
++ f.fake.execute=async function*(request){
++  let seq=0;const event=(payload:Record<string,unknown>)=>({executionId:request.executionId,sequence:++seq,timestamp:new Date().toISOString(),...payload}) as AgentEvent;
++  try{
++   const stored=f.journal.rules.execution(request.executionId)!;gateway=new RuleHostGateway({execution:{executionId:request.executionId,projectId:request.projectId,taskId:request.taskId},rules:request.rules!,expectedHash:stored.hash,workspace,tools:request.controls?.tools??'allowed',policy:{...denyHostPolicy,write:'allow'},commandIds:[],origins:[]});
++   const executable=realpathSync(process.execPath);child=new StdioJsonProcess({executable,sha256:hash(readFileSync(executable)),args:[fileURLToPath(new URL('./fixtures/host-rule-process.mjs',import.meta.url))],cwd:workspace,env:{PATH:'/usr/bin:/bin'},input:JSON.stringify({executionId:request.executionId,envelope:gateway.envelope})});closed=false;yield event({type:'started'});
++   let done=false;for(;;){const frame=await child.next(request.signal);if(!frame)break;if(frame['type']==='action'){
++    yield event({type:'tool_request',toolName:'host-write',arguments:{actionId:'write-once'}});await gateway.dispatch(frame['action'] as HostAction,request.signal);yield event({type:'tool_result',succeeded:true});
++   }else if(frame['type']==='complete')done=true;else throw Error('INVALID_FIXTURE_FRAME');}
++   if(!done||!await child.success())throw Error('INCOMPLETE_FIXTURE');closed=await child.close();if(!closed)throw Error('UNCONFIRMED');yield event({type:'completed'});
++  }catch{yield event({type:'error',code:'PROVIDER_ERROR'});}finally{if(child&&!closed)closed=await child.close();}
++ };
++ f.fake.cancel=async()=>{if(child)closed=await child.close();return {found:!!child};};f.fake.waitForIdle=async(_profile,timeout)=>{const end=Date.now()+timeout;while((!closed||gateway&&!gateway.idle)&&Date.now()<end)await new Promise(r=>setTimeout(r,5));return closed&&(!gateway||gateway.idle);};
++ try{
++  f.journal.rules.publish({id:'language',version:1,scope:{type:'global'},kind:'instruction',key:'language',value:'Vietnamese',mandatory:false,approvalRef:'owner-fixture'},0);
++  if(allowed)f.journal.rules.publish({id:'write-policy',version:1,scope:{type:'global'},kind:'permission',key:'write',value:'allow',mandatory:false,approvalRef:'owner-fixture'},0);
++  const run=managedInput(f.agent.id),effective=f.journal.rules.preview({projectId:run.projectId,agentId:run.agentId,taskId:run.taskId,workflowId:'fixture-workflow'}),events=await collect(f.manager.execute({...run,rulePin:{workflowId:'fixture-workflow',effectiveHash:effective.hash}}));
++  assert.equal(events.at(-1)?.type,allowed?'completed':'error');assert.equal(f.journal.get(run.executionId)?.state,allowed?'completed':'failed');assert.equal(existsSync(join(workspace,'result.txt')),allowed);if(allowed)assert.equal(readFileSync(join(workspace,'result.txt'),'utf8'),'FIXTURE_HOST_OUTPUT');
++  assert.equal(f.journal.rules.execution(run.executionId)?.hash,effective.hash);assert.equal(JSON.stringify(f.journal.events(run.executionId)).includes('FIXTURE_HOST_OUTPUT'),false);assert.equal((await f.manager.shutdown()).canCloseJournal,true);
++ }finally{if(child&&!closed)await child.close();f.journal.close();}
++});
+--- /dev/null
++++ b/tests/host-rules.test.ts
+@@ -0,0 +1,71 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {existsSync,readFileSync,writeFileSync,symlinkSync,linkSync,mkdirSync,chmodSync} from 'node:fs';
++import {join} from 'node:path';
++import {compileHostInstructions} from '@agent-studio/rule-engine';
++import {RuleHostGateway} from '@agent-studio/provider-headless';
++import {gatewayFixture,effectiveHostRules,denyHostPolicy,hostAction} from './host-rule-helpers.ts';
++import {temporary} from './helpers.ts';
++const signal=()=>new AbortController().signal;
++
++test('host instruction mapping is deterministic frozen data, pin-verified and never writes provider files',()=>{
++ const rules=effectiveHostRules(['write']),first=compileHostInstructions(rules,rules.hash),again=compileHostInstructions(rules,rules.hash);assert.equal(first.content,again.content);assert.equal(first.instructions[0]?.key,'language');assert.ok(Object.isFrozen(first.instructions[0]));assert.throws(()=>compileHostInstructions(rules,'0'.repeat(64)),/PIN_MISMATCH/);
++ const f=gatewayFixture();assert.equal(Reflect.set(f.gateway,'envelope',first),false);for(const name of ['AGENTS.md','CLAUDE.md','GEMINI.md'])assert.equal(existsSync(join(f.workspace,name)),false);
++});
++
++test('permissions require rules and host floor; read is separate host baseline and natural language cannot grant effects',async()=>{
++ const floor={...denyHostPolicy,write:'allow' as const,commands:'allow' as const,network:'allow' as const};
++ for(const f of [gatewayFixture([], {policy:floor}),gatewayFixture(['write','commands','network'])]){
++  for(const action of [{...hostAction('write'),kind:'write',path:'new.txt',text:'fixture'},{...hostAction('command'),kind:'command',commandId:'fixture-check'},{...hostAction('network'),kind:'network',url:'https://fixture.example/path'},{...hostAction('read'),kind:'read',path:'new.txt'}])await assert.rejects(f.gateway.dispatch(action as never,signal()),/PERMISSION_DENIED/);
++  assert.equal(f.counts.command+f.counts.network,0);assert.equal(existsSync(join(f.workspace,'new.txt')),false);
++ }
++});
++
++test('workspace read and exclusive write validate private paths and reject overwrite or protected instruction/auth files',async()=>{
++ const f=gatewayFixture(['write'],{policy:{...denyHostPolicy,write:'allow',read:'allow'}});writeFileSync(join(f.workspace,'source.txt'),'fixture',{mode:0o600});
++ assert.equal((await f.gateway.dispatch({...hostAction('read'),kind:'read',path:'source.txt'},signal())).kind,'read');await f.gateway.dispatch({...hostAction('write'),kind:'write',path:'new.txt',text:'new'},signal());assert.equal(readFileSync(join(f.workspace,'new.txt'),'utf8'),'new');
++ await assert.rejects(f.gateway.dispatch({...hostAction('overwrite'),kind:'write',path:'new.txt',text:'replace'},signal()),/FILE_DENIED/);assert.equal(readFileSync(join(f.workspace,'new.txt'),'utf8'),'new');
++ for(const path of ['../outside','/outside','dir//file','dir/../outside','AGENTS.md','CLAUDE.md','nested/GEMINI.md','auth.json','.env','.aws/data','config.json'])for(const kind of ['read','write'] as const)await assert.rejects(f.gateway.dispatch({...hostAction('blocked-'+kind),kind,path,...(kind==='write'?{text:'x'}:{})} as never,signal()),/FILE_DENIED/);
++});
++
++test('symlink/hardlink/nonprivate file and ancestor aliases cannot access peer data',async()=>{
++ const f=gatewayFixture(['write'],{policy:{...denyHostPolicy,write:'allow',read:'allow'}}),peer=join(temporary(),'peer.txt');writeFileSync(peer,'SYNTHETIC_PRIVATE',{mode:0o600});symlinkSync(peer,join(f.workspace,'alias'));linkSync(peer,join(f.workspace,'linked'));mkdirSync(join(f.workspace,'nested'),{mode:0o700});symlinkSync(temporary(),join(f.workspace,'alias-dir'));
++ for(const path of ['alias','linked','alias-dir/file'])await assert.rejects(f.gateway.dispatch({...hostAction(path.replaceAll('/','-')),kind:'read',path},signal()),/FILE_DENIED/);
++ writeFileSync(join(f.workspace,'shared.txt'),'public',{mode:0o600});chmodSync(join(f.workspace,'shared.txt'),0o644);await assert.rejects(f.gateway.dispatch({...hostAction('shared'),kind:'read',path:'shared.txt'},signal()),/FILE_DENIED/);
++});
++
++test('exact command IDs and canonical HTTPS origins reject args/env/redirect-like targets before handlers',async()=>{
++ const f=gatewayFixture(['commands','network'],{policy:{...denyHostPolicy,commands:'allow',network:'allow'}});
++ await f.gateway.dispatch({...hostAction('command'),kind:'command',commandId:'fixture-check'},signal());await f.gateway.dispatch({...hostAction('network'),kind:'network',url:'https://fixture.example/path'},signal());assert.deepEqual(f.counts,{command:1,network:1});
++ for(const action of [{...hostAction('extra'),kind:'command',commandId:'fixture-check',args:['bad']},{...hostAction('id'),kind:'command',commandId:'other'},{...hostAction('origin'),kind:'network',url:'https://other.example/'},{...hostAction('userinfo'),kind:'network',url:'https://user@fixture.example/'},{...hostAction('port'),kind:'network',url:'https://fixture.example:443/'},{...hostAction('http'),kind:'network',url:'http://fixture.example/'},{...hostAction('fragment'),kind:'network',url:'https://fixture.example/#x'}])await assert.rejects(f.gateway.dispatch(action as never,signal()));assert.deepEqual(f.counts,{command:1,network:1});
++ await assert.rejects(f.gateway.dispatch({...hostAction('merge'),kind:'merge'},signal()),/MERGE_APPROVAL_UNAVAILABLE/);
++});
++
++test('concurrent ID/payload replay and mutable caller configuration cannot repeat an effect; failure stays consumed',async()=>{
++ let release!:()=>void;const held=new Promise<void>(r=>release=r),policy={...denyHostPolicy,commands:'allow' as const},ids=['fixture-check'];let calls=0;
++ const f=gatewayFixture(['commands'],{policy,commandIds:ids,command:async()=>{calls++;await held;throw Error('SYNTHETIC_PRIVATE_DIAGNOSTIC');}}),request={...hostAction('one'),kind:'command' as const,commandId:'fixture-check'};
++ const pending=f.gateway.dispatch(request,signal()).catch(e=>e);assert.equal(f.gateway.idle,false);policy.commands='deny' as never;ids.push('injected');request.commandId='injected';
++ await assert.rejects(f.gateway.dispatch({...hostAction('one'),kind:'command',commandId:'fixture-check'},signal()),/ALREADY_CONSUMED/);await assert.rejects(f.gateway.dispatch({...hostAction('two'),kind:'command',commandId:'fixture-check'},signal()),/EFFECT_ALREADY_CONSUMED/);release();assert.equal((await pending as Error).message,'HOST_EFFECT_OUTCOME_UNKNOWN');assert.equal(calls,1);assert.equal(f.gateway.idle,true);await assert.rejects(f.gateway.dispatch({...hostAction('three'),kind:'command',commandId:'injected'},signal()),/PERMISSION_DENIED/);
++});
++
++test('preabort has no effect; abort after dispatch does not release pending work or expose raw reason',async()=>{
++ let release!:()=>void;const held=new Promise<void>(r=>release=r);let calls=0;const f=gatewayFixture(['network'],{policy:{...denyHostPolicy,network:'allow'},network:async()=>{calls++;await held;return {status:200};}}),controller=new AbortController();
++ await assert.rejects(f.gateway.dispatch({...hostAction('pre'),kind:'network',url:'https://fixture.example/pre'},AbortSignal.abort('SYNTHETIC_PRIVATE')),/CANCELLED/);assert.equal(calls,0);
++ const pending=f.gateway.dispatch({...hostAction('during'),kind:'network',url:'https://fixture.example/during'},controller.signal).catch(e=>e);controller.abort('SYNTHETIC_PRIVATE');assert.equal(f.gateway.idle,false);release();assert.equal((await pending as Error).message,'HOST_EFFECT_OUTCOME_UNKNOWN');assert.equal(f.gateway.idle,true);assert.equal(calls,1);
++});
++
++test('execution/scope binding, action limits and unknown keys cannot grant host permissions',async()=>{
++ const f=gatewayFixture([], {policy:{...denyHostPolicy,read:'allow'},maxActions:1});writeFileSync(join(f.workspace,'source.txt'),'fixture',{mode:0o600});await assert.rejects(f.gateway.dispatch({...hostAction('peer'),executionId:'peer',kind:'read',path:'source.txt'},signal()),/BINDING_INVALID/);await assert.rejects(f.gateway.dispatch({...hostAction('extra'),kind:'read',path:'source.txt',policy:{read:'allow'}} as never,signal()),/ACTION_INVALID/);
++ await f.gateway.dispatch({...hostAction('first'),kind:'read',path:'source.txt'},signal());await assert.rejects(f.gateway.dispatch({...hostAction('second'),kind:'read',path:'source.txt'},signal()),/ACTION_LIMIT/);
++ assert.throws(()=>new RuleHostGateway({...f.options,execution:{...f.options.execution,taskId:'peer-task'}}),/BINDING_INVALID/);
++});
++
++
++test('no-tools and omitted tool mode block even read or allowed actions without host effects',async()=>{
++ for(const tools of ['none',undefined] as const){
++  const f=gatewayFixture(['write','commands','network'],{policy:{...denyHostPolicy,read:'allow',write:'allow',commands:'allow',network:'allow'},...(tools===undefined?{}:{tools})});
++  const {tools:ignored,...withoutTools}=f.options;void ignored;const gateway=tools===undefined?new RuleHostGateway(withoutTools):f.gateway;
++  for(const action of [{...hostAction('r'),kind:'read',path:'source.txt'},{...hostAction('w'),kind:'write',path:'new.txt',text:'x'},{...hostAction('c'),kind:'command',commandId:'fixture-check'},{...hostAction('n'),kind:'network',url:'https://fixture.example/'}])await assert.rejects(gateway.dispatch(action as never,signal()),/TOOLS_DISABLED/);
++  assert.equal(f.counts.command+f.counts.network,0);assert.equal(existsSync(join(f.workspace,'new.txt')),false);
++ }
++});
+--- /dev/null
++++ b/tests/qa-host-rules.test.ts
+@@ -0,0 +1,63 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {readFileSync,writeFileSync,mkdirSync,symlinkSync,linkSync,renameSync,existsSync,chmodSync} from 'node:fs';
++import {join} from 'node:path';
++import {createRequire,syncBuiltinESMExports} from 'node:module';
++import {createRuleVersion,resolveRules,compileHostInstructions} from '@agent-studio/rule-engine';
++import {RuleHostGateway} from '@agent-studio/provider-headless';
++import type {RuleHostOptions,HostAction} from '@agent-studio/provider-headless';
++import {temporary} from './helpers.ts';
++const context={projectId:'qa-host-project',roleId:'qa-host-role',workflowId:'qa-host-workflow',taskId:'qa-host-task'};
++const execution={executionId:'qa-host-execution',projectId:context.projectId,taskId:context.taskId};
++function rules(permissions:Partial<Record<'write'|'commands'|'network'|'merge',string>>={write:'allow',commands:'allow',network:'allow',merge:'approval-required'}){return resolveRules(Object.entries(permissions).map(([key,value])=>createRuleVersion({id:'qa-'+key,version:1,scope:{type:'global'},kind:'permission',key,value,mandatory:false,approvalRef:'qa-owner'})),context);}
++function fixture(overrides:Partial<RuleHostOptions>={}){const effective=rules(),workspace=temporary('qa-host-workspace-'),options:RuleHostOptions={execution,rules:effective,expectedHash:effective.hash,workspace,tools:'allowed',policy:{read:'allow',write:'allow',commands:'allow',network:'allow',merge:'approval-required'},commandIds:['qa-command'],origins:['https://allowed.invalid'],...overrides};return {workspace,options,gateway:new RuleHostGateway(options)};}
++const signal=()=>new AbortController().signal;
++const action=(actionId:string,rest:Record<string,unknown>)=>({executionId:execution.executionId,actionId,...rest}) as HostAction;
++
++test('QA-H01 write failure after data effect is outcome unknown and cannot be retried',async()=>{
++ const f=fixture(),fs=createRequire(import.meta.url)('node:fs') as {fsyncSync:(fd:number)=>void},saved=fs.fsyncSync;let failure:unknown;
++ fs.fsyncSync=()=>{throw Error('SYNTHETIC_PRIVATE_FSYNC_FAILURE');};syncBuiltinESMExports();try{await f.gateway.dispatch(action('write-once',{kind:'write',path:'result.txt',text:'Synthetic effect'}),signal());}catch(e){failure=e;}finally{fs.fsyncSync=saved;syncBuiltinESMExports();}
++ assert.equal(readFileSync(join(f.workspace,'result.txt'),'utf8'),'Synthetic effect');assert.match(String(failure),/HOST_EFFECT_OUTCOME_UNKNOWN/);await assert.rejects(f.gateway.dispatch(action('write-again',{kind:'write',path:'result.txt',text:'Synthetic effect'}),signal()),/ALREADY_CONSUMED/);
++});
++
++test('QA-H02 descriptor close failures are redacted and write effects remain unknown',async()=>{
++ for(const kind of ['write','read'] as const){const f=fixture();if(kind==='read')writeFileSync(join(f.workspace,'safe.txt'),'Synthetic',{mode:0o600});const fs=createRequire(import.meta.url)('node:fs') as {closeSync:(fd:number)=>void},saved=fs.closeSync;let failure:unknown;fs.closeSync=fd=>{saved(fd);throw Error('SYNTHETIC_PRIVATE_CLOSE_FAILURE');};syncBuiltinESMExports();try{await f.gateway.dispatch(action('close-failure',kind==='write'?{kind,path:'result.txt',text:'Synthetic'}:{kind,path:'safe.txt'}),signal());}catch(e){failure=e;}finally{fs.closeSync=saved;syncBuiltinESMExports();}assert.match(String(failure),kind==='write'?/HOST_EFFECT_OUTCOME_UNKNOWN/:/HOST_FILE_DENIED/);assert.equal(String(failure).includes('SYNTHETIC_PRIVATE'),false);assert.equal(f.gateway.idle,false);await assert.rejects(f.gateway.dispatch(action('after-close-failure',{kind:'read',path:'safe.txt'}),signal()),/CLEANUP_UNCONFIRMED/);}
++});
++
++test('QA-H03 constructor snapshots pin, policy, allowlists and handlers; envelope cannot be replaced',async()=>{
++ let original=0,replaced=0;const policy={read:'allow' as const,write:'allow' as const,commands:'allow' as const,network:'allow' as const,merge:'approval-required' as const},ids=['qa-command'],origins=['https://allowed.invalid'];const f=fixture({policy,commandIds:ids,origins,command:async()=>{original++;return {exitCode:0};}});const e=f.gateway.envelope;assert.equal(e.content,compileHostInstructions(f.options.rules,f.options.expectedHash).content);assert.equal(Object.isFrozen(e.instructions),true);assert.equal(Reflect.set(f.gateway,'envelope',{permissions:{commands:'allow'}}),false);
++ (f.options as unknown as {command:NonNullable<RuleHostOptions['command']>}).command=async()=>{replaced++;return {exitCode:0};};ids.push('unapproved-command');origins.push('https://new.invalid');(policy as {commands:string}).commands='deny';await f.gateway.dispatch(action('original-callback',{kind:'command',commandId:'qa-command'}),signal());assert.equal(original,1);assert.equal(replaced,0);await assert.rejects(f.gateway.dispatch(action('new-command',{kind:'command',commandId:'unapproved-command'}),signal()),/PERMISSION_DENIED/);await assert.rejects(f.gateway.dispatch(action('new-origin',{kind:'network',url:'https://new.invalid/'}),signal()),/PERMISSION_DENIED/);
++});
++
++test('QA-H04 permissions require both typed rules and host floor; read uses explicit host baseline only',async()=>{
++ for(const kind of ['write','command','network'] as const)for(const deny of ['rule','floor']){let effects=0;const permissions=deny==='rule'?{write:'deny',commands:'deny',network:'deny'}:{write:'allow',commands:'allow',network:'allow'},effective=rules(permissions),f=fixture({rules:effective,expectedHash:effective.hash,policy:{read:'allow',write:deny==='floor'?'deny':'allow',commands:deny==='floor'?'deny':'allow',network:deny==='floor'?'deny':'allow',merge:'approval-required'},command:async()=>{effects++;return {exitCode:0};},network:async()=>{effects++;return {status:200};}});await assert.rejects(f.gateway.dispatch(action(kind+'-'+deny,kind==='write'?{kind,path:'new.txt',text:'Synthetic'}:kind==='command'?{kind,commandId:'qa-command'}:{kind,url:'https://allowed.invalid/'}),signal()),/PERMISSION_DENIED/);assert.equal(effects,0);assert.equal(existsSync(join(f.workspace,'new.txt')),false);}
++ const e=rules({}),f=fixture({rules:e,expectedHash:e.hash});writeFileSync(join(f.workspace,'safe.txt'),'Synthetic read',{mode:0o600});assert.equal((await f.gateway.dispatch(action('read-baseline',{kind:'read',path:'safe.txt'}),signal())).kind,'read');const denied=fixture({policy:{read:'deny',write:'allow',commands:'allow',network:'allow',merge:'approval-required'}});writeFileSync(join(denied.workspace,'safe.txt'),'Synthetic',{mode:0o600});await assert.rejects(denied.gateway.dispatch(action('read-denied',{kind:'read',path:'safe.txt'}),signal()),/PERMISSION_DENIED/);
++});
++
++test('QA-H05 protected names, traversal, runtime links and oversized/nonprivate files never yield data',async()=>{
++ const f=fixture();let denied=0;writeFileSync(join(f.workspace,'safe.txt'),'Synthetic',{mode:0o600});for(const path of ['../safe.txt','/safe.txt','sub/../safe.txt','.env','AGENTS.md','sub/config.json','session.txt'])for(const kind of ['read','write'] as const)await assert.rejects(f.gateway.dispatch(action('deny-'+(++denied),kind==='read'?{kind,path}:{kind,path,text:'Synthetic'}),signal()),/FILE_DENIED/);
++ const outside=temporary('qa-host-link-target-');writeFileSync(join(outside,'outside.txt'),'Synthetic foreign',{mode:0o600});symlinkSync(outside,join(f.workspace,'alias'));await assert.rejects(f.gateway.dispatch(action('parent-symlink',{kind:'read',path:'alias/outside.txt'}),signal()),/FILE_DENIED/);linkSync(join(outside,'outside.txt'),join(f.workspace,'hard.txt'));await assert.rejects(f.gateway.dispatch(action('hard-link',{kind:'read',path:'hard.txt'}),signal()),/FILE_DENIED/);writeFileSync(join(f.workspace,'large.txt'),'x'.repeat(262145),{mode:0o600});await assert.rejects(f.gateway.dispatch(action('oversized',{kind:'read',path:'large.txt'}),signal()),/FILE_DENIED/);writeFileSync(join(f.workspace,'public.txt'),'Synthetic',{mode:0o600});chmodSync(join(f.workspace,'public.txt'),0o644);await assert.rejects(f.gateway.dispatch(action('nonprivate',{kind:'read',path:'public.txt'}),signal()),/FILE_DENIED/);
++});
++
++test('QA-H06 exact canonical HTTPS origin and command ID reject model parameters; merge never dispatches',async()=>{
++ let network=0,commands=0;const f=fixture({network:async url=>{network++;assert.equal(url,'https://allowed.invalid/resource');return {status:204};},command:async()=>{commands++;return {exitCode:0};}});
++ for(const [i,url] of ['http://allowed.invalid/','https://allowed.invalid.evil/','https://allowed.invalid@evil.invalid/','https://allowed.invalid:444/','https://allowed.invalid/#fragment','https://ALLOWED.invalid/'].entries())await assert.rejects(f.gateway.dispatch(action('bad-url-'+i,{kind:'network',url}),signal()),/NETWORK_DENIED|PERMISSION_DENIED/);
++ await assert.rejects(f.gateway.dispatch(action('model-args',{kind:'command',commandId:'qa-command',args:['unsafe']}),signal()),/ACTION_INVALID/);await assert.rejects(f.gateway.dispatch(action('merge',{kind:'merge'}),signal()),/MERGE_APPROVAL_UNAVAILABLE/);await f.gateway.dispatch(action('good-network',{kind:'network',url:'https://allowed.invalid/resource'}),signal());assert.equal(network,1);assert.equal(commands,0);
++});
++
++test('QA-H07 concurrent IDs/effect fingerprints are one-shot; abort keeps cleanup unconfirmed until handler settles',async()=>{
++ let release!:()=>void,entered!:()=>void,effects=0;const held=new Promise<void>(r=>release=r),started=new Promise<void>(r=>entered=r),f=fixture({command:async()=>{effects++;entered();await held;return {exitCode:0};}}),controller=new AbortController(),request=action('held-command',{kind:'command',commandId:'qa-command'}),pending=f.gateway.dispatch(request,controller.signal),outcome=pending.catch(e=>e);await Promise.race([started,pending.then(()=>{throw Error('QA_HANDLER_NOT_ENTERED');})]);assert.equal(f.gateway.idle,false);await assert.rejects(f.gateway.dispatch(request,signal()),/ACTION_ALREADY_CONSUMED/);await assert.rejects(f.gateway.dispatch(action('new-id-same-effect',{kind:'command',commandId:'qa-command'}),signal()),/EFFECT_ALREADY_CONSUMED/);controller.abort();assert.equal(f.gateway.idle,false);release();assert.match(String(await outcome),/EFFECT_OUTCOME_UNKNOWN/);assert.equal(effects,1);assert.equal(f.gateway.idle,true);await assert.rejects(f.gateway.dispatch(request,signal()),/ALREADY_CONSUMED/);
++});
++
++test('QA-H08 root replacement, imported links and existing targets fail closed without overwrite',async()=>{
++ const f=fixture();writeFileSync(join(f.workspace,'safe.txt'),'Original',{mode:0o600});await assert.rejects(f.gateway.dispatch(action('no-overwrite',{kind:'write',path:'safe.txt',text:'Replacement'}),signal()),/FILE_DENIED/);assert.equal(readFileSync(join(f.workspace,'safe.txt'),'utf8'),'Original');renameSync(f.workspace,f.workspace+'-old');mkdirSync(f.workspace,{mode:0o700});await assert.rejects(f.gateway.dispatch(action('replaced-root',{kind:'write',path:'new.txt',text:'Synthetic'}),signal()),/FILE_DENIED/);assert.equal(existsSync(join(f.workspace,'new.txt')),false);
++ const workspace=temporary('qa-imported-link-'),target=temporary('qa-imported-target-');writeFileSync(join(target,'safe.txt'),'Synthetic',{mode:0o600});symlinkSync(join(target,'safe.txt'),join(workspace,'link.txt'));assert.throws(()=>fixture({workspace}),/FILE_DENIED/);
++});
++
++test('QA-H09 abort before dispatch and binding/pin mismatch have zero fake handler effects',async()=>{
++ let effects=0;const f=fixture({command:async()=>{effects++;return {exitCode:0};}}),controller=new AbortController();controller.abort();await assert.rejects(f.gateway.dispatch(action('preaborted',{kind:'command',commandId:'qa-command'}),controller.signal),/ACTION_CANCELLED/);await assert.rejects(f.gateway.dispatch({...action('wrong-exec',{kind:'command',commandId:'qa-command'}),executionId:'different'} as HostAction,signal()),/BINDING_INVALID/);assert.throws(()=>fixture({expectedHash:'0'.repeat(64)}),/PIN_MISMATCH/);assert.throws(()=>fixture({execution:{...execution,taskId:'other-task'}}),/BINDING_INVALID/);assert.equal(effects,0);assert.equal(f.gateway.idle,true);for(const tools of ['none',undefined] as const){const {tools:ignoredTools,...baseOptions}=f.options;void ignoredTools;const locked=new RuleHostGateway({...baseOptions,...(tools==='none'?{tools}:{})});for(const kind of ['read','write','command','network'] as const)await assert.rejects(locked.dispatch(action('locked-'+kind,kind==='read'?{kind,path:'safe.txt'}:kind==='write'?{kind,path:'new.txt',text:'Synthetic'}:kind==='command'?{kind,commandId:'qa-command'}:{kind,url:'https://allowed.invalid/'}),signal()),/TOOLS_DISABLED/);}assert.equal(effects,0);
++});
++
++test('QA-H10 malformed callback results/raw exceptions are fixed unknown outcomes and action budget stays bounded',async()=>{
++ const f=fixture({maxActions:2,command:async()=>{throw Error('SYNTHETIC_PRIVATE_CALLBACK');},network:async()=>({status:999})});await assert.rejects(f.gateway.dispatch(action('throwing-command',{kind:'command',commandId:'qa-command'}),signal()),e=>e instanceof Error&&e.message==='HOST_EFFECT_OUTCOME_UNKNOWN');await assert.rejects(f.gateway.dispatch(action('bad-result',{kind:'network',url:'https://allowed.invalid/'}),signal()),/EFFECT_OUTCOME_UNKNOWN/);await assert.rejects(f.gateway.dispatch(action('over-budget',{kind:'read',path:'safe.txt'}),signal()),/ACTION_LIMIT/);assert.equal(f.gateway.idle,true);
++});

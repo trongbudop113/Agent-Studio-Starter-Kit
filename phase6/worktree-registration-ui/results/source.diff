@@ -1,0 +1,1048 @@
+--- /dev/null
++++ b/CHANGELOG.md
+@@ -0,0 +1,51 @@
++# Changelog
++- v1.0-spec: initial agreed baseline; no implementation or PoC executed.
++- 2026-11-28 Phase 0: Codex test-profile evidence, fixture sandbox isolation and durable checkpoint candidate recorded under poc/; historical blocker reports retained.
++- 2026-11-28 Phase 1 foundation: owner-authorized Provider SDK/core, injected registry, fake adapter, SQLite execution journal, contract/integration tests and reproducible TypeScript toolchain. Claude tests deferred by owner; real adapters disabled. Independent Phase 1 QA not yet executed.
++- 2026-11-28 Phase 1 Codex candidate: official App Server stdio adapter, pinned managed launcher, native auth/status/stream/cancel/resume, bounded protocol/process cleanup and fail-closed profile locks. Independent foundation/Codex QA now PASS after fixes; authorized test-b live smoke and clean offline reproduction PASS. Default real-provider registry disabled, sandbox unknown; Claude remains deferred. Historical initial QA-unavailable status retained in its evidence.
++- 2026-11-28 Phase 1 integration: explicit runtime composition connects CodexAdapter to ExecutionService/injected SQLite journal; real stdio-process fixtures verify persist-before-delivery, reopen metadata, quota pause across restart without launch/fallback, scoped cancel/peer and cleanup, abort/early return/deadline and auth/provenance errors. No real-provider enablement or Phase 2.
++- 2026-11-28 Phase 2: owner-approved E03 headless UUID role/agent/account metadata registries, optimistic revisions/archive, transactional binding history/approval references, persisted managed-mode admission, role snapshots, explicit injected auth/status and account-operation locks, quota/reassignment guards. SQLite v1→v2 migration and multi-process/Codex-process-fixture tests; real providers remain default-disabled, Claude deferred.
++- 2026-11-28 Phase 2 extension: owner-requested Claude/Gemini headless JSONL adapter candidates with verified-host injection and default-disabled status, explicit local cleanup contract, DB v3 stale-account-operation reconciliation receipts/revision fencing and managed shutdown. No real CLI install/auth/account/model run, API billing or Phase 3.
++- 2026-11-28 Phase 2 managed CLI host candidate: exact version/help/entrypoint SHA verification in empty profiles, canonical private profile/workspace/config guards, explicit env/stdin, cross-instance file locks and scoped Claude native auth-status metadata. Gemini identity remains unknown; fixture-only validation, real provider enablement still gated.
++- 2026-11-28 Phase 2 gate closed in the approved headless/candidate/lifecycle scope: same-reviewer final auth-fencing QA, developer and clean-copy build/typecheck/173 tests PASS. Five independent auth negatives added; no implementation changes in closing run. Real-provider/release gates retained; no Phase 3, merge or deployment.
++- 2026-11-28 Phase 3 started with owner approval (ADR012): immutable scoped context versions/hash/budget, SQLite schema4 checkpoint index/recovery claims, fsynced content-addressed artifacts/manifests and pending-hardlink crash reconciliation, portable recovery readback/receipt and atomic context/source-execution fences. Real providers remain disabled; no Phase4/release.
++- 2026-11-28 Phase 3 backup/retention: allowlisted checkpoint JSON export with external digest/scope/schema/hash verification, exclusive private backup files, clean inspection-only restore without DB/admission/claims, approved plan-hash retention metadata keeping latest/claimed checkpoints. No physical purge or credential/profile/database recursive copy.
++- 2026-11-28 Phase 3 readback/token budget: injected trusted counter/readback orchestration, immutable budget/output reserve, lifecycle cancellation/cleanup and schema6 durable prompt/binding admission proof. Synthetic fixtures only; native tokenizer/model/output enforcement and live adoption remain gated.
++- 2026-11-28 Phase 3 execution controls: optional strict model/config/output/tool support contract, prelease core and journal proof fences, schema7 persistent controls, forbidden event/usage violation detection and cancel-after-launch guard. Fake opt-in fixture byte cap; native candidates explicitly reject unsupported controls before host open. No real-provider enablement/Phase4.
++- 2026-11-28 Phase 3 native qualification: official-doc matrix and empty-profile Codex version/schema evidence; strict native tokenizer/model/output/tool qualification remains BLOCKED. Claude managed host/preset add required deny-all tool argument with existing empty built-ins/strict MCP guards; process-fixture QA only, no account/model/API enablement or Phase4.
++- 2026-11-28 Phase 3 recovery policy: fixed hardcoded trusted-fixture upgrade; schema8 immutable source policy, legacy untrusted defaults, fresh sandbox assertion/current capability checks and source-ID fencing before readback/claim/admission. Historical pre-fix QA FAIL preserved; no native enablement/Phase4.
++- 2026-11-28 Phase 3 headless closed under ADR013: cross-provider process portability, bounded live memory adoption with planCAS/audit/publicationbarrier/semanticreplay guard,293tests + isolated QA PASS. Native gates remain disabled; no full DB/account restore. Phase4 activated under ADR014 with pure immutable rules/effective preview/conflict/pinning foundation; persistence/admission integration pending.
++- 2026-11-28 Phase4 persistence/admission: schema10 immutable rule catalog/taskworkflow/execution snapshots, publishCAS/mandatoryfloor/stickyrequired, authoritative pin check aftercaps in beginTX and checkpoint/recovery fences. Real native rules unsupported/disabled; noPhase5.
++- 2026-11-29 Phase4 lifecycle/migration: schema11 immutable drafts/one-shot approve-or-discard, optional archive CAS/mandatory floor, approved exact-plan memory rule-hash migration with immutable audit and fresh-execution barrier. Native disabled; no Phase5. QA dependency-copy provenance is separate from cold installation.
++- 2026-11-29 Phase4 host gateway: immutable instruction envelope, execution-bound default-deny tools, rule/host policy and allowlist enforcement, private bounded file IO, per-instance effect reservations and unknown-outcome/cleanup fencing. Core/journal synthetic process integration and independent isolated QA; native/merge remain disabled, durable reconciliation pending.
++- 2026-11-29 Phase4 durable actions: schema12 immutable intent/outcome/reconciliation receipts, execution lease/pin/tools checks before committed reservation, permanent per-task effect hashes and unresolved task/recovery gates. SIGKILL, managed core/quota and independent negative QA cover restart/replay/ack failure. No automatic replay or signed supervisor authority; native/merge remain off.
++- 2026-11-29 Phase4 acceptance audit: consolidated E05/AC evidence matrix and remaining native/OS/approval gates; G05 tracks missing general fresh-run memory/decision input binding separately from recovery proof. Verified existing checkpoint/source/evidence hashes and historical383-test results; docs-only review, no new runtime test run or phase-transition approval.
++- 2026-11-29 Phase4 G05: schema13 execution-bound mandatory context framing/preparation metadata and atomic latest-memory/input-hash admission proof; no-memory legacy preserved, full recovery proof keeps exact counted bytes. Developer/isolatedQA400PASS, late admission SQL rollback coverage completed; headless closure satisfies owner conditional Phase5 request, native/product gates remain separate.
++- 2026-11-29 Phase5 foundation candidate: immutable canonical graph/version validation, stable role/agent selectors, explicit failure/approval routes and bounded retry metadata. Three independent negative routing failures fixed; independent candidate418PASS. Final isolated independent sign-off pending reviewer credits; no workflow execution/persistence/XState yet.
++- 2026-11-29 Phase5 foundation final independent isolated418PASS completed by same reviewer; pending checkpoint preserved via foundation-completion checkpoint. Persistence milestone adds schema14 exact run pins/append-only transitions and XState5.33.4 snapshots, CAS/idempotency, monotonic retries and proposal-bound approval metadata. Two snapshot QA findings fixed; no provider/core/Git auto-execution or Phase6.
++- 2026-11-29 Phase5 controlled handoff: schema15 sticky control/unique step reservations, authoritative child admission/context/role/rules/ceiling pins, root-task action namespace, explicit core execution/local cleanup and typed terminal handoff atomic with XState. Developer/independentisolated456PASS; no native/merge/scheduler or operator reset for stale unlaunched reservations.
++- 2026-11-29 Phase5 operator reconciliation: schema16 immutable unlaunched-step tombstone/audit, exact plan CAS, supervised bounded callback and admission/operator race fencing. Same node/counters retained, new plan explicit; admitted/terminal executions excluded. Developer/independentisolated474PASS, no native/merge/automatic retry.
++- 2026-11-29 Phase5 gate audit: existing474/evidence hashes verified; controlled full-flow/three-QA-failure E2E and explicit admitted-interrupted workflow recovery remain before headless closure. Conditional Phase6 not activated; docs-only audit, no new runtime test execution or mandatory scheduler requirement.
++- 2026-11-29 Phase5 headless completion: schema17 immutable interrupted-source recovery entry/resume, structured operator readback, pinned source trust/effects and actual controlled full-flow/three-QA-failure E2E. Worker-revision plan-CAS QA finding fixed; developer/independentisolated489PASS. Conditional Phase6 scope carries native/merge disabled; no portable checkpoint/native restore or real approval/Git claim.
++- 2026-11-29 Phase6 started per ADR016: project-scoped read queries, minimal workflow DTOs and fixed validated read-only bridge. Two object-coercion DTO QA findings fixed; independentisolated502PASS. No Electron/React window, write IPC, native/merge, Phase7 or release enablement.
++- 2026-11-29 Phase6 desktop: pinned Electron/React/esbuild, private sandboxed session, exact local assets/CSP, sender/main-frame-checked read-only IPC and actual workflow loading/data/error/empty views. Developer506regressions +10Electron integration checks PASS; independent final QA recorded separately. Native/merge remain off; not whole Phase6/release.
++- 2026-11-29 Phase6 project registration: schema18 immutable transactional project/worktree metadata, current main-owned root grants, canonical path/inode/owner/mode checks and project read DTO/UI. Registered root revocation/replacement blocks workflow reads without legacy fallback. Sparse DTO and project-error UI findings fixed; developer520tests and15Electron checksPASS; independent QA recorded separately. Native/merge/Git mutation remain off.
++- 2026-11-29 Phase6 task detail: project-scoped transaction snapshot, latest50timeline/steps with totals, distinct execution/cleanup/finish/reconcile facts and exact recorded proposal decisions independent of timeline truncation. Pending-review coherence QA finding fixed; developer534tests+21Electron checksPASS. No Git execution/repository verification/approval IPC; native/merge off.
++- 2026-11-29 Phase6 Git snapshot foundation: bounded memory-only loose commit/tree parser and path/mode/OID comparison, exact proposal-bound read DTO/UI with production filesystem reader disabled. Trailing-zlib QA finding fixed; developer547tests+26Electron checksPASS. OSreader probes BLOCKED (descriptor ENOENT/restrictive reader SIGABRT), not actual Git tooling completion; native/merge off.
++- 2026-11-29 Phase6 descriptor Git reader: trusted bounded C openat transport verifies root/project identities and denies symlink/hardlink/FIFO/race escapes; current-grant/revision fences, opt-in explicit base and repository/memory/none source UI. Approved-root helper-overlap QA finding fixed; developer561tests+32Electron checksPASS. General OS sandbox and pack/blob/content/owner/artifact/merge qualification remain separate.
++- 2026-11-30 Phase6 packed/linked Git acquisition: fixed descriptor pack/index transport, strict checksums/fanout/offset/CRC/zlib and bounded OFS/REF reconstruction; registered nested worktree gitfile/commondir/backlink checks before/after output. Developer583tests+39Electron checksPASS; no content diff/HEAD/blob/artifact/owner/merge authority. Future role skills/office/solo extensions stay deferred.
++- 2026-11-30 Phase6 content diff: exact proposal/path-bound descriptor blob acquisition, UTF8/line/LCS/envelope bounds, newline-preserving plaintext rows, whole-file known-sensitive heuristics and UI generation/root/revision fences. Captured DTO32KiB bypass fixed; developer598tests+46Electron checksPASS. No write/apply/merge authority; deferred extensions untouched.
++
++- 2026-11-30 Phase6 project registration UI: fixed name-only metadata write, native main picker/confirmation, reload/single-flight/expiry fences and prepared inode/root revalidation before immutable registration. Harness Node concurrency4; production deadlines unchanged. Developer/independent isolated614tests+54Electron checks PASS. Native/merge OFF; no task/operator mutations or Phase7.
++
++- 2026-11-30 Phase6 task creation candidate: schema19 atomic spec/run/context/control/dedupe, canonical criteria runtime binding, plan CAS and fixed main-confirmed desktop creation. Independent SQL guard false-positive fixed with positive progress/adoption/migration tests; developer/independent isolated631tests+62Electron checks PASS. Native/merge OFF.
++
++- 2026-12-01 Phase6 evidence candidate: bounded source-qualified handoff refs/digests, historical context/admission/transition checks, separate recovery-control counts and readonly UI. Independent input-revision coherence bug fixed; developer/independent isolated645tests+69Electron checks PASS. No artifact/test-PASS/owner proof; native/merge OFF.
++
++- 2026-12-01 Phase6 operator candidate: exact unlaunched preview/audit, host-gated fixed IPC, native confirmation and synchronous final coordinator authority guard. QA audit event-body gap fixed; actual77Electron PASS. Developer/independent warm manual661tests+77Electron checks PASS after bounded retest. Original scripts/check660/661 and fresh first-helper500ms timeout retained; cold-availability gate OPEN/rootcause unproven. Production action unavailable without trusted supervisor; native/merge OFF.
++
++- 2026-12-01 Git startup mitigation: one strict initial readonly timeout retry with revalidated scope/binary and unchanged global limits. Developer5first-use samples PASS, including one real timeout→retry recovery; developer and independent default concurrency4/60s672tests+77Electron PASS; independent5first-use samples PASS/0actualretry. Historical failures retained; checkpoint phase6/git-startup/results/checkpoint.json. No OS rootcause/universal-reliability claim or provider/merge/operator enablement.
++
++- 2026-12-02 Phase6 review-control: fixed analysis decision IPC and synchronous main authorization, exact durable receipts; recovery validated readonly preview. Actual Electron found JSON key-order replay conflict, fixed with canonical request fields. Developer exact default retest688/688PASS57.440s and independent first default688/688PASS57.068s, both85/85Electron PASS; initial default60s443partial timeout and business orderingFAIL retained. Checkpoint phase6/review-control/results/checkpoint.json. No native/merge/provider enablement.
++
++- 2026-12-02 Phase6 worktree-registration: existing nested directory metadata through fixed main-confirmed IPC, durable request IDs, identity and transactional list CAS. QA captured pre-fix concurrent append acceptance; failure retained, fix and focused tests PASS. Developer and independent first-default703/703tests+93/93Electron PASS; checkpoint phase6/worktree-registration-ui/results/checkpoint.json. Native/merge OFF; no Git worktree creation or qualification.
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,132 @@
++# Agent Studio — Starter Kit v1.0
++Desktop macOS-first, local-first, multi-provider. Includes headless provider/core, durable registries and an Electron/React desktop with scoped metadata writes.
++
++## Current implementation — Phase 6 Studio and project registration
++
++Phase 4 headless now includes G05 fresh-run mandatory memory/decision framing and atomic input admission proof, with400 tests and independent isolated QA. See [status and remaining gates](phase4/STATUS.md), [G05 report](phase4/context/REPORT.md), [QA](phase4/context/QA-REPORT.md) and [checkpoint](phase4/context/results/checkpoint.json). Owner conditionally requested Phase5 after completion; native mapping/OS isolation/real approval authority remain gated and are not reclassified as PASS.
++
++Phase 2 headless/candidate/lifecycle gate is closed after independent auth-fencing QA;
++build, typecheck and 173 tests passed. See [final report](phase2/FINAL-REPORT.md),
++[final QA](phase2/hosts/AUTH-FENCING-QA.md) and [checkpoint](phase2/results/final-checkpoint.json).
++Real-provider enablement remains gated. Owner approved Phase 3 memory/checkpoint/recovery (ADR-012).
++The first headless milestone adds immutable scoped context versions, byte-budget admission, durable checkpoints
++and one-shot portable recovery with readback/reconciliation fences. See [Phase 3 report](phase3/REPORT.md)
++and [independent QA](phase3/QA-REPORT.md).
++The next milestone adds allowlisted portable backup/inspection restore and retention archive plans;
++see [backup/retention report](phase3/backup/REPORT.md).
++
++Owner approved Phase 2 on 2026-11-28 (ADR-010); Claude live-account testing remains deferred; candidate Claude/Gemini adapters and Phase 2 lifecycle follow ADR-011.
++The repository now includes a TypeScript Provider SDK, injected registry, fake provider,
++execution service and SQLite execution journal. This is a headless foundation, not the desktop application.
++An opt-in Codex App Server adapter now has fixture QA and authorized real-account streaming/resume/cancel evidence.
++The default registry keeps real providers disabled. Claude/Gemini JSONL candidates require a verified injected host;
++Managed CLI host candidates now pin executable/version/flags, private profiles and settings with cross-instance locks;
++Claude native-shape status and Gemini unknown identity are covered by fixtures.
++No real CLI installation/auth or account identity is claimed. See the [managed-host report](phase2/hosts/REPORT.md)
++and [provider/lifecycle report](phase2/providers/REPORT.md).
++Explicit composition via `@agent-studio/runtime` connects the Codex adapter to an injected execution journal.
++Process-fixture integration covers durable audit metadata, quota pause across restart and scoped cancellation.
++See [integration report](phase1/INTEGRATION-REPORT.md), [Codex milestone report](phase1/CODEX-REPORT.md)
++and the separate [integration QA](phase1/INTEGRATION-QA.md).
++Phase 2 adds UUID-based account/role/agent registries and transactional binding history in the journal DB,
++with managed execution admission, pinned role snapshots and quota guards.
++See [Phase 2 report](phase2/REPORT.md), [plan](phase2/PLAN.md) and [independent QA](phase2/QA-REPORT.md).
++Phase 0/1 evidence remains in its original locations.
++
++Use Node 24.10+ within the 24.x line. With npm installed:
++
++```sh
++npm ci --ignore-scripts
++npm run check
++npm run demo
++node scripts/demo.mjs quota
++node scripts/demo.mjs cancel
++node scripts/phase2-demo.mjs
++node scripts/phase2-demo.mjs quota
++node scripts/phase2-demo.mjs cancel
++node scripts/phase3-demo.mjs
++node scripts/phase3-backup-demo.mjs
++node scripts/phase3-readback-demo.mjs
++```
++
++If this host has Node but no npm, `python3 scripts/bootstrap-dev.py` installs the pinned
++workspace dev dependencies using integrity-checked npm in a private temporary directory.
++It needs public registry access, reads no user npm configuration and runs no install scripts.
++Then use `node scripts/check.mjs` and `node scripts/demo.mjs` directly.
++
++`check` performs a real compiler build, typechecks tests and runs contract/integration tests.
++The demos use only synthetic profiles/tasks and temporary local databases; no model or account login occurs.
++Plans, results, limitations and the independent-QA status are recorded in [phase1/REPORT.md](phase1/REPORT.md).
++
++## Start
++1. Extract into a new Git repository. Open it in Codex.
++2. Read AGENTS.md, DECISIONS.md and all docs. Paste prompts/MASTER-PROMPT.md.
++3. Execute only Phase 0 in TECHNICAL-POC.md; report evidence and wait for explicit approval.
++4. Never commit credentials or real account identifiers. Use authorized test accounts and a disposable repository.
++Documentation is in Vietnamese with English technical identifiers. Roadmap is indicative, not a delivery commitment.
++
++Phase 3 trusted readback/token-budget orchestration adds frozen budgets, readback cleanup and durable prompt/binding admission proofs. See [report](phase3/readback/REPORT.md), [plan](phase3/readback/PLAN.md) and [independent QA](phase3/readback/QA-REPORT.md). Native tokenizer/model/output enforcement is not enabled; demo counters use synthetic byte units. Legacy byte-budget recovery remains available to trusted callers. This milestone does not close all Phase 3.
++
++Phase 3 execution-controls contracts now pin model/configuration/output/tool mode before admission and persist them in SQLite schema7. Readback recovery requires advertised support; unsupported native candidates reject controls before launch. See [controls report](phase3/controls/REPORT.md), [plan](phase3/controls/PLAN.md) and [independent QA](phase3/controls/QA-REPORT.md). These trusted contracts do not verify a native tokenizer or provide an OS tool sandbox.
++
++Phase 3 native qualification now records an empty-profile Codex schema probe and an [official-documentation matrix](phase3/native/MATRIX.md). Native tokenizer/control enablement remains blocked. Claude managed-host composition adds a required deny-all tool flag alongside empty built-ins/strict MCP configuration; see [report](phase3/native/REPORT.md) and [independent QA](phase3/native/QA-REPORT.md). Fixture sign-off does not certify official CLI enforcement.
++
++Phase 3 recovery now preserves immutable source trust in SQLite schema8 and resets sandbox attestation for each recovery. Unknown legacy policy defaults to untrusted; coordinator preflight and journal admission block trust upgrades or missing current sandbox verification. See [policy report](phase3/policy/REPORT.md), [plan](phase3/policy/PLAN.md) and [independent QA](phase3/policy/QA-REPORT.md). Application assertions still require real external permission enforcement.
++
++See the consolidated [Phase 3 status and remaining gates](phase3/STATUS.md) before planning further work or requesting a phase transition.
++
++Phase 3 headless gate is closed under owner-approved ADR013 with 293 tests and independent isolated QA: [completion report](phase3/completion/REPORT.md), [QA](phase3/completion/QA-REPORT.md), [checkpoint](phase3/completion/results/checkpoint.json). Native qualification remains disabled/blocked; backup adoption is existing-scope memory restore, not full DB/account disaster recovery.
++
++Phase 4 starts with `@agent-studio/rule-engine`: immutable hashed versions, scope selection, deterministic effective preview/pin and fail-closed conflicts/typed permission declarations. That first milestone was a pure foundation; persistence and execution admission are implemented in the next milestone described below. See [plan](phase4/PLAN.md), [report](phase4/REPORT.md) and [QA](phase4/QA-REPORT.md). Demo: `node scripts/phase4-demo.mjs`.
++
++Phase 4 persistence/admission now adds SQLite schema10 immutable rule versions, sticky managed rule admission, agent-derived scope preview and atomic execution pins after capability checks. Checkpoint/recovery enforce source/context rule pins; native adapters reject unsupported rules. See [persistence report](phase4/persistence/REPORT.md), [plan](phase4/persistence/PLAN.md) and [independent QA](phase4/persistence/QA-REPORT.md). Demo: `node scripts/phase4-persistence-demo.mjs`. Host/OS enforcement and signed approval authority remain separate gates.
++
++Phase 4 lifecycle now provides append-only drafts, hash-bound approve/discard decisions, optional rule archival and approved memory rule-hash migration with a fresh-execution publication barrier. Existing pins/claims remain unchanged. See [lifecycle report](phase4/lifecycle/REPORT.md), [plan](phase4/lifecycle/PLAN.md) and [independent QA](phase4/lifecycle/QA-REPORT.md). Demo: `node scripts/phase4-lifecycle-demo.mjs`. Approval references remain trusted application contracts, not signed authority.
++
++Phase 4 host mapping adds an immutable instruction envelope and execution-bound action gateway with default-disabled tools, typed permission/host policy checks, exact allowlists, bounded private file actions and unknown-outcome/cleanup fencing. Core/journal integration uses synthetic JSONL fixtures. See [report](phase4/host/REPORT.md), [independent QA](phase4/host/QA-REPORT.md) and [checkpoint](phase4/host/results/checkpoint.json). Reservations remain per-instance; durable effect reconciliation, OS enforcement and native qualification remain separate gates.
++
++Phase 4 durable actions now adds schema12 append-only intents/outcomes/reconciliation, commit-before-effect dispatch, current lease/pin/tools validation and pending/unknown gates across task admission and recovery. Injected ledger callers can require durability explicitly; legacy gateways remain memory-only. Effect fingerprints stay consumed after reconciliation, including not-applied, so no automatic replay is permitted. See [report](phase4/actions/REPORT.md), [independent QA](phase4/actions/QA-REPORT.md) and [checkpoint](phase4/actions/results/checkpoint.json). Trusted supervisor receipts still require actual worker termination and effect inspection outside the model; native and merge remain disabled.
++
++Phase 5 now has a pure immutable workflow graph/version validator and default role-ID flow, under ADR015. See [plan](phase5/PLAN.md), [report](phase5/REPORT.md), [QA status](phase5/QA-REPORT.md) and [checkpoint](phase5/results/checkpoint.json). Independent final isolated418-test sign-off is now complete; the historical pending checkpoint remains unchanged and is linked by [foundation closure](phase5/foundation-completion/results/checkpoint.json). Native/merge remain disabled.
++
++Phase 5 persistence now adds schema14 immutable workflow versions/run pins and append-only revisions/events, XState5.33.4 persisted snapshots, revision CAS/event idempotency, third-QA-failure owner pause and exact-artifact/commit proposal metadata. See [report](phase5/persistence/REPORT.md), [independent QA](phase5/persistence/QA-REPORT.md) and [checkpoint](phase5/persistence/results/checkpoint.json). This is metadata orchestration; provider/core auto-launch, full handoff integration and real owner/Git authority are not enabled.
++
++Phase 5 controlled handoff now connects explicit workflow work steps to AccountManager/core/journal with unique child-step reservations, authoritative role/context/rule/input admission pins, admitted node permission ceilings and root-task effect dedupe. Terminal events require explicit typed handoff and confirmed cleanup before cursor transition. Developer and independent isolated QA456/456 passed; see [report](phase5/handoff/REPORT.md), [QA](phase5/handoff/QA-REPORT.md) and [checkpoint](phase5/handoff/results/checkpoint.json). Native and merge stay disabled. Stale unlaunched reservations remain fail closed without an operator reset API; no automatic scheduler or whole Phase5 closure.
++
++Phase 5 operator API now reconciles unlaunched reservations with exact plan CAS, trusted supervisor confirmation and immutable tombstones/audit. It keeps the work node and retry counters, fences the old step permanently, and requires a separate explicit plan for any new execution. Any admitted/terminal execution is ineligible. Developer and independent isolated QA474/474 passed; see [report](phase5/reconciliation/REPORT.md), [QA](phase5/reconciliation/QA-REPORT.md) and [checkpoint](phase5/reconciliation/results/checkpoint.json). Native and merge remain disabled; no automatic retry or scheduler.
++
++Phase 5 transition review found two remaining E06 items before Phase6: full controlled core/handoff happy-flow and three-QA-failure E2E evidence, plus an explicit admitted/interrupted-step workflow recovery contract. See [review](phase5/review/REPORT.md), [independent audit](phase5/review/QA-REPORT.md) and [checkpoint](phase5/review/results/checkpoint.json). Latest474-test evidence was hash-audited without rerun; no Phase6 activation or change to native/merge restrictions.
++
++Phase5 headless closure now includes full controlled core/handoff E2E, three real fake-provider development/QA failure loops and explicit interrupted-source workflow recovery/readback/resume. Developer and independent isolated QA489/489 passed; see [completion report](phase5/completion/REPORT.md), [QA](phase5/completion/QA-REPORT.md) and [checkpoint](phase5/completion/results/checkpoint.json). Owner authorized Phase6 after these results; native/merge and real OS/owner/Git/product gates remain disabled/separate.
++
++Phase6 has started under ADR016 with a project-bound read service and fixed read-only Studio bridge/DTO contract. It exposes bounded workflow cursor summaries with native/merge disabled and rejects unexpected request/transport authority fields. Independent isolated QA502/502 passed; see [plan](phase6/PLAN.md), [report](phase6/REPORT.md), [QA](phase6/QA-REPORT.md) and [checkpoint](phase6/results/checkpoint.json). Electron/React UI and actual preload/main IPC integration are next milestones; this contract is not a desktop app or OS sandbox qualification.
++
++Phase6 now includes an Electron/React desktop with project-bound read-only IPC, private sandboxed session and workflow loading/data/error/empty views. Developer506regressions and10actual Electron integration checks passed; see [desktop report](phase6/desktop/REPORT.md), [independent QA](phase6/desktop/QA-REPORT.md) and [current Phase6 status](phase6/STATUS.md). Native/merge remain disabled; project registration, controlled operator UI and Git review remain later Phase6 milestones.
++
++Phase6 project/worktree directory registration now persists in schema18 with main-owned root grants, canonical path/owner/permission and device/inode checks on reads. Registered projects fail closed after revocation or replacement; renderer sees minimal project metadata only. Developer520tests and15actual Electron checks passed; see [project report](phase6/projects/REPORT.md), [independent QA](phase6/projects/QA-REPORT.md) and [Phase6 status](phase6/STATUS.md). No Git worktree creation/verification, native or merge enablement.
++
++Phase6 task detail now projects bounded journal timelines, independent execution/cleanup/step facts and exact recorded proposal decisions through read-only IPC. Refresh retains selection and path revocation clears detail. Developer534tests and21actual Electron checks passed; see [task report](phase6/tasks/REPORT.md), [independent QA](phase6/tasks/QA-REPORT.md) and [Phase6 status](phase6/STATUS.md). Proposal commit hashes are not repository/diff verification; native/merge remain off.
++
++Phase6 Git snapshot review now validates bounded in-memory loose commit/tree objects and shows path/mode/OID differences through read-only IPC. Developer547tests and26Electron checks passed; [report](phase6/git/REPORT.md), [QA](phase6/git/QA-REPORT.md). Direct repository reader remains BLOCKED after OS-boundary probes; production shows unavailable. No blob/content diff, repository/owner/artifact verification, native or merge enablement.
++
++Phase6 now adds opt-in descriptor-based Git loose-object acquisition using a bounded C openat helper outside approved roots. Real repository commit/tree objects reach read-only review UI; default remains off unless trusted main supplies APP_STUDIO_GIT_BASE_COMMIT. Developer561tests+32Electron checks passed; [report](phase6/git-reader/REPORT.md), [QA](phase6/git-reader/QA-REPORT.md). Scope assumes trusted host code and does not qualify general OS sandbox, packs/linked worktrees, blob/content diff, owner/artifact/workingtree verification or merge.
++
++Phase6 Git acquisition now supports bounded SHA1 pack-v2/index-v2 with OFS/REF deltas and registered nested linked-worktree metadata, while retaining explicit main base/worktree configuration and fail-closed descriptor checks. Developer583tests+39Electron checks passed; [report](phase6/git-packed/REPORT.md), [QA](phase6/git-packed/QA-REPORT.md). Content diff/blob/HEAD/workingtree/artifact/owner/merge verification remain unqualified; deferred skills/office/solo extensions are not implemented.
++
++Phase6 content review now reads selected regular text-file blobs from verified Git changes and renders bounded plaintext diffs with exact newline semantics, shared whole-file sensitive-content heuristics and stale-response fences. Developer598tests+46Electron checks passed; [report](phase6/git-diff/REPORT.md), [QA](phase6/git-diff/QA-REPORT.md). This is not universal secret detection, artifact/workingtree/owner/merge verification; native/merge remain off.
++
++Phase6 project registration UI now uses a fixed name-only write channel, main-owned native folder selection/confirmation, document-generation fencing and prepared single-use directory identity revalidation before atomic persistence. Native providers and merge remain disabled; workflow remains read-only. See [report](phase6/project-registration-ui/REPORT.md), [independent QA](phase6/project-registration-ui/QA-REPORT.md) and [Phase6 status](phase6/STATUS.md). Actual Electron dialog tests use main-only synthetic answers; human owner authentication and whole Phase6 closure remain separate gates.
++
++Project registration final validation: developer and independent isolated614tests and54actual Electron checks passed. See the [checkpoint](phase6/project-registration-ui/results/checkpoint.json) and [remaining Phase6 gates](phase6/COMPLETION-GATES.md); no whole Phase6 completion claim.
++
++Phase6 task creation now atomically persists immutable task content, canonical criteria-bound memory, controlled workflow run and request-id receipt in schema19. Fixed scoped IPC adds metadata creation and criteria reads; no provider launch or approval/merge capability. See [report](phase6/task-creation/REPORT.md) and [QA status](phase6/task-creation/QA-REPORT.md); developer and independent isolated631tests+62actual Electron checks passed; [checkpoint](phase6/task-creation/results/checkpoint.json). Whole Phase6 remains incomplete.
++
++Phase6 evidence view now projects bounded producer change/test references with journal receipt/context/admission/transition coherence, separates recovery controls and labels artifact/test/owner verification as false. Read-only fixed IPC and plaintext UI; no file opening, test execution or merge authority. See [report](phase6/evidence/REPORT.md) and [QA](phase6/evidence/QA-REPORT.md); developer and independent isolated645tests+69actual Electron checks passed; [checkpoint](phase6/evidence/results/checkpoint.json). Whole Phase6 remains incomplete.
++
++Phase6 operator console candidate now previews exact unlaunched plans and recorded audit, with fixed scoped reconciliation IPC and final synchronous coordinator commit guards. Production main has no trusted supervisor configured, so action defaults unavailable; fixture host tests do not qualify real worker stop or owner identity. Developer and independent warm manual concurrency2/180s661tests+77Electron checks passed; original scripts/check660/661 Git diff failure and independent first-helper500ms timeout retained. Cold availability remains unqualified, rootcause unproven; [checkpoint](phase6/operator/results/checkpoint.json). See [report](phase6/operator/REPORT.md) and [QA](phase6/operator/QA-REPORT.md). Native/merge remain off.
++
++Phase6 Git startup mitigation adds one retry only for the reader instance’s first exact empty-buffer ETIMEDOUT/SIGTERM result, after current authority/helper revalidation and within the same500ms/call,2s/84call budgets. No production warmup or cap increase; first-use5samples passed (one real timeout recovered). Developer and independent default concurrency4/60s672tests+77Electron checks passed. Independent5first-use samples also passed without an actual timeout. OS caches were not reset; finite samples do not prove universal cold reliability or OS rootcause. See the [checkpoint](phase6/git-startup/results/checkpoint.json). See [report](phase6/git-startup/REPORT.md) and [QA](phase6/git-startup/QA-REPORT.md). Historical failures remain recorded; native/merge/operator enablement unchanged.
++
++Phase6 review-control adds fixed analysis-only approve/reject with a default-unavailable main authorization hook, exact historical receipt validation and canonical request replay after restart. Recovery shows validated journal plan hashes only; no enter/resume mutation or owner/artifact proof. See [report](phase6/review-control/REPORT.md) and [QA](phase6/review-control/QA-REPORT.md). Developer exact default retest and independent first default check688/688tests+85/85Electron passed. Initial developer60s partial timeout and actual replay-ordering FAIL are retained; see the [checkpoint](phase6/review-control/results/checkpoint.json). WholePhase6 remains incomplete; native/merge remain off.
++
++Phase6 worktree registration adds a name-only fixed IPC and main folder selection/confirmation for an existing strict nested directory. Durable request-derived IDs support scoped retry after restart; selected/old-directory fences and in-transaction expected-list CAS prevent stale registration. No Git creation/verification or execution grant. See [report](phase6/worktree-registration-ui/REPORT.md) and [QA](phase6/worktree-registration-ui/QA-REPORT.md). Developer and independent first-default703/703tests+93/93Electron passed; the captured concurrent-append failure and in-transaction CAS fix remain recorded. See the [checkpoint](phase6/worktree-registration-ui/results/checkpoint.json). Whole Phase6 remains incomplete; native/merge off.
+--- /dev/null
++++ b/apps/desktop/preload.mjs
+@@ -0,0 +1,11 @@
++import {createWorktreeBridge} from '@agent-studio/studio/worktree-registration';
++import {createReviewBridge} from '@agent-studio/studio/review-control';
++import {createOperatorBridge} from '@agent-studio/studio/operator';
++import {createTaskCreationBridge} from '@agent-studio/studio/task-creation';
++import {contextBridge,ipcRenderer} from 'electron';
++import {createStudioBridge} from '@agent-studio/studio';
++import {createProjectRegistrationBridge} from '@agent-studio/studio/project-registration';
++const projectId=process.argv.find(value=>value.startsWith('--studio-project-id='))?.slice('--studio-project-id='.length);
++const bridge=createStudioBridge(projectId,(channel,request)=>ipcRenderer.invoke(channel,JSON.stringify(request)));
++const registration=createProjectRegistrationBridge(projectId,(channel,request)=>ipcRenderer.invoke(channel,JSON.stringify(request)));
++contextBridge.exposeInMainWorld('agentStudio',Object.freeze({...bridge,...registration,...createWorktreeBridge(projectId,(channel,request)=>ipcRenderer.invoke(channel,JSON.stringify(request))),...createOperatorBridge(projectId,(channel,request)=>ipcRenderer.invoke(channel,JSON.stringify(request))),...createTaskCreationBridge(projectId,(channel,request)=>ipcRenderer.invoke(channel,JSON.stringify(request))),...createReviewBridge(projectId,(channel,request)=>ipcRenderer.invoke(channel,JSON.stringify(request)))}));
+--- /dev/null
++++ b/apps/desktop/project-view.jsx
+@@ -0,0 +1,6 @@
++import {WorktreeRegistrationView} from './worktree-registration-view.jsx';
++import React,{useState} from 'react';
++export function ProjectView({project,loading,error,onRegister,registering,registrationMessage,onRefresh}){
++ const [name,setName]=useState('');
++ return <section className="project-view" aria-label="Project đã cấu hình"><h2>Project</h2>{!project?<p>{loading?'Đang đọc thông tin project…':error?'Không thể đọc thông tin project. Hãy thử làm mới.':'Chưa có thông tin project.'}</p>:<><p><strong>{project.name??project.projectId}</strong><span className="project-state">{project.registration==='registered'?'Đã đăng ký':project.registration==='unavailable'?'Không khả dụng':'Chưa đăng ký thư mục'}</span></p>{project.registration==='registered'?<><p>Thư mục đã được main xác minh. {project.worktrees.length} worktree đã đăng ký.</p><ul>{project.worktrees.map(tree=><li key={tree.id}>{tree.name} <code>{tree.id}</code></li>)}</ul><small>Đăng ký thư mục không xác minh cấu trúc Git hoặc cấp quyền thực thi.</small><WorktreeRegistrationView project={project} disabled={loading||registering} onRefresh={onRefresh}/></>:<p>{project.registration==='unavailable'?'Quyền truy cập hoặc định danh thư mục không còn hợp lệ. Đã chặn đọc workflow.':'Chỉ xem metadata; chưa cấp quyền truy cập project.'}</p>}{project.registration==='unregistered'&&<div className="project-registration"><label htmlFor="project-name">Tên project</label><input id="project-name" value={name} maxLength={128} disabled={loading||registering} onChange={event=>setName(event.target.value)}/><button className="register-project" disabled={loading||registering||!name.trim()} onClick={()=>onRegister(name.trim())}>{registering?'Đang đăng ký…':'Chọn thư mục và đăng ký'}</button><small>Chọn trong phạm vi đã được cấu hình. Xác nhận trong hộp thoại hệ thống trước khi lưu.</small></div>}</>}{registrationMessage&&<p role="status" className="registration-message">{registrationMessage}</p>}</section>;
++}
+--- /dev/null
++++ b/apps/desktop/renderer.jsx
+@@ -0,0 +1,57 @@
++import {ReviewControlView} from './review-control-view.jsx';
++import {OperatorView} from './operator-view.jsx';
++import {EvidenceView} from './evidence-view.jsx';
++import {TaskCreateView} from './task-create-view.jsx';
++import {TaskDefinitionView} from './task-definition-view.jsx';
++import {GitDiffView} from './git-diff-view.jsx';
++import {GitReviewView} from './git-review-view.jsx';
++import {ProjectView} from './project-view.jsx';
++import {TaskView} from './task-view.jsx';
++import React,{useEffect,useRef,useState} from 'react';
++import {createRoot} from 'react-dom/client';
++const statusNames={start:'Khởi đầu',work:'Công việc',approval:'Chờ phê duyệt',pause:'Tạm dừng',done:'Hoàn tất',recovering:'Đang phục hồi'};
++function App(){
++ const [state,setState]=useState({loading:true,rows:[],error:false,control:null,operator:null,evidence:null,detail:null,project:null,catalog:null,definition:null,gitReview:null,diff:null,diffLoading:false,diffError:false});
++ const [registration,setRegistration]=useState({busy:false,message:null});
++ const serial=useRef(0),generation=useRef(0),selected=useRef(null),diffGeneration=useRef(0);
++ async function read(runId=selected.current){
++  selected.current=runId;diffGeneration.current++;const epoch=++generation.current;
++  setState(s=>({...s,loading:true,error:false,control:null,operator:null,evidence:null,detail:null,catalog:null,definition:null,rows:[],gitReview:null,diff:null,diffLoading:false,diffError:false}));
++  const request=body=>window.agentStudio.read({requestId:'ui-'+(++serial.current),...body});
++  const current=()=>epoch===generation.current;
++  const fail=()=>{if(current())setState(s=>({...s,loading:false,error:true,control:null,operator:null,evidence:null,detail:null,rows:[],gitReview:null,diff:null,diffLoading:false,diffError:false}));};
++  try{
++   const project=await request({kind:'project'});if(!current())return;
++   if(!project.ok){setState(s=>({...s,project:null}));fail();return;}
++   setState(s=>({...s,project:project.data}));
++   if(project.data.registration==='unavailable'){fail();return;}
++   let catalog=null;if(project.data.registration==='registered'){const response=await request({kind:'task-catalog'});if(!current())return;if(response.ok)catalog=response.data;}
++   const list=await request({kind:'workflows',limit:100});if(!current())return;
++   if(!list.ok){fail();return;}
++   let control=null,operator=null,evidence=null,detail=null,definition=null,gitReview=null,rows=list.data;
++   if(runId){const task=await request({kind:'task',runId});if(!current())return;if(!task.ok){fail();return;}detail=task.data;const recorded=await request({kind:'task-evidence',runId});if(!current())return;if(!recorded.ok||recorded.data.revision!==detail.workflow.revision||recorded.data.taskId!==detail.taskId){fail();return;}evidence=recorded.data;const action=await request({kind:'task-operator',runId});if(!current())return;if(!action.ok||action.data.revision!==detail.workflow.revision||action.data.taskId!==detail.taskId){fail();return;}operator=action.data;const readiness=await request({kind:'task-control',runId});if(!current())return;if(!readiness.ok||readiness.data.revision!==detail.workflow.revision||readiness.data.taskId!==detail.taskId){fail();return;}control=readiness.data;if(project.data.registration==='registered'){const result=await request({kind:'task-definition',runId});if(!current())return;if(!result.ok){fail();return;}definition=result.data;if(definition&&(definition.taskId!==detail.taskId||definition.agentId!==detail.agentId||definition.workflowId!==detail.workflow.workflowId||definition.version!==detail.workflow.version)){fail();return;}}const git=await request({kind:'git-review',runId});if(!current())return;if(!git.ok){fail();return;}const proposal=detail.review?.purpose==='merge'?detail.review:null;if(git.data.proposalHash!==(proposal?.proposalHash??null)||git.data.commitHash!==(proposal?.commitHash??null)){fail();return;}gitReview=git.data;rows=rows.map(row=>row.runId===runId?detail.workflow:row);}
++   setState(s=>({...s,loading:false,error:false,rows,detail,gitReview,catalog,definition,evidence,operator,control}));
++  }catch{fail();}
++ }
++ async function openDiff(path){const epoch=generation.current,sequence=++diffGeneration.current,review=state.gitReview,runId=selected.current;setState(s=>({...s,diff:null,diffLoading:true,diffError:false}));try{const response=await window.agentStudio.read({requestId:'ui-'+(++serial.current),kind:'git-diff',runId,path});if(epoch!==generation.current||sequence!==diffGeneration.current)return;if(!response.ok||response.data.commitHash!==review?.commitHash||response.data.proposalHash!==review?.proposalHash||response.data.status==='text'&&response.data.baseCommit!==review?.baseCommit){setState(s=>({...s,diff:null,diffLoading:false,diffError:true}));return;}setState(s=>({...s,diff:response.data,diffLoading:false,diffError:false}));}catch{if(epoch===generation.current&&sequence===diffGeneration.current)setState(s=>({...s,diff:null,diffLoading:false,diffError:true}));}}
++ async function registerProject(name){
++  if(registration.busy)return;setRegistration({busy:true,message:null});
++  const messages={CANCELLED:'Đã hủy đăng ký.',BUSY:'Một yêu cầu đăng ký đang mở.',UNAVAILABLE:'Project không thể đăng ký mới.',STALE:'Yêu cầu đã hết hiệu lực. Hãy làm mới và thử lại.',INVALID_REQUEST:'Tên project không hợp lệ.',REGISTRATION_FAILED:'Không thể đăng ký. Kiểm tra phạm vi được cấp quyền và thư mục đã chọn.'};
++  try{const result=await window.agentStudio.registerProject({requestId:'register-'+(++serial.current),name});setRegistration({busy:false,message:result.ok?'Đã lưu đăng ký project.':messages[result.code]??messages.REGISTRATION_FAILED});await read();}catch{setRegistration({busy:false,message:messages.REGISTRATION_FAILED});await read();}
++ }
++ useEffect(()=>{read(null);},[]);
++ return <div className="shell"><aside><div className="brand"><span className="mark">A</span> Agent Studio</div><p className="eyebrow">DEVELOPMENT STUDIO</p><div className="nav active">Workflow / Task</div><div className="sidebar-note">Phase 6 · Development Studio<p>Dữ liệu từ journal của project đã cấu hình.</p></div></aside><main><header><div><p className="eyebrow">KHÔNG GIAN LÀM VIỆC</p><h1>Workflow</h1><p>Theo dõi trạng thái đã lưu và điểm dừng của từng lượt chạy.</p></div><button disabled={state.loading} onClick={()=>read()}>Làm mới</button></header>
++  <div className="gates"><span>Native <b>Tắt</b></span><span>Merge <b>Tắt</b></span><span className="readonly">Không tự chạy workflow</span></div>
++  <ProjectView onRefresh={()=>read()} project={state.project} loading={state.loading} error={state.error} onRegister={registerProject} registering={registration.busy} registrationMessage={registration.message}/>
++  {state.project?.registration==='registered'&&<TaskCreateView catalog={state.catalog} disabled={state.loading||registration.busy} onCreated={runId=>read(runId)}/>}
++  <section aria-label="Danh sách workflow"><div className="section-heading"><h2>Lượt chạy đã lưu</h2><span>Tối đa 100 lượt</span></div><div role="status" aria-live="polite">{state.loading&&<p className="notice">Đang đọc journal…</p>}{state.error&&<p className="notice error">Không thể đọc dữ liệu. Hãy thử làm mới.</p>}{!state.loading&&!state.error&&state.rows.length===0&&<div className="empty"><div className="empty-icon">◇</div><h3>Chưa có lượt chạy</h3><p>Workflow của project sẽ xuất hiện ở đây khi journal có dữ liệu.</p></div>}</div>
++   {!state.error&&state.rows.length>0&&<table><thead><tr><th>Lượt chạy / Workflow</th><th>Trạng thái đã lưu</th><th>Node</th><th>QA thất bại</th></tr></thead><tbody>{state.rows.map(row=><tr key={row.runId}><td><button className="run" disabled={state.loading} onClick={()=>read(row.runId)}>{row.runId}</button><small>{row.workflowId} · v{row.version}</small></td><td><span className={'status '+row.status}>{statusNames[row.status]}</span></td><td><code>{row.nodeId}</code></td><td>{row.qaFailures} / 3</td></tr>)}</tbody></table>}
++  </section>
++  {state.detail&&!state.loading&&!state.error&&<><TaskDefinitionView definition={state.definition}/><TaskView task={state.detail}/><EvidenceView evidence={state.evidence}/></>}
++  {!state.loading&&!state.error&&state.detail&&<ReviewControlView key={selected.current+":"+state.detail.workflow.revision} task={state.detail} control={state.control} onRefresh={()=>read()}/>}
++  <OperatorView key={selected.current??'none'} view={!state.loading&&!state.error?state.operator:null} disabled={state.loading} onRefresh={()=>read()}/>
++  {state.detail&&!state.loading&&!state.error&&<><GitReviewView review={state.gitReview} onOpenDiff={openDiff} diffLoading={state.diffLoading}/><GitDiffView diff={state.diff} loading={state.diffLoading} error={state.diffError}/></>}
++  <footer>Trạng thái lưu không biểu thị tiến độ hoặc tình trạng hoạt động hiện tại. Không tự chạy hoặc merge. Quyết định phân tích chỉ qua quyền main đã cấu hình; recovery chỉ preview. Đối soát reservation cần host supervisor.</footer>
++ </main></div>;
++}
++createRoot(document.getElementById('root')).render(<App/>);
+--- /dev/null
++++ b/apps/desktop/style.css
+@@ -0,0 +1,20 @@
++:root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#e2e9f4;background:#0d1320;font-synthesis:none}*{box-sizing:border-box}body{margin:0}.shell{display:flex;min-height:100vh}aside{width:225px;flex-shrink:0;background:#111a2a;border-right:1px solid #243044;padding:30px 20px;display:flex;flex-direction:column}.brand{font-size:19px;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:45px}.mark{display:grid;place-items:center;background:#81d4c0;color:#102522;width:30px;height:30px;border-radius:9px}.eyebrow{color:#95a6bf;font-size:10px;letter-spacing:1.8px;font-weight:600}.nav{padding:12px;border-radius:7px;margin-top:10px}.active{background:#203545;color:#9ee7d4}.sidebar-note{margin-top:auto;color:#a1b0c6;font-size:12px;line-height:1.7}.sidebar-note p{color:#788da9}main{padding:38px 36px;flex:1;min-width:0}header{display:flex;justify-content:space-between;align-items:center;gap:20px}h1{font-size:30px;letter-spacing:-.6px;margin:9px 0}header p{color:#9cacc2;font-size:13px;line-height:1.6}button{font:inherit;background:#1b2c40;border:1px solid #38516b;border-radius:7px;color:#dbe8f5;cursor:pointer;padding:10px 16px;white-space:nowrap}button:hover{background:#29415b}button:focus-visible{outline:2px solid #a0e5d2;outline-offset:3px}button:disabled{opacity:.5;cursor:wait}.gates{display:flex;gap:12px;margin:27px 0 32px;font-size:12px}.gates>span{padding:8px 11px;background:#162132;border:1px solid #29384d;border-radius:6px;color:#9fb0c6}.gates b{margin-left:12px;color:#dce5f3}.gates .readonly{margin-left:auto;color:#9ee7d4}section{background:#121c2b;border:1px solid #29364a;border-radius:10px;overflow:hidden}.section-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px;border-bottom:1px solid #29364a}h2{font-size:15px;margin:0}.section-heading span{font-size:11px;color:#93a6c0}.empty{text-align:center;padding:63px 20px 70px}.empty-icon{font-size:46px;color:#7bc8b9}.empty h3{font-size:17px;font-weight:500}.empty p{font-size:13px;color:#94a7c0;line-height:1.8}.notice{padding:20px;color:#a9c1dc}.error{color:#f2bc9f}table{border-collapse:collapse;width:100%;font-size:12px;text-align:left}th{font-size:10px;font-weight:500;color:#92a5bf;background:#152133}th,td{padding:16px 18px;border-bottom:1px solid #253248}small{display:block;margin-top:6px;color:#92a5bf;overflow-wrap:anywhere}.run{border:0;padding:0;background:transparent;color:#b0e6d9;max-width:180px;white-space:normal;overflow-wrap:anywhere;text-align:left}code{font-size:11px;overflow-wrap:anywhere}.status{display:inline-block;padding:5px 8px;border-radius:5px;background:#26364e;color:#b7cee9;white-space:nowrap}.pause,.approval{background:#3a3026;color:#e7c79a}.done{background:#1a3b36;color:#9ee7c8}.detail{margin:20px;padding:16px;border:1px solid #355268;border-radius:7px;font-size:12px;overflow-wrap:anywhere}footer{color:#8497b0;font-size:11px;line-height:1.8;margin-top:22px;max-width:630px}@media(max-width:860px){aside{width:175px;padding:25px 14px}.brand{font-size:16px}main{padding:28px 22px}th,td{padding:12px 10px}.section-heading{align-items:flex-start}.section-heading span{max-width:100px}}
++
++.project-view{padding:18px 20px;margin-bottom:20px;font-size:12px;color:#a5b8ce}.project-view h2{color:#e2e9f4}.project-view strong{color:#e2e9f4}.project-state{margin-left:16px;color:#9ee7d4}.project-view li{margin:7px 0}.project-view li code{margin-left:8px;color:#92a5bf}.project-view small{line-height:1.6}
++.task-detail{margin:20px 0 0;padding:0;font-size:12px}.task-detail .section-heading{padding:18px 20px}.task-identity,.task-section{padding:15px 20px;border-bottom:1px solid #29364a;line-height:1.7}.task-identity h3{font-size:15px;overflow-wrap:anywhere}.task-identity p{color:#a5b8ce;overflow-wrap:anywhere}.task-section h3{font-size:14px;margin:4px 0 12px}.task-section p,.task-section small{color:#a5b8ce}.timeline{list-style:none;padding:0;margin:10px 0;max-height:260px;overflow:auto}.timeline li{display:flex;gap:16px;padding:9px 0;border-top:1px solid #243248}.timeline b{min-width:40px;color:#9ee7d4}.timeline span{color:#a5b8ce;overflow-wrap:anywhere}.table-wrap{overflow-x:auto}.task-detail table{min-width:510px}.task-detail th,.task-detail td{padding:10px 8px}.task-detail td:first-child{max-width:190px;overflow-wrap:anywhere}.review-record dl{margin:15px 0}.review-record dt{color:#97abc6;font-size:11px;margin-top:12px}.review-record dd{margin:3px 0;overflow-wrap:anywhere}.review-record .review-warning{color:#e7c79a}.review-record{border-bottom:0}
++.git-review dl{margin:14px 0}.git-review dt{color:#97abc6;font-size:11px;margin-top:12px}.git-review dd{margin:3px 0;overflow-wrap:anywhere}.git-review .review-warning{color:#e7c79a}.git-review .task-section{border-bottom:0}
++.diff-path{font:inherit;color:#a7e1d4;background:transparent;border:0;padding:0;max-width:230px;white-space:normal;overflow-wrap:anywhere;text-align:left}.git-diff h3{overflow-wrap:anywhere}.diff-lines{max-height:480px;max-width:100%;overflow:auto;background:#0d1624;border:1px solid #31445c;border-radius:6px}.diff-row{display:grid;grid-template-columns:36px 36px 20px minmax(max-content,1fr);min-width:max-content;font-size:11px;line-height:1.7}.diff-row pre{margin:0;padding-right:12px;font:inherit;font-family:monospace;white-space:pre}.diff-row .line-number{color:#7f93ae;text-align:right;padding-right:8px;user-select:none}.diff-row.added{background:#16352e;color:#b1edce}.diff-row.removed{background:#3b2430;color:#edbdc6}.diff-row small{color:#9eaec5;padding-left:5px}.git-diff .review-warning{color:#e7c79a}.git-diff .task-section{border-bottom:0}
++
++.project-registration{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}.project-registration label{color:#dce5f3}.project-registration input{font:inherit;max-width:250px;width:100%;padding:10px;border:1px solid #38516b;border-radius:6px;background:#0d1624;color:#e2e9f4}.project-registration input:focus-visible{outline:2px solid #a0e5d2}.project-registration small{flex-basis:100%;line-height:1.7}.registration-message{color:#e7c79a;line-height:1.7}
++
++.task-create,.task-definition{padding:20px;margin:20px 0;font-size:12px;color:#a5b8ce;line-height:1.7}.task-create h2,.task-definition h2,.task-definition h3{color:#e2e9f4}.task-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}.task-form label{display:flex;flex-direction:column;gap:7px}.task-form label:first-child,.task-form label:nth-child(n+4),.task-form small{grid-column:1/-1}.task-form input,.task-form select,.task-form textarea{font:inherit;width:100%;background:#0d1624;color:#e2e9f4;border:1px solid #38516b;border-radius:6px;padding:9px}.task-form textarea{min-height:82px;resize:vertical}.task-form button{justify-self:start}.task-definition pre,.task-definition li{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}.task-definition pre{max-height:320px;overflow:auto}.task-create-message{color:#e7c79a}.task-form :focus-visible{outline:2px solid #a0e5d2;outline-offset:2px}@media(max-width:860px){.task-form{grid-template-columns:1fr}}
++
++.task-create summary{cursor:pointer;color:#b0e6d9;padding:8px 0}.task-create summary:focus-visible{outline:2px solid #a0e5d2}.task-create details[open] summary{margin-bottom:12px}
++
++.task-evidence{padding:20px;margin:20px 0;font-size:12px;color:#a5b8ce;line-height:1.7}.task-evidence h2,.task-evidence h4{color:#e2e9f4}.evidence-row{border-top:1px solid #30415a;padding:14px 0;overflow-wrap:anywhere}.evidence-row summary{cursor:pointer;color:#b0e6d9}.evidence-row summary:focus-visible{outline:2px solid #a0e5d2}.evidence-list{padding:10px 0}.evidence-list li{margin-bottom:10px}.evidence-warning{color:#e7c79a}.task-evidence code{overflow-wrap:anywhere}
++
++.operator-view{padding:20px;margin:20px 0;font-size:12px;color:#a5b8ce;line-height:1.7}.operator-view h2,.operator-view h3{color:#e2e9f4}.operator-plan,.operator-audit{border-top:1px solid #30415a;margin-top:15px;padding-top:12px;overflow-wrap:anywhere}.operator-plan button{margin-top:15px}.operator-reason,.operator-warning,.operator-message{color:#e7c79a}.operator-view code{overflow-wrap:anywhere}
++
++.review-control{margin:20px 0;padding:20px;border:1px solid #33415e;border-radius:12px;background:#121d30}.review-actions{display:flex;gap:12px;flex-wrap:wrap}.review-control small{display:block;overflow-wrap:anywhere;margin:8px 0}.review-control p{color:#b8c5dc;line-height:1.5}.review-control code{overflow-wrap:anywhere}.review-control button:focus-visible{outline:2px solid #84bdff;outline-offset:3px}
++
++.worktree-registration{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}.worktree-registration small,.worktree-registration p{width:100%}.worktree-registration input{max-width:100%;color:#e4ebf5;background:#0d1727;border:1px solid #3b506c;border-radius:6px;padding:10px}.worktree-registration input:focus-visible{outline:2px solid #84bdff;outline-offset:2px}
+--- /dev/null
++++ b/apps/desktop/window.mjs
+@@ -0,0 +1,51 @@
++import {STUDIO_WORKTREE_CHANNEL} from '@agent-studio/studio/worktree-registration';
++import {createWorktreeHandler} from './worktree-registration.mjs';
++import {StudioReviewService} from '@agent-studio/studio/review-service';
++import {STUDIO_REVIEW_CHANNEL} from '@agent-studio/studio/review-control';
++import {createReviewHandler} from './review-control.mjs';
++import {StudioOperatorService} from '@agent-studio/studio/operator-service';
++import {STUDIO_RECONCILE_CHANNEL} from '@agent-studio/studio/operator';
++import {createOperatorHandler} from './operator.mjs';
++import {STUDIO_CREATE_TASK_CHANNEL} from '@agent-studio/studio/task-creation';
++import {StudioTaskService} from '@agent-studio/studio/task-service';
++import {createTaskCreationHandler} from './task-creation.mjs';
++import {BrowserWindow,ipcMain,session,dialog} from 'electron';
++import {STUDIO_REGISTER_PROJECT_CHANNEL} from '@agent-studio/studio/project-registration';
++import {createProjectRegistrationHandler} from './project-registration.mjs';
++import {readFile,lstat} from 'node:fs/promises';
++import {fileURLToPath} from 'node:url';
++import {randomUUID} from 'node:crypto';
++import {StudioReadService,STUDIO_READ_CHANNEL} from '@agent-studio/studio';
++import {ASSETS,CSP,DOCUMENT_URL,assetPath,createReadHandler,fenceSession} from './policy.mjs';
++export async function createStudioWindow({journal,projectId,projectHost,gitReviewReader,show=true,projectDialogs=dialog,operatorHost,reviewHost}){
++ const operatorService=projectHost?new StudioOperatorService(journal,projectId,projectHost,operatorHost):undefined;
++ const controlService=projectHost?new StudioReviewService(journal,projectId,projectHost,reviewHost):undefined;
++ const service=new StudioReadService(journal,projectId,projectHost,gitReviewReader,operatorService,controlService);
++ const assets=new Map();
++ for(const [path,type] of Object.entries(ASSETS)){
++  const url=new URL('./dist'+path,import.meta.url),stat=await lstat(url);
++  if(!stat.isFile()||stat.isSymbolicLink()||stat.size>4*1024*1024)throw Error('DESKTOP_ASSET_INVALID');
++  assets.set(path,{body:await readFile(url),type});
++ }
++ const privateSession=session.fromPartition('studio-'+randomUUID());fenceSession(privateSession);
++ privateSession.protocol.handle('studio-app',request=>{
++  const path=assetPath(request.url,request.method),asset=assets.get(path);
++  if(!asset)return new Response(null,{status:404});
++  return new Response(asset.body,{headers:{'content-type':asset.type,'content-security-policy':CSP,'x-content-type-options':'nosniff','cache-control':'no-store'}});
++ });
++ const window=new BrowserWindow({width:1100,height:760,minWidth:760,minHeight:540,show,title:'Agent Studio',backgroundColor:'#0d1320',autoHideMenuBar:true,
++  webPreferences:{session:privateSession,preload:fileURLToPath(new URL('./dist/preload.cjs',import.meta.url)),additionalArguments:['--studio-project-id='+projectId],sandbox:true,contextIsolation:true,nodeIntegration:false,nodeIntegrationInWorker:false,nodeIntegrationInSubFrames:false,webSecurity:true,allowRunningInsecureContent:false,webviewTag:false,navigateOnDragDrop:false,devTools:false}});
++ window.webContents.setWindowOpenHandler(()=>({action:'deny'}));
++ for(const eventName of ['will-navigate','will-frame-navigate','will-redirect','will-attach-webview'])window.webContents.on(eventName,event=>event.preventDefault());
++ const handler=createReadHandler(window,service);
++ // One owner window per app; no renderer-selected project or generic command IPC.
++ ipcMain.handle(STUDIO_READ_CHANNEL,handler);
++ ipcMain.handle(STUDIO_WORKTREE_CHANNEL,createWorktreeHandler(window,{projectId,host:projectHost,dialogs:projectDialogs}));
++ ipcMain.handle(STUDIO_REVIEW_CHANNEL,createReviewHandler(window,{service:controlService,dialogs:projectDialogs}));
++ ipcMain.handle(STUDIO_RECONCILE_CHANNEL,createOperatorHandler(window,{service:operatorService,dialogs:projectDialogs}));
++ ipcMain.handle(STUDIO_CREATE_TASK_CHANNEL,createTaskCreationHandler(window,{service:projectHost?new StudioTaskService(journal,projectId,projectHost):undefined,dialogs:projectDialogs}));
++ ipcMain.handle(STUDIO_REGISTER_PROJECT_CHANNEL,createProjectRegistrationHandler(window,{projectId,host:projectHost,dialogs:projectDialogs}));
++ window.once('closed',()=>{ipcMain.removeHandler(STUDIO_WORKTREE_CHANNEL);ipcMain.removeHandler(STUDIO_REVIEW_CHANNEL);ipcMain.removeHandler(STUDIO_READ_CHANNEL);ipcMain.removeHandler(STUDIO_RECONCILE_CHANNEL);ipcMain.removeHandler(STUDIO_REGISTER_PROJECT_CHANNEL);ipcMain.removeHandler(STUDIO_CREATE_TASK_CHANNEL);privateSession.protocol.unhandle('studio-app');});
++ await window.loadURL(DOCUMENT_URL);
++ return window;
++}
+--- /dev/null
++++ b/apps/desktop/worktree-registration-view.jsx
+@@ -0,0 +1,9 @@
++import React,{useRef,useState} from 'react';
++export function WorktreeRegistrationView({project,disabled,onRefresh}){
++ const [name,setName]=useState(''),[operation,setOperation]=useState({busy:false,message:null}),intent=useRef(null);
++ async function register(){if(disabled||operation.busy||!name.trim()||project.worktrees.length>=100)return;const value=name.trim();if(intent.current?.name!==value)intent.current={name:value,requestId:crypto.randomUUID()};setOperation({busy:true,message:null});
++  const messages={INVALID_REQUEST:'Tên thư mục không hợp lệ.',UNAVAILABLE:'Project không khả dụng hoặc đã đủ 100 thư mục.',BUSY:'Một hộp chọn/xác nhận đang mở.',CANCELLED:'Đã hủy đăng ký worktree.',STALE:'Định danh, danh sách hoặc document đã đổi. Hãy làm mới.',CONFLICT:'Mã yêu cầu đã dùng cho tên khác.',REGISTRATION_FAILED:'Chưa xác nhận được kết quả. Hãy làm mới; chỉ chọn thư mục con đã được cấp quyền.'};
++  try{const result=await window.agentStudio.registerWorktree({...intent.current});setOperation({busy:false,message:result.ok?'Đã lưu đăng ký thư mục worktree. Chưa xác minh Git.':messages[result.code]??messages.REGISTRATION_FAILED});if(result.ok){intent.current=null;setName('');}await onRefresh();}catch{setOperation({busy:false,message:messages.REGISTRATION_FAILED});await onRefresh();}
++ }
++ return <div className="worktree-registration"><label htmlFor="worktree-name">Tên thư mục worktree</label><input id="worktree-name" value={name} maxLength={128} disabled={disabled||operation.busy} onChange={e=>setName(e.target.value)}/><button className="register-worktree" disabled={disabled||operation.busy||!name.trim()||project.worktrees.length>=100} onClick={register}>{operation.busy?'Đang chờ chọn / xác nhận…':'Chọn thư mục worktree hiện có'}</button><small>Chỉ đăng ký thư mục con bên trong project. Không tạo Git worktree hoặc cấp quyền chạy agent.</small>{operation.message&&<p role="status" className="worktree-message">{operation.message}</p>}</div>;
++}
+--- /dev/null
++++ b/apps/desktop/worktree-registration.mjs
+@@ -0,0 +1,20 @@
++import {decodeWorktreeRequest,worktreeFailure} from '@agent-studio/studio/worktree-registration';
++import {normalizeStudioProjectView} from '@agent-studio/studio';
++import {DOCUMENT_URL} from './policy.mjs';
++export function createWorktreeHandler(window,{projectId,host,dialogs,now=()=>performance.now()}){
++ const contents=window.webContents;let generation=0,busy=false;
++ const invalidate=()=>generation++;for(const name of ['did-start-navigation','did-navigate-in-page','render-process-gone','destroyed'])contents.on(name,invalidate);window.on('closed',invalidate);
++ const valid=e=>!window.isDestroyed()&&!contents.isDestroyed()&&e?.sender===contents&&e.senderFrame===contents.mainFrame&&e.senderFrame?.url===DOCUMENT_URL;
++ return async(event,wire)=>{let request;try{if(!valid(event))throw Error();request=decodeWorktreeRequest(wire);}catch{return worktreeFailure(null,'INVALID_REQUEST');}
++ const fail=code=>worktreeFailure(request.requestId,code);if(busy)return fail('BUSY');if(!host)return fail('UNAVAILABLE');const epoch=generation,start=now(),frame=event.senderFrame;busy=true;
++ const fresh=()=>epoch===generation&&now()-start<=120000&&valid(event)&&frame===contents.mainFrame;
++ const result=id=>Object.freeze({requestId:request.requestId,ok:true,data:Object.freeze({project:normalizeStudioProjectView(host.view(projectId),projectId),worktreeId:id})});
++ try{
++  if(host.view(projectId).registration!=='registered')return fail('UNAVAILABLE');const existing=host.lookupWorktree(projectId,request.requestId,request.name);if(existing)return result(existing);if(host.view(projectId).worktrees.length>=100)return fail('UNAVAILABLE');
++  const choice=await dialogs.showOpenDialog(window,{title:'Chọn thư mục worktree hiện có',buttonLabel:'Chọn thư mục',properties:['openDirectory','dontAddToRecent'],securityScopedBookmarks:false});if(!fresh())return fail('STALE');if(choice.canceled)return fail('CANCELLED');if(!Array.isArray(choice.filePaths)||choice.filePaths.length!==1)throw Error();
++  const prepared=host.prepareWorktree(projectId,request.requestId,request.name,choice.filePaths[0]);
++  const confirmation=await dialogs.showMessageBox(window,{type:'question',title:'Đăng ký thư mục worktree',message:'Lưu thư mục worktree hiện có?',detail:'Mã yêu cầu: '+request.requestId+'\nTên: '+prepared.name+'\nThư mục: '+prepared.path+'\n\nChỉ lưu metadata trong project hiện tại. Không tạo/xác minh Git worktree, không chạy agent, không merge.',buttons:['Hủy','Đăng ký'],defaultId:0,cancelId:0,noLink:true,normalizeAccessKeys:false});if(!fresh())return fail('STALE');if(confirmation.response!==1)return fail('CANCELLED');
++  return result(prepared.commit());
++ }catch(error){return fail(error?.message==='WORKTREE_REQUEST_CONFLICT'?'CONFLICT':error?.message==='PROJECT_IDENTITY_CHANGED'?'STALE':'REGISTRATION_FAILED');}finally{busy=false;}
++ };
++}
+--- /dev/null
++++ b/packages/database/src/projects.ts
+@@ -0,0 +1,31 @@
++import type {DatabaseSync} from 'node:sqlite';
++import {validId} from '@agent-studio/provider-sdk';
++import {isAbsolute,normalize,sep} from 'node:path';
++export interface DirectoryIdentity {readonly path:string;readonly device:string;readonly inode:string}
++export interface ProjectRegistration {readonly id:string;readonly name:string;readonly directory:DirectoryIdentity;readonly approvedRoot:DirectoryIdentity}
++export interface WorktreeRegistration {readonly id:string;readonly projectId:string;readonly name:string;readonly directory:DirectoryIdentity}
++function exact(v:unknown,keys:readonly string[]):asserts v is Record<string,unknown>{if(!v||typeof v!=='object'||Array.isArray(v)||Object.keys(v).length!==keys.length||Object.keys(v).some(k=>!keys.includes(k)))throw Error('PROJECT_SCHEMA_INVALID');}
++export function projectName(v:unknown):v is string{return typeof v==='string'&&v.length>=1&&v.length<=128&&v.trim()===v&&!/[\x00-\x1f\x7f]/.test(v);}
++export function directoryIdentity(v:unknown):DirectoryIdentity{exact(v,['path','device','inode']);const {path,device,inode}=v;if(typeof path!=='string'||path.length>4096||!isAbsolute(path)||normalize(path)!==path||path===sep||/[\x00-\x1f\x7f]/.test(path)||!['device','inode'].every(k=>typeof v[k]==='string'&&/^(0|[1-9][0-9]{0,29})$/.test(v[k] as string)))throw Error('PROJECT_DIRECTORY_INVALID');return Object.freeze({path,device:device as string,inode:inode as string});}
++export function projectRegistration(v:unknown):ProjectRegistration{exact(v,['id','name','directory','approvedRoot']);if(!validId(v['id'])||!projectName(v['name']))throw Error('PROJECT_SCHEMA_INVALID');const directory=directoryIdentity(v['directory']),approvedRoot=directoryIdentity(v['approvedRoot']);if(directory.path!==approvedRoot.path&&!directory.path.startsWith(approvedRoot.path+sep))throw Error('PROJECT_SCOPE_DENIED');return Object.freeze({id:v['id'],name:v['name'],directory,approvedRoot});}
++export function worktreeRegistration(v:unknown):WorktreeRegistration{exact(v,['id','projectId','name','directory']);if(!validId(v['id'])||!validId(v['projectId'])||!projectName(v['name']))throw Error('PROJECT_SCHEMA_INVALID');return Object.freeze({id:v['id'],projectId:v['projectId'],name:v['name'],directory:directoryIdentity(v['directory'])});}
++const overlap=(a:string,b:string)=>a===b||a.startsWith(b+sep)||b.startsWith(a+sep);
++/** Metadata repository only; trusted host must verify filesystem identity/current permissions. */
++export class ProjectRepository {
++ constructor(private readonly db:DatabaseSync,private readonly transaction:<T>(fn:()=>T)=>T){}
++ get(id:string):ProjectRegistration|undefined{if(!validId(id))throw Error('PROJECT_ID_INVALID');const row=this.db.prepare('SELECT id,path,body_json FROM studio_projects WHERE id=?').get(id);if(!row)return undefined;const p=projectRegistration(JSON.parse(String(row['body_json'])));if(p.id!==row['id']||p.directory.path!==row['path'])throw Error('PROJECT_CORRUPT');return p;}
++ worktrees(projectId:string):readonly WorktreeRegistration[]{if(!validId(projectId))throw Error('PROJECT_ID_INVALID');const rows=this.db.prepare('SELECT id,path,body_json FROM studio_worktrees WHERE project_id=? ORDER BY id LIMIT 101').all(projectId);if(rows.length>100)throw Error('PROJECT_WORKTREE_LIMIT');return Object.freeze(rows.map(row=>{const w=worktreeRegistration(JSON.parse(String(row['body_json'])));if(w.projectId!==projectId||w.id!==row['id']||w.directory.path!==row['path'])throw Error('PROJECT_CORRUPT');return w;}));}
++ register(project:ProjectRegistration,worktrees:readonly WorktreeRegistration[]=[],expectedWorktrees?:readonly WorktreeRegistration[]):ProjectRegistration{
++  const p=projectRegistration(project);if(!Array.isArray(worktrees)||worktrees.length>100)throw Error('PROJECT_WORKTREE_LIMIT');const ws=worktrees.map(worktreeRegistration);if(new Set(ws.map(w=>w.id)).size!==ws.length||new Set(ws.map(w=>w.directory.path)).size!==ws.length)throw Error('PROJECT_DUPLICATE');
++  for(const w of ws)if(w.projectId!==p.id||w.directory.path!==p.directory.path&&!w.directory.path.startsWith(p.directory.path+sep))throw Error('PROJECT_SCOPE_DENIED');
++  if(expectedWorktrees!==undefined&&(!Array.isArray(expectedWorktrees)||expectedWorktrees.length>100))throw Error('PROJECT_WORKTREE_LIMIT');const expected=expectedWorktrees?.map(worktreeRegistration);
++  return this.transaction(()=>{
++   const existing=this.get(p.id);if(existing&&JSON.stringify(existing)!==JSON.stringify(p))throw Error('PROJECT_REGISTRATION_CONFLICT');
++   for(const row of this.db.prepare('SELECT id,path FROM studio_projects WHERE id<>?').all(p.id))if(overlap(String(row['path']),p.directory.path))throw Error('PROJECT_PATH_CONFLICT');
++   const before=this.worktrees(p.id);if(expected&&JSON.stringify(before)!==JSON.stringify(expected))throw Error('PROJECT_IDENTITY_CHANGED');if(new Set([...before,...ws].map(w=>w.id)).size>100)throw Error('PROJECT_WORKTREE_LIMIT');
++   if(!existing)this.db.prepare('INSERT INTO studio_projects(id,path,body_json) VALUES(?,?,?)').run(p.id,p.directory.path,JSON.stringify(p));
++   for(const w of ws){const row=this.db.prepare('SELECT body_json FROM studio_worktrees WHERE id=? OR path=?').get(w.id,w.directory.path);if(row){if(JSON.stringify(worktreeRegistration(JSON.parse(String(row['body_json']))))!==JSON.stringify(w))throw Error('PROJECT_REGISTRATION_CONFLICT');continue;}this.db.prepare('INSERT INTO studio_worktrees(id,project_id,path,body_json) VALUES(?,?,?,?)').run(w.id,w.projectId,w.directory.path,JSON.stringify(w));}
++   return this.get(p.id)!;
++  });
++ }
++}
+--- /dev/null
++++ b/packages/studio/package.json
+@@ -0,0 +1,69 @@
++{
++  "name": "@agent-studio/studio",
++  "version": "0.1.0",
++  "private": true,
++  "type": "module",
++  "exports": {
++    ".": {
++      "types": "./dist/index.d.ts",
++      "import": "./dist/index.js"
++    },
++    "./projects": {
++      "types": "./dist/projects.d.ts",
++      "import": "./dist/projects.js"
++    },
++    "./git": {
++      "types": "./dist/git.d.ts",
++      "import": "./dist/git.js"
++    },
++    "./git-reader": {
++      "types": "./dist/git-reader.d.ts",
++      "import": "./dist/git-reader.js"
++    },
++    "./git-pack": {
++      "types": "./dist/git-pack.d.ts",
++      "import": "./dist/git-pack.js"
++    },
++    "./git-diff": {
++      "types": "./dist/git-diff.d.ts",
++      "import": "./dist/git-diff.js"
++    },
++    "./project-registration": {
++      "types": "./dist/project-registration.d.ts",
++      "import": "./dist/project-registration.js"
++    },
++    "./task-creation": {
++      "types": "./dist/task-creation.d.ts",
++      "import": "./dist/task-creation.js"
++    },
++    "./task-service": {
++      "types": "./dist/task-service.d.ts",
++      "import": "./dist/task-service.js"
++    },
++    "./operator": {
++      "types": "./dist/operator.d.ts",
++      "import": "./dist/operator.js"
++    },
++    "./operator-service": {
++      "types": "./dist/operator-service.d.ts",
++      "import": "./dist/operator-service.js"
++    },
++    "./review-control": {
++      "types": "./dist/review-control.d.ts",
++      "import": "./dist/review-control.js"
++    },
++    "./review-service": {
++      "types": "./dist/review-service.d.ts",
++      "import": "./dist/review-service.js"
++    },
++    "./worktree-registration": {
++      "types": "./dist/worktree-registration.d.ts",
++      "import": "./dist/worktree-registration.js"
++    }
++  },
++  "dependencies": {
++    "@agent-studio/database": "0.1.0",
++    "@agent-studio/provider-sdk": "0.1.0",
++    "@agent-studio/runtime": "0.1.0"
++  }
++}
+--- /dev/null
++++ b/packages/studio/src/projects.ts
+@@ -0,0 +1,54 @@
++import {createHash} from 'node:crypto';
++import {lstatSync,realpathSync} from 'node:fs';
++import {isAbsolute,normalize,dirname,sep} from 'node:path';
++import {homedir} from 'node:os';
++import type {SQLiteExecutionJournal,DirectoryIdentity,ProjectRegistration,WorktreeRegistration} from '@agent-studio/database';
++import {validId} from '@agent-studio/provider-sdk';
++import type {StudioProjectView} from './index.js';
++const sensitive=new Set(['.codex','.claude','.gemini','.ssh','.aws','.gnupg','.config','.git']);
++const within=(path:string,root:string)=>path===root||path.startsWith(root+sep);
++function textPath(path:unknown):asserts path is string{if(typeof path!=='string'||!isAbsolute(path)||normalize(path)!==path||path.length>4096||path===sep||/[\x00-\x1f\x7f]/.test(path)||path.split(sep).some(p=>sensitive.has(p))||path===homedir()||['/Users','/private','/private/tmp','/tmp','/etc','/var','/usr','/System','/Library','/Applications','/Volumes'].includes(path))throw Error('PROJECT_PATH_DENIED');}
++function inspect(path:string,root:string):DirectoryIdentity{
++ textPath(path);if(!within(path,root))throw Error('PROJECT_SCOPE_DENIED');const owner=process.getuid?.();if(owner===undefined)throw Error('PROJECT_PERMISSION_UNAVAILABLE');
++ for(let cursor=path;;cursor=dirname(cursor)){const stat=lstatSync(cursor,{bigint:true});if(!stat.isDirectory()||stat.isSymbolicLink())throw Error('PROJECT_PATH_DENIED');if(within(cursor,root)&&(stat.uid!==BigInt(owner)||(stat.mode&0o022n)!==0n))throw Error('PROJECT_PERMISSION_DENIED');if(dirname(cursor)===cursor)break;}
++ if(realpathSync(path)!==path)throw Error('PROJECT_PATH_DENIED');const stat=lstatSync(path,{bigint:true});return Object.freeze({path,device:String(stat.dev),inode:String(stat.ino)});
++}
++const same=(a:DirectoryIdentity,b:DirectoryIdentity)=>a.path===b.path&&a.device===b.device&&a.inode===b.inode;
++const unavailable=(projectId:string):StudioProjectView=>Object.freeze({projectId,registration:'unavailable',name:null,worktrees:Object.freeze([])});
++function exact(v:unknown,keys:string[]):asserts v is Record<string,unknown>{if(!v||typeof v!=='object'||Array.isArray(v)||Object.keys(v).some(k=>!keys.includes(k))||Object.keys(v).length!==keys.length)throw Error('PROJECT_SCHEMA_INVALID');}
++/** Main-only trusted filesystem metadata service. Never reads repository/auth file contents. */
++export class StudioProjectHost {
++ readonly #journal:SQLiteExecutionJournal;readonly #roots:ReadonlyMap<string,DirectoryIdentity>;
++ constructor(journal:SQLiteExecutionJournal,approvedRoots:readonly string[]){if(!Array.isArray(approvedRoots)||approvedRoots.length>32||new Set(approvedRoots).size!==approvedRoots.length)throw Error('PROJECT_ROOTS_INVALID');this.#journal=journal;this.#roots=new Map(approvedRoots.map(path=>{textPath(path);return [path,inspect(path,path)];}));}
++ #root(path:string):DirectoryIdentity{const match=[...this.#roots.values()].filter(r=>within(path,r.path)).sort((a,b)=>b.path.length-a.path.length)[0];if(!match||!same(match,inspect(match.path,match.path)))throw Error('PROJECT_ROOT_REVOKED');return match;}
++ #validate(project:ProjectRegistration):readonly WorktreeRegistration[]{const root=this.#roots.get(project.approvedRoot.path);if(!root||!same(root,project.approvedRoot)||!same(root,inspect(root.path,root.path))||!same(project.directory,inspect(project.directory.path,root.path)))throw Error('PROJECT_ROOT_REVOKED');const trees=this.#journal.projects.worktrees(project.id);for(const tree of trees)if(tree.projectId!==project.id||!within(tree.directory.path,project.directory.path)||!same(tree.directory,inspect(tree.directory.path,root.path)))throw Error('PROJECT_WORKTREE_UNAVAILABLE');return trees;}
++ canRegister(projectId:string):boolean{try{if(!validId(projectId)||this.#journal.projects.get(projectId))return false;return [...this.#roots.values()].some(root=>{try{return same(root,inspect(root.path,root.path));}catch{return false;}});}catch{return false;}}
++ prepareRegistration(projectId:string,source:unknown,expectedWorktrees?:readonly WorktreeRegistration[]):Readonly<{name:string;path:string;commit:()=>ProjectRegistration}>{
++  if(!validId(projectId))throw Error('PROJECT_ID_INVALID');exact(source,['name','path','worktrees']);const input={...source};if(typeof input['name']!=='string'||input['name'].length<1||input['name'].length>128||input['name'].trim()!==input['name']||/[\x00-\x1f\x7f]/.test(input['name']))throw Error('PROJECT_SCHEMA_INVALID');if(!Array.isArray(input['worktrees'])||input['worktrees'].length>100)throw Error('PROJECT_SCHEMA_INVALID');textPath(input['path']);const root=this.#root(input['path']),directory=inspect(input['path'],root.path),project={id:projectId,name:input['name'] as string,directory,approvedRoot:root};
++  const worktrees=input['worktrees'].map(raw=>{exact(raw,['id','name','path']);const w={...raw};textPath(w['path']);if(!within(w['path'],directory.path))throw Error('PROJECT_SCOPE_DENIED');return {id:w['id'] as string,name:w['name'] as string,projectId,directory:inspect(w['path'],root.path)};});
++  const existing=this.#journal.projects.get(projectId);if(existing)this.#validate(existing);
++  let consumed=false;
++  return Object.freeze({name:project.name,path:directory.path,commit:()=>{
++   if(consumed)throw Error('PROJECT_REGISTRATION_CONSUMED');consumed=true;
++   const currentRoot=this.#root(directory.path);if(!same(root,currentRoot)||!same(directory,inspect(directory.path,root.path)))throw Error('PROJECT_IDENTITY_CHANGED');
++   for(const tree of worktrees)if(!same(tree.directory,inspect(tree.directory.path,root.path)))throw Error('PROJECT_IDENTITY_CHANGED');
++   const current=this.#journal.projects.get(projectId);if(current)this.#validate(current);
++   return this.#journal.projects.register(project,worktrees,expectedWorktrees);
++  }});
++ }
++ register(projectId:string,source:unknown):ProjectRegistration{return this.prepareRegistration(projectId,source).commit();}
++ #worktreeId(projectId:string,requestId:string):string{if(!validId(projectId)||!validId(requestId))throw Error('PROJECT_ID_INVALID');return 'desktop-wt-'+createHash('sha256').update(JSON.stringify([projectId,requestId])).digest('hex');}
++ lookupWorktree(projectId:string,requestId:string,name:string):string|undefined{this.authorize(projectId);const id=this.#worktreeId(projectId,requestId),tree=this.#journal.projects.worktrees(projectId).find(w=>w.id===id);if(tree&&tree.name!==name)throw Error('WORKTREE_REQUEST_CONFLICT');return tree?.id;}
++ prepareWorktree(projectId:string,requestId:string,name:string,path:string){
++  const project=this.authorize(projectId),id=this.#worktreeId(projectId,requestId),expected=this.#journal.projects.worktrees(projectId),before=JSON.stringify(expected);textPath(path);
++  if(!path.startsWith(project.directory.path+sep))throw Error('PROJECT_SCOPE_DENIED');
++  const prepared=this.prepareRegistration(projectId,{name:project.name,path:project.directory.path,worktrees:[{id,name,path}]},expected);let consumed=false;
++  return Object.freeze({name,path,worktreeId:id,commit:()=>{if(consumed)throw Error('PROJECT_REGISTRATION_CONSUMED');consumed=true;
++   if(JSON.stringify(this.authorize(projectId))!==JSON.stringify(project)||JSON.stringify(this.#journal.projects.worktrees(projectId))!==before)throw Error('PROJECT_IDENTITY_CHANGED');
++   prepared.commit();return id;
++  }});
++ }
++ authorize(projectId:string):ProjectRegistration{if(!validId(projectId))throw Error('PROJECT_ID_INVALID');const project=this.#journal.projects.get(projectId);if(!project)throw Error('PROJECT_NOT_REGISTERED');this.#validate(project);return project;}
++ authorizeWorktree(projectId:string,worktreeId:string):WorktreeRegistration{if(!validId(worktreeId))throw Error('PROJECT_WORKTREE_INVALID');const project=this.authorize(projectId),tree=this.#validate(project).find(w=>w.id===worktreeId);if(!tree)throw Error('PROJECT_WORKTREE_NOT_REGISTERED');return tree;}
++ view(projectId:string):StudioProjectView{if(!validId(projectId))throw Error('PROJECT_ID_INVALID');try{const project=this.#journal.projects.get(projectId);if(!project)return Object.freeze({projectId,registration:'unregistered',name:null,worktrees:Object.freeze([])});const worktrees=this.#validate(project);return Object.freeze({projectId,registration:'registered',name:project.name,worktrees:Object.freeze(worktrees.map(w=>Object.freeze({id:w.id,name:w.name})))});}catch{return unavailable(projectId);}}
++}
+--- /dev/null
++++ b/packages/studio/src/worktree-registration.ts
+@@ -0,0 +1,13 @@
++import {validId} from '@agent-studio/provider-sdk';
++import {normalizeStudioProjectView} from './index.js';
++import {normalizeProjectRegistrationRequest,decodeProjectRegistrationRequest} from './project-registration.js';
++import type {StudioRegisterProjectRequest} from './project-registration.js';
++import type {StudioProjectView} from './index.js';
++export const STUDIO_WORKTREE_CHANNEL='studio:register-worktree' as const;
++export const normalizeWorktreeRequest=normalizeProjectRegistrationRequest,decodeWorktreeRequest=decodeProjectRegistrationRequest;
++export const WORKTREE_ERRORS=['INVALID_REQUEST','UNAVAILABLE','BUSY','CANCELLED','STALE','CONFLICT','REGISTRATION_FAILED'] as const;
++export type WorktreeError=typeof WORKTREE_ERRORS[number];
++export type WorktreeResponse=Readonly<{requestId:string;ok:true;data:Readonly<{project:StudioProjectView;worktreeId:string}>}|{requestId:string|null;ok:false;code:WorktreeError}>;
++export const worktreeFailure=(requestId:string|null,code:WorktreeError):WorktreeResponse=>Object.freeze({requestId,ok:false,code});
++const exact=(v:unknown,keys:readonly string[]):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&Object.keys(v).every(k=>keys.includes(k));
++export function createWorktreeBridge(projectId:string,send:(channel:typeof STUDIO_WORKTREE_CHANNEL,request:StudioRegisterProjectRequest)=>Promise<unknown>){if(!validId(projectId)||typeof send!=='function')throw Error('WORKTREE_INVALID');const transport=send;return Object.freeze({async registerWorktree(raw:StudioRegisterProjectRequest):Promise<WorktreeResponse>{let request;try{request=normalizeWorktreeRequest(raw);}catch{return worktreeFailure(null,'INVALID_REQUEST');}try{const v=await transport(STUDIO_WORKTREE_CHANNEL,request);if(!v||typeof v!=='object')throw Error();const r={...v} as Record<string,unknown>;if(r.requestId!==request.requestId)throw Error();if(r.ok===false){if(!exact(r,['requestId','ok','code'])||!WORKTREE_ERRORS.includes(r.code as WorktreeError))throw Error();return worktreeFailure(request.requestId,r.code as WorktreeError);}if(!exact(r,['requestId','ok','data'])||r.ok!==true||!exact(r.data,['project','worktreeId']))throw Error();const project=normalizeStudioProjectView(r.data.project,projectId),id=r.data.worktreeId;if(project.registration!=='registered'||!validId(id)||!project.worktrees.some(w=>w.id===id&&w.name===request.name))throw Error();return Object.freeze({requestId:request.requestId,ok:true,data:Object.freeze({project,worktreeId:id})});}catch{return worktreeFailure(request.requestId,'REGISTRATION_FAILED');}}});}
+--- /dev/null
++++ b/phase6/COMPLETION-GATES.md
+@@ -0,0 +1,19 @@
++# Phase 6 — Các gate còn lại
++
++Đối chiếu phạm vi hiện có trong docs/06-UI-UX-SPECIFICATION.md, phase6/PLAN.md và roadmap; đây là danh sách kiểm tra, không sửa yêu cầu đã duyệt. Native provider và merge giữ OFF. Checkpoint từng mốc không đồng nghĩa toàn Phase6 hoàn tất.
++
++| Phần | Evidence hiện có | Cần hoàn thiện trước closing QA |
++| --- | --- | --- |
++| Desktop boundary | Sandboxed Electron, context isolation, fixed IPC, project scope, deny network/navigation/Node | Rerun E2E cho tất cả write endpoints được thêm; không thay bằng mock-only security assertion |
++| Project/worktree | Durable directory registry, current grant/identity fences, project view; project registration UI614/54; nested worktree registration có main confirmation/listCAS, developer và independent703/93 scoped PASS tại worktree-registration-ui/ | Đã có đăng ký thư mục worktree hiện có và unavailable states; không suy ra Git creation/verification/isolation từ metadata. Current scope chưa có project switching hoặc sửa/xóa identity; actual Git qualification và closing acceptance vẫn cần đối chiếu |
++| Task | Journal timeline, step/execution/cleanup facts, exact recorded proposal và diff | Task creation/criteria/runtime pin có checkpoint631/62; cần requirements version/edit; source-qualified test/change evidence view có checkpoint645/69, chưa actual artifact/test-content verification |
++| Controlled operator | Headless proposal/reconciliation/recovery APIs đã QA | Unlaunched operator preview/host-gated candidate có warm checkpoint661/77; production cần actual supervisor. Analysis-only decision/confirmation có scoped688/85; mặc định authority unavailable. Recovery mới validated plan preview, còn mutation/confirmation và trusted host gắn exact plan/revision/artifact/current permission; không tạo supervisor/owner proof từ renderer hoặc giả lập |
++| Baseline các màn hình khác | Backend agents/accounts/roles/rules/workflow/memory đã có các checkpoint riêng | Đối chiếu UI agents/accounts/roles/rules, workflow editor, recovery, logs/settings với docs/06; chưa có evidence desktop đầy đủ, không đánh dấu xong chỉ vì backend đã có |
++| Git read/review | Loose/packed/linked object acquisition, tree review, bounded text diff | Bounded startup mitigation có default672/77 và5first-use samples mỗi bên; không universal cold/load/rootcause proof. Giữ rõ explicit commits khác live HEAD/workingtree; artifact/test/owner qualification chưa có. Không bật merge để hoàn thành UI |
++| Closing QA | Independent reports/checkpoints từng mốc | Tổng hợp acceptance matrix, fresh E2E, review các giới hạn/rủi ro còn mở và owner gate trước Phase7 |
++
++Mốc task creation/criteria đã đạt scoped QA631/62 với transaction nguyên tử và requirements binding vào memory/execution. Source-qualified test/change evidence view đã đạt scoped QA645/69. Unlaunched operator console đã có warm scoped QA661/77, default action unavailable nếu thiếu trusted supervisor. Mốc review-control đã bổ sung analysis approve/reject và readonly recovery plan, developer default retest688/85 + independent first default688/85 PASS; initial root60s443partial timeout và lỗi JSON-order replay đã sửa vẫn giữ evidence. Còn recovery mutation và real owner/supervisor qualification; sửa requirements cần luồng version/approval riêng. Không chỉ thêm trường hiển thị mà bỏ authoritative pinning, không tự launch provider khi tạo task.
++
++Account/CLI thật, credential/OS isolation, native tokenizer/enforcement, signing/notarization và release giữ gate riêng từ các quyết định trước; không coi QA synthetic là xác minh thật. Git helper từng lỗi ở parallel598 và tái hiện660/661 tại operator milestone. Fresh focused trace bắt first-call500ms timeout, warm retry pass cùng binary; chưa chứng minh OS rootcause. Evidence gốc giữ nguyên: manual concurrency2/180s retest ở mốc operator không biến scripts/check concurrency4 FAIL cũ thành PASS. Mốc git-startup tiếp theo thêm strict instance-first retry sau current-authority revalidation, không warmup/tăng production500ms/helper/2s/84call budgets. Developer và independent default concurrency4/60s672/672 và77/77Electron PASS; mỗi bên5first-use private-helper samples PASS, root có một actual timeout recovered, independent không gặp actual retry. Known first-timeout case đã có scoped mitigation/checkpoint; OS rootcause và universal cold/load availability vẫn chưa chứng minh vì OS caches không reset, không gọi đây là closing load qualification.
++
++Các ý owner bổ sung (skills/training/level riêng theo role, văn phòng agentic, chọn một role làm việc riêng) giữ tại backlog/POST-PHASE-EXTENSIONS.md để triển khai sau các phase hiện tại, chưa lồng vào Phase6.
+--- /dev/null
++++ b/phase6/STATUS.md
+@@ -0,0 +1,24 @@
++# Phase 6 — Trạng thái
++
++Owner đã cho tiếp tục Phase6 theo ADR016 sau Phase5 headless489QA. Native và merge luôn tắt.
++
++- Foundation project-scoped read service/DTO bridge: independent isolated502PASS, checkpoint phase6/results/checkpoint.json.
++- Desktop Electron/React + actual read-only IPC: developer506regressions và10Electron checks PASS; independent final evidence tại desktop/QA-REPORT.md, checkpoint desktop/results/checkpoint.json.
++- Project/worktree directory registration: schema18/main path admission, read-only project view; developer520regressions +15Electron checks PASS, final independent verdict/checkpoint tại projects/QA-REPORT.md và projects/results/checkpoint.json. Chưa Git worktree verification/creation.
++- Task detail và recorded review: bounded timeline/execution facts/exact proposal decisions, selected refresh và path fencing; developer534regressions+21Electron checks PASS, final verdict/checkpoint tại tasks/QA-REPORT.md và tasks/results/checkpoint.json. Chưa repo/diff verification hoặc owner authority.
++- Git snapshot foundation: memory-only commit/tree comparison và read-only IPC/UI; developer547tests+26Electron checks PASS, final QA/checkpoint tại git/QA-REPORT.md và git/results/checkpoint.json. Production filesystem reader vẫn BLOCKED vì chưa qualified OS boundary; chưa actual repo/blob/content diff.
++- Descriptor Git reader: opt-in bundled C openat helper ngoài approved roots, actual loose commit/tree repository acquisition và UI source; developer561regressions+32Electron checks PASS, final QA/checkpoint tại git-reader/QA-REPORT.md và git-reader/results/checkpoint.json. Gỡ gate acquisition trong scope trusted host/helper, không general OS sandbox; packs/linked worktree/blob/content diff chưa có. Historical probe BLOCKED giữ nguyên.
++- Packed/linked Git acquisition: bounded pack-v2/index-v2/OFS/REF và registered nested worktree metadata; developer583regressions+39Electron checks PASS, QA/checkpoint tại git-packed/QA-REPORT.md và git-packed/results/checkpoint.json. Chưa content diff/blob/HEAD/workingtree/artifact/owner verification; large/outside-layout unsupported fail closed.
++- Content diff: selected verified regular text blobs, exact newline-preserving bounded plaintext và whole-file known-sensitive heuristics; developer598regressions+46Electron checks PASS, QA/checkpoint tại git-diff/QA-REPORT.md và git-diff/results/checkpoint.json. Không universal secret/artifact/HEAD/workingtree/owner/merge proof.
++- Project registration UI: name-only fixed write channel + native main picker/confirmation, current grant/document-generation/single-flight/expiry fences, prepared identity revalidation và atomic metadata persistence; developer và independent isolated614tests+54Electron checks PASS; QA/checkpoint tại project-registration-ui/QA-REPORT.md và project-registration-ui/results/checkpoint.json. Workflow readonly, native/merge OFF. Chưa project switching/worktree registration UI.
++- Task creation: schema19 atomic task/run/context/controlled marker/dedupe, canonical requirements+criteria runtime/handoff binding, current plan CAS và fixed desktop confirmation/read views; developer và independent isolated631tests+62Electron checks PASS; QA/checkpoint tại task-creation/QA-REPORT.md và task-creation/results/checkpoint.json.
++- Evidence view: readonly bounded handoff refs/digests + exact historical context/input/admission/event/transition checks, requested/applied distinction và separate recovery control count; artifact/test/owner verification false; developer và independent isolated645tests+69Electron checks PASS; QA/checkpoint tại evidence/QA-REPORT.md và evidence/results/checkpoint.json.
++- Operator host-integration: scoped unlaunched preview/audit và fixed main-confirmed reconciliation path với inside-coordinator sync guard, pending supervisor tracking/tombstone; production thiếu trusted host nên action unavailable. developer/independent warm manual concurrency2/180s661tests+77Electron PASS; QA/checkpoint tại operator/. Original scripts/check660/661 và first-fresh-helper500ms timeout giữ nguyên; cold availability OPEN, OS rootcause chưa chứng minh.
++- Git startup mitigation: instance-first exact empty-buffer timeout retry sau current grant/helper revalidation, same500ms/call/2s/84call budgets; developer và independent default concurrency4/60s672tests+77Electron PASS. Mỗi bên5private-helper first-use samples PASS; root có một actual timeout recovered, independent không gặp actual retry. QA/checkpoint tại git-startup/. Historical failures không xóa; OS caches chưa reset, rootcause/universal cold reliability chưa chứng minh. Đây là scoped mitigation, không wholePhase6 closing QA.
++- Review-control: analysis-only approve/reject qua fixed main confirmation/authority, canonical durable replay và exact historical receipt; default authority unavailable. Recovery chỉ validated plan preview. Developer exact default retest688/688PASS và independent first default688/688PASS, mỗi bên85/85Electron. Initial default60s443partial timeout và real orderingFAIL giữ nguyên; QA/checkpoint tại review-control/. Không wholePhase6 sign-off.
++- Worktree registration: name-only main picker/confirmation cho thư mục con có sẵn, durable ID/current-grant retry, selected/old identity và transactional list CAS. Developer và independent first-default703/703tests+93/93Electron PASS; QA/checkpoint tại worktree-registration-ui/, pre-fix concurrent-append FAIL giữ nguyên. Không Git create/verification hoặc execution grant.
++- Còn lại: task criteria version/edit và actual test/artifact content verification, actual Git/worktree qualification và unsupported management scope đã ghi, recovery mutation UI/trusted authority, closing Git read/review qualification; mỗi milestone cần independent QA/checkpoint. Chưa whole Phase6/Phase7/release/production approval.
++
++Chi tiết giới hạn và cách chạy tại desktop/REPORT.md. Native/OS/credential/owner/Git qualification vẫn gate riêng; không tự đổi account để né quota.
++
++Danh sách đối chiếu closing gate chi tiết tại COMPLETION-GATES.md; các màn hình baseline chưa có evidence desktop phải được kiểm trước khi chốt Phase6.
+--- /dev/null
++++ b/phase6/worktree-registration-ui/CHECKPOINT.md
+@@ -0,0 +1,7 @@
++# Checkpoint — Worktree directory registration UI
++
++Ngày 2026-12-02, branch codex/phase-6-development-studio. Predecessor phase6/review-control/results/checkpoint.json. Schema19 không đổi, native/merge tắt; repository unborn, không commit/merge/deploy.
++
++Fixed name-only IPC, native main selection/confirmation, strict descendant/current identity/list fences và durable request-derived worktree ID. Exact lookup sau reopen không picker; không Git creation/verification hoặc execution grant. Independent interleaving failure được giữ; in-transaction expected-list CAS đã sửa và focused tests đạt.
++
++Developer6 và independent9 focused PASS. Developer first default4/60 build/C/typecheck703/703PASS57.365s, actual93/93Electron PASS. Independent fresh293sourcefiles/20copied dependency trees unchanged, first default703/703PASS56.062s và93/93actualElectron PASS. Giữ concurrency4/cap60s, không fallback. QA report/manifest và checkpoint hashes xác minh riêng; giữ QA-WT09 pre-fix actualFAIL. Kết quả cuối, hashes/changed files/predecessor chain và QA binding ghi tại results/checkpoint.json sau evidence đầy đủ. PLAN/REPORT/QA-REPORT mô tả scope, risks và blockers; không wholePhase6 sign-off.
+--- /dev/null
++++ b/phase6/worktree-registration-ui/PLAN.md
+@@ -0,0 +1,11 @@
++# Phase 6 — Đăng ký thư mục worktree hiện có
++
++Tiếp checkpoint review-control688/85; owner đã cho tiếp tục Phase6, ADR016 không đổi. Nhánh codex/phase-6-development-studio, native và merge tắt; không Phase7 hoặc real-provider/auth/deploy.
++
++Phạm vi FR04: name-only fixed IPC, main-owned folder picker và confirmation, strict descendant của registered project, owner/permission/symlink/dev/inode checks. Chỉ lưu metadata cho thư mục có sẵn, không Git CLI/create/isolation verification hoặc execution grant. Không remove/rebind/delete/switch project.
++
++Request ID tạo stable worktree ID từ project+request bằng SHA256. Exact retry sau restart/current grant trả existing minimal receipt không picker; cùng request đổi name conflict. Renderer không chọn directory path, root, project ID, worktree ID hoặc command.
++
++Pin selected directory trước native confirmation; kiểm lại current project/root/all existing trees và immutable list snapshot trước commit. List CAS phải kiểm trong BEGIN IMMEDIATE transaction để chặn append đồng thời ở khoảng giữa host check và repository insert. Giữ atomic rollback/max100; không sửa schema19 hoặc C helper/check harness.
++
++Fencing document/frame/URL/generation/120s/single-flight và cancellation ở cả hai dialogs. UI name form, states và persistent list; unavailable khi grant/identity thay đổi. Test focused/negative/persistence/atomicity +actual Electron và full regression, independent copy QA/report/checkpoint. Giữ logs failure, không đánh dấu chưa chạy là PASS.
+--- /dev/null
++++ b/phase6/worktree-registration-ui/QA-DESIGN.md
+@@ -0,0 +1,30 @@
++# Thiết kế QA độc lập — đăng ký thư mục worktree
++
++Reviewer `/root/phase5_gate_review`, ngày 2026-12-02. Review trước implementation, không sửa business code. Chưa có kết quả test candidate mới.
++
++Baseline review-control checkpoint được kiểm tra: 30 requirements, 507 source hashes, 195 artifacts và predecessor khớp. Checkpoint SHA256 `57c075bbfc2db810488a715ba243dcf442b2f69ecad7abf53b48f6aadad3e76f`.
++
++## Phạm vi phù hợp
++
++Theo FR-04 trong docs/03 và Projects UI trong docs/06, có thể đăng ký thư mục đã tồn tại lồng trong registered project với native picker và confirmation. Không tạo/xóa/rebind worktree; không Git CLI, checkout, branch, HEAD/config/workingtree read hoặc chứng minh đây là Git worktree. Tính đúng metadata là một phần Phase 6, không đóng toàn bộ phase hoặc mở native/merge.
++
++## Ràng buộc thiết kế
++
++Fixed IPC chỉ nhận bounded requestId/name, canonical snapshot; không nhận path/root/projectId/worktreeId/commands. Main giữ project authority và suy ra durable ID từ project + requestId. Native picker bind owner window, chỉ chọn existing directory. Selected directory phải là strict descendant của project, không project root hoặc sibling prefix; existing host/repo hiện cho equality nên luồng mới cần enforce điều kiện chặt này.
++
++Trước picker và sau mọi await, xác minh current document/generation/expiry/window và registered project/root cùng tất cả existing worktree identities. Pin selected path/device/inode trước confirmation, kiểm tra lại ngay trước append transaction. Không tự tạo root grant từ DB/renderer. Parent path, symlink, permission, sensitive components và path replacement phải fail closed theo host metadata policy.
++
++Lookup durable ID trước picker: exact same project/requestId/name/current grant trả original registration không mở lại dialog. Same ID khác name phải conflict; path/ID khác không được overwrite existing rows. New attempt cần new requestId. ID/request correlation không phải owner proof. Atomic repository append giữ nguyên project và existing worktrees; duplicate ID/path/limit/fault rollback không partial rows.
++
++Native confirmation hiển thị exact selected directory/name nhưng response/UI chỉ có bounded IDs/names, không absolute path/dev/inode. Confirmation không attest Git hoặc quyền OS execution. Cancel trước commit không ghi; navigation sau commit không biến outcome thành CANCELLED. Nếu view sau commit bị lỗi, retry theo durable identity phải phục hồi outcome hoặc báo unavailable/conflict rõ ràng, không tự đăng ký lần hai.
++
++## Negative matrix
++
++- Renderer extra path/root/projectId/id/command; malformed name/control chars/oversized request; foreign window/subframe hoặc forged response authority.
++- Unregistered project/revoked root trước picker; existing unrelated worktree symlink/deleted/replaced/mode drift; path equality/project sibling/outside/root/sensitive component; symlink ancestor và selected inode bị thay trong confirmation.
++- Reload cùng URL qua picker hoặc confirmation, expiry, closed window, simultaneous requests, cancel cả hai giai đoạn; final synchronous lifetime/grant check trước commit.
++- Exact retry/lost response/reopen không gọi picker/confirmation lại; reversed key order không conflict; same requestId khác name conflict; same path khác ID conflict; cross-project durable-ID scope.
++- SQL fault và 100-worktree bound; append concurrent/new metadata không mất registrations; no mutation existing project/name/path; postcommit read failure/reload không báo cancelled sai.
++- Strict response schema/frozen copy/correlation/no filesystem path leak/no Git/native/merge claim; actual Electron empty/loading/error/registered/unavailable và keyboard access. Injected dialog fixtures không qualification native human consent.
++
++Chỉ chạy full regression và actual Electron sau rootDONE/source freeze; giữ mọi FAIL evidence, source/dependency provenance và final checkpoint/independent QA. Không tăng timeout, thay yêu cầu hoặc sửa production trong vai trò QA.
+--- /dev/null
++++ b/phase6/worktree-registration-ui/QA-REPORT.md
+@@ -0,0 +1,40 @@
++# QA độc lập — đăng ký thư mục worktree hiện có
++
++Reviewer `/root/phase5_gate_review`, ngày 2026-12-02. **SCOPED PASS** cho đăng ký metadata của existing strict-descendant directory trong registered project. Không tạo/xác minh Git worktree, không cấp quyền execution, không kết luận hoàn tất Phase 6. QA chỉ thêm test/evidence, không sửa production code.
++
++## Kết quả kiểm chứng
++
++Trước thay đổi, checkpoint review-control được đối chiếu: 30 requirements, 507 source hashes, 195 artifacts và predecessor khớp; SHA256 `57c075bbfc2db810488a715ba243dcf442b2f69ecad7abf53b48f6aadad3e76f`. Thiết kế theo FR-04 trong docs/03, Projects UI docs/06 và permission/IPC boundary.
++
++Sau source freeze, QA tạo private workspace mới với **293 source files**. `scripts/check.mjs` mặc định đạt cả build/C compile/typecheck/tests: **703/703 PASS**, không fail/cancel/skip, test command 56.062 ms. Concurrency 4, timeout lệnh test 60 giây và production budgets giữ nguyên; không retry/fallback full suite. Developer full mặc định đầu tiên cũng đạt 703/703 trong 57.365 ms.
++
++Helper C được compile mới trong check, manifest source/binary SHA kiểm chứng; desktop bundle mới đạt. **93/93 kiểm tra Electron thực tế** trên 13 chế độ đạt, gồm 12 chế độ cũ 85 checks và worktree-registration mới 8. Đã xem hai ảnh độc lập `worktree-form.png` và `worktree-registered.png`: form/list đọc được, response chỉ tên/ID, hiển thị rõ registration không xác minh Git hoặc cấp quyền chạy agent.
++
++20 installed pinned dependency trees được sao chép và đối chiếu version/hash/size/mode/link, gồm 1.099 regular files và 14 symlinks. Source/dependency không đổi sau chạy. Không phải cold npm ci hoặc tải/xác minh publisher độc lập. Electron 45.5.0 chạy với host approval, HOME riêng, synthetic fixture và sandbox/security flags giữ nguyên. Không auth store, account thật, production repo hoặc network install.
++
++## Business failure được tái hiện và sửa
++
++**QA-WT09 FAIL trước sửa**: chèn một registration hợp lệ khác sau host final list check nhưng trước candidate repository transaction; `prepared.commit()` vẫn chấp nhận candidate. Assertion yêu cầu từ chối đã thất bại với `Missing expected exception`. Đây là race thực tế ở ranh giới transaction, khác với trường hợp list đổi trước host check vốn đã bị chặn.
++
++Evidence `results/qa-race-before-fix.log` và `.json` giữ nguyên source/dist/test hashes trước sửa. Fix truyền expected worktree list đã snapshot vào repository và so sánh trong transaction BEGIN IMMEDIATE trước bất kỳ insert. Retest QA-WT09 từ chối candidate, chỉ giữ registration thắng trước cùng rows cũ. Cả **9/9 focused QA cases** và typecheck đạt sau sửa; full suite độc lập cuối cũng chạy case này. Không sửa lỗi bằng nới timeout hoặc bỏ assertion.
++
++## Coverage độc lập
++
++- List thay đổi trước host check và trong gap trước SQL transaction; giữ concurrent winner, không mất metadata cũ.
++- Selected inode bị thay hoặc unrelated registered worktree trở nên unsafe phải chặn commit.
++- Project root equality, sibling prefix, symlink và sensitive component không được đăng ký.
++- SQL insertion fault rollback append; exact durable-ID lookup hoạt động sau journal reopen; same request ID khác name conflict.
++- Reload cùng URL tại cả picker và confirmation, expiry và foreign sender không mutate.
++- Lost-reply replay qua main handler/fixed bridge với key order đảo không mở lại dialog; navigation sau committed transaction vẫn trả committed outcome.
++- Exact DTO/correlation/project/worktree/name checks từ chối path/authority extras; host error được redaction.
++- Giới hạn 100 được kiểm tra trước picker, không gọi dialog khi đã đầy.
++
++Main giữ project authority và deterministic ID từ project/request ID; renderer chỉ gửi bounded name/request ID. Current root/project/all existing worktree identities và selected inode được revalidate; không rebind/remove/delete. Native confirmation hiển thị selected directory nhưng transport/UI không trả absolute path/device/inode. Confirmation UX không phải owner identity hoặc proof OS execution permission.
++
++## Giới hạn còn giữ
++
++Registration chứng minh directory metadata theo trusted host policy, không chứng minh cấu trúc Git/HEAD/branch hoặc actual worktree isolation. Fixture dialog injection không qualification human native picker/confirmation. Permission/path checks không biến filesystem thành atomic snapshot hoặc chống compromised trusted host/same-UID application code.
++
++Native provider, merge, production operator supervisor và recovery mutation giữ tắt/chưa được bật. Whole Phase 6 và release qualification theo `phase6/COMPLETION-GATES.md`. Historical timing/cold-start FAIL và qualification caveats giữ nguyên; mốc này không chạy lại first-use OS-cache qualification.
++
++Evidence chính: `results/qa-focused.json`, `qa-focused-after-cas.log`, `qa-race-before-fix.log/json`; `qa-isolated/reproduction.json`, default check logs/summary, helper manifest, 13 runtime summaries và hai ảnh đã xem. Manifest cuối: `results/qa-final/source-hashes.json`.
+--- /dev/null
++++ b/phase6/worktree-registration-ui/REPORT.md
+@@ -0,0 +1,31 @@
++# Phase 6 — Đăng ký thư mục worktree hiện có
++
++Ngày 2026-12-02, branch codex/phase-6-development-studio; tiếp ADR016 và checkpoint review-control688/85. Không đổi baseline yêu cầu. Native/merge tắt, không Phase7/deploy/real-account/network/dependency install.
++
++## Implementation và findings
++
++Đã thêm name-only fixed channel studio:register-worktree và frozen preload method registerWorktree. Main giữ project scope, native directory picker và confirmation; renderer không gửi path/project/root/worktree ID hoặc command. Name dùng cùng strict bounded normalizer của project registration, request canonical theo trường cố định.
++
++Main tạo ID bằng SHA256 của mảng [projectId,requestId]. Current-authorized exact ID/name lookup trước picker trả persisted minimal receipt sau restart hoặc lost reply; cùng request đổi name conflict. Receipt chỉ project/worktree IDs và names, không paths/dev/inode/Gitverified claims. Durable registry có immutable entries; không thêm receipt table/schema migration.
++
++Thư mục chọn phải tồn tại và là strict descendant của registered project; project root, prefix sibling, symlink hoặc sensitive path bị chặn. Host kiểm ownership/mode/canonical path/root/project identity, tất cả old worktrees và selected directory inode đã pin trước confirmation. Max100 worktrees, exact retry vẫn hoạt động ở giới hạn. Không đọc nội dung repository/auth hoặc gọi Git CLI.
++
++Document URL/main-frame/sender/generation/120s/single-flight fencing cho cả picker và confirmation. Cancel không ghi metadata; current permission/directory/list thay đổi thì discard prepared plan. Prepared object dùng một lần. Không await giữa final document check, host identity revalidation và SQLite commit. Navigation sau commit không đổi persisted outcome thành cancellation; lỗi đọc sau commit vẫn cần lookup/reload trước thử lại.
++
++Independent QA-WT09 bắt business failure trước fix: host đã so danh sách cũ, nhưng append khác chen vào trước repository transaction thì candidate vẫn được ghi. Log qa-race-before-fix và hash snapshot giữ nguyên. Đã thêm optional expectedWorktrees snapshot vào repository.register và so danh sách hiện hành bên trong BEGIN IMMEDIATE trước insert. Interleaving test sau fix reject, chỉ giữ parallel winner; không rollback nhầm row của giao dịch khác. Host vẫn kiểm snapshot trước commit và pin filesystem identity; DB CAS không phải atomic filesystem/OS sandbox.
++
++UI thêm form tên/chọn thư mục có sẵn, trạng thái busy/cancel/error/success và persisted list. Current grant/identity bị thu hồi làm project unavailable, loại stale controls; khôi phục cần fresh read. Đã xem hai ảnh actual Electron trước/sau ở1100×760: form/list/message đọc được. Không full accessibility/human dialog qualification.
++
++## Kiểm thử
++
++Developer6 focused +independent9 focused PASS, typecheck PASS; new actual Electron8/8 PASS trước và sau CAS fix. Native dialogs dùng main-only synthetic answers; không chứng minh human owner identity. Negative cases: request injection/foreign frame, strict descendant/symlink/sensitive paths, picker/confirm cancellation/reload/expiry, inode/oldtree/current list changes, atomic insert fault, max100, minimal DTO và idempotent reopen/reordered request.
++
++Developer first default scripts/check.mjs giữ concurrency4/cap60s: build/Ccompile/typecheck và703/703tests PASS,0fail/cancel/skip; Node command57.365s.12modes desktop cũ85checks và mode mới8checks PASS, tổng93/93. Independent fresh copy293sourcefiles và20copied pinned dependency trees không đổi trước/sau chạy. Default build/C/typecheck và703/703tests PASS ngay lượt đầu,0fail/cancel/skip, Node command56.062s; freshbundle và13actualElectron modes93/93PASS. Không fallback/nới cap/concurrency hoặc new cold-start qualification. Dependency copies đối chiếu version/hash/mode/size/link gồm1099regular files+14symlinks, không cold npm ci/tải độc lập/publisher signature proof. Final QA/report/manifest gắn checkpoint riêng. Initial race acceptance failure không xóa hoặc biến thành fixture error.
++
++## Giới hạn và blocker còn lại
++
++Đây là registration metadata cho nested existing directory, không tạo hoặc xác minh actual Git worktree, branch, HEAD, worktree isolation hoặc artifact contents. Không tự chọn worktree cho Git reader/execution; trusted main composition và existing admission gates vẫn quyết định. Không rename/remove/rebind/repair directory identity hoặc project switching; stale immutable registry fail closed, không tự adopt inode mới.
++
++Main configured root grants là quyền hiện hành, không DB tự cấp lại khi restart. Same-UID hostile host/OS race không được giải quyết bằng path checks; signing/OS/credential/native qualification giữ gate riêng. Không quota rotation hoặc provider launch.
++
++Phase6 chưa xong: requirements version/edit, recovery mutation/trusted supervision, các màn hình agents/accounts/roles/rules/workflow/logs/settings và closing acceptance QA còn phải đối chiếu. Các extension role skills/level/office/solo tiếp tục hoãn theo backlog; không tự chuyển Phase7.
+--- /dev/null
++++ b/scripts/test-desktop.py
+@@ -0,0 +1,24 @@
++"""Actual Electron integration; separate HOME/profile, bounded runtime, retained logs."""
++import json,os,subprocess,sys,tempfile
++from pathlib import Path
++repository=Path(__file__).resolve().parent.parent
++output=(repository/(sys.argv[1] if len(sys.argv)>1 else 'phase6/desktop/results/developer-runtime')).resolve();output.mkdir(parents=True,exist_ok=True)
++import shutil
++node=shutil.which('node')
++mode=sys.argv[2] if len(sys.argv)>2 else 'desktop'
++if mode not in ['desktop','projects','tasks','git','git-reader','git-packed','git-diff','project-registration','task-creation','evidence','operator','review-control','worktree-registration']:raise RuntimeError('Unknown desktop test mode')
++prefix='' if mode=='desktop' else mode+'-'
++seed='scripts/'+prefix+'desktop-seed.mjs'
++launcher='tests/'+prefix+'desktop-launch.mjs'
++with tempfile.TemporaryDirectory(prefix='agent-studio-desktop-home-',dir='/private/tmp') as home:
++ config=Path(home)/'fixture.json'
++ subprocess.run([node,seed,str(config)],cwd=repository,check=True,env={'HOME':home,'PATH':str(Path(node).parent)+':/usr/bin:/bin','TMPDIR':home})
++ try:
++  result=subprocess.run([str(repository/'node_modules/electron/dist/Electron.app/Contents/MacOS/Electron'),launcher,str(config),str(output)],cwd=repository,env={'PATH':'/usr/bin:/bin','HOME':home,'TMPDIR':home,'ELECTRON_ENABLE_LOGGING':'1'},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=50)
++  (output/'runtime.log').write_text(result.stdout);print(result.stdout[-6000:]);
++  summary=output/'summary.json'
++  sys.exit(0 if result.returncode==0 and summary.exists() and json.loads(summary.read_text()).get('status')=='PASS' else 1)
++ except subprocess.TimeoutExpired as error:
++  log=(error.stdout or b'');log=log.decode(errors='replace') if isinstance(log,bytes) else log
++  (output/'runtime.log').write_text(log+'\nTIMEOUT 50s\n')
++  (output/'summary.json').write_text(json.dumps({'status':'BLOCKED','reason':'Electron timed out after 50s'},indent=2)+'\n');print(log[-6000:]);sys.exit(1)
+--- /dev/null
++++ b/scripts/worktree-registration-desktop-seed.mjs
+@@ -0,0 +1,4 @@
++import {projectFixture} from '../tests/projects-helpers.ts';
++import {mkdirSync,writeFileSync} from 'node:fs';
++import {join} from 'node:path';
++const f=await projectFixture();f.host.register(f.run.projectId,f.registration);const target=join(f.path,'new-tree'),outside=join(f.root,'outside');mkdirSync(target,{mode:0o700});mkdirSync(outside,{mode:0o700});await f.manager.shutdown();f.journal.close();writeFileSync(process.argv[2],JSON.stringify({directory:f.directory,root:f.root,path:f.path,target,outside,tree:f.tree,projectId:f.run.projectId,runId:f.run.runId}));
+--- /dev/null
++++ b/tests/desktop-smoke.mjs
+@@ -0,0 +1,38 @@
++// Main-process integration fixture. No test hooks or privileged renderer APIs shipped.
++import {app,protocol,BrowserWindow,ipcMain} from 'electron';
++import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
++import {join,resolve} from 'node:path';
++import assert from 'node:assert/strict';
++import {SQLiteExecutionJournal} from '@agent-studio/database';
++import {createStudioWindow} from '../apps/desktop/window.mjs';
++import {fileURLToPath} from 'node:url';
++import {StudioReadService} from '@agent-studio/studio';
++import {DOCUMENT_URL,createReadHandler} from '../apps/desktop/policy.mjs';
++const config=JSON.parse(readFileSync(process.argv[2],'utf8')),output=resolve(process.argv[3]);mkdirSync(output,{recursive:true});
++app.on('window-all-closed',()=>{});
++app.setPath('userData',join(output,'private-profile'));
++protocol.registerSchemesAsPrivileged([{scheme:'studio-app',privileges:{standard:true,secure:true,supportFetchAPI:true,corsEnabled:true}}]);app.enableSandbox();
++const checks=[];let journal,window;
++async function check(name,fn){await fn();checks.push(name);}
++async function capture(contents,name){await contents.executeJavaScript('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))');await new Promise(resolve=>setTimeout(resolve,100));writeFileSync(join(output,name+'.png'),(await contents.capturePage()).toPNG());}
++async function until(predicate){for(let i=0;i<100;i++){if(await predicate())return;await new Promise(r=>setTimeout(r,50));}throw Error('DESKTOP_WAIT_TIMEOUT');}
++async function run(){try{
++ await app.whenReady();journal=new SQLiteExecutionJournal(config.directory);window=await createStudioWindow({journal,projectId:config.projectId,show:true});const wc=window.webContents;
++ const js=code=>wc.executeJavaScript(code);
++ await until(()=>js('document.body.innerText.includes("desktop-second")'));
++ await check('actual sandbox preferences and main-world absence of Node',async()=>{const p=wc.getLastWebPreferences();assert.equal(p.sandbox,true);assert.equal(p.contextIsolation,true);assert.equal(p.nodeIntegration,false);assert.equal(p.webSecurity,true);assert.deepEqual(await js('[typeof require,typeof process,typeof Buffer,Object.keys(window.agentStudio)]'),['undefined','undefined','undefined',['read','registerProject','registerWorktree','reconcileUnlaunched','createTask','decideAnalysis']]);assert.equal(wc.session.isPersistent(),false);});
++ await check('real journal -> IPC -> frozen bridge -> React list/detail',async()=>{const rows=await js('window.agentStudio.read({requestId:"smoke",kind:"workflows",limit:100})');assert.equal(rows.ok,true);assert.equal(rows.data.length,2);assert.equal(rows.data.find(r=>r.runId==='desktop-second').status,'work');assert.equal(rows.data[0].nativeEnabled,false);assert.equal(rows.data[0].mergeEnabled,false);await js('document.querySelector("button.run").click()');await until(()=>js('!!document.querySelector(".detail")'));});
++ await check('malformed, mutation and foreign run denied',async()=>{for(const request of [{requestId:'deny',kind:'merge'},{requestId:'deny',kind:'workflows',limit:101},{requestId:'deny',kind:'workflows',limit:1,projectId:'foreign'}])assert.equal((await js('window.agentStudio.read('+JSON.stringify(request)+')')).code,'INVALID_REQUEST');assert.equal((await js('window.agentStudio.read({requestId:"foreign",kind:"workflow",runId:"unknown-run"})')).code,'NOT_FOUND');});
++ await check('CSP blocks external fetch/frame and popup',async()=>{assert.equal(await js('fetch("https://example.invalid").then(()=>false,()=>true)'),true);assert.equal(await js('window.open("https://example.invalid")===null'),true);const failures=[];wc.on('did-fail-load',(_e,code,description,url,main)=>failures.push({code,description,url,main}));await js('globalThis.fixtureViolations=[];addEventListener("securitypolicyviolation",e=>fixtureViolations.push(e.effectiveDirective));document.body.appendChild(Object.assign(document.createElement("iframe"),{src:"https://example.invalid"}))');await until(()=>js('fixtureViolations.includes("frame-src")'));await until(()=>failures.some(f=>f.description==='ERR_BLOCKED_BY_CSP'&&!f.main));await js('document.querySelectorAll("iframe").forEach(frame=>frame.remove())');});
++ await check('session network filter blocks host initiated external request',async()=>{await assert.rejects(wc.session.fetch('https://example.invalid'));});
++ await check('foreign webContents actual preload IPC denied',async()=>{const foreign=new BrowserWindow({show:false,webPreferences:{session:wc.session,preload:fileURLToPath(new URL('../apps/desktop/dist/preload.cjs',import.meta.url)),additionalArguments:['--studio-project-id='+config.projectId],sandbox:true,contextIsolation:true,nodeIntegration:false}});try{await foreign.loadURL(DOCUMENT_URL);const reply=await foreign.webContents.executeJavaScript('window.agentStudio.read({requestId:"cross",kind:"workflows",limit:1})');assert.deepEqual(reply,{requestId:'cross',ok:false,code:'READ_FAILED'});}finally{foreign.destroy();}});
++ await check('renderer navigation blocked before commit',async()=>{let attempted=false;wc.once('will-frame-navigate',()=>{attempted=true;});await js('location.href="studio-app://ui/style.css"');await until(()=>attempted);assert.equal(wc.getURL(),DOCUMENT_URL);});
++ await check('actual loading state under controlled main-process IPC latency',async()=>{const handler=createReadHandler(window,new StudioReadService(journal,config.projectId));let release;const gate=new Promise(resolve=>{release=resolve;});ipcMain.removeHandler('studio:read');ipcMain.handle('studio:read',async(event,wire)=>{await gate;return handler(event,wire);});await js('Array.from(document.querySelectorAll("button")).find(x=>x.textContent==="Làm mới").click()');await until(()=>js('document.body.innerText.includes("Đang đọc journal")'));await capture(wc,'loading');release();await until(()=>js('!document.body.innerText.includes("Đang đọc journal")'));ipcMain.removeHandler('studio:read');ipcMain.handle('studio:read',handler);});
++ await check('actual screenshot and safe error state after journal closes',async()=>{await capture(wc,'workflow');journal.close();journal=null;await js('Array.from(document.querySelectorAll("button")).find(x=>x.textContent==="Làm mới").click()');await until(()=>js('document.body.innerText.includes("Không thể đọc dữ liệu")'));assert.equal(await js('document.querySelector(".project-view").innerText.includes("project.")'),true);await capture(wc,'error');});
++ window.destroy();window=null;
++ await check('actual empty journal renders no synthetic progress',async()=>{journal=new SQLiteExecutionJournal(join(output,'empty-state'));window=await createStudioWindow({journal,projectId:config.projectId,show:true});await until(()=>window.webContents.executeJavaScript('document.body.innerText.includes("Chưa có lượt chạy")'));await capture(window.webContents,'empty');});
++ writeFileSync(join(output,'summary.json'),JSON.stringify({status:'PASS',electron:process.versions.electron,node:process.versions.node,checks},null,2)+'\n');console.log('DESKTOP PASS '+checks.length);app.exit(0);
++}catch(error){writeFileSync(join(output,'summary.json'),JSON.stringify({status:'FAIL',checks,error:String(error),stack:error.stack},null,2)+'\n');console.error(error);app.exit(1);}
++
++}
++run();
+--- /dev/null
++++ b/tests/project-registration-desktop-smoke.mjs
+@@ -0,0 +1,34 @@
++// Actual Electron IPC/React/persistence. Main-only synthetic dialog answers; not native human interaction proof.
++import {app,protocol,BrowserWindow} from 'electron';
++import {mkdirSync,readFileSync,writeFileSync,renameSync} from 'node:fs';
++import {join,resolve} from 'node:path';
++import {fileURLToPath} from 'node:url';
++import assert from 'node:assert/strict';
++import {SQLiteExecutionJournal} from '@agent-studio/database';
++import {StudioProjectHost} from '@agent-studio/studio/projects';
++import {createStudioWindow} from '../apps/desktop/window.mjs';
++import {DOCUMENT_URL} from '../apps/desktop/policy.mjs';
++const config=JSON.parse(readFileSync(process.argv[2],'utf8')),output=resolve(process.argv[3]);mkdirSync(output,{recursive:true});app.setPath('userData',join(output,'private-profile'));app.on('window-all-closed',()=>{});
++protocol.registerSchemesAsPrivileged([{scheme:'studio-app',privileges:{standard:true,secure:true,supportFetchAPI:true,corsEnabled:true}}]);app.enableSandbox();
++const checks=[];let journal,window,pickerCount=0,confirmCount=0;
++let pick=async()=>({canceled:true,filePaths:[]}),confirm=async()=>({response:0});
++const dialogs={showOpenDialog:(owner,options)=>{assert.equal(owner,window);assert.deepEqual(options.properties,['openDirectory','dontAddToRecent']);pickerCount++;return pick();},showMessageBox:(owner,options)=>{assert.equal(owner,window);assert.equal(options.defaultId,0);assert.equal(options.cancelId,0);assert.ok(options.detail.includes(config.path));assert.ok(options.detail.includes('Synthetic project'));confirmCount++;return confirm();}};
++const js=code=>window.webContents.executeJavaScript(code);
++async function until(predicate){for(let i=0;i<120;i++){if(await predicate())return;await new Promise(r=>setTimeout(r,40));}throw Error('REGISTRATION_DESKTOP_WAIT_TIMEOUT');}
++async function check(name,fn){await fn();checks.push(name);}
++async function screenshot(name){await js('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))');await new Promise(r=>setTimeout(r,100));writeFileSync(join(output,name+'.png'),(await window.webContents.capturePage()).toPNG());}
++async function open(roots=[config.root]){journal=new SQLiteExecutionJournal(config.directory);window=await createStudioWindow({journal,projectId:config.projectId,projectHost:new StudioProjectHost(journal,roots),projectDialogs:dialogs,show:true});await until(()=>js('!document.querySelector("header button").disabled'));}
++async function click(){await js('(()=>{const e=document.querySelector("#project-name");Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value").set.call(e,"Synthetic project");e.dispatchEvent(new Event("input",{bubbles:true}));})()');await until(()=>js('!document.querySelector("button.register-project").disabled'));await js('document.querySelector("button.register-project").click()');}
++async function message(text){await until(()=>js('document.querySelector(".registration-message")?.textContent.includes('+JSON.stringify(text)+')===true&&!document.querySelector("header button").disabled'));}
++async function run(){try{await app.whenReady();await open();
++ await check('actual unregistered UI, bounded bridge and picker cancellation leave journal empty',async()=>{await screenshot('unregistered');await click();await message('Đã hủy');assert.equal(journal.projects.get(config.projectId),undefined);assert.equal(confirmCount,0);assert.deepEqual(await js('Object.keys(window.agentStudio)'),['read','registerProject','registerWorktree','reconcileUnlaunched','createTask','decideAnalysis']);});
++ await check('outside approved root rejected before confirmation without path disclosure',async()=>{pick=async()=>({canceled:false,filePaths:[config.root+'-foreign']});mkdirSync(config.root+'-foreign',{mode:0o700});await click();await message('Không thể đăng ký');assert.equal(confirmCount,0);assert.equal(journal.projects.get(config.projectId),undefined);await screenshot('rejected');});
++ await check('native confirmation cancel records nothing',async()=>{pick=async()=>({canceled:false,filePaths:[config.path]});await click();await message('Đã hủy');assert.equal(journal.projects.get(config.projectId),undefined);assert.equal(confirmCount,1);});
++ await check('foreign webContents cannot open registration dialog through real preload IPC',async()=>{const before=pickerCount,foreign=new BrowserWindow({show:false,webPreferences:{session:window.webContents.session,preload:fileURLToPath(new URL('../apps/desktop/dist/preload.cjs',import.meta.url)),additionalArguments:['--studio-project-id='+config.projectId],sandbox:true,contextIsolation:true,nodeIntegration:false}});try{await foreign.loadURL(DOCUMENT_URL);const response=await foreign.webContents.executeJavaScript('window.agentStudio.registerProject({requestId:"foreign",name:"Synthetic project"})');assert.equal(response.code,'REGISTRATION_FAILED');assert.equal(pickerCount,before);}finally{foreign.destroy();}});
++ await check('same URL document reload during confirmation discards old registration',async()=>{let release,entered=false;confirm=()=>{entered=true;return new Promise(r=>release=r);};await click();await until(()=>entered);await window.webContents.reload();await until(()=>js('!!document.querySelector("#project-name")&&!document.querySelector("header button").disabled'));release({response:1});await new Promise(r=>setTimeout(r,80));assert.equal(journal.projects.get(config.projectId),undefined);confirm=async()=>({response:0});});
++ await check('directory replaced during confirmation cannot register new inode',async()=>{confirm=async()=>{renameSync(config.path,config.path+'-original');mkdirSync(config.path,{mode:0o700});return {response:1};};await click();await message('Không thể đăng ký');assert.equal(journal.projects.get(config.projectId),undefined);renameSync(config.path,config.path+'-replacement');renameSync(config.path+'-original',config.path);});
++ await check('confirmed exact directory registration refreshes UI and persists across service restart',async()=>{confirm=async()=>({response:1});await click();await message('Đã lưu');assert.equal(journal.projects.get(config.projectId).name,'Synthetic project');assert.equal(await js('!!document.querySelector("#project-name")'),false);assert.equal(await js('document.querySelector(".project-view").innerText.includes("Đã đăng ký")'),true);assert.equal(await js('document.body.innerText.includes('+JSON.stringify(config.root)+')'),false);await screenshot('registered');window.destroy();journal.close();await open();assert.equal((await js('window.agentStudio.read({requestId:"persist",kind:"project"})')).data.registration,'registered');const before=pickerCount;assert.equal((await js('window.agentStudio.registerProject({requestId:"retry",name:"Other"})')).code,'UNAVAILABLE');assert.equal(pickerCount,before);});
++ await check('persisted metadata cannot restore revoked root grant after restart',async()=>{window.destroy();journal.close();await open([]);assert.equal((await js('window.agentStudio.read({requestId:"revoked",kind:"project"})')).data.registration,'unavailable');assert.equal(await js('!!document.querySelector("button.register-project")'),false);assert.equal((await js('window.agentStudio.registerProject({requestId:"revoked",name:"Other"})')).code,'UNAVAILABLE');await screenshot('revoked');});
++ writeFileSync(join(output,'summary.json'),JSON.stringify({status:'PASS',electron:process.versions.electron,node:process.versions.node,dialogAnswers:'main-only synthetic callbacks; native human dialog interaction not qualified',checks},null,2)+'\n');console.log('PROJECT REGISTRATION DESKTOP PASS '+checks.length);app.exit(0);
++}catch(error){writeFileSync(join(output,'summary.json'),JSON.stringify({status:'FAIL',checks,error:String(error),stack:error.stack},null,2)+'\n');console.error(error);app.exit(1);}}
++run();
+--- /dev/null
++++ b/tests/projects-desktop-smoke.mjs
+@@ -0,0 +1,23 @@
++import {app,protocol} from 'electron';
++import {mkdirSync,readFileSync,writeFileSync,renameSync} from 'node:fs';
++import {join,resolve} from 'node:path';
++import assert from 'node:assert/strict';
++import {SQLiteExecutionJournal} from '@agent-studio/database';
++import {createStudioWindow} from '../apps/desktop/window.mjs';
++import {configureStudioProject} from '../apps/desktop/project-config.mjs';
++const config=JSON.parse(readFileSync(process.argv[2],'utf8')),output=resolve(process.argv[3]);mkdirSync(output,{recursive:true});app.setPath('userData',join(output,'private-profile'));app.on('window-all-closed',()=>{});
++protocol.registerSchemesAsPrivileged([{scheme:'studio-app',privileges:{standard:true,secure:true,supportFetchAPI:true,corsEnabled:true}}]);app.enableSandbox();
++const checks=[];let journal,window;
++async function until(predicate){for(let i=0;i<100;i++){if(await predicate())return;await new Promise(r=>setTimeout(r,50));}throw Error('PROJECT_DESKTOP_WAIT_TIMEOUT');}
++async function check(name,fn){await fn();checks.push(name);}
++async function screenshot(name){await window.webContents.executeJavaScript('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))');await new Promise(r=>setTimeout(r,100));writeFileSync(join(output,name+'.png'),(await window.webContents.capturePage()).toPNG());}
++async function open(roots,registration){journal=new SQLiteExecutionJournal(config.directory);const projectHost=configureStudioProject(journal,config.projectId,{approvedRoots:JSON.stringify(roots),...(registration?{registration:JSON.stringify(registration)}:{})});window=await createStudioWindow({journal,projectId:config.projectId,projectHost,show:true});}
++async function run(){try{await app.whenReady();await open([config.root],config.registration);const js=code=>window.webContents.executeJavaScript(code);
++ await check('main config idempotent persistent registration -> actual project IPC and React',async()=>{await until(()=>js('!!document.querySelector("button.run")'));const response=await js('window.agentStudio.read({requestId:"project",kind:"project"})');assert.equal(response.ok,true);assert.equal(response.data.registration,'registered');assert.equal(response.data.name,'Synthetic project');assert.deepEqual(response.data.worktrees,[{id:'tree-a',name:'Task A'}]);assert.equal(JSON.stringify(response).includes(config.root),false);assert.equal(await js('document.querySelector(".project-view").innerText.includes("Task A")'),true);await screenshot('registered');});
++ await check('read channel still rejects project selection, roots and registration mutations',async()=>{for(const request of [{requestId:'bad',kind:'project',projectId:'other'},{requestId:'bad',kind:'register',path:config.path},{requestId:'bad',kind:'project',approvedRoots:[config.root]}])assert.equal((await js('window.agentStudio.read('+JSON.stringify(request)+')')).code,'INVALID_REQUEST');assert.deepEqual(await js('Object.keys(window.agentStudio)'),['read','registerProject','registerWorktree','reconcileUnlaunched','createTask','decideAnalysis']);});
++ await check('replaced worktree inode blocks workflow read and clears stale UI rows',async()=>{renameSync(config.tree,config.tree+'-original');mkdirSync(config.tree,{mode:0o700});await js('document.querySelector("header button").click()');await until(()=>js('!document.querySelector("button.run")&&!document.querySelector("header button").disabled'));const response=await js('window.agentStudio.read({requestId:"blocked",kind:"workflows",limit:1})');assert.deepEqual(response,{requestId:'blocked',ok:false,code:'READ_FAILED'});const view=await js('window.agentStudio.read({requestId:"state",kind:"project"})');assert.equal(view.data.registration,'unavailable');await until(()=>js('!document.querySelector("button.run")&&!document.querySelector("header button").disabled'));await screenshot('unavailable');});
++ await check('original identity restored and persistent registry survives app service restart',async()=>{window.destroy();journal.close();renameSync(config.tree,config.tree+'-replacement');renameSync(config.tree+'-original',config.tree);await open([config.root]);await until(()=>js('!!document.querySelector("button.run")'));assert.equal((await js('window.agentStudio.read({requestId:"reopen",kind:"project"})')).data.registration,'registered');});
++ await check('current main root grant revoked after restart stays unavailable, no legacy fallback',async()=>{window.destroy();journal.close();await open([]);await until(()=>js('!document.querySelector("header button").disabled'));assert.equal((await js('window.agentStudio.read({requestId:"revoked",kind:"project"})')).data.registration,'unavailable');assert.equal((await js('window.agentStudio.read({requestId:"revoked-list",kind:"workflows",limit:1})')).code,'READ_FAILED');assert.equal(await js('!!document.querySelector("button.run")'),false);await screenshot('revoked');});
++ writeFileSync(join(output,'summary.json'),JSON.stringify({status:'PASS',electron:process.versions.electron,node:process.versions.node,checks},null,2)+'\n');console.log('PROJECT DESKTOP PASS '+checks.length);app.exit(0);
++}catch(error){writeFileSync(join(output,'summary.json'),JSON.stringify({status:'FAIL',checks,error:String(error),stack:error.stack},null,2)+'\n');console.error(error);app.exit(1);}}
++run();
+--- /dev/null
++++ b/tests/qa-worktree-registration.test.ts
+@@ -0,0 +1,33 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {EventEmitter} from 'node:events';
++import {mkdirSync,renameSync,chmodSync,symlinkSync,statSync} from 'node:fs';
++import {join} from 'node:path';
++import {DatabaseSync} from 'node:sqlite';
++import {SQLiteExecutionJournal} from '@agent-studio/database';
++import {StudioProjectHost} from '@agent-studio/studio/projects';
++import {createWorktreeBridge} from '@agent-studio/studio/worktree-registration';
++import {projectFixture} from './projects-helpers.ts';
++// @ts-expect-error Desktop main policy module is JavaScript without Electron runtime import.
++import {createWorktreeHandler} from '../apps/desktop/worktree-registration.mjs';
++const url='studio-app://ui/index.html',request={requestId:'qa-worktree-request',name:'QA directory'};
++function surface(){const contents=Object.assign(new EventEmitter(),{mainFrame:{url},isDestroyed:()=>false}),window=Object.assign(new EventEmitter(),{webContents:contents,isDestroyed:()=>false});return {contents,window,event:{sender:contents,senderFrame:contents.mainFrame}};}
++async function fixture(){const f=await projectFixture();f.host.register(f.run.projectId,f.registration);const selected=join(f.path,'selected');mkdirSync(selected,{mode:0o700});return {...f,selected};}
++
++test('QA-WT01 prepared worktree append fences registered-list changes without losing concurrent metadata',async()=>{const f=await fixture();try{const pending=f.host.prepareWorktree(f.run.projectId,request.requestId,request.name,f.selected),other=join(f.path,'concurrent');mkdirSync(other,{mode:0o700});f.host.register(f.run.projectId,{...f.registration,worktrees:[{id:'concurrent',name:'Other',path:other}]});assert.throws(()=>pending.commit(),/IDENTITY_CHANGED/);assert.deepEqual(f.journal.projects.worktrees(f.run.projectId).map(w=>w.id).sort(),['concurrent','tree-a']);assert.equal(f.host.lookupWorktree(f.run.projectId,request.requestId,request.name),undefined);}finally{await f.manager.shutdown();f.journal.close();}});
++
++test('QA-WT02 selected inode replacement and invalid unrelated registered worktree block commit',async()=>{for(const mode of ['selected','existing']){const f=await fixture();try{const pending=f.host.prepareWorktree(f.run.projectId,request.requestId,request.name,f.selected);if(mode==='selected'){renameSync(f.selected,f.selected+'-old');mkdirSync(f.selected,{mode:0o700});}else chmodSync(f.tree,0o777);assert.throws(()=>pending.commit());assert.equal(f.journal.projects.worktrees(f.run.projectId).length,1);}finally{chmodSync(f.tree,0o700);await f.manager.shutdown();f.journal.close();}}});
++
++test('QA-WT03 project equality, sibling prefix, symlink ancestor and sensitive components never become worktree metadata',async()=>{const f=await fixture();try{const sibling=f.path+'-sibling',sensitive=join(f.path,'.ssh'),alias=join(f.path,'alias');mkdirSync(sibling,{mode:0o700});mkdirSync(sensitive,{mode:0o700});symlinkSync(f.selected,alias);for(const path of [f.path,sibling,alias,sensitive])assert.throws(()=>f.host.prepareWorktree(f.run.projectId,request.requestId,request.name,path));assert.equal(f.journal.projects.worktrees(f.run.projectId).length,1);}finally{await f.manager.shutdown();f.journal.close();}});
++
++test('QA-WT04 insert fault rolls back append; durable replay survives journal reopen and name conflicts',async()=>{const f=await fixture(),db=new DatabaseSync(join(f.directory,'execution.sqlite'));try{db.exec("CREATE TRIGGER qa_worktree_fault BEFORE INSERT ON studio_worktrees BEGIN SELECT RAISE(ABORT,'SYNTHETIC_APPEND_FAULT'); END");assert.throws(()=>f.host.prepareWorktree(f.run.projectId,request.requestId,request.name,f.selected).commit(),/SYNTHETIC_APPEND_FAULT/);assert.equal(f.host.lookupWorktree(f.run.projectId,request.requestId,request.name),undefined);assert.equal(f.journal.projects.worktrees(f.run.projectId).length,1);db.exec('DROP TRIGGER qa_worktree_fault');const id=f.host.prepareWorktree(f.run.projectId,request.requestId,request.name,f.selected).commit(),reopened=new SQLiteExecutionJournal(f.directory);try{const host=new StudioProjectHost(reopened,[f.root]);assert.equal(host.lookupWorktree(f.run.projectId,request.requestId,request.name),id);assert.throws(()=>host.lookupWorktree(f.run.projectId,request.requestId,'Different'),/CONFLICT/);assert.throws(()=>host.lookupWorktree('foreign-project',request.requestId,request.name),/NOT_REGISTERED/);}finally{reopened.close();}}finally{db.close();await f.manager.shutdown();f.journal.close();}});
++
++test('QA-WT05 same-URL reload in either dialog and confirmation expiry prevent registration',async()=>{for(const mode of ['picker','confirmation','expiry']){const f=await fixture();try{const ui=surface();let now=0;const handler=createWorktreeHandler(ui.window,{projectId:f.run.projectId,host:f.host,now:()=>now,dialogs:{showOpenDialog:async()=>{if(mode==='picker')ui.contents.emit('did-start-navigation');return {canceled:false,filePaths:[f.selected]};},showMessageBox:async()=>{if(mode==='confirmation')ui.contents.emit('did-start-navigation');else if(mode==='expiry')now=120001;return {response:1};}}});const result=await handler(ui.event,JSON.stringify(request));assert.equal(result.code,'STALE');assert.equal(f.journal.projects.worktrees(f.run.projectId).length,1);}finally{await f.manager.shutdown();f.journal.close();}}});
++
++test('QA-WT06 exact handler replay with reversed keys does not reopen dialogs and postcommit navigation stays committed',async()=>{const f=await fixture();try{const ui=surface();let pickers=0,confirms=0;const original=f.host.prepareWorktree.bind(f.host);f.host.prepareWorktree=(...args)=>{const p=original(...args);return {...p,commit:()=>{const id=p.commit();ui.contents.emit('did-start-navigation');return id;}};};const handler=createWorktreeHandler(ui.window,{projectId:f.run.projectId,host:f.host,dialogs:{showOpenDialog:async()=>{pickers++;return {canceled:false,filePaths:[f.selected]};},showMessageBox:async()=>{confirms++;return {response:1};}}});const first=await handler(ui.event,JSON.stringify(request));assert.equal(first.ok,true);const replay=await createWorktreeBridge(f.run.projectId,async(_c,r)=>handler(ui.event,JSON.stringify(Object.fromEntries(Object.entries(r).reverse())))).registerWorktree(request);assert.deepEqual(replay,first);assert.equal(pickers,1);assert.equal(confirms,1);assert.equal(JSON.stringify(first).includes(f.path),false);assert.equal((await handler(ui.event,JSON.stringify({...request,name:'Other'}))).code,'CONFLICT');}finally{await f.manager.shutdown();f.journal.close();}});
++
++test('QA-WT07 exact DTO bridge rejects forged project/worktree/path and strips private errors',async()=>{const f=await fixture();try{const id=f.host.prepareWorktree(f.run.projectId,request.requestId,request.name,f.selected).commit(),project=f.host.view(f.run.projectId),data={project,worktreeId:id};for(const forged of [{...data,worktreeId:'other'},{...data,path:f.selected},{...data,project:{...project,projectId:'foreign'}},{...data,project:{...project,gitVerified:true}}])assert.deepEqual(await createWorktreeBridge(f.run.projectId,async()=>({requestId:request.requestId,ok:true,data:forged})).registerWorktree(request),{requestId:request.requestId,ok:false,code:'REGISTRATION_FAILED'});let calls=0;const bridge=createWorktreeBridge(f.run.projectId,async()=>{calls++;throw Error('PRIVATE');});assert.equal((await bridge.registerWorktree({...request,path:f.selected} as typeof request)).ok,false);assert.equal(calls,0);assert.deepEqual(await bridge.registerWorktree(request),{requestId:request.requestId,ok:false,code:'REGISTRATION_FAILED'});}finally{await f.manager.shutdown();f.journal.close();}});
++
++test('QA-WT08 registration limit checked before native picker and foreign frame rejected before any dialog',async()=>{const f=await fixture();try{const trees=[];for(let i=0;i<99;i++){const path=join(f.path,'limit-'+i);mkdirSync(path,{mode:0o700});trees.push({id:'limit-'+i,name:'Limit '+i,path});}f.host.register(f.run.projectId,{...f.registration,worktrees:trees});const ui=surface();let calls=0;const handler=createWorktreeHandler(ui.window,{projectId:f.run.projectId,host:f.host,dialogs:{showOpenDialog:async()=>{calls++;throw Error('MUST_NOT_PICK');}}});assert.equal((await handler(ui.event,JSON.stringify(request))).code,'UNAVAILABLE');assert.equal((await handler({sender:{},senderFrame:ui.contents.mainFrame},JSON.stringify(request))).code,'INVALID_REQUEST');assert.equal(calls,0);assert.equal(f.journal.projects.worktrees(f.run.projectId).length,100);}finally{await f.manager.shutdown();f.journal.close();}});
++
++test('QA-WT09 registered-list CAS occurs inside append transaction and preserves only concurrent winner',async()=>{const f=await fixture();try{const prepared=f.host.prepareWorktree(f.run.projectId,request.requestId,request.name,f.selected),parallel=join(f.path,'parallel');mkdirSync(parallel,{mode:0o700});const original=f.journal.projects.register.bind(f.journal.projects);let injected=false;f.journal.projects.register=(...args)=>{if(!injected){injected=true;original(f.journal.projects.get(f.run.projectId)!,[{id:'parallel-winner',projectId:f.run.projectId,name:'Parallel',directory:{path:parallel,device:f.journal.projects.get(f.run.projectId)!.directory.device,inode:String((statSync(parallel,{bigint:true})).ino)}}]);}return original(...args);};assert.throws(()=>prepared.commit(),/IDENTITY_CHANGED|WORKTREE.*CHANGED|REGISTRATION_CONFLICT/);assert.deepEqual(f.journal.projects.worktrees(f.run.projectId).map(w=>w.id).sort(),['parallel-winner','tree-a']);}finally{await f.manager.shutdown();f.journal.close();}});
+--- /dev/null
++++ b/tests/task-creation-desktop-smoke.mjs
+@@ -0,0 +1,38 @@
++// Main-only synthetic dialog answers; actual Electron sandbox, preload, IPC, React and journal.
++import {app,protocol,BrowserWindow} from 'electron';
++import {readFileSync,writeFileSync,mkdirSync,renameSync} from 'node:fs';
++import {join,resolve} from 'node:path';
++import {fileURLToPath} from 'node:url';
++import {DatabaseSync} from 'node:sqlite';
++import assert from 'node:assert/strict';
++import {SQLiteExecutionJournal} from '@agent-studio/database';
++import {StudioProjectHost} from '@agent-studio/studio/projects';
++import {createStudioWindow} from '../apps/desktop/window.mjs';
++import {DOCUMENT_URL} from '../apps/desktop/policy.mjs';
++const config=JSON.parse(readFileSync(process.argv[2],'utf8')),output=resolve(process.argv[3]);mkdirSync(output,{recursive:true});app.setPath('userData',join(output,'private-profile'));app.on('window-all-closed',()=>{});
++protocol.registerSchemesAsPrivileged([{scheme:'studio-app',privileges:{standard:true,secure:true,supportFetchAPI:true,corsEnabled:true}}]);app.enableSandbox();
++const checks=[];let window,journal,raw,calls=0,confirmation=async()=>({response:0});
++const dialogs={showMessageBox:(owner,options)=>{assert.equal(owner,window);assert.equal(options.title,'Tạo task');assert.equal(options.defaultId,0);assert.ok(options.detail.includes('Must retain criteria'));assert.ok(options.detail.includes('<b>Literal requirement</b>'));calls++;return confirmation();},showOpenDialog:()=>{throw Error('Unexpected project picker');}};
++const js=code=>window.webContents.executeJavaScript(code);
++async function until(predicate){for(let i=0;i<140;i++){if(await predicate())return;await new Promise(r=>setTimeout(r,40));}throw Error('TASK_CREATION_DESKTOP_WAIT_TIMEOUT');}
++const count=()=>Number(raw.prepare('SELECT COUNT(*) AS n FROM studio_task_creations').get().n);
++async function check(name,fn){await fn();checks.push(name);}
++async function open(){journal=new SQLiteExecutionJournal(config.directory);raw=new DatabaseSync(join(config.directory,'execution.sqlite'));window=await createStudioWindow({journal,projectId:config.projectId,projectHost:new StudioProjectHost(journal,[config.root]),projectDialogs:dialogs,show:true});await until(()=>js('!!document.querySelector("#task-title")&&!document.querySelector("header button").disabled'));}
++async function screenshot(name){await js('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))');await new Promise(r=>setTimeout(r,100));writeFileSync(join(output,name+'.png'),(await window.webContents.capturePage()).toPNG());}
++async function fill(){await js('(()=>{const d=document.querySelector(".task-create details");if(d&&!d.open)d.querySelector("summary").click();})()');await js('(()=>{for(const [id,value] of [["task-title","Desktop task"],["task-requirements","<b>Literal requirement</b>\\nKeep exact text."],["task-criteria","Must retain criteria\\nMust record evidence"]]){const e=document.getElementById(id);Object.getOwnPropertyDescriptor(Object.getPrototypeOf(e),"value").set.call(e,value);e.dispatchEvent(new Event("input",{bubbles:true}));}})()');await until(()=>js('!document.querySelector(".create-task").disabled'));}
++async function click(){await fill();await js('document.querySelector(".create-task").click()');}
++async function message(text){await until(()=>js('document.querySelector(".task-create-message")?.textContent.includes('+JSON.stringify(text)+')===true&&!document.querySelector(".create-task").disabled'));}
++async function refresh(){await js('document.querySelector("header button").click()');await until(()=>js('!document.querySelector("header button").disabled&&!!document.querySelector("#task-title")'));}
++async function run(){try{await app.whenReady();await open();
++ await check('actual registered UI exposes minimal agent/workflow catalog without accounts or launch',async()=>{const catalog=await js('window.agentStudio.read({requestId:"catalog",kind:"task-catalog"})');assert.equal(catalog.ok,true);assert.equal(catalog.data.workflows[0].workflowHash,config.request.workflowHash);assert.equal(JSON.stringify(catalog).includes('profileId'),false);assert.deepEqual(await js('Object.keys(window.agentStudio)'),['read','registerProject','registerWorktree','reconcileUnlaunched','createTask','decideAnalysis']);assert.equal(count(),0);await js('document.querySelector(".task-create summary").click();document.querySelector(".task-create").scrollIntoView()');await screenshot('task-form');});
++ await check('malformed authority and foreign actual preload never open native confirmation',async()=>{const request={...config.request,projectId:'foreign'};assert.equal((await js('window.agentStudio.createTask('+JSON.stringify(request)+')')).code,'INVALID_REQUEST');const foreign=new BrowserWindow({show:false,webPreferences:{session:window.webContents.session,preload:fileURLToPath(new URL('../apps/desktop/dist/preload.cjs',import.meta.url)),additionalArguments:['--studio-project-id='+config.projectId],sandbox:true,contextIsolation:true,nodeIntegration:false}});try{await foreign.loadURL(DOCUMENT_URL);assert.equal((await foreign.webContents.executeJavaScript('window.agentStudio.createTask('+JSON.stringify(config.request)+')')).code,'CREATE_FAILED');}finally{foreign.destroy();}assert.equal(calls,0);assert.equal(count(),0);});
++ await check('cancelled native confirmation keeps form and creates no metadata',async()=>{await click();await message('Đã hủy');assert.equal(count(),0);assert.equal(await js('document.querySelector("#task-title").value'),'Desktop task');});
++ await check('agent revision changes during confirmation invalidate plan with no partial rows',async()=>{confirmation=async()=>{const agent=journal.registry.getAgent(config.request.agentId);journal.registry.updateAgent(agent.id,agent.revision,{name:'Renamed test worker',roleId:agent.roleId});return {response:1};};await click();await message('Không thể');assert.equal(count(),0);await refresh();});
++ await check('same URL reload during native await discards old task create',async()=>{let entered=false,release;confirmation=()=>{entered=true;return new Promise(r=>release=r);};await click();await until(()=>entered);window.webContents.reload();await until(()=>js('!!document.querySelector("#task-title")&&!document.querySelector("header button").disabled'));release({response:1});await new Promise(r=>setTimeout(r,80));assert.equal(count(),0);});
++ await check('registered directory inode change before commit blocks task creation',async()=>{confirmation=async()=>{renameSync(config.path,config.path+'-original');mkdirSync(config.path,{mode:0o700});return {response:1};};await click();await message('Không thể');assert.equal(count(),0);renameSync(config.path,config.path+'-replacement');renameSync(config.path+'-original',config.path);await refresh();});
++ let record;
++ await check('confirmed creation flows through journal to selected task criteria with literal text and no worker launch',async()=>{confirmation=async()=>({response:1});await click();await until(()=>js('!!document.querySelector(".task-definition h3")&&!document.querySelector("header button").disabled'));assert.equal(count(),1);record=JSON.parse(raw.prepare('SELECT body_json FROM studio_task_creations').get().body_json);assert.equal(await js('document.querySelector(".task-definition pre").textContent'),'<b>Literal requirement</b>\nKeep exact text.');assert.equal(await js('document.querySelector(".task-definition pre b")===null'),true);assert.deepEqual(await js('Array.from(document.querySelectorAll(".task-definition li")).map(e=>e.textContent)'),['Must retain criteria','Must record evidence']);assert.equal(Number(raw.prepare('SELECT COUNT(*) AS n FROM executions').get().n),0);assert.equal(journal.workflows.get(record.plan.run.runId).revision,0);assert.equal(journal.memory.latest(record.plan.run).hash,record.contextHash);await js('document.querySelector(".task-definition").scrollIntoView()');await screenshot('task-created');});
++ await check('committed request retries after restart return same IDs without native dialog; payload conflicts cannot duplicate',async()=>{const request=record.plan.request,before=calls;const first=await js('window.agentStudio.createTask('+JSON.stringify(request)+')');assert.equal(first.data.runId,record.plan.run.runId);assert.equal(calls,before);assert.equal((await js('window.agentStudio.createTask('+JSON.stringify({...request,title:'Changed'})+')')).code,'CONFLICT');window.destroy();raw.close();journal.close();await open();const replay=await js('window.agentStudio.createTask('+JSON.stringify(request)+')');assert.deepEqual(replay,first);assert.equal(calls,before);assert.equal(count(),1);const detail=await js('window.agentStudio.read({requestId:"after-reopen",kind:"task-definition",runId:'+JSON.stringify(record.plan.run.runId)+'})');assert.deepEqual(detail.data.acceptanceCriteria,request.acceptanceCriteria);});
++ writeFileSync(join(output,'summary.json'),JSON.stringify({status:'PASS',electron:process.versions.electron,node:process.versions.node,dialogAnswers:'main-only synthetic answers; native human long-content rendering and owner authentication not qualified',checks},null,2)+'\n');console.log('TASK CREATION DESKTOP PASS '+checks.length);app.exit(0);
++}catch(error){writeFileSync(join(output,'summary.json'),JSON.stringify({status:'FAIL',checks,error:String(error),stack:error.stack},null,2)+'\n');console.error(error);app.exit(1);}}
++run();
+--- /dev/null
++++ b/tests/tasks-desktop-smoke.mjs
+@@ -0,0 +1,24 @@
++import {app,protocol} from 'electron';
++import {mkdirSync,readFileSync,writeFileSync,chmodSync} from 'node:fs';
++import {join,resolve} from 'node:path';
++import assert from 'node:assert/strict';
++import {SQLiteExecutionJournal} from '@agent-studio/database';
++import {createStudioWindow} from '../apps/desktop/window.mjs';
++import {configureStudioProject} from '../apps/desktop/project-config.mjs';
++const config=JSON.parse(readFileSync(process.argv[2],'utf8')),output=resolve(process.argv[3]);mkdirSync(output,{recursive:true});app.setPath('userData',join(output,'private-profile'));app.on('window-all-closed',()=>{});
++protocol.registerSchemesAsPrivileged([{scheme:'studio-app',privileges:{standard:true,secure:true,supportFetchAPI:true,corsEnabled:true}}]);app.enableSandbox();const checks=[];
++async function check(name,fn){await fn();checks.push(name);}
++async function until(fn){for(let i=0;i<100;i++){if(await fn())return;await new Promise(r=>setTimeout(r,50));}throw Error('TASK_DESKTOP_WAIT_TIMEOUT');}
++async function run(){let journal,window;try{
++ await app.whenReady();journal=new SQLiteExecutionJournal(config.directory);const projectHost=configureStudioProject(journal,config.projectId,{approvedRoots:JSON.stringify([config.root])});window=await createStudioWindow({journal,projectId:config.projectId,projectHost,show:true});const wc=window.webContents,js=source=>wc.executeJavaScript(source);
++ async function screenshot(name,selector){await js('document.querySelector('+JSON.stringify(selector)+').scrollIntoView({block:"start"})');await js('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))');await new Promise(r=>setTimeout(r,100));writeFileSync(join(output,name+'.png'),(await wc.capturePage()).toPNG());}
++ const refresh=async()=>{await js('document.querySelector("header button").click()');await until(()=>js('!document.querySelector("header button").disabled'));};
++ await check('real journal core/handoff fixtures -> task IPC -> selected task UI',async()=>{await until(()=>js('!!document.querySelector("button.run")'));await js('document.querySelector("button.run").click()');await until(()=>js('!!document.querySelector(".task-detail")'));const view=await js('window.agentStudio.read('+JSON.stringify({requestId:'task',kind:'task',runId:config.runId})+')');assert.equal(view.ok,true);assert.equal(view.data.taskId,config.taskId);assert.equal(view.data.stepTotal,3);assert.equal(view.data.steps.every(s=>s.executionState==='completed'&&s.cleanupConfirmed&&s.finished),true);assert.equal(view.data.workflow.nodeId,'approval');await screenshot('task-timeline','.task-identity');await screenshot('task-executions','.task-section:has(.table-wrap)');});
++ await check('exact pending review displayed while repository and merge remain unverified/disabled',async()=>{const view=await js('window.agentStudio.read('+JSON.stringify({requestId:'review',kind:'task',runId:config.runId})+')');assert.equal(view.data.review.decision,'pending');assert.equal(view.data.review.proposalHash,config.proposal.proposalHash);assert.equal(view.data.review.commitHash,config.proposal.commitHash);assert.equal(view.data.repositoryVerification,'not-checked');assert.equal(view.data.workflow.mergeEnabled,false);assert.equal(await js('document.querySelector(".review-record").innerText.includes('+JSON.stringify(config.proposal.commitHash)+')'),true);assert.equal(await js('document.querySelector(".review-record button")===null'),true);await screenshot('review-pending','.review-record');});
++ await check('refresh preserves selection and shows exact main-fixture approval, never launches merge',async()=>{journal.workflows.advance(config.runId,config.revision,{eventId:'task-ui-fixture-approval',type:'approved',proposalHash:config.proposal.proposalHash,artifactHash:config.proposal.artifactHash,commitHash:config.proposal.commitHash,approvalRef:'fixture-main-owner'});await js('scrollTo(0,0)');await refresh();assert.equal(await js('document.querySelector(".task-identity").innerText.includes('+JSON.stringify(config.taskId)+')'),true);const view=await js('window.agentStudio.read('+JSON.stringify({requestId:'approved',kind:'task',runId:config.runId})+')');assert.equal(view.data.review.decision,'approved');assert.equal(view.data.workflow.status,'done');assert.equal(view.data.workflow.revision,config.revision+1);assert.equal(view.data.workflow.mergeEnabled,false);await screenshot('review-approved','.review-record');});
++ await check('invalid task scope and commands remain rejected through actual bridge',async()=>{for(const request of [{requestId:'bad',kind:'task',runId:config.runId,projectId:'foreign'},{requestId:'bad',kind:'task',runId:config.runId,command:'git merge'}])assert.equal((await js('window.agentStudio.read('+JSON.stringify(request)+')')).code,'INVALID_REQUEST');assert.equal((await js('window.agentStudio.read({requestId:"missing",kind:"task",runId:"unknown-run"})')).code,'NOT_FOUND');assert.deepEqual(await js('Object.keys(window.agentStudio)'),['read','registerProject','registerWorktree','reconcileUnlaunched','createTask','decideAnalysis']);});
++ await check('unsafe worktree permissions fence task read and remove selected stale review',async()=>{chmodSync(config.tree,0o777);await js('scrollTo(0,0)');await refresh();assert.equal(await js('document.querySelector(".task-detail")===null'),true);assert.equal((await js('window.agentStudio.read('+JSON.stringify({requestId:'fenced',kind:'task',runId:config.runId})+')')).code,'READ_FAILED');await screenshot('task-fenced','.project-view');});
++ await check('restoring grant reopens same selected task and compact viewport remains usable',async()=>{chmodSync(config.tree,0o700);await refresh();assert.equal(await js('document.querySelector(".task-identity").innerText.includes('+JSON.stringify(config.taskId)+')'),true);window.setSize(780,620);await screenshot('task-compact','.task-identity');assert.equal(await js('document.documentElement.scrollWidth<=innerWidth'),true);});
++ writeFileSync(join(output,'summary.json'),JSON.stringify({status:'PASS',electron:process.versions.electron,node:process.versions.node,checks},null,2)+'\n');console.log('TASK DESKTOP PASS '+checks.length);app.exit(0);
++}catch(error){writeFileSync(join(output,'summary.json'),JSON.stringify({status:'FAIL',checks,error:String(error),stack:error.stack},null,2)+'\n');console.error(error);app.exit(1);}}
++run();
+--- /dev/null
++++ b/tests/worktree-registration-desktop-launch.mjs
+@@ -0,0 +1,4 @@
++import {app} from 'electron';
++process.on('uncaughtException',error=>{console.error(error.stack);app.exit(1);});
++process.on('unhandledRejection',error=>{console.error(error);app.exit(1);});
++import('./worktree-registration-desktop-smoke.mjs').catch(error=>{console.error(error.stack);app.exit(1);});
+--- /dev/null
++++ b/tests/worktree-registration-desktop-smoke.mjs
+@@ -0,0 +1,28 @@
++// Actual Electron, metadata-only native-dialog fixture. No Git commands/worker/auth.
++import {app,protocol,BrowserWindow} from 'electron';
++import {readFileSync,writeFileSync,mkdirSync,renameSync,chmodSync,readdirSync} from 'node:fs';
++import {join,resolve} from 'node:path';
++import {fileURLToPath} from 'node:url';
++import assert from 'node:assert/strict';
++import {SQLiteExecutionJournal} from '@agent-studio/database';
++import {StudioProjectHost} from '@agent-studio/studio/projects';
++import {createStudioWindow} from '../apps/desktop/window.mjs';
++import {DOCUMENT_URL} from '../apps/desktop/policy.mjs';
++const config=JSON.parse(readFileSync(process.argv[2],'utf8')),out=resolve(process.argv[3]);mkdirSync(out,{recursive:true});app.setPath('userData',join(out,'private-profile'));app.on('window-all-closed',()=>{});protocol.registerSchemesAsPrivileged([{scheme:'studio-app',privileges:{standard:true,secure:true,supportFetchAPI:true,corsEnabled:true}}]);app.enableSandbox();
++let window,journal,pickers=0,confirmations=0,lastId,choice=async()=>({canceled:true,filePaths:[]}),answer=async()=>({response:0});const checks=[],request={requestId:'fixed-worktree-replay',name:'New worktree'};
++const dialogs={showOpenDialog:async(owner,options)=>{assert.equal(owner,window);assert.equal(options.securityScopedBookmarks,false);pickers++;return choice();},showMessageBox:async(owner,options)=>{assert.equal(owner,window);assert.equal(options.title,'Đăng ký thư mục worktree');assert.equal(options.defaultId,0);assert.equal(options.cancelId,0);assert.ok(options.detail.includes(config.target));lastId=options.detail.match(/Mã yêu cầu: ([A-Za-z0-9._-]+)/)[1];confirmations++;return answer();}};
++const js=code=>window.webContents.executeJavaScript(code);async function until(fn){for(let i=0;i<140;i++){if(await fn())return;await new Promise(r=>setTimeout(r,35));}throw Error('WORKTREE_UI_WAIT_TIMEOUT');}
++async function open(){journal=new SQLiteExecutionJournal(config.directory);window=await createStudioWindow({journal,projectId:config.projectId,projectHost:new StudioProjectHost(journal,[config.root]),projectDialogs:dialogs,show:true});await until(()=>js('!!document.querySelector(".register-worktree")&&!document.querySelector("header button").disabled'));}
++async function close(){window.destroy();journal.close();}async function refresh(){await js('document.querySelector("header button").click()');await until(()=>js('!document.querySelector("header button").disabled'));}
++const send=(body=request)=>js('window.agentStudio.registerWorktree('+JSON.stringify(body)+')');const count=()=>journal.projects.worktrees(config.projectId).length;async function check(name,fn){await fn();checks.push(name);}async function screenshot(name){await js('document.querySelector(".project-view").scrollIntoView({block:"start",behavior:"instant"})');await new Promise(r=>setTimeout(r,150));writeFileSync(join(out,name+'.png'),(await window.capturePage()).toPNG());}
++try{await app.whenReady();await open();
++ await check('actual registered project exposes name-only worktree form; picker cancellation records nothing',async()=>{const before=count();assert.equal((await send()).code,'CANCELLED');assert.equal(count(),before);assert.equal(confirmations,0);await screenshot('worktree-form');});
++ await check('project root and outside directory rejected before native confirmation',async()=>{for(const path of [config.path,config.outside]){choice=async()=>({canceled:false,filePaths:[path]});assert.equal((await send()).ok,false);}assert.equal(confirmations,0);assert.equal(count(),1);});
++ await check('foreign actual preload and renderer-selected paths/IDs/authority denied before picker',async()=>{const before=pickers;for(const key of ['path','worktreeId','projectId','command','approvedRoots'])assert.equal((await send({...request,[key]:'forged'})).code,'INVALID_REQUEST');const foreign=new BrowserWindow({show:false,webPreferences:{session:window.webContents.session,preload:fileURLToPath(new URL('../apps/desktop/dist/preload.cjs',import.meta.url)),additionalArguments:['--studio-project-id='+config.projectId],sandbox:true,contextIsolation:true,nodeIntegration:false}});try{await foreign.loadURL(DOCUMENT_URL);assert.equal((await foreign.webContents.executeJavaScript('window.agentStudio.registerWorktree('+JSON.stringify(request)+')')).code,'REGISTRATION_FAILED');}finally{foreign.destroy();}assert.equal(pickers,before);});
++ await check('reload during held picker invalidates old document without confirmation',async()=>{let release;choice=()=>new Promise(r=>release=r);const pending=send().catch(()=>({gone:true}));await until(()=>!!release);window.webContents.reload();await until(()=>js('!!document.querySelector(".register-worktree")&&!document.querySelector("header button").disabled'));release({canceled:false,filePaths:[config.target]});await pending;assert.equal(count(),1);assert.equal(confirmations,0);});
++ await check('selected directory inode replacement during confirmation blocks prepared metadata',async()=>{choice=async()=>({canceled:false,filePaths:[config.target]});answer=async()=>{renameSync(config.target,config.target+'-original');mkdirSync(config.target,{mode:0o700});return {response:1};};assert.equal((await send()).ok,false);assert.equal(count(),1);});
++ await check('actual form confirms and persists nested directory without creating Git or launching work',async()=>{answer=async()=>({response:1});await js('(()=>{const e=document.querySelector("#worktree-name");Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value").set.call(e,"New worktree");e.dispatchEvent(new Event("input",{bubbles:true}));})()');await until(()=>js('!document.querySelector(".register-worktree").disabled'));await js('document.querySelector(".register-worktree").click()');await until(()=>count()===2);await until(()=>js('!!document.querySelector(".worktree-message")&&document.querySelector(".worktree-message").textContent.includes("Đã lưu")&&!document.querySelector("header button").disabled'));assert.deepEqual(readdirSync(config.target),[]);assert.equal(journal.workflows.get(config.runId).revision,0);assert.equal(await js('document.querySelector(".gates").textContent.includes("Merge Tắt")'),true);await screenshot('worktree-registered');});
++ await check('restart and reordered exact request resolve persisted ID without picker; conflict name denied',async()=>{const before=pickers,id=lastId;await close();await open();const result=await send({name:request.name,requestId:id});assert.equal(result.ok,true);assert.equal(result.data.project.worktrees.length,2);assert.equal(JSON.stringify(result).includes(config.target),false);assert.equal((await send({requestId:id,name:'Other name'})).code,'CONFLICT');assert.equal(pickers,before);});
++ await check('registered directory permission revoke blocks project, restoration requires fresh read',async()=>{chmodSync(config.target,0o777);await refresh();assert.equal(await js('!!document.querySelector(".register-worktree")'),false);assert.equal((await send()).code,'UNAVAILABLE');chmodSync(config.target,0o700);await refresh();assert.equal(await js('!!document.querySelector(".register-worktree")'),true);assert.equal(count(),2);});
++ writeFileSync(join(out,'summary.json'),JSON.stringify({status:'PASS',electron:process.versions.electron,node:process.versions.node,checks,scope:'Metadata registration only; synthetic main native-dialog answers; no Git creation/verification, owner identity, execution permission, native provider or merge.'},null,2)+'\n');await close();app.exit(0);
++}catch(error){console.error(error.stack);writeFileSync(join(out,'summary.json'),JSON.stringify({status:'FAIL',checks,error:error.message},null,2)+'\n');try{chmodSync(config.target,0o700);}catch{}app.exit(1);}
+--- /dev/null
++++ b/tests/worktree-registration.test.ts
+@@ -0,0 +1,19 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {EventEmitter} from 'node:events';
++import {mkdirSync,renameSync,chmodSync,symlinkSync} from 'node:fs';
++import {join} from 'node:path';
++import {SQLiteExecutionJournal} from '@agent-studio/database';
++import {StudioProjectHost} from '@agent-studio/studio/projects';
++import {createWorktreeBridge} from '@agent-studio/studio/worktree-registration';
++import {projectFixture} from './projects-helpers.ts';
++// @ts-expect-error main-only Electron-free policy module.
++import {createWorktreeHandler} from '../apps/desktop/worktree-registration.mjs';
++export async function worktreeFixture(){const f=await projectFixture();f.host.register(f.run.projectId,f.registration);const target=join(f.path,'new-tree');mkdirSync(target,{mode:0o700});return {...f,target,request:{requestId:'synthetic-worktree-request',name:'Worktree B'}};}
++function surface(){const frame={url:'studio-app://ui/index.html'},contents=Object.assign(new EventEmitter(),{mainFrame:frame,isDestroyed:()=>false}),window=Object.assign(new EventEmitter(),{webContents:contents,isDestroyed:()=>false});return {contents,frame,window,event:{sender:contents,senderFrame:frame}};}
++test('worktree main native selection persists metadata, deterministic exact retry after new connection opens no dialog',async()=>{const f=await worktreeFixture();try{const ui=surface();let pick=0,confirm=0;const handler=createWorktreeHandler(ui.window,{projectId:f.run.projectId,host:f.host,dialogs:{showOpenDialog:async()=>{pick++;return {canceled:false,filePaths:[f.target]};},showMessageBox:async(_w:unknown,o:{detail:string;defaultId:number})=>{confirm++;assert.equal(o.defaultId,0);assert.ok(o.detail.includes(f.target));return {response:1};}}});const result=await handler(ui.event,JSON.stringify(f.request));assert.equal(result.ok,true);assert.equal(result.data.project.worktrees.length,2);assert.equal(JSON.stringify(result).includes(f.target),false);assert.deepEqual(await handler(ui.event,JSON.stringify({name:f.request.name,requestId:f.request.requestId})),result);assert.equal(pick,1);assert.equal(confirm,1);const other=new SQLiteExecutionJournal(f.directory);try{const host=new StudioProjectHost(other,[f.root]);assert.equal(host.lookupWorktree(f.run.projectId,f.request.requestId,f.request.name),result.data.worktreeId);assert.throws(()=>host.lookupWorktree(f.run.projectId,f.request.requestId,'Other name'),/CONFLICT/);}finally{other.close();}assert.equal(f.journal.workflows.get(f.run.runId).revision,0);}finally{await f.manager.shutdown();f.journal.close();}});
++test('strict descendant, sibling, symlink and sensitive directory denied without metadata writes',async()=>{const f=await worktreeFixture();try{const sibling=join(f.root,'project-other');mkdirSync(sibling,{mode:0o700});const link=join(f.path,'link');symlinkSync(f.target,link);const sensitive=join(f.path,'.codex');mkdirSync(sensitive,{mode:0o700});for(const path of [f.path,sibling,link,sensitive])assert.throws(()=>f.host.prepareWorktree(f.run.projectId,f.request.requestId,f.request.name,path));assert.equal(f.host.view(f.run.projectId).worktrees.length,1);}finally{await f.manager.shutdown();f.journal.close();}});
++test('selected inode and existing worktree replacement or registry append invalidate prepared commit',async()=>{for(const change of ['selected','existing','list']){const f=await worktreeFixture();try{const prepared=f.host.prepareWorktree(f.run.projectId,f.request.requestId,f.request.name,f.target);if(change==='list'){const next=join(f.path,'parallel');mkdirSync(next,{mode:0o700});f.host.register(f.run.projectId,{...f.registration,worktrees:[{id:'parallel',name:'Parallel',path:next}]});}else{const path=change==='selected'?f.target:f.tree;renameSync(path,path+'-old');mkdirSync(path,{mode:0o700});}assert.throws(()=>prepared.commit());assert.equal(f.journal.projects.worktrees(f.run.projectId).length,change==='list'?2:1);assert.throws(()=>prepared.commit(),/CONSUMED/);}finally{await f.manager.shutdown();f.journal.close();}}});
++test('cancel, foreign frame, injected paths and stale navigation/expiry never commit',async()=>{for(const stage of ['cancel','navigation','deadline']){const f=await worktreeFixture();try{const ui=surface();let now=0,confirm=0;const handler=createWorktreeHandler(ui.window,{projectId:f.run.projectId,host:f.host,now:()=>now,dialogs:{showOpenDialog:async()=>({canceled:false,filePaths:[f.target]}),showMessageBox:async()=>{confirm++;if(stage==='navigation')ui.contents.emit('did-start-navigation');if(stage==='deadline')now=120001;return {response:stage==='cancel'?0:1};}}});for(const key of ['path','projectId','worktreeId','command','approvedRoots'])assert.equal((await handler(ui.event,JSON.stringify({...f.request,[key]:'forged'}))).code,'INVALID_REQUEST');assert.equal((await handler({sender:{},senderFrame:ui.frame},JSON.stringify(f.request))).code,'INVALID_REQUEST');assert.equal(confirm,0);assert.equal((await handler(ui.event,JSON.stringify(f.request))).code,stage==='cancel'?'CANCELLED':'STALE');assert.equal(f.journal.projects.worktrees(f.run.projectId).length,1);}finally{await f.manager.shutdown();f.journal.close();}}});
++test('revoked unrelated worktree or root denies picker and durable lookup; restored grant permits fresh request',async()=>{const f=await worktreeFixture();try{f.host.prepareWorktree(f.run.projectId,f.request.requestId,f.request.name,f.target).commit();chmodSync(f.tree,0o777);assert.throws(()=>f.host.lookupWorktree(f.run.projectId,f.request.requestId,f.request.name));const ui=surface();let pick=0;const handler=createWorktreeHandler(ui.window,{projectId:f.run.projectId,host:f.host,dialogs:{showOpenDialog:()=>{pick++;throw Error();}}});assert.equal((await handler(ui.event,JSON.stringify(f.request))).code,'UNAVAILABLE');assert.equal(pick,0);chmodSync(f.tree,0o700);assert.ok(f.host.lookupWorktree(f.run.projectId,f.request.requestId,f.request.name));}finally{chmodSync(f.tree,0o700);await f.manager.shutdown();f.journal.close();}});
++test('worktree bridge binds minimal project receipt and name/id while rejecting authority injection',async()=>{const f=await worktreeFixture();try{const id=f.host.prepareWorktree(f.run.projectId,f.request.requestId,f.request.name,f.target).commit(),reply={requestId:f.request.requestId,ok:true,data:{project:f.host.view(f.run.projectId),worktreeId:id}};let calls=0;const bridge=createWorktreeBridge(f.run.projectId,async(channel)=>{calls++;assert.equal(channel,'studio:register-worktree');return reply;});assert.equal((await bridge.registerWorktree(f.request)).ok,true);assert.equal((await bridge.registerWorktree({...f.request,path:'forged'} as typeof f.request)).ok,false);assert.equal(calls,1);const forged=createWorktreeBridge(f.run.projectId,async()=>({...reply,data:{...reply.data,path:f.target}}));assert.equal((await forged.registerWorktree(f.request)).ok,false);}finally{await f.manager.shutdown();f.journal.close();}});

@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: workflow versions persist with CAS and active run stays exactly pinned after new Designer version
+ok 1 - workflow versions persist with CAS and active run stays exactly pinned after new Designer version
+  ---
+  duration_ms: 76.615583
+  type: 'test'
+  ...
+# Subtest: XState restored counters stop on third QA failure and duplicate event never increments twice
+ok 2 - XState restored counters stop on third QA failure and duplicate event never increments twice
+  ---
+  duration_ms: 138.650958
+  type: 'test'
+  ...
+# Subtest: approval needs published exact proposal and cannot reuse an old node visit or different artifact/commit
+ok 3 - approval needs published exact proposal and cannot reuse an old node visit or different artifact/commit
+  ---
+  duration_ms: 105.890458
+  type: 'test'
+  ...
+# Subtest: explicit quota pause persists and does not auto resume on restore
+ok 4 - explicit quota pause persists and does not auto resume on restore
+  ---
+  duration_ms: 76.039417
+  type: 'test'
+  ...
+# Subtest: explicit cancelled pause persists and does not auto resume on restore
+ok 5 - explicit cancelled pause persists and does not auto resume on restore
+  ---
+  duration_ms: 78.938833
+  type: 'test'
+  ...
+# Subtest: explicit error pause persists and does not auto resume on restore
+ok 6 - explicit error pause persists and does not auto resume on restore
+  ---
+  duration_ms: 86.4365
+  type: 'test'
+  ...
+# Subtest: explicit auth-required pause persists and does not auto resume on restore
+ok 7 - explicit auth-required pause persists and does not auto resume on restore
+  ---
+  duration_ms: 85.386125
+  type: 'test'
+  ...
+# Subtest: transition receipt SQL failure rolls back run snapshot and allows exact same event retry
+ok 8 - transition receipt SQL failure rolls back run snapshot and allows exact same event retry
+  ---
+  duration_ms: 70.82375
+  type: 'test'
+  ...
+# Subtest: SIGKILL after committed transition restores once without replay or actor side effects
+ok 9 - SIGKILL after committed transition restores once without replay or actor side effects
+  ---
+  duration_ms: 130.73725
+  type: 'test'
+  ...
+# Subtest: genuine schema13 migration creates immutable workflow tables and preserves existing execution policy
+ok 10 - genuine schema13 migration creates immutable workflow tables and preserves existing execution policy
+  ---
+  duration_ms: 79.986375
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1006.095292

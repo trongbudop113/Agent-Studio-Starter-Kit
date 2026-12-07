@@ -1,0 +1,30 @@
+{
+  "recordedAt": "2026-11-29T09:16:23.696Z",
+  "node": "v24.22.3",
+  "platform": "darwin",
+  "arch": "arm64",
+  "records": [
+    {
+      "id": "build",
+      "command": "node node_modules/typescript/lib/tsc.js -b --pretty false",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 58
+    },
+    {
+      "id": "typecheck",
+      "command": "node node_modules/typescript/lib/tsc.js -p tsconfig.tests.json --noEmit --pretty false",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 772
+    },
+    {
+      "id": "tests",
+      "command": "node --test --test-reporter=tap tests/action-ledger-integration.test.ts tests/action-ledger.test.ts tests/backup-retention.test.ts tests/codex-runtime.test.ts tests/codex.test.ts tests/core.test.ts tests/execution-controls.test.ts tests/fresh-context.test.ts tests/headless.test.ts tests/host-rule-integration.test.ts tests/host-rules.test.ts tests/journal.test.ts tests/lifecycle.test.ts tests/managed-cli.test.ts tests/memory-checkpoint.test.ts tests/native-qualification.test.ts tests/phase2-codex.test.ts tests/phase3-completion.test.ts tests/qa-action-ledger.test.ts tests/qa-auth-fencing.test.ts tests/qa-backup-retention.test.ts tests/qa-codex.test.ts tests/qa-execution-controls.test.ts tests/qa-foundation.test.ts tests/qa-fresh-context.test.ts tests/qa-host-rules.test.ts tests/qa-integration.test.ts tests/qa-managed-cli.test.ts tests/qa-native-qualification.test.ts tests/qa-phase2.test.ts tests/qa-phase3-completion.test.ts tests/qa-phase3.test.ts tests/qa-providers-lifecycle.test.ts tests/qa-readback-budget.test.ts tests/qa-recovery-policy.test.ts tests/qa-rule-lifecycle.test.ts tests/qa-rules-persistence.test.ts tests/qa-rules.test.ts tests/qa-smoke.test.ts tests/qa-workflow-persistence.test.ts tests/qa-workflows.test.ts tests/readback-budget.test.ts tests/recovery-policy.test.ts tests/registry.test.ts tests/rule-lifecycle.test.ts tests/rule-persistence.test.ts tests/rules.test.ts tests/sdk.test.ts tests/workflow-persistence.test.ts tests/workflows.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 36938
+    }
+  ],
+  "status": "PASS"
+}

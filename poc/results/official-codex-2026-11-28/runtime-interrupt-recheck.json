@@ -1,0 +1,32 @@
+{
+  "command": "Official App Server lifecycle with three dedicated test profiles",
+  "results": [
+    {
+      "profile": "test-a",
+      "firstTurnStartedMonotonic": 0.087625083,
+      "firstTurnEndedMonotonic": 4.894160958,
+      "stream": {
+        "status": "completed",
+        "deltaCount": 3,
+        "toolObserved": false,
+        "fixedReplyMatched": true
+      },
+      "nativeResumeFreshProcess": {
+        "status": "completed",
+        "deltaCount": 3,
+        "toolObserved": false,
+        "rememberedMarkerMatched": true
+      },
+      "cancel": {
+        "status": "interrupted",
+        "deltaCount": 0,
+        "toolObserved": false
+      },
+      "status": "PASS",
+      "cleanupCompleted": true
+    }
+  ],
+  "allThreeFirstTurnsOverlap": false,
+  "status": "PASS",
+  "scope": "Trusted synthetic prompts, read-only thread sandbox, OS denial of other profiles; no credential content reads, no quota rotation, no logout yet. Not full credential/Keychain/network isolation."
+}

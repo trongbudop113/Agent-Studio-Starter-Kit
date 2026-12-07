@@ -1,0 +1,81 @@
+{
+  "recordedAt": "2026-11-29T08:32:34.912127+00:00",
+  "type": "acceptance-and-evidence-audit",
+  "result": "PASS",
+  "phase4MilestoneChain": [
+    {
+      "path": "phase4/results/checkpoint.json",
+      "sha256": "59e891021afb142410ff24cc49179f5a0f393d8e3f8fd401e644cff22d2adcf5",
+      "predecessor": "phase3/completion/results/checkpoint.json",
+      "predecessorHashVerified": true,
+      "artifactFilesVerified": 33,
+      "milestone": "pure-rule-version-effective-preview-conflict-pinning"
+    },
+    {
+      "path": "phase4/persistence/results/checkpoint.json",
+      "sha256": "d1afb694f2d3ed5e41856913202bf0cd1aff230796c1e3fdcf7d1421c5b0cb0c",
+      "predecessor": "phase4/results/checkpoint.json",
+      "predecessorHashVerified": true,
+      "artifactFilesVerified": 40,
+      "milestone": "rule-persistence-and-execution-admission"
+    },
+    {
+      "path": "phase4/lifecycle/results/checkpoint.json",
+      "sha256": "f9aba8badcaeb5c29ab6f35e9d73555b5df0a48a9bcf806c4987b1c5ec643878",
+      "predecessor": "phase4/persistence/results/checkpoint.json",
+      "predecessorHashVerified": true,
+      "artifactFilesVerified": 37,
+      "milestone": "rule-draft-lifecycle-and-approved-context-migration"
+    },
+    {
+      "path": "phase4/host/results/checkpoint.json",
+      "sha256": "e1e94b2363583008d5a5476bd4f9ce3d0f7090ea74fd97f7f1886ef947e9eb83",
+      "predecessor": "phase4/lifecycle/results/checkpoint.json",
+      "predecessorHashVerified": true,
+      "artifactFilesVerified": 50,
+      "milestone": "trusted-headless-host-instruction-envelope-and-action-gateway"
+    },
+    {
+      "path": "phase4/actions/results/checkpoint.json",
+      "sha256": "28a11cbc4c436da467d2b9e0b067e0d91b33dacdad860a763417ae70b2be90e0",
+      "predecessor": "phase4/host/results/checkpoint.json",
+      "predecessorHashVerified": true,
+      "artifactFilesVerified": 34,
+      "milestone": "durable-host-action-ledger-and-fenced-reconciliation"
+    }
+  ],
+  "latestSourceFilesVerified": 244,
+  "latestRequirementsUnchanged": true,
+  "existingRuntimeEvidence": [
+    {
+      "path": "phase4/actions/results/developer-final",
+      "counts": {
+        "tests": 383,
+        "pass": 383,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "summarySha256": "22d7b9df0455d7735ef6edf74d8c85d846442455bfa7098555d834bacc199d67",
+      "tapSha256": "92081bb5fb6ba8254bc6188b931a9c55584fde92ae521657ce7b0651c49b08e3",
+      "executedThisReview": false
+    },
+    {
+      "path": "phase4/actions/results/qa-isolated-final/check",
+      "counts": {
+        "tests": 383,
+        "pass": 383,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "summarySha256": "7bef57f14e31fed1050885e5db6253d0b844f97d0294e340ab0d0b4df038c934",
+      "tapSha256": "002ecb5e0fb871636ed83110b40e7356fbbdd242efdbe45acb477f80698c5604",
+      "executedThisReview": false
+    }
+  ],
+  "newBuildOrTestsExecuted": false,
+  "reason": "Review/docs only; current business source and tests match previously validated checkpoint. Historical milestones not requalified against current source.",
+  "nativeEnabled": false,
+  "phase5Approved": false
+}

@@ -1,0 +1,14 @@
+{
+  "control": "same UID can read other marker without sandbox",
+  "policy": "(version 1) (allow default) (deny file-read* (literal \"/private/var/folders/l7/558gjyh523z_gw_mr62s_2t00000gn/T/agent-studio-poc-CYHdzi/profile-b/marker\"))",
+  "allowed": {
+    "status": 0,
+    "stdout": "FAKE_ONLY",
+    "stderr": ""
+  },
+  "denied": {
+    "status": 1,
+    "stdout": "",
+    "stderr": "cat: /private/var/folders/l7/558gjyh523z_gw_mr62s_2t00000gn/T/agent-studio-poc-CYHdzi/profile-b/marker: Operation not permitted\n"
+  }
+}

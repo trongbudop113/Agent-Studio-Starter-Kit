@@ -1,0 +1,16 @@
+(node:31588) electron: Failed to load URL: https://example.invalid/ with error: ERR_BLOCKED_BY_CSP
+(Use `Electron --trace-warnings ...` to show where the warning was created)
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(wc.mainFrame.frames.every(frame=>frame.url!=='https://example.invalid/'))
+
+    at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/desktop-smoke.mjs:23:547
+    at async check (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/desktop-smoke.mjs:14:31)
+    at async run (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/desktop-smoke.mjs:23:2) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

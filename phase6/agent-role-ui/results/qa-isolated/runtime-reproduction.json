@@ -1,0 +1,156 @@
+{
+  "recordedAt": "2026-12-02T16:01:51.121478+00:00",
+  "workspace": "/private/tmp/agent-studio-qa-agent-role-fa7q9apl/source",
+  "initialDefaultStatus": "FAIL_TIME_CAP_60006MS",
+  "status": "PASS",
+  "commands": [
+    {
+      "name": "build-desktop",
+      "command": [
+        "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node",
+        "scripts/build-desktop.mjs"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "runtime-baseline",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "scripts/test-desktop.py",
+        "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase6/agent-role-ui/results/qa-isolated/runtime-baseline"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "runtime-projects",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "scripts/test-desktop.py",
+        "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase6/agent-role-ui/results/qa-isolated/runtime-projects",
+        "projects"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "runtime-tasks",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "scripts/test-desktop.py",
+        "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase6/agent-role-ui/results/qa-isolated/runtime-tasks",
+        "tasks"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "runtime-git",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "scripts/test-desktop.py",
+        "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase6/agent-role-ui/results/qa-isolated/runtime-git",
+        "git"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "runtime-git-reader",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "scripts/test-desktop.py",
+        "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase6/agent-role-ui/results/qa-isolated/runtime-git-reader",
+        "git-reader"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "runtime-git-packed",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "scripts/test-desktop.py",
+        "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase6/agent-role-ui/results/qa-isolated/runtime-git-packed",
+        "git-packed"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "runtime-git-diff",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "scripts/test-desktop.py",
+        "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase6/agent-role-ui/results/qa-isolated/runtime-git-diff",
+        "git-diff"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "runtime-project-registration",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "scripts/test-desktop.py",
+        "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase6/agent-role-ui/results/qa-isolated/runtime-project-registration",
+        "project-registration"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "runtime-task-creation",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "scripts/test-desktop.py",
+        "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase6/agent-role-ui/results/qa-isolated/runtime-task-creation",
+        "task-creation"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "runtime-evidence",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "scripts/test-desktop.py",
+        "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase6/agent-role-ui/results/qa-isolated/runtime-evidence",
+        "evidence"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "runtime-operator",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "scripts/test-desktop.py",
+        "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase6/agent-role-ui/results/qa-isolated/runtime-operator",
+        "operator"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "runtime-review-control",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "scripts/test-desktop.py",
+        "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase6/agent-role-ui/results/qa-isolated/runtime-review-control",
+        "review-control"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "runtime-worktree-registration",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "scripts/test-desktop.py",
+        "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase6/agent-role-ui/results/qa-isolated/runtime-worktree-registration",
+        "worktree-registration"
+      ],
+      "exitCode": 0
+    },
+    {
+      "name": "runtime-agent-role",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "scripts/test-desktop.py",
+        "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase6/agent-role-ui/results/qa-isolated/runtime-agent-role",
+        "agent-role"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "sourceRecompiled": false
+}

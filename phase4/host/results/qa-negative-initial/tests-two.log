@@ -1,0 +1,54 @@
+TAP version 13
+# Subtest: QA-H01 write failure after data effect is outcome unknown and cannot be retried
+not ok 1 - QA-H01 write failure after data effect is outcome unknown and cannot be retried
+  ---
+  duration_ms: 2.469084
+  type: 'test'
+  location: '/Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-host-rules.test.ts:17:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /HOST_EFFECT_OUTCOME_UNKNOWN/. Input:
+    
+    'Error: HOST_FILE_DENIED'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'Error: HOST_FILE_DENIED'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-host-rules.test.ts:20:94)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: QA-H02 descriptor close failures are redacted and write effects remain unknown
+not ok 2 - QA-H02 descriptor close failures are redacted and write effects remain unknown
+  ---
+  duration_ms: 6.580333
+  type: 'test'
+  location: '/Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-host-rules.test.ts:23:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /HOST_EFFECT_OUTCOME_UNKNOWN/. Input:
+    
+    'Error: SYNTHETIC_PRIVATE_CLOSE_FAILURE'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'Error: SYNTHETIC_PRIVATE_CLOSE_FAILURE'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-host-rules.test.ts:24:598)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 82.499459

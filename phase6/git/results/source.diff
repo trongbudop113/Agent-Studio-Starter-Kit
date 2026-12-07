@@ -1,0 +1,733 @@
+--- /dev/null
++++ b/.gitignore
+@@ -0,0 +1,25 @@
++node_modules/
++dist/
++*.tsbuildinfo
++.test-dist/
++.DS_Store
++.env
++.env.*
++!.env.example
++auth.json
++.codex-home/
++.claude-home/
++*.sqlite-wal
++*.sqlite-shm
++# Synthetic Electron integration profiles/databases are transient, not review artifacts.
++phase6/desktop/results/**/private-profile/
++phase6/desktop/results/**/empty-state/
++
++phase6/projects/results/**/private-profile/
++phase6/projects/results/**/empty-state/
++
++phase6/tasks/results/**/private-profile/
++phase6/tasks/results/**/empty-state/
++
++phase6/git/results/**/private-profile/
++phase6/git/results/**/empty-state/
+--- /dev/null
++++ b/CHANGELOG.md
+@@ -0,0 +1,34 @@
++# Changelog
++- v1.0-spec: initial agreed baseline; no implementation or PoC executed.
++- 2026-11-28 Phase 0: Codex test-profile evidence, fixture sandbox isolation and durable checkpoint candidate recorded under poc/; historical blocker reports retained.
++- 2026-11-28 Phase 1 foundation: owner-authorized Provider SDK/core, injected registry, fake adapter, SQLite execution journal, contract/integration tests and reproducible TypeScript toolchain. Claude tests deferred by owner; real adapters disabled. Independent Phase 1 QA not yet executed.
++- 2026-11-28 Phase 1 Codex candidate: official App Server stdio adapter, pinned managed launcher, native auth/status/stream/cancel/resume, bounded protocol/process cleanup and fail-closed profile locks. Independent foundation/Codex QA now PASS after fixes; authorized test-b live smoke and clean offline reproduction PASS. Default real-provider registry disabled, sandbox unknown; Claude remains deferred. Historical initial QA-unavailable status retained in its evidence.
++- 2026-11-28 Phase 1 integration: explicit runtime composition connects CodexAdapter to ExecutionService/injected SQLite journal; real stdio-process fixtures verify persist-before-delivery, reopen metadata, quota pause across restart without launch/fallback, scoped cancel/peer and cleanup, abort/early return/deadline and auth/provenance errors. No real-provider enablement or Phase 2.
++- 2026-11-28 Phase 2: owner-approved E03 headless UUID role/agent/account metadata registries, optimistic revisions/archive, transactional binding history/approval references, persisted managed-mode admission, role snapshots, explicit injected auth/status and account-operation locks, quota/reassignment guards. SQLite v1→v2 migration and multi-process/Codex-process-fixture tests; real providers remain default-disabled, Claude deferred.
++- 2026-11-28 Phase 2 extension: owner-requested Claude/Gemini headless JSONL adapter candidates with verified-host injection and default-disabled status, explicit local cleanup contract, DB v3 stale-account-operation reconciliation receipts/revision fencing and managed shutdown. No real CLI install/auth/account/model run, API billing or Phase 3.
++- 2026-11-28 Phase 2 managed CLI host candidate: exact version/help/entrypoint SHA verification in empty profiles, canonical private profile/workspace/config guards, explicit env/stdin, cross-instance file locks and scoped Claude native auth-status metadata. Gemini identity remains unknown; fixture-only validation, real provider enablement still gated.
++- 2026-11-28 Phase 2 gate closed in the approved headless/candidate/lifecycle scope: same-reviewer final auth-fencing QA, developer and clean-copy build/typecheck/173 tests PASS. Five independent auth negatives added; no implementation changes in closing run. Real-provider/release gates retained; no Phase 3, merge or deployment.
++- 2026-11-28 Phase 3 started with owner approval (ADR012): immutable scoped context versions/hash/budget, SQLite schema4 checkpoint index/recovery claims, fsynced content-addressed artifacts/manifests and pending-hardlink crash reconciliation, portable recovery readback/receipt and atomic context/source-execution fences. Real providers remain disabled; no Phase4/release.
++- 2026-11-28 Phase 3 backup/retention: allowlisted checkpoint JSON export with external digest/scope/schema/hash verification, exclusive private backup files, clean inspection-only restore without DB/admission/claims, approved plan-hash retention metadata keeping latest/claimed checkpoints. No physical purge or credential/profile/database recursive copy.
++- 2026-11-28 Phase 3 readback/token budget: injected trusted counter/readback orchestration, immutable budget/output reserve, lifecycle cancellation/cleanup and schema6 durable prompt/binding admission proof. Synthetic fixtures only; native tokenizer/model/output enforcement and live adoption remain gated.
++- 2026-11-28 Phase 3 execution controls: optional strict model/config/output/tool support contract, prelease core and journal proof fences, schema7 persistent controls, forbidden event/usage violation detection and cancel-after-launch guard. Fake opt-in fixture byte cap; native candidates explicitly reject unsupported controls before host open. No real-provider enablement/Phase4.
++- 2026-11-28 Phase 3 native qualification: official-doc matrix and empty-profile Codex version/schema evidence; strict native tokenizer/model/output/tool qualification remains BLOCKED. Claude managed host/preset add required deny-all tool argument with existing empty built-ins/strict MCP guards; process-fixture QA only, no account/model/API enablement or Phase4.
++- 2026-11-28 Phase 3 recovery policy: fixed hardcoded trusted-fixture upgrade; schema8 immutable source policy, legacy untrusted defaults, fresh sandbox assertion/current capability checks and source-ID fencing before readback/claim/admission. Historical pre-fix QA FAIL preserved; no native enablement/Phase4.
++- 2026-11-28 Phase 3 headless closed under ADR013: cross-provider process portability, bounded live memory adoption with planCAS/audit/publicationbarrier/semanticreplay guard,293tests + isolated QA PASS. Native gates remain disabled; no full DB/account restore. Phase4 activated under ADR014 with pure immutable rules/effective preview/conflict/pinning foundation; persistence/admission integration pending.
++- 2026-11-28 Phase4 persistence/admission: schema10 immutable rule catalog/taskworkflow/execution snapshots, publishCAS/mandatoryfloor/stickyrequired, authoritative pin check aftercaps in beginTX and checkpoint/recovery fences. Real native rules unsupported/disabled; noPhase5.
++- 2026-11-29 Phase4 lifecycle/migration: schema11 immutable drafts/one-shot approve-or-discard, optional archive CAS/mandatory floor, approved exact-plan memory rule-hash migration with immutable audit and fresh-execution barrier. Native disabled; no Phase5. QA dependency-copy provenance is separate from cold installation.
++- 2026-11-29 Phase4 host gateway: immutable instruction envelope, execution-bound default-deny tools, rule/host policy and allowlist enforcement, private bounded file IO, per-instance effect reservations and unknown-outcome/cleanup fencing. Core/journal synthetic process integration and independent isolated QA; native/merge remain disabled, durable reconciliation pending.
++- 2026-11-29 Phase4 durable actions: schema12 immutable intent/outcome/reconciliation receipts, execution lease/pin/tools checks before committed reservation, permanent per-task effect hashes and unresolved task/recovery gates. SIGKILL, managed core/quota and independent negative QA cover restart/replay/ack failure. No automatic replay or signed supervisor authority; native/merge remain off.
++- 2026-11-29 Phase4 acceptance audit: consolidated E05/AC evidence matrix and remaining native/OS/approval gates; G05 tracks missing general fresh-run memory/decision input binding separately from recovery proof. Verified existing checkpoint/source/evidence hashes and historical383-test results; docs-only review, no new runtime test run or phase-transition approval.
++- 2026-11-29 Phase4 G05: schema13 execution-bound mandatory context framing/preparation metadata and atomic latest-memory/input-hash admission proof; no-memory legacy preserved, full recovery proof keeps exact counted bytes. Developer/isolatedQA400PASS, late admission SQL rollback coverage completed; headless closure satisfies owner conditional Phase5 request, native/product gates remain separate.
++- 2026-11-29 Phase5 foundation candidate: immutable canonical graph/version validation, stable role/agent selectors, explicit failure/approval routes and bounded retry metadata. Three independent negative routing failures fixed; independent candidate418PASS. Final isolated independent sign-off pending reviewer credits; no workflow execution/persistence/XState yet.
++- 2026-11-29 Phase5 foundation final independent isolated418PASS completed by same reviewer; pending checkpoint preserved via foundation-completion checkpoint. Persistence milestone adds schema14 exact run pins/append-only transitions and XState5.33.4 snapshots, CAS/idempotency, monotonic retries and proposal-bound approval metadata. Two snapshot QA findings fixed; no provider/core/Git auto-execution or Phase6.
++- 2026-11-29 Phase5 controlled handoff: schema15 sticky control/unique step reservations, authoritative child admission/context/role/rules/ceiling pins, root-task action namespace, explicit core execution/local cleanup and typed terminal handoff atomic with XState. Developer/independentisolated456PASS; no native/merge/scheduler or operator reset for stale unlaunched reservations.
++- 2026-11-29 Phase5 operator reconciliation: schema16 immutable unlaunched-step tombstone/audit, exact plan CAS, supervised bounded callback and admission/operator race fencing. Same node/counters retained, new plan explicit; admitted/terminal executions excluded. Developer/independentisolated474PASS, no native/merge/automatic retry.
++- 2026-11-29 Phase5 gate audit: existing474/evidence hashes verified; controlled full-flow/three-QA-failure E2E and explicit admitted-interrupted workflow recovery remain before headless closure. Conditional Phase6 not activated; docs-only audit, no new runtime test execution or mandatory scheduler requirement.
++- 2026-11-29 Phase5 headless completion: schema17 immutable interrupted-source recovery entry/resume, structured operator readback, pinned source trust/effects and actual controlled full-flow/three-QA-failure E2E. Worker-revision plan-CAS QA finding fixed; developer/independentisolated489PASS. Conditional Phase6 scope carries native/merge disabled; no portable checkpoint/native restore or real approval/Git claim.
++- 2026-11-29 Phase6 started per ADR016: project-scoped read queries, minimal workflow DTOs and fixed validated read-only bridge. Two object-coercion DTO QA findings fixed; independentisolated502PASS. No Electron/React window, write IPC, native/merge, Phase7 or release enablement.
++- 2026-11-29 Phase6 desktop: pinned Electron/React/esbuild, private sandboxed session, exact local assets/CSP, sender/main-frame-checked read-only IPC and actual workflow loading/data/error/empty views. Developer506regressions +10Electron integration checks PASS; independent final QA recorded separately. Native/merge remain off; not whole Phase6/release.
++- 2026-11-29 Phase6 project registration: schema18 immutable transactional project/worktree metadata, current main-owned root grants, canonical path/inode/owner/mode checks and project read DTO/UI. Registered root revocation/replacement blocks workflow reads without legacy fallback. Sparse DTO and project-error UI findings fixed; developer520tests and15Electron checksPASS; independent QA recorded separately. Native/merge/Git mutation remain off.
++- 2026-11-29 Phase6 task detail: project-scoped transaction snapshot, latest50timeline/steps with totals, distinct execution/cleanup/finish/reconcile facts and exact recorded proposal decisions independent of timeline truncation. Pending-review coherence QA finding fixed; developer534tests+21Electron checksPASS. No Git execution/repository verification/approval IPC; native/merge off.
++- 2026-11-29 Phase6 Git snapshot foundation: bounded memory-only loose commit/tree parser and path/mode/OID comparison, exact proposal-bound read DTO/UI with production filesystem reader disabled. Trailing-zlib QA finding fixed; developer547tests+26Electron checksPASS. OSreader probes BLOCKED (descriptor ENOENT/restrictive reader SIGABRT), not actual Git tooling completion; native/merge off.
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,110 @@
++# Agent Studio — Starter Kit v1.0
++Desktop macOS-first, local-first, multi-provider. Includes headless provider/core, durable registries and a read-only Electron/React desktop.
++
++## Current implementation — Phase 6 Studio and project registration
++
++Phase 4 headless now includes G05 fresh-run mandatory memory/decision framing and atomic input admission proof, with400 tests and independent isolated QA. See [status and remaining gates](phase4/STATUS.md), [G05 report](phase4/context/REPORT.md), [QA](phase4/context/QA-REPORT.md) and [checkpoint](phase4/context/results/checkpoint.json). Owner conditionally requested Phase5 after completion; native mapping/OS isolation/real approval authority remain gated and are not reclassified as PASS.
++
++Phase 2 headless/candidate/lifecycle gate is closed after independent auth-fencing QA;
++build, typecheck and 173 tests passed. See [final report](phase2/FINAL-REPORT.md),
++[final QA](phase2/hosts/AUTH-FENCING-QA.md) and [checkpoint](phase2/results/final-checkpoint.json).
++Real-provider enablement remains gated. Owner approved Phase 3 memory/checkpoint/recovery (ADR-012).
++The first headless milestone adds immutable scoped context versions, byte-budget admission, durable checkpoints
++and one-shot portable recovery with readback/reconciliation fences. See [Phase 3 report](phase3/REPORT.md)
++and [independent QA](phase3/QA-REPORT.md).
++The next milestone adds allowlisted portable backup/inspection restore and retention archive plans;
++see [backup/retention report](phase3/backup/REPORT.md).
++
++Owner approved Phase 2 on 2026-11-28 (ADR-010); Claude live-account testing remains deferred; candidate Claude/Gemini adapters and Phase 2 lifecycle follow ADR-011.
++The repository now includes a TypeScript Provider SDK, injected registry, fake provider,
++execution service and SQLite execution journal. This is a headless foundation, not the desktop application.
++An opt-in Codex App Server adapter now has fixture QA and authorized real-account streaming/resume/cancel evidence.
++The default registry keeps real providers disabled. Claude/Gemini JSONL candidates require a verified injected host;
++Managed CLI host candidates now pin executable/version/flags, private profiles and settings with cross-instance locks;
++Claude native-shape status and Gemini unknown identity are covered by fixtures.
++No real CLI installation/auth or account identity is claimed. See the [managed-host report](phase2/hosts/REPORT.md)
++and [provider/lifecycle report](phase2/providers/REPORT.md).
++Explicit composition via `@agent-studio/runtime` connects the Codex adapter to an injected execution journal.
++Process-fixture integration covers durable audit metadata, quota pause across restart and scoped cancellation.
++See [integration report](phase1/INTEGRATION-REPORT.md), [Codex milestone report](phase1/CODEX-REPORT.md)
++and the separate [integration QA](phase1/INTEGRATION-QA.md).
++Phase 2 adds UUID-based account/role/agent registries and transactional binding history in the journal DB,
++with managed execution admission, pinned role snapshots and quota guards.
++See [Phase 2 report](phase2/REPORT.md), [plan](phase2/PLAN.md) and [independent QA](phase2/QA-REPORT.md).
++Phase 0/1 evidence remains in its original locations.
++
++Use Node 24.10+ within the 24.x line. With npm installed:
++
++```sh
++npm ci --ignore-scripts
++npm run check
++npm run demo
++node scripts/demo.mjs quota
++node scripts/demo.mjs cancel
++node scripts/phase2-demo.mjs
++node scripts/phase2-demo.mjs quota
++node scripts/phase2-demo.mjs cancel
++node scripts/phase3-demo.mjs
++node scripts/phase3-backup-demo.mjs
++node scripts/phase3-readback-demo.mjs
++```
++
++If this host has Node but no npm, `python3 scripts/bootstrap-dev.py` installs the pinned
++workspace dev dependencies using integrity-checked npm in a private temporary directory.
++It needs public registry access, reads no user npm configuration and runs no install scripts.
++Then use `node scripts/check.mjs` and `node scripts/demo.mjs` directly.
++
++`check` performs a real compiler build, typechecks tests and runs contract/integration tests.
++The demos use only synthetic profiles/tasks and temporary local databases; no model or account login occurs.
++Plans, results, limitations and the independent-QA status are recorded in [phase1/REPORT.md](phase1/REPORT.md).
++
++## Start
++1. Extract into a new Git repository. Open it in Codex.
++2. Read AGENTS.md, DECISIONS.md and all docs. Paste prompts/MASTER-PROMPT.md.
++3. Execute only Phase 0 in TECHNICAL-POC.md; report evidence and wait for explicit approval.
++4. Never commit credentials or real account identifiers. Use authorized test accounts and a disposable repository.
++Documentation is in Vietnamese with English technical identifiers. Roadmap is indicative, not a delivery commitment.
++
++Phase 3 trusted readback/token-budget orchestration adds frozen budgets, readback cleanup and durable prompt/binding admission proofs. See [report](phase3/readback/REPORT.md), [plan](phase3/readback/PLAN.md) and [independent QA](phase3/readback/QA-REPORT.md). Native tokenizer/model/output enforcement is not enabled; demo counters use synthetic byte units. Legacy byte-budget recovery remains available to trusted callers. This milestone does not close all Phase 3.
++
++Phase 3 execution-controls contracts now pin model/configuration/output/tool mode before admission and persist them in SQLite schema7. Readback recovery requires advertised support; unsupported native candidates reject controls before launch. See [controls report](phase3/controls/REPORT.md), [plan](phase3/controls/PLAN.md) and [independent QA](phase3/controls/QA-REPORT.md). These trusted contracts do not verify a native tokenizer or provide an OS tool sandbox.
++
++Phase 3 native qualification now records an empty-profile Codex schema probe and an [official-documentation matrix](phase3/native/MATRIX.md). Native tokenizer/control enablement remains blocked. Claude managed-host composition adds a required deny-all tool flag alongside empty built-ins/strict MCP configuration; see [report](phase3/native/REPORT.md) and [independent QA](phase3/native/QA-REPORT.md). Fixture sign-off does not certify official CLI enforcement.
++
++Phase 3 recovery now preserves immutable source trust in SQLite schema8 and resets sandbox attestation for each recovery. Unknown legacy policy defaults to untrusted; coordinator preflight and journal admission block trust upgrades or missing current sandbox verification. See [policy report](phase3/policy/REPORT.md), [plan](phase3/policy/PLAN.md) and [independent QA](phase3/policy/QA-REPORT.md). Application assertions still require real external permission enforcement.
++
++See the consolidated [Phase 3 status and remaining gates](phase3/STATUS.md) before planning further work or requesting a phase transition.
++
++Phase 3 headless gate is closed under owner-approved ADR013 with 293 tests and independent isolated QA: [completion report](phase3/completion/REPORT.md), [QA](phase3/completion/QA-REPORT.md), [checkpoint](phase3/completion/results/checkpoint.json). Native qualification remains disabled/blocked; backup adoption is existing-scope memory restore, not full DB/account disaster recovery.
++
++Phase 4 starts with `@agent-studio/rule-engine`: immutable hashed versions, scope selection, deterministic effective preview/pin and fail-closed conflicts/typed permission declarations. That first milestone was a pure foundation; persistence and execution admission are implemented in the next milestone described below. See [plan](phase4/PLAN.md), [report](phase4/REPORT.md) and [QA](phase4/QA-REPORT.md). Demo: `node scripts/phase4-demo.mjs`.
++
++Phase 4 persistence/admission now adds SQLite schema10 immutable rule versions, sticky managed rule admission, agent-derived scope preview and atomic execution pins after capability checks. Checkpoint/recovery enforce source/context rule pins; native adapters reject unsupported rules. See [persistence report](phase4/persistence/REPORT.md), [plan](phase4/persistence/PLAN.md) and [independent QA](phase4/persistence/QA-REPORT.md). Demo: `node scripts/phase4-persistence-demo.mjs`. Host/OS enforcement and signed approval authority remain separate gates.
++
++Phase 4 lifecycle now provides append-only drafts, hash-bound approve/discard decisions, optional rule archival and approved memory rule-hash migration with a fresh-execution publication barrier. Existing pins/claims remain unchanged. See [lifecycle report](phase4/lifecycle/REPORT.md), [plan](phase4/lifecycle/PLAN.md) and [independent QA](phase4/lifecycle/QA-REPORT.md). Demo: `node scripts/phase4-lifecycle-demo.mjs`. Approval references remain trusted application contracts, not signed authority.
++
++Phase 4 host mapping adds an immutable instruction envelope and execution-bound action gateway with default-disabled tools, typed permission/host policy checks, exact allowlists, bounded private file actions and unknown-outcome/cleanup fencing. Core/journal integration uses synthetic JSONL fixtures. See [report](phase4/host/REPORT.md), [independent QA](phase4/host/QA-REPORT.md) and [checkpoint](phase4/host/results/checkpoint.json). Reservations remain per-instance; durable effect reconciliation, OS enforcement and native qualification remain separate gates.
++
++Phase 4 durable actions now adds schema12 append-only intents/outcomes/reconciliation, commit-before-effect dispatch, current lease/pin/tools validation and pending/unknown gates across task admission and recovery. Injected ledger callers can require durability explicitly; legacy gateways remain memory-only. Effect fingerprints stay consumed after reconciliation, including not-applied, so no automatic replay is permitted. See [report](phase4/actions/REPORT.md), [independent QA](phase4/actions/QA-REPORT.md) and [checkpoint](phase4/actions/results/checkpoint.json). Trusted supervisor receipts still require actual worker termination and effect inspection outside the model; native and merge remain disabled.
++
++Phase 5 now has a pure immutable workflow graph/version validator and default role-ID flow, under ADR015. See [plan](phase5/PLAN.md), [report](phase5/REPORT.md), [QA status](phase5/QA-REPORT.md) and [checkpoint](phase5/results/checkpoint.json). Independent final isolated418-test sign-off is now complete; the historical pending checkpoint remains unchanged and is linked by [foundation closure](phase5/foundation-completion/results/checkpoint.json). Native/merge remain disabled.
++
++Phase 5 persistence now adds schema14 immutable workflow versions/run pins and append-only revisions/events, XState5.33.4 persisted snapshots, revision CAS/event idempotency, third-QA-failure owner pause and exact-artifact/commit proposal metadata. See [report](phase5/persistence/REPORT.md), [independent QA](phase5/persistence/QA-REPORT.md) and [checkpoint](phase5/persistence/results/checkpoint.json). This is metadata orchestration; provider/core auto-launch, full handoff integration and real owner/Git authority are not enabled.
++
++Phase 5 controlled handoff now connects explicit workflow work steps to AccountManager/core/journal with unique child-step reservations, authoritative role/context/rule/input admission pins, admitted node permission ceilings and root-task effect dedupe. Terminal events require explicit typed handoff and confirmed cleanup before cursor transition. Developer and independent isolated QA456/456 passed; see [report](phase5/handoff/REPORT.md), [QA](phase5/handoff/QA-REPORT.md) and [checkpoint](phase5/handoff/results/checkpoint.json). Native and merge stay disabled. Stale unlaunched reservations remain fail closed without an operator reset API; no automatic scheduler or whole Phase5 closure.
++
++Phase 5 operator API now reconciles unlaunched reservations with exact plan CAS, trusted supervisor confirmation and immutable tombstones/audit. It keeps the work node and retry counters, fences the old step permanently, and requires a separate explicit plan for any new execution. Any admitted/terminal execution is ineligible. Developer and independent isolated QA474/474 passed; see [report](phase5/reconciliation/REPORT.md), [QA](phase5/reconciliation/QA-REPORT.md) and [checkpoint](phase5/reconciliation/results/checkpoint.json). Native and merge remain disabled; no automatic retry or scheduler.
++
++Phase 5 transition review found two remaining E06 items before Phase6: full controlled core/handoff happy-flow and three-QA-failure E2E evidence, plus an explicit admitted/interrupted-step workflow recovery contract. See [review](phase5/review/REPORT.md), [independent audit](phase5/review/QA-REPORT.md) and [checkpoint](phase5/review/results/checkpoint.json). Latest474-test evidence was hash-audited without rerun; no Phase6 activation or change to native/merge restrictions.
++
++Phase5 headless closure now includes full controlled core/handoff E2E, three real fake-provider development/QA failure loops and explicit interrupted-source workflow recovery/readback/resume. Developer and independent isolated QA489/489 passed; see [completion report](phase5/completion/REPORT.md), [QA](phase5/completion/QA-REPORT.md) and [checkpoint](phase5/completion/results/checkpoint.json). Owner authorized Phase6 after these results; native/merge and real OS/owner/Git/product gates remain disabled/separate.
++
++Phase6 has started under ADR016 with a project-bound read service and fixed read-only Studio bridge/DTO contract. It exposes bounded workflow cursor summaries with native/merge disabled and rejects unexpected request/transport authority fields. Independent isolated QA502/502 passed; see [plan](phase6/PLAN.md), [report](phase6/REPORT.md), [QA](phase6/QA-REPORT.md) and [checkpoint](phase6/results/checkpoint.json). Electron/React UI and actual preload/main IPC integration are next milestones; this contract is not a desktop app or OS sandbox qualification.
++
++Phase6 now includes an Electron/React desktop with project-bound read-only IPC, private sandboxed session and workflow loading/data/error/empty views. Developer506regressions and10actual Electron integration checks passed; see [desktop report](phase6/desktop/REPORT.md), [independent QA](phase6/desktop/QA-REPORT.md) and [current Phase6 status](phase6/STATUS.md). Native/merge remain disabled; project registration, controlled operator UI and Git review remain later Phase6 milestones.
++
++Phase6 project/worktree directory registration now persists in schema18 with main-owned root grants, canonical path/owner/permission and device/inode checks on reads. Registered projects fail closed after revocation or replacement; renderer sees minimal project metadata only. Developer520tests and15actual Electron checks passed; see [project report](phase6/projects/REPORT.md), [independent QA](phase6/projects/QA-REPORT.md) and [Phase6 status](phase6/STATUS.md). No Git worktree creation/verification, native or merge enablement.
++
++Phase6 task detail now projects bounded journal timelines, independent execution/cleanup/step facts and exact recorded proposal decisions through read-only IPC. Refresh retains selection and path revocation clears detail. Developer534tests and21actual Electron checks passed; see [task report](phase6/tasks/REPORT.md), [independent QA](phase6/tasks/QA-REPORT.md) and [Phase6 status](phase6/STATUS.md). Proposal commit hashes are not repository/diff verification; native/merge remain off.
++
++Phase6 Git snapshot review now validates bounded in-memory loose commit/tree objects and shows path/mode/OID differences through read-only IPC. Developer547tests and26Electron checks passed; [report](phase6/git/REPORT.md), [QA](phase6/git/QA-REPORT.md). Direct repository reader remains BLOCKED after OS-boundary probes; production shows unavailable. No blob/content diff, repository/owner/artifact verification, native or merge enablement.
+--- /dev/null
++++ b/apps/desktop/git-review-view.jsx
+@@ -0,0 +1,6 @@
++import React from 'react';
++const reasons={'sandbox-unverified':'Chưa thể đọc repository trong môi trường cách ly đã kiểm chứng.','no-merge-proposal':'Chưa có đề xuất merge gắn commit để đối chiếu.','objects-unavailable':'Snapshot thiếu object cần thiết. Chưa thể so sánh.','invalid-snapshot':'Snapshot không hợp lệ hoặc vượt giới hạn. Chưa thể so sánh.'};
++export function GitReviewView({review}){
++ if(!review)return null;
++ return <section className="git-review task-detail" aria-label="Git review"><div className="section-heading"><h2>Git review</h2><span>{review.status==='snapshot'?'Snapshot object':'Chưa khả dụng'}</span></div><div className="task-section">{review.status==='blocked'?<p>{reasons[review.reason]}</p>:<><p>Đã kiểm checksum commit và tree trong snapshot; {review.changes.length} đường dẫn thay đổi.</p><dl><dt>Base commit</dt><dd><code>{review.baseCommit}</code></dd><dt>Commit của đề xuất</dt><dd><code>{review.commitHash}</code></dd></dl>{review.changes.length===0?<p>Hai cây không có thay đổi đường dẫn.</p>:<div className="table-wrap"><table><thead><tr><th>Đường dẫn</th><th>Thay đổi</th><th>Mode trước → sau</th></tr></thead><tbody>{review.changes.map(c=><tr key={c.path}><td><code>{c.path}</code></td><td>{c.status}</td><td>{c.before?.mode??'—'} → {c.after?.mode??'—'}</td></tr>)}</tbody></table></div>}</>}<p className="review-warning">Chưa xác minh nội dung file, working tree hoặc artifact. Chưa có diff nội dung; merge vẫn tắt.</p></div></section>;
++}
+--- /dev/null
++++ b/apps/desktop/renderer.jsx
+@@ -0,0 +1,39 @@
++import {GitReviewView} from './git-review-view.jsx';
++import {ProjectView} from './project-view.jsx';
++import {TaskView} from './task-view.jsx';
++import React,{useEffect,useRef,useState} from 'react';
++import {createRoot} from 'react-dom/client';
++const statusNames={start:'Khởi đầu',work:'Công việc',approval:'Chờ phê duyệt',pause:'Tạm dừng',done:'Hoàn tất',recovering:'Đang phục hồi'};
++function App(){
++ const [state,setState]=useState({loading:true,rows:[],error:false,detail:null,project:null,gitReview:null});
++ const serial=useRef(0),generation=useRef(0),selected=useRef(null);
++ async function read(runId=selected.current){
++  selected.current=runId;const epoch=++generation.current;
++  setState(s=>({...s,loading:true,error:false,detail:null,rows:[],gitReview:null}));
++  const request=body=>window.agentStudio.read({requestId:'ui-'+(++serial.current),...body});
++  const current=()=>epoch===generation.current;
++  const fail=()=>{if(current())setState(s=>({...s,loading:false,error:true,detail:null,rows:[],gitReview:null}));};
++  try{
++   const project=await request({kind:'project'});if(!current())return;
++   if(!project.ok){setState(s=>({...s,project:null}));fail();return;}
++   setState(s=>({...s,project:project.data}));
++   if(project.data.registration==='unavailable'){fail();return;}
++   const list=await request({kind:'workflows',limit:100});if(!current())return;
++   if(!list.ok){fail();return;}
++   let detail=null,gitReview=null,rows=list.data;
++   if(runId){const task=await request({kind:'task',runId});if(!current())return;if(!task.ok){fail();return;}detail=task.data;const git=await request({kind:'git-review',runId});if(!current())return;if(!git.ok){fail();return;}const proposal=detail.review?.purpose==='merge'?detail.review:null;if(git.data.proposalHash!==(proposal?.proposalHash??null)||git.data.commitHash!==(proposal?.commitHash??null)){fail();return;}gitReview=git.data;rows=rows.map(row=>row.runId===runId?detail.workflow:row);}
++   setState(s=>({...s,loading:false,error:false,rows,detail,gitReview}));
++  }catch{fail();}
++ }
++ useEffect(()=>{read(null);},[]);
++ return <div className="shell"><aside><div className="brand"><span className="mark">A</span> Agent Studio</div><p className="eyebrow">DEVELOPMENT STUDIO</p><div className="nav active">Workflow / Task</div><div className="sidebar-note">Phase 6 · Chế độ chỉ đọc<p>Dữ liệu từ journal của project đã cấu hình.</p></div></aside><main><header><div><p className="eyebrow">KHÔNG GIAN LÀM VIỆC</p><h1>Workflow</h1><p>Theo dõi trạng thái đã lưu và điểm dừng của từng lượt chạy.</p></div><button disabled={state.loading} onClick={()=>read()}>Làm mới</button></header>
++  <div className="gates"><span>Native <b>Tắt</b></span><span>Merge <b>Tắt</b></span><span className="readonly">Chỉ đọc</span></div>
++  <ProjectView project={state.project} loading={state.loading} error={state.error}/>
++  <section aria-label="Danh sách workflow"><div className="section-heading"><h2>Lượt chạy đã lưu</h2><span>Tối đa 100 lượt</span></div><div role="status" aria-live="polite">{state.loading&&<p className="notice">Đang đọc journal…</p>}{state.error&&<p className="notice error">Không thể đọc dữ liệu. Hãy thử làm mới.</p>}{!state.loading&&!state.error&&state.rows.length===0&&<div className="empty"><div className="empty-icon">◇</div><h3>Chưa có lượt chạy</h3><p>Workflow của project sẽ xuất hiện ở đây khi journal có dữ liệu.</p></div>}</div>
++   {!state.error&&state.rows.length>0&&<table><thead><tr><th>Lượt chạy / Workflow</th><th>Trạng thái đã lưu</th><th>Node</th><th>QA thất bại</th></tr></thead><tbody>{state.rows.map(row=><tr key={row.runId}><td><button className="run" disabled={state.loading} onClick={()=>read(row.runId)}>{row.runId}</button><small>{row.workflowId} · v{row.version}</small></td><td><span className={'status '+row.status}>{statusNames[row.status]}</span></td><td><code>{row.nodeId}</code></td><td>{row.qaFailures} / 3</td></tr>)}</tbody></table>}
++  </section>
++  {state.detail&&!state.loading&&!state.error&&<><TaskView task={state.detail}/><GitReviewView review={state.gitReview}/></>}
++  <footer>Trạng thái lưu không biểu thị tiến độ hoặc tình trạng hoạt động hiện tại. Không có thao tác chạy, phê duyệt hoặc merge.</footer>
++ </main></div>;
++}
++createRoot(document.getElementById('root')).render(<App/>);
+--- /dev/null
++++ b/apps/desktop/style.css
+@@ -0,0 +1,5 @@
++:root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#e2e9f4;background:#0d1320;font-synthesis:none}*{box-sizing:border-box}body{margin:0}.shell{display:flex;min-height:100vh}aside{width:225px;flex-shrink:0;background:#111a2a;border-right:1px solid #243044;padding:30px 20px;display:flex;flex-direction:column}.brand{font-size:19px;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:45px}.mark{display:grid;place-items:center;background:#81d4c0;color:#102522;width:30px;height:30px;border-radius:9px}.eyebrow{color:#95a6bf;font-size:10px;letter-spacing:1.8px;font-weight:600}.nav{padding:12px;border-radius:7px;margin-top:10px}.active{background:#203545;color:#9ee7d4}.sidebar-note{margin-top:auto;color:#a1b0c6;font-size:12px;line-height:1.7}.sidebar-note p{color:#788da9}main{padding:38px 36px;flex:1;min-width:0}header{display:flex;justify-content:space-between;align-items:center;gap:20px}h1{font-size:30px;letter-spacing:-.6px;margin:9px 0}header p{color:#9cacc2;font-size:13px;line-height:1.6}button{font:inherit;background:#1b2c40;border:1px solid #38516b;border-radius:7px;color:#dbe8f5;cursor:pointer;padding:10px 16px;white-space:nowrap}button:hover{background:#29415b}button:focus-visible{outline:2px solid #a0e5d2;outline-offset:3px}button:disabled{opacity:.5;cursor:wait}.gates{display:flex;gap:12px;margin:27px 0 32px;font-size:12px}.gates>span{padding:8px 11px;background:#162132;border:1px solid #29384d;border-radius:6px;color:#9fb0c6}.gates b{margin-left:12px;color:#dce5f3}.gates .readonly{margin-left:auto;color:#9ee7d4}section{background:#121c2b;border:1px solid #29364a;border-radius:10px;overflow:hidden}.section-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px;border-bottom:1px solid #29364a}h2{font-size:15px;margin:0}.section-heading span{font-size:11px;color:#93a6c0}.empty{text-align:center;padding:63px 20px 70px}.empty-icon{font-size:46px;color:#7bc8b9}.empty h3{font-size:17px;font-weight:500}.empty p{font-size:13px;color:#94a7c0;line-height:1.8}.notice{padding:20px;color:#a9c1dc}.error{color:#f2bc9f}table{border-collapse:collapse;width:100%;font-size:12px;text-align:left}th{font-size:10px;font-weight:500;color:#92a5bf;background:#152133}th,td{padding:16px 18px;border-bottom:1px solid #253248}small{display:block;margin-top:6px;color:#92a5bf;overflow-wrap:anywhere}.run{border:0;padding:0;background:transparent;color:#b0e6d9;max-width:180px;white-space:normal;overflow-wrap:anywhere;text-align:left}code{font-size:11px;overflow-wrap:anywhere}.status{display:inline-block;padding:5px 8px;border-radius:5px;background:#26364e;color:#b7cee9;white-space:nowrap}.pause,.approval{background:#3a3026;color:#e7c79a}.done{background:#1a3b36;color:#9ee7c8}.detail{margin:20px;padding:16px;border:1px solid #355268;border-radius:7px;font-size:12px;overflow-wrap:anywhere}footer{color:#8497b0;font-size:11px;line-height:1.8;margin-top:22px;max-width:630px}@media(max-width:860px){aside{width:175px;padding:25px 14px}.brand{font-size:16px}main{padding:28px 22px}th,td{padding:12px 10px}.section-heading{align-items:flex-start}.section-heading span{max-width:100px}}
++
++.project-view{padding:18px 20px;margin-bottom:20px;font-size:12px;color:#a5b8ce}.project-view h2{color:#e2e9f4}.project-view strong{color:#e2e9f4}.project-state{margin-left:16px;color:#9ee7d4}.project-view li{margin:7px 0}.project-view li code{margin-left:8px;color:#92a5bf}.project-view small{line-height:1.6}
++.task-detail{margin:20px 0 0;padding:0;font-size:12px}.task-detail .section-heading{padding:18px 20px}.task-identity,.task-section{padding:15px 20px;border-bottom:1px solid #29364a;line-height:1.7}.task-identity h3{font-size:15px;overflow-wrap:anywhere}.task-identity p{color:#a5b8ce;overflow-wrap:anywhere}.task-section h3{font-size:14px;margin:4px 0 12px}.task-section p,.task-section small{color:#a5b8ce}.timeline{list-style:none;padding:0;margin:10px 0;max-height:260px;overflow:auto}.timeline li{display:flex;gap:16px;padding:9px 0;border-top:1px solid #243248}.timeline b{min-width:40px;color:#9ee7d4}.timeline span{color:#a5b8ce;overflow-wrap:anywhere}.table-wrap{overflow-x:auto}.task-detail table{min-width:510px}.task-detail th,.task-detail td{padding:10px 8px}.task-detail td:first-child{max-width:190px;overflow-wrap:anywhere}.review-record dl{margin:15px 0}.review-record dt{color:#97abc6;font-size:11px;margin-top:12px}.review-record dd{margin:3px 0;overflow-wrap:anywhere}.review-record .review-warning{color:#e7c79a}.review-record{border-bottom:0}
++.git-review dl{margin:14px 0}.git-review dt{color:#97abc6;font-size:11px;margin-top:12px}.git-review dd{margin:3px 0;overflow-wrap:anywhere}.git-review .review-warning{color:#e7c79a}.git-review .task-section{border-bottom:0}
+--- /dev/null
++++ b/apps/desktop/window.mjs
+@@ -0,0 +1,31 @@
++import {BrowserWindow,ipcMain,session} from 'electron';
++import {readFile,lstat} from 'node:fs/promises';
++import {fileURLToPath} from 'node:url';
++import {randomUUID} from 'node:crypto';
++import {StudioReadService,STUDIO_READ_CHANNEL} from '@agent-studio/studio';
++import {ASSETS,CSP,DOCUMENT_URL,assetPath,createReadHandler,fenceSession} from './policy.mjs';
++export async function createStudioWindow({journal,projectId,projectHost,gitReviewReader,show=true}){
++ const service=new StudioReadService(journal,projectId,projectHost,gitReviewReader);
++ const assets=new Map();
++ for(const [path,type] of Object.entries(ASSETS)){
++  const url=new URL('./dist'+path,import.meta.url),stat=await lstat(url);
++  if(!stat.isFile()||stat.isSymbolicLink()||stat.size>4*1024*1024)throw Error('DESKTOP_ASSET_INVALID');
++  assets.set(path,{body:await readFile(url),type});
++ }
++ const privateSession=session.fromPartition('studio-'+randomUUID());fenceSession(privateSession);
++ privateSession.protocol.handle('studio-app',request=>{
++  const path=assetPath(request.url,request.method),asset=assets.get(path);
++  if(!asset)return new Response(null,{status:404});
++  return new Response(asset.body,{headers:{'content-type':asset.type,'content-security-policy':CSP,'x-content-type-options':'nosniff','cache-control':'no-store'}});
++ });
++ const window=new BrowserWindow({width:1100,height:760,minWidth:760,minHeight:540,show,title:'Agent Studio',backgroundColor:'#0d1320',autoHideMenuBar:true,
++  webPreferences:{session:privateSession,preload:fileURLToPath(new URL('./dist/preload.cjs',import.meta.url)),additionalArguments:['--studio-project-id='+projectId],sandbox:true,contextIsolation:true,nodeIntegration:false,nodeIntegrationInWorker:false,nodeIntegrationInSubFrames:false,webSecurity:true,allowRunningInsecureContent:false,webviewTag:false,navigateOnDragDrop:false,devTools:false}});
++ window.webContents.setWindowOpenHandler(()=>({action:'deny'}));
++ for(const eventName of ['will-navigate','will-frame-navigate','will-redirect','will-attach-webview'])window.webContents.on(eventName,event=>event.preventDefault());
++ const handler=createReadHandler(window,service);
++ // One owner window per app; no renderer-selected project or generic command IPC.
++ ipcMain.handle(STUDIO_READ_CHANNEL,handler);
++ window.once('closed',()=>{ipcMain.removeHandler(STUDIO_READ_CHANNEL);privateSession.protocol.unhandle('studio-app');});
++ await window.loadURL(DOCUMENT_URL);
++ return window;
++}
+--- /dev/null
++++ b/packages/studio/package.json
+@@ -0,0 +1,24 @@
++{
++  "name": "@agent-studio/studio",
++  "version": "0.1.0",
++  "private": true,
++  "type": "module",
++  "exports": {
++    ".": {
++      "types": "./dist/index.d.ts",
++      "import": "./dist/index.js"
++    },
++    "./projects": {
++      "types": "./dist/projects.d.ts",
++      "import": "./dist/projects.js"
++    },
++    "./git": {
++      "types": "./dist/git.d.ts",
++      "import": "./dist/git.js"
++    }
++  },
++  "dependencies": {
++    "@agent-studio/database": "0.1.0",
++    "@agent-studio/provider-sdk": "0.1.0"
++  }
++}
+--- /dev/null
++++ b/packages/studio/src/git-contract.ts
+@@ -0,0 +1,25 @@
++import {validId} from '@agent-studio/provider-sdk';
++export interface GitTreeChange {readonly path:string;readonly status:'added'|'deleted'|'modified';readonly before:Readonly<{mode:'100644'|'100755'|'120000'|'160000';oid:string}>|null;readonly after:Readonly<{mode:'100644'|'100755'|'120000'|'160000';oid:string}>|null}
++export interface GitReviewBinding {readonly projectId:string;readonly runId:string;readonly proposalHash:string|null;readonly commitHash:string|null}
++export type StudioGitReview=Readonly<GitReviewBinding&({status:'blocked';reason:'sandbox-unverified'|'no-merge-proposal'|'objects-unavailable'|'invalid-snapshot';baseCommit:null;changes:readonly []}|{status:'snapshot';reason:null;baseCommit:string;baseTree:string;targetTree:string;changes:readonly GitTreeChange[]})&{readonly blobContentsVerified:false;readonly workingTreeVerified:false;readonly artifactVerified:false;readonly mergeEnabled:false}>;
++export interface StudioGitReviewReader {review(binding:GitReviewBinding):StudioGitReview}
++const oid=(v:unknown):v is string=>typeof v==='string'&&/^[a-f0-9]{40}$/.test(v);
++const digest=(v:unknown):v is string=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
++const modes=['100644','100755','120000','160000'];
++const privatePart=(p:string)=>p.startsWith('.')||/^(auth|credentials?|secrets?|tokens?|id_rsa|id_ed25519)([._-]|$)/i.test(p)||/\.(pem|key|p12|pfx)$/i.test(p);
++export function safeGitPath(value:unknown):value is string{return typeof value==='string'&&value.length<=512&&value.length>0&&value.split('/').every(p=>p.length>0&&p.length<=128&&!privatePart(p)&&!/[\\\x00-\x1f\x7f]/.test(p))&&new TextEncoder().encode(value).length<=1024;}
++function exact(value:unknown,allowed:string[]):asserts value is Record<string,unknown>{if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).length!==allowed.length||Object.keys(value).some(k=>!allowed.includes(k)))throw Error('GIT_REVIEW_INVALID');}
++function side(value:unknown):GitTreeChange['before']{if(value===null)return null;exact(value,['mode','oid']);const v={...value};if(typeof v['mode']!=='string'||!modes.includes(v['mode'])||!oid(v['oid']))throw Error('GIT_REVIEW_INVALID');return Object.freeze({mode:v['mode'] as NonNullable<GitTreeChange['before']>['mode'],oid:v['oid']});}
++export function normalizeGitReview(value:unknown,binding:GitReviewBinding):StudioGitReview{
++ exact(binding,['projectId','runId','proposalHash','commitHash']);binding={...binding};if(!validId(binding.projectId)||!validId(binding.runId)||!(binding.proposalHash===null||digest(binding.proposalHash))||!(binding.commitHash===null||oid(binding.commitHash)))throw Error('GIT_REVIEW_INVALID');
++ const common=['projectId','runId','proposalHash','commitHash','status','reason','baseCommit','changes','blobContentsVerified','workingTreeVerified','artifactVerified','mergeEnabled'];
++ if(!value||typeof value!=='object')throw Error('GIT_REVIEW_INVALID');const v={...value} as Record<string,unknown>;exact(v,v['status']==='snapshot'?[...common,'baseTree','targetTree']:common);
++ if(!validId(v['projectId'])||!validId(v['runId'])||v['projectId']!==binding.projectId||v['runId']!==binding.runId||v['proposalHash']!==binding.proposalHash||v['commitHash']!==binding.commitHash||!(v['proposalHash']===null||digest(v['proposalHash']))||!(v['commitHash']===null||oid(v['commitHash']))||['blobContentsVerified','workingTreeVerified','artifactVerified','mergeEnabled'].some(k=>v[k]!==false)||!Array.isArray(v['changes']))throw Error('GIT_REVIEW_INVALID');
++ const flags={blobContentsVerified:false,workingTreeVerified:false,artifactVerified:false,mergeEnabled:false} as const;
++ if(v['status']==='blocked'){if(v['baseCommit']!==null||v['changes'].length!==0||typeof v['reason']!=='string'||!['sandbox-unverified','no-merge-proposal','objects-unavailable','invalid-snapshot'].includes(v['reason']))throw Error('GIT_REVIEW_INVALID');return Object.freeze({...binding,...flags,status:'blocked',reason:v['reason'] as 'sandbox-unverified',baseCommit:null,changes:Object.freeze([]) as readonly []});}
++ if(v['status']!=='snapshot'||v['reason']!==null||!oid(v['baseCommit'])||!oid(v['baseTree'])||!oid(v['targetTree'])||!oid(binding.commitHash)||!digest(binding.proposalHash))throw Error('GIT_REVIEW_INVALID');
++ const rows=v['changes'],count=rows.length;if(count>100)throw Error('GIT_REVIEW_INVALID');const changes:GitTreeChange[]=[];
++ for(let i=0;i<count;i++){const raw=rows[i];exact(raw,['path','status','before','after']);const r={...raw},before=side(r['before']),after=side(r['after']);if(!safeGitPath(r['path'])||!['added','deleted','modified'].includes(String(r['status']))||typeof r['status']!=='string'||r['status']==='added'&&(before!==null||after===null)||r['status']==='deleted'&&(before===null||after!==null)||r['status']==='modified'&&(before===null||after===null||before.mode===after.mode&&before.oid===after.oid)||i>0&&changes[i-1]!.path>=r['path'])throw Error('GIT_REVIEW_INVALID');changes.push(Object.freeze({path:r['path'],status:r['status'] as GitTreeChange['status'],before,after}));}
++ return Object.freeze({...binding,...flags,status:'snapshot',reason:null,baseCommit:v['baseCommit'],baseTree:v['baseTree'],targetTree:v['targetTree'],changes:Object.freeze(changes)});
++}
++export function blockedGitReview(binding:GitReviewBinding,reason:'sandbox-unverified'|'no-merge-proposal'|'objects-unavailable'|'invalid-snapshot'):StudioGitReview{return normalizeGitReview({...binding,status:'blocked',reason,baseCommit:null,changes:[],blobContentsVerified:false,workingTreeVerified:false,artifactVerified:false,mergeEnabled:false},binding);}
+--- /dev/null
++++ b/packages/studio/src/git.ts
+@@ -0,0 +1,30 @@
++import {validId} from '@agent-studio/provider-sdk';
++/** Main-only pure snapshot engine: NO filesystem, process, config, ref, network or blob reads. */
++import {inflateSync} from 'node:zlib';
++import {createHash} from 'node:crypto';
++import {safeGitPath,normalizeGitReview,blockedGitReview} from './git-contract.js';
++import type {GitReviewBinding,StudioGitReview,StudioGitReviewReader,GitTreeChange} from './git-contract.js';
++const oid=(v:unknown):v is string=>typeof v==='string'&&/^[a-f0-9]{40}$/.test(v);
++const MAX_OBJECT=262144,MAX_STORE=4194304,MAX_ENTRIES=1000,MAX_TREES=64;
++const utf8=new TextDecoder('utf-8',{fatal:true});
++export class GitSnapshotReview implements StudioGitReviewReader {
++ readonly #base:string;readonly #projectId:string;readonly #runId:string;readonly #objects:ReadonlyMap<string,Buffer>;
++ /** Caller-owned snapshot only; constructor takes a defensive copy. No app filesystem loader exists. */
++ constructor(binding:{projectId:string;runId:string;baseCommit:string},objects:ReadonlyMap<string,Uint8Array>){
++  const clean={...binding};if(Object.keys(clean).length!==3||Object.keys(clean).some(k=>!['projectId','runId','baseCommit'].includes(k))||!validId(clean.projectId)||!validId(clean.runId)||!oid(clean.baseCommit)||objects.size>MAX_TREES+2)throw Error('GIT_SNAPSHOT_INVALID');this.#projectId=clean.projectId;this.#runId=clean.runId;this.#base=clean.baseCommit;let total=0,entries=0;const copy=new Map<string,Buffer>();for(const [id,bytes] of objects){if(++entries>MAX_TREES+2||!oid(id)||!(bytes instanceof Uint8Array)||bytes.byteLength>MAX_OBJECT)throw Error('GIT_SNAPSHOT_INVALID');total+=bytes.byteLength;if(total>MAX_STORE)throw Error('GIT_SNAPSHOT_LIMIT');copy.set(id,Buffer.from(bytes));}this.#objects=copy;
++ }
++ #object(id:string,type:'commit'|'tree'):Buffer{
++  if(!oid(id))throw Error('GIT_OBJECT_INVALID');const bytes=this.#objects.get(id);if(!bytes)throw Error('GIT_OBJECT_UNAVAILABLE');const inflated=inflateSync(bytes,{maxOutputLength:MAX_OBJECT,info:true}) as unknown as {buffer:Buffer;engine:{bytesWritten:number}};if(inflated.engine.bytesWritten!==bytes.length)throw Error('GIT_OBJECT_INVALID');const value=inflated.buffer;if(createHash('sha1').update(value).digest('hex')!==id)throw Error('GIT_OBJECT_INVALID');const nul=value.indexOf(0),header=value.subarray(0,nul).toString('ascii'),body=value.subarray(nul+1);if(nul<0||header!==type+' '+body.length)throw Error('GIT_OBJECT_INVALID');return body;
++ }
++ #commit(id:string):string{const commit=this.#object(id,'commit'),newline=commit.indexOf(10);if(newline!==45||commit.subarray(0,5).toString('ascii')!=='tree ')throw Error('GIT_COMMIT_INVALID');const tree=commit.subarray(5,45).toString('ascii');if(!oid(tree)||commit.indexOf(Buffer.from('\n\n'))<0)throw Error('GIT_COMMIT_INVALID');return tree;}
++ #tree(root:string):Map<string,NonNullable<GitTreeChange['before']>>{
++  const files=new Map<string,NonNullable<GitTreeChange['before']>>();let trees=0,entries=0;const visited=new Set<string>();
++  const walk=(id:string,prefix:string,depth:number)=>{if(depth>16||++trees>MAX_TREES||visited.has(id))throw Error('GIT_TREE_LIMIT');visited.add(id);const body=this.#object(id,'tree');let at=0;const names=new Set<string>();while(at<body.length){const space=body.indexOf(32,at),nul=body.indexOf(0,space+1);if(space<at||space-at>6||nul<space+2||nul+21>body.length)throw Error('GIT_TREE_INVALID');const mode=body.subarray(at,space).toString('ascii'),name=utf8.decode(body.subarray(space+1,nul)),path=prefix+name,child=body.subarray(nul+1,nul+21).toString('hex');if(!safeGitPath(path)||name.includes('/')||names.has(name)||++entries>MAX_ENTRIES)throw Error('GIT_TREE_INVALID');names.add(name);at=nul+21;if(mode==='40000')walk(child,path+'/',depth+1);else{if(!['100644','100755','120000','160000'].includes(mode))throw Error('GIT_TREE_INVALID');files.set(path,{mode:mode as NonNullable<GitTreeChange['before']>['mode'],oid:child});}}visited.delete(id);};
++  walk(root,'',0);return files;
++ }
++ review(binding:GitReviewBinding):StudioGitReview{
++  binding={...binding};blockedGitReview(binding,'invalid-snapshot');
++  if(binding.projectId!==this.#projectId||binding.runId!==this.#runId)return blockedGitReview(binding,'invalid-snapshot');if(!binding.commitHash||!binding.proposalHash)return blockedGitReview(binding,'no-merge-proposal');
++  try{const baseTree=this.#commit(this.#base),targetTree=this.#commit(binding.commitHash),before=this.#tree(baseTree),after=this.#tree(targetTree),changes:GitTreeChange[]=[];const paths=[...new Set([...before.keys(),...after.keys()])].sort();for(const path of paths){const a=before.get(path)??null,b=after.get(path)??null;if(a?.oid===b?.oid&&a?.mode===b?.mode)continue;changes.push({path,status:a===null?'added':b===null?'deleted':'modified',before:a,after:b});if(changes.length>100)throw Error('GIT_DIFF_LIMIT');}return normalizeGitReview({...binding,status:'snapshot',reason:null,baseCommit:this.#base,baseTree,targetTree,changes,blobContentsVerified:false,workingTreeVerified:false,artifactVerified:false,mergeEnabled:false},binding);}catch(error){return blockedGitReview(binding,error instanceof Error&&error.message==='GIT_OBJECT_UNAVAILABLE'?'objects-unavailable':'invalid-snapshot');}
++ }
++}
+--- /dev/null
++++ b/packages/studio/src/index.ts
+@@ -0,0 +1,76 @@
++import {normalizeGitReview,blockedGitReview} from './git-contract.js';
++import type {StudioGitReview,StudioGitReviewReader} from './git-contract.js';
++export type {StudioGitReview,StudioGitReviewReader,GitReviewBinding,GitTreeChange} from './git-contract.js';
++import {normalizeTaskView} from './tasks.js';
++import type {StudioTaskView} from './tasks.js';
++export type {StudioTaskView,StudioTaskEvent,StudioTaskStep,StudioTaskReview} from './tasks.js';
++import type {SQLiteExecutionJournal,WorkflowRun} from '@agent-studio/database';
++import {validId} from '@agent-studio/provider-sdk';
++export const STUDIO_READ_CHANNEL='studio:read' as const;
++export type StudioReadRequest=Readonly<{requestId:string;kind:'git-review';runId:string}|{requestId:string;kind:'task';runId:string}|{requestId:string;kind:'project'}|{requestId:string;kind:'workflow';runId:string}|{requestId:string;kind:'workflows';limit:number}>;
++export interface StudioProjectView {readonly projectId:string;readonly registration:'unregistered'|'registered'|'unavailable';readonly name:string|null;readonly worktrees:readonly Readonly<{id:string;name:string}>[]}
++export interface StudioProjectReader {view(projectId:string):StudioProjectView}
++export interface StudioWorkflowSummary {readonly runId:string;readonly projectId:string;readonly workflowId:string;readonly version:number;readonly revision:number;readonly nodeId:string;readonly status:'start'|'work'|'approval'|'pause'|'done'|'recovering';readonly pauseReason:'owner'|'failure'|'cancelled'|'quota'|'auth'|null;readonly qaFailures:number;readonly nativeEnabled:false;readonly mergeEnabled:false}
++export type StudioReadResponse=Readonly<{requestId:string;ok:true;kind:'git-review';data:StudioGitReview}|{requestId:string;ok:true;kind:'task';data:StudioTaskView}|{requestId:string;ok:true;kind:'project';data:StudioProjectView}|{requestId:string;ok:true;kind:'workflow';data:StudioWorkflowSummary}|{requestId:string;ok:true;kind:'workflows';data:readonly StudioWorkflowSummary[]}|{requestId:string|null;ok:false;code:'INVALID_REQUEST'|'NOT_FOUND'|'READ_FAILED'}>;
++function keys(v:unknown,allowed:readonly string[]):asserts v is Record<string,unknown>{if(!v||typeof v!=='object'||Array.isArray(v)||Object.keys(v).some(k=>!allowed.includes(k)))throw Error('STUDIO_SCHEMA_INVALID');}
++export function normalizeStudioRequest(source:unknown):StudioReadRequest{
++ keys(source,['requestId','kind','runId','limit']);source={...source};keys(source,['requestId','kind','runId','limit']);const requestId=source['requestId'];if(!validId(requestId))throw Error('STUDIO_REQUEST_INVALID');
++ if(source['kind']==='project'){keys(source,['requestId','kind']);return Object.freeze({requestId,kind:'project'});}
++ if(source['kind']==='git-review'){keys(source,['requestId','kind','runId']);if(!validId(source['runId']))throw Error('STUDIO_REQUEST_INVALID');return Object.freeze({requestId,kind:'git-review',runId:source['runId']});}
++ if(source['kind']==='task'){keys(source,['requestId','kind','runId']);if(!validId(source['runId']))throw Error('STUDIO_REQUEST_INVALID');return Object.freeze({requestId,kind:'task',runId:source['runId']});}
++ if(source['kind']==='workflow'){keys(source,['requestId','kind','runId']);if(!validId(source['runId']))throw Error('STUDIO_REQUEST_INVALID');return Object.freeze({requestId,kind:'workflow',runId:source['runId']});}
++ if(source['kind']==='workflows'){keys(source,['requestId','kind','limit']);const limit=source['limit'];if(!Number.isSafeInteger(limit)||Number(limit)<1||Number(limit)>100)throw Error('STUDIO_REQUEST_INVALID');return Object.freeze({requestId,kind:'workflows',limit:Number(limit)});}
++ throw Error('STUDIO_REQUEST_INVALID');
++}
++export function decodeStudioRequest(text:string):StudioReadRequest{if(typeof text!=='string'||Buffer.byteLength(text)>2048)throw Error('STUDIO_REQUEST_TOO_LARGE');try{return normalizeStudioRequest(JSON.parse(text) as unknown);}catch{throw Error('STUDIO_REQUEST_INVALID');}}
++function summary(source:unknown,projectId:string):StudioWorkflowSummary{
++ keys(source,['runId','projectId','workflowId','version','revision','nodeId','status','pauseReason','qaFailures','nativeEnabled','mergeEnabled']);const x={...source};
++ if(![x['runId'],x['projectId'],x['workflowId'],x['nodeId']].every(validId)||x['projectId']!==projectId||!Number.isSafeInteger(x['version'])||Number(x['version'])<1||!Number.isSafeInteger(x['revision'])||Number(x['revision'])<0||typeof x['status']!=='string'||!['start','work','approval','pause','done','recovering'].includes(x['status'])||!(x['pauseReason']===null||typeof x['pauseReason']==='string'&&['owner','failure','cancelled','quota','auth'].includes(x['pauseReason']))||!Number.isSafeInteger(x['qaFailures'])||Number(x['qaFailures'])<0||Number(x['qaFailures'])>3||x['nativeEnabled']!==false||x['mergeEnabled']!==false||x['status']==='pause'&&x['pauseReason']===null||x['status']!=='pause'&&x['pauseReason']!==null)throw Error('STUDIO_RESPONSE_INVALID');
++ return Object.freeze({runId:x['runId'] as string,projectId,workflowId:x['workflowId'] as string,version:Number(x['version']),revision:Number(x['revision']),nodeId:x['nodeId'] as string,status:x['status'] as StudioWorkflowSummary['status'],pauseReason:x['pauseReason'] as StudioWorkflowSummary['pauseReason'],qaFailures:Number(x['qaFailures']),nativeEnabled:false,mergeEnabled:false});
++}
++function projectView(value:unknown,projectId:string):StudioProjectView{
++ keys(value,['projectId','registration','name','worktrees']);const v={...value};
++ if(v['projectId']!==projectId||typeof v['registration']!=='string'||!['registered','unregistered','unavailable'].includes(v['registration'])||!Array.isArray(v['worktrees'])||v['worktrees'].length>100)throw Error('STUDIO_RESPONSE_INVALID');
++ const name=(x:unknown):x is string=>typeof x==='string'&&x.length>=1&&x.length<=128&&x.trim()===x&&!/[\x00-\x1f\x7f]/.test(x);
++ if(v['registration']==='registered'?!name(v['name']):v['name']!==null||v['worktrees'].length!==0)throw Error('STUDIO_RESPONSE_INVALID');
++ const rows=v['worktrees'],count=rows.length,worktrees:{id:string;name:string}[]=[];if(count>100)throw Error('STUDIO_RESPONSE_INVALID');for(let i=0;i<count;i++){const raw:unknown=rows[i];keys(raw,['id','name']);const tree={...raw};if(!validId(tree['id'])||!name(tree['name']))throw Error('STUDIO_RESPONSE_INVALID');worktrees.push(Object.freeze({id:tree['id'],name:tree['name']}));}if(new Set(worktrees.map(t=>t.id)).size!==worktrees.length)throw Error('STUDIO_RESPONSE_INVALID');
++ return Object.freeze({projectId,registration:v['registration'] as StudioProjectView['registration'],name:v['name'] as string|null,worktrees:Object.freeze(worktrees)});
++}
++function response(value:unknown,request:StudioReadRequest,projectId:string):StudioReadResponse{
++ keys(value,['requestId','ok','kind','data','code']);value={...value};keys(value,['requestId','ok','kind','data','code']);if(value['requestId']!==request.requestId)throw Error('STUDIO_RESPONSE_INVALID');
++ if(value['ok']===false){keys(value,['requestId','ok','code']);if(typeof value['code']!=='string'||!['INVALID_REQUEST','NOT_FOUND','READ_FAILED'].includes(value['code']))throw Error('STUDIO_RESPONSE_INVALID');return Object.freeze({requestId:request.requestId,ok:false,code:value['code'] as 'INVALID_REQUEST'|'NOT_FOUND'|'READ_FAILED'});}
++ keys(value,['requestId','ok','kind','data']);if(value['ok']!==true||value['kind']!==request.kind)throw Error('STUDIO_RESPONSE_INVALID');
++ if(request.kind==='git-review'){const raw=value['data'] as StudioGitReview;if(!raw||raw.runId!==request.runId)return failure(request.requestId,'READ_FAILED');const data=normalizeGitReview(raw,{projectId,runId:request.runId,proposalHash:raw.proposalHash,commitHash:raw.commitHash});return Object.freeze({requestId:request.requestId,ok:true,kind:'git-review',data});}
++ if(request.kind==='task')return Object.freeze({requestId:request.requestId,ok:true,kind:'task',data:normalizeTaskView(value['data'],projectId,request.runId,summary)});
++ if(request.kind==='project')return Object.freeze({requestId:request.requestId,ok:true,kind:'project',data:projectView(value['data'],projectId)});
++ if(request.kind==='workflow'){const data=summary(value['data'],projectId);if(data.runId!==request.runId)throw Error('STUDIO_RESPONSE_INVALID');return Object.freeze({requestId:request.requestId,ok:true,kind:'workflow',data});}
++ const rows=value['data'];if(!Array.isArray(rows))throw Error('STUDIO_RESPONSE_INVALID');const count=rows.length;if(count>request.limit)throw Error('STUDIO_RESPONSE_INVALID');const data:StudioWorkflowSummary[]=[];for(let i=0;i<count;i++)data.push(summary(rows[i],projectId));if(new Set(data.map(d=>d.runId)).size!==data.length)throw Error('STUDIO_RESPONSE_INVALID');return Object.freeze({requestId:request.requestId,ok:true,kind:'workflows',data:Object.freeze(data)});
++}
++const failure=(id:string|null,code:'INVALID_REQUEST'|'NOT_FOUND'|'READ_FAILED'):StudioReadResponse=>Object.freeze({requestId:id,ok:false,code});
++/** Main-process service only. Trusted constructor supplies scope, never renderer. */
++export class StudioReadService {
++ readonly #projectId:string;readonly #journal:SQLiteExecutionJournal;readonly #projectReader:StudioProjectReader|undefined;readonly #gitReader:StudioGitReviewReader|undefined;
++ constructor(journal:SQLiteExecutionJournal,projectId:string,projectReader?:StudioProjectReader,gitReader?:StudioGitReviewReader){if(!validId(projectId))throw Error('STUDIO_PROJECT_INVALID');this.#journal=journal;this.#projectId=projectId;this.#projectReader=projectReader;this.#gitReader=gitReader;}
++ #view(run:WorkflowRun):StudioWorkflowSummary{
++  if(run.projectId!==this.#projectId)throw Error('STUDIO_NOT_FOUND');const version=this.#journal.workflows.version(run.workflowId,run.version),node=version.graph.nodes.find(n=>n.id===run.state.nodeId);if(!node)throw Error('STUDIO_READ_FAILED');
++  return summary({runId:run.runId,projectId:run.projectId,workflowId:run.workflowId,version:run.version,revision:run.revision,nodeId:run.state.nodeId,status:run.state.recovery?'recovering':node.kind,pauseReason:node.kind==='pause'?node.reason:null,qaFailures:run.state.counters.qaFailures,nativeEnabled:false,mergeEnabled:false},this.#projectId);
++ }
++ handle(raw:unknown):StudioReadResponse{
++  let request:StudioReadRequest;try{request=normalizeStudioRequest(raw);}catch{return failure(null,'INVALID_REQUEST');}
++  try{
++   const view=projectView(this.#projectReader?this.#projectReader.view(this.#projectId):{projectId:this.#projectId,registration:this.#journal.projects.get(this.#projectId)?'unavailable':'unregistered',name:null,worktrees:[]},this.#projectId);
++   if(request.kind==='project')return Object.freeze({requestId:request.requestId,ok:true,kind:'project',data:view});
++   if(view.registration==='unavailable')return failure(request.requestId,'READ_FAILED');
++   if(request.kind==='git-review'){const task=this.#journal.workflows.inspectTask(this.#projectId,request.runId);if(!task)return failure(request.requestId,'NOT_FOUND');const proposal=task.review?.purpose==='merge'?task.review:null,binding={projectId:this.#projectId,runId:request.runId,proposalHash:proposal?.proposalHash??null,commitHash:proposal?.commitHash??null};const data=normalizeGitReview(!proposal?blockedGitReview(binding,'no-merge-proposal'):view.registration!=='registered'||!this.#gitReader?blockedGitReview(binding,'sandbox-unverified'):this.#gitReader.review(binding),binding);return Object.freeze({requestId:request.requestId,ok:true,kind:'git-review',data});}
++   if(request.kind==='task'){const task=this.#journal.workflows.inspectTask(this.#projectId,request.runId);if(!task)return failure(request.requestId,'NOT_FOUND');const data=normalizeTaskView({workflow:this.#view(task.run),taskId:task.run.taskId,agentId:task.run.agentId,eventTotal:task.eventTotal,stepTotal:task.stepTotal,eventsTruncated:task.eventTotal>50,stepsTruncated:task.stepTotal>50,events:task.events,steps:task.steps,review:task.review,repositoryVerification:'not-checked'},this.#projectId,request.runId,summary);return Object.freeze({requestId:request.requestId,ok:true,kind:'task',data});}
++   if(request.kind==='workflow'){const run=this.#journal.workflows.getProjectRun(this.#projectId,request.runId);if(!run)return failure(request.requestId,'NOT_FOUND');return Object.freeze({requestId:request.requestId,ok:true,kind:'workflow',data:this.#view(run)});}
++   return Object.freeze({requestId:request.requestId,ok:true,kind:'workflows',data:Object.freeze(this.#journal.workflows.listRuns(this.#projectId,request.limit).map(r=>this.#view(r)))});
++  }catch(error){return failure(request.requestId,error instanceof Error&&['WORKFLOW_RUN_NOT_FOUND','STUDIO_NOT_FOUND'].includes(error.message)?'NOT_FOUND':'READ_FAILED');}
++ }
++}
++export interface StudioBridge {read(request:StudioReadRequest):Promise<StudioReadResponse>}
++/** Only fixed read channel; no Node, journal or generic invoke exposed. */
++export function createStudioBridge(projectId:string,send:(channel:typeof STUDIO_READ_CHANNEL,request:StudioReadRequest)=>Promise<unknown>):StudioBridge{
++ if(!validId(projectId)||typeof send!=='function')throw Error('STUDIO_BRIDGE_INVALID');const transport=send;
++ return Object.freeze({async read(raw:StudioReadRequest){let request:StudioReadRequest;try{request=normalizeStudioRequest(raw);}catch{return failure(null,'INVALID_REQUEST');}try{return response(await transport(STUDIO_READ_CHANNEL,request),request,projectId);}catch{return failure(request.requestId,'READ_FAILED');}}});
++}
+--- /dev/null
++++ b/phase6/STATUS.md
+@@ -0,0 +1,12 @@
++# Phase 6 — Trạng thái
++
++Owner đã cho tiếp tục Phase6 theo ADR016 sau Phase5 headless489QA. Native và merge luôn tắt.
++
++- Foundation project-scoped read service/DTO bridge: independent isolated502PASS, checkpoint phase6/results/checkpoint.json.
++- Desktop Electron/React + actual read-only IPC: developer506regressions và10Electron checks PASS; independent final evidence tại desktop/QA-REPORT.md, checkpoint desktop/results/checkpoint.json.
++- Project/worktree directory registration: schema18/main path admission, read-only project view; developer520regressions +15Electron checks PASS, final independent verdict/checkpoint tại projects/QA-REPORT.md và projects/results/checkpoint.json. Chưa Git worktree verification/creation.
++- Task detail và recorded review: bounded timeline/execution facts/exact proposal decisions, selected refresh và path fencing; developer534regressions+21Electron checks PASS, final verdict/checkpoint tại tasks/QA-REPORT.md và tasks/results/checkpoint.json. Chưa repo/diff verification hoặc owner authority.
++- Git snapshot foundation: memory-only commit/tree comparison và read-only IPC/UI; developer547tests+26Electron checks PASS, final QA/checkpoint tại git/QA-REPORT.md và git/results/checkpoint.json. Production filesystem reader vẫn BLOCKED vì chưa qualified OS boundary; chưa actual repo/blob/content diff.
++- Còn lại: task creation/acceptance criteria/evidence views, project management UI, controlled approval/operator UI, Git read/review tooling; mỗi milestone cần independent QA/checkpoint. Chưa whole Phase6/Phase7/release/production approval.
++
++Chi tiết giới hạn và cách chạy tại desktop/REPORT.md. Native/OS/credential/owner/Git qualification vẫn gate riêng; không tự đổi account để né quota.
+--- /dev/null
++++ b/phase6/git/CHECKPOINT.md
+@@ -0,0 +1,13 @@
++# Checkpoint — Git snapshot foundation; OS reader BLOCKED
++
++Ngày2026-11-29, Asia/Ho_Chi_Minh; branch codex/phase-6-development-studio. Nối phase6/tasks/results/checkpoint.json, giữ nguyên checkpoint/evidence534 lịch sử.
++
++SCOPED PASS: bounded in-memory loose commit/tree snapshot parser, path/mode/OID comparison, proposal-bound typed read-only IPC và UI. Reader filesystem trực tiếp repository vẫn BLOCKED và production disabled. Không đổi yêu cầu actual Git read/diff tooling thành PASS. Native/merge tắt.
++
++Developer và independent isolated build/typecheck547/547PASS,0fail/cancel/skip; fresh desktop buildPASS; actual Electron26/26PASS gồm10desktop+5project+6task+5Git snapshot UI. Hai ảnh blocked/snapshot được reviewer mở xem; không blocker ở snapshot/UI scope. QA trailing-zlib-data actualFAIL đã sửa và kiểm lại, historical evidence giữ nguyên.
++
++Independent copy205sourcefiles,20installed dependency trees với1099regular files+14internal symlinks; before/after SHA/size/mode/link checks. Không coldnpmci, package install, binary download hoặc publisher proof mới. Real /usr/bin/git chỉ tạo synthetic fixture trong empty HOME/config/disposable repo, không production subprocess. Probe descriptor-relative ENOENT, restrictive reader SIGABRT ghi BLOCKED; không ghi security-denial PASS.
++
++Evidence: results/developer/, results/developer-runtime/, results/developer-{desktop,project,task}-regression/, results/qa-isolated/, results/sandbox-probe.json. QA-REPORT.md và results/qa-final/source-hashes.json pin final review/evidence. Final checkpoint source/requirements/artifacts+predecessor tại results/checkpoint.json; changed files/current snapshots tại results/changed-files.txt và results/source.diff. Repo unborn, không commit; additions snapshot không là incremental predecessor diff.
++
++Còn thiếu: qualified filesystem/object acquisition boundary trước actual repository read; pack/linked worktree và content diff/artifact binding chưa có. Blob OIDs chỉ references, chưa content/type/existence/size verification; checksum không owner/authenticity proof. Không Phase7/wholePhase6/release/deploy. Task/project/operator UI còn theo STATUS.md; không dùng model instructions thay OS enforcement.
+--- /dev/null
++++ b/phase6/git/PLAN.md
+@@ -0,0 +1,10 @@
++# Phase 6 — Git snapshot review và qualification của reader
++
++Tiếp tục ADR016 từ checkpoint task534. Native/merge tắt. Không đọc repo người dùng, credential, production data, thực thi Git/hooks/config hoặc cấp Phase7/release.
++
++1. Kiểm khả năng reader bị giới hạn filesystem bằng probe synthetic. Không coi lstat/O_NOFOLLOW cuối path là chống ancestor race; không fallback direct read khi OS boundary chưa đạt.
++2. Nếu reader chưa qualified, giữ production BLOCKED và tách snapshot engine thuần trong bộ nhớ để tiếp tục công việc độc lập. Không đổi yêu cầu Git read/review thành PASS.
++3. Parse bounded loose commit/tree objects từ defensive snapshot: strict zlib consumption, size/type/header/SHA1 checksum, tree names/modes/depth/count và exact base/target. Không đọc blob hoặc config/ref/HEAD/working tree.
++4. So sánh tree path/mode/OID references, tối đa100changes; lỗi/thiếuobject/privatepath vượt giới hạn phải block toàn kết quả. Không partial success, line diff, rename inference hoặc blob/owner/artifact/workingtree verification.
++5. Nối fixed git-review request vào main/bridge/UI; project/run/proposal binding tại main, renderer không chọn hash/path/command. Production không có filesystem loader; chỉ test main injection của snapshot synthetic. UI phản ánh blocked/snapshot và giới hạn xác minh.
++6. Real Git chỉ dùng tạo object fixture trong repo disposable/HOME trống. Regression, parser negatives, actual Electron, independent fresh source QA và checkpoint. OS reader gate vẫn BLOCKED nếu probe chưa đạt; bước sau phải giải quyết trước enablement.
+--- /dev/null
++++ b/phase6/git/QA-DESIGN.md
+@@ -0,0 +1,13 @@
++# Independent design review — bounded Git object snapshot foundation
++
++Reviewer `/root/phase5_gate_review`, ngày2026-11-29. Baseline checkpoint534 được verify trướcimplementation:30requirements/365source/62artifacts hashes và predecessor match.
++
++Ban đầu đề xuất host looseobject reader qua /dev/fd/dirfd/child. Actual probes tại results/sandbox-probe.json cho descriptorrelative ENOENT; permissivecontrolPASS nhưng restrictiveinside/outside/link đều SIGABRT trước usableexecution. Đây là **OS-reader qualification BLOCKED**, không denialPASS. Không check-open-check fallback hoặc filesystemloader được enable.
++
++Scope thay thế: pure caller-owned in-memory compressed commit/tree snapshots, main-only injected fixture reader, production defaultblocked; không fs/process/config/refs/hooks/workingtree/blob reads. Đây là foundation, không hoàn tất actualGitreadtooling. Flag/attestation/injection không chứng minh OSsandbox; snapshot status chỉ checksum commits/trees, blobOID references không blobcontent/type/existence/size verification. SHA1 checksum không authenticity/collision-resistance proof.
++
++Gates: bounded objects/store/decompression/traversal/depth/entries/output; full compressedstream consumption, exact type+size+SHA1 header; densecanonical path/mode/UTF8/tree parsing; private/hidden paths failwhole snapshot không partialsuccess; constructor copies binding/bytes, mainbinding project/run/base/currentexactmergeproposal; no arbitraryrenderer hashes/path/selector; strict coherent readDTO all verification/mergeflagsfalse. Productionmain never creates snapshotreader from untrustedrepo.
++
++Actual objectformat testfixtures có thể dùng isolatedemptyHOME safeGit init/hashobject/writetree/committree, rồi privateexplicit buffers; fixturecommand không productcapability. Không configs/auth/userrepo reads. ActualElectron cần explicitblockeddefault và fixture-only snapshots rendered as references notdiffpatch. Native/merge giữtắt.
++
++Official format reference consulted: [gitformat-loose](https://git-scm.com/docs/gitformat-loose.html) specifies zlib object prefix/type/size and objectchecksum. Không suy ra hostpermission hoặc productionreaderqualification từ parser correctness.
+--- /dev/null
++++ b/phase6/git/QA-REPORT.md
+@@ -0,0 +1,22 @@
++# Independent QA — Git snapshot foundation
++
++Reviewer `/root/phase5_gate_review`, ngày2026-11-29. **SCOPED PASS cho pure snapshot foundation; OS-reader gate BLOCKED.** OS filesystem reader **BLOCKED**, production defaultblocked; không actualGitreadtooling completion.
++
++Captured QA-G01 actualFAIL: valid zlib object kèm trailingbytes vẫn snapshot-success. Evidence results/qa-negative-initial/ pins failing source/dist/test/log. Developer thêm fullstreamconsumption qua engine.bytesWritten và strictbindingcopies. Independent focused8/8PASS/typecheckPASS, kết quả results/qa-focused-fixed2.log/hash JSON. ConstructorQA fixture chuyển explicit3keys theo strictercontract; không businessFAIL. Cases defensivecopy/no blobstore; hash/type/header/UTF8/mode/private/duplicate/path/bomb; depth/changebudget no partialsuccess; exactscope/no proposal; productiondefaultblocked; DTOextra/forgedflags/privatepaths/sparse/identity. QA fixture evaluation-order correction giữ candidate evidence; no businessedit.
++
++Descriptorrelative ENOENT/restrictiveSIGABRT probes là BLOCKED hostgate, không securitydenialPASS. Pure injected snapshot không readerpermission/OSattestation proof. Final source/runtime verification dưới đây; không enable productionfilesystemreader.
++
++
++## Independent final evidence
++
++Fresh private source copy205files, fresh workspace links/build, no developer dist. Actual **547PASS/0FAIL/0skipped/0cancelled** =534baseline+5developer+8QA; build/typecheckPASS và freshdesktopbundlePASS. Actual Electron **26/26PASS**:10baseline+5projects+6tasks+5GitUI. GitUI production-default trả blocked; main-only explicit fixture buffer snapshot hiển thị3added/deleted/modified paths; flagsblob/artifact/workingtree/merge luônfalse; renderer không injectstore/hash/path/command; currentprojectpermissions fence snapshot và clearstaleUI.
++
++20installed pinned dependency trees/1113file-or-in-tree-symlink entries được copy/hashcheck source/destination; source/deps unchanged trước/sau. EmptyHOME/env allowlist, hostexecution approval giữ Chromium sandbox/securityflags. Reused official-checksum Electron45.5.0 binary/Node24.22.3/macOS arm64. Không newdeps/coldnpmci/independent download/publisher-signature proof.
++
++Real Git2.50.1 fixture tạo commit/tree/blob synthetic trong disposable repository bằng absolute/usr/bin/git, emptyHOME/config/template và disabledhooks/fsmonitor; production không Gitspawn. Snapshot chỉ đọc4explicit compressedcommit/treebuffers, không blobcontents. Đây là objectformat interoperability, không chứng minh safe arbitraryrepositoryreader. Independently mở xem2newPNGs git-blocked/git-snapshot: labels đúngblocked/snapshot, path/mode readable, warningskhôngdiff/mergeoff rõ, no visualblocker. Existing21runtimechecks cũng actualPASS; không claim đã mở lại13oldPNGs ở mốc này.
++
++Evidence `results/qa-isolated/` và source/evidence manifest `results/qa-final/source-hashes.json`; capturedoriginalzlibFAIL giữ riêng. Không blocker còn lại cho pureparser/DTO/blockedUI foundation.
++
++## Carry-forward blocker
++
++Actual repository filesystemreader vẫn **BLOCKED**: fdrelativeENOENT, restrictive sandbox probesSIGABRT trướcstartup; không denialPASS, không OSisolation proof. Không flags/self-attestation/nativeGit fallback được bật. Packedobjects/gitfiles/linkedworktrees/refs/config/hooks/blobcontent/patchdiff/artifact/owneridentity chưa qualified. Snapshotstatus chỉ checksumcommit/tree và referencedOID, không referencedblobexistence/type/size/content/authenticity. ActualGitreadtooling, toànPhase6, native/merge/release đều chưa complete/enabled.
+--- /dev/null
++++ b/phase6/git/REPORT.md
+@@ -0,0 +1,51 @@
++# Phase 6 — Git snapshot review; filesystem reader còn BLOCKED
++
++Đã thêm snapshot engine và read-only Git review UI trên codex/phase-6-development-studio. **Reader trực tiếp repository vẫn BLOCKED và không được bật trong production.** Native/merge tắt; chưa chốt Git read/diff tooling hoặc toàn Phase6.
++
++## Qualification và blocker thực tế
++
++Đã kiểm cách mở directory-relative qua /dev/fd/<directory-fd>/child trên macOS arm64: trả ENOENT. Không thay bằng check/open/check vì O_NOFOLLOW cuối path chưa bảo vệ ancestor swap. Probe sandbox-exec allow-default chạy Node control PASS, nhưng restrictive file-read allowlist khiến cả Node và /bin/cat SIGABRT trước output. Allowed synthetic inside, outside và symlink đều chưa thực hiện được; SIGABRT **không phải bằng chứng outside/symlink access đã bị từ chối đúng cách**.
++
++Evidence tái lập ở results/sandbox-probe.json và scripts/git-sandbox-probe.mjs. Những profile này chỉ là candidates chưa qualified. Không suy ra sandbox-exec nói chung không dùng được hoặc nguyên nhân SIGABRT đã xác định; cần chẩn đoán loader/runtime allowance hoặc một helper dùng openat/descriptor-based boundary và kiểm thử race/escape thực tế sau này. Không auto-review rejection hoặc thiếu owner approval gây blocker; đây là kết quả kỹ thuật chưa đạt.
++
++Vì gate chưa đạt, app main không cung cấp filesystem loader/Git subprocess/reader config. Không đọc repository, .git/config, refs/HEAD, hooks, token/auth hoặc file workingtree của người dùng. Production git-review trả blocked/sandbox-unverified khi đã có merge proposal; không có proposal thì no-merge-proposal. Các chức năng project/task read trước vẫn hoạt động.
++
++## Snapshot engine đã triển khai
++
++GitSnapshotReview ở main-only @agent-studio/studio/git chỉ nhận Map object đã ở trong memory; module không import fs, child_process hoặc network. Constructor kiểm project/run/base binding exact, snapshot getters một lần và defensive-copy byte arrays. Giới hạn66objects,256KiBcompressed/object,4MiBaggregate,256KiBdecompressed/object. Vòng lặp input cũng bị cap để không tin custom map.size hoặc iterator vô hạn.
++
++Mỗi loose commit/tree phải zlib giải nén trong bound và tiêu thụ toàn bộ compressed input, SHA1 object checksum khớp40hex ID, type/size header khớp body. Commit lấy tree ID đầu header, không trả author/message. Tree parser UTF8 strict, tên không slash/control/traversal/duplicate, mode allowlist, depth≤16,64tree visits và1000entries mỗi cây. Không đọc blob object; blob OIDs chỉ là references chưa xác minh tồn tại/nội dung/size. Symlink/gitlink được hiển thị mode/OID, không follow hoặc recurse vào submodule.
++
++Private/hidden path components và tên credential/token/key bị reject toàn snapshot trước output; không partial listings. Đây là conservative path filter, không được gọi là phát hiện mọi bí mật trong mọi tên/nội dung. Không có blob content để log hoặc render. Không expose arbitrary repo text hoặc raw parser exception.
++
++Engine so sánh hai tree thành sorted added/deleted/modified path/mode/OID references, tối đa100changes. Thiếu object, packed-only snapshot hoặc SHA256 format chưa hỗ trợ => blocked, không fallback Git/network/disk. Không rename detection, line patch, workingtree status hoặc merge-base/ancestry proof. Base là explicit constructor40hex ID; target luôn commit của latest recorded merge proposal trong scoped journal, không renderer-chosen.
++
++Format tham chiếu đã đọc: [Git Objects](https://git-scm.com/book/en/v2/Git-Internals-Git-Objects) và [pack format](https://git-scm.com/docs/gitformat-pack). Mốc này chỉ loose commit/tree subset, không pack parser hoặc full Git fsck. SHA1 ở đây là format checksum, không authenticity, collision-proof security hoặc owner signature.
++
++## IPC và UI
++
++Fixed studio:read thêm kind git-review/runId, giữ sender/frame/schema/bounds/project admission. Main lấy latest merge proposal qua authoritative task snapshot, exact binding project/run/proposalHash/commitHash khi validate optional reader response. Không valid proposal hoặc thiếu current registered project/reader không được thành snapshot. Root revoked/unavailable chặn trước đọc. Journal schema18 không thay đổi.
++
++Bridge validate exact DTO/dense sorted changes/path/mode/OID/null/status coherence và false verification flags. Renderer khi fetch task+review còn đối chiếu cùng proposal/commit trước hiển thị, nếu state thay đổi giữa hai requests thì fail closed để refresh. Không expose hashes/path/objectstore/command input hoặc generic invoke. Renderer và preload không import Node parser; generated preload vẫn chỉ require electron.
++
++Git review UI hiển thị trạng thái chưa khả dụng ở composition mặc định. Explicit main-only fixture injection có thể hiện snapshot path differences. Cả hai trạng thái đều nói chưa xác minh nội dung file/working tree/artifact và chưa có diff nội dung; merge tắt. TaskView vẫn giữ recorded review riêng để không nhầm thành repository/owner verification. Không nút import filesystem, approve, execute hoặc merge.
++
++## Tests và findings
++
++Developer build/typecheck547/547tests PASS,0fail/cancel/skip:534baseline+5root+8QA. Root fixture dùng /usr/bin/git thực sự với argv cố định, HOME/XDG/config trống, systemconfig off, hook template rỗng và fsmonitor false trong repo disposable. Chỉ init/hash-object/mktree/commit-tree để tạo Git-format commits/trees/blobs synthetic; snapshot thu đúng generated commit/tree bytes, không blob bytes. **Production không gọi các Git commands này.**
++
++Root tests kiểm realGit interoperability/path diff/references, production blocked/root fence/crossproject, missing/invalid/bomb objects, defensive copy/target changes và malformed bridge authority. QA kiểm zlib trailing bytes, hash/type/UTF8/mode/duplicate/private/traversal/bounds, missing blobstore references, false verification/sparse changes, exact binding/getter snapshot và custom iterator cap.
++
++Captured QA-G01 FAIL: inflateSync chấp nhận zlib stream hợp lệ có trailing data. Đã sửa info:true và engine.bytesWritten phải bằng input length; independent focused retest8PASS. Initial evidence/source/dist/test hashes giữ tại results/qa-negative-initial. QA fixture sau constructor exact-schema hardening cần bỏ extra review fields khỏi constructor options; đã sửa fixture theo contract, không coi GIT_SNAPSHOT_INVALID do extra keys là regression của parser. Không hạ gate hoặc đổi expected để che lỗi trailing-data.
++
++Actual Electron developer26checks PASS:10desktop+5project+6task regressions và5Git UI. Git UI kiểm default blocked, explicit main synthetic realGit snapshot→IPC→React3changes, all verification/merge flags false, renderer authority override denial và current root permissions xóa stale review. Injection fixture không là filesystem sandbox proof. Hai ảnh blocked/snapshot đã capturePage và kiểm trực quan.
++
++Independent final đạt build/typecheck547/547PASS, fresh desktop buildPASS và actual Electron26/26PASS; hai ảnh Git blocked/snapshot được QA mở xem, không blocker trong snapshot/UI scope. Fresh sourcecopy205files và20installed dependency trees được kiểm hash/mode/size/link trước/sau, không coldnpmci hoặc binary-download claim mới. Verdict/source-copy/dependency/visual evidence tại QA-REPORT.md; checkpoint tại results/checkpoint.json nối tasks/results/checkpoint.json. OS reader gate vẫn BLOCKED. Không package install hoặc external network execution trong milestone; chỉ đọc official format docs, không auth/account/model/API calls.
++
++## Cách chạy và phần còn lại
++
++Build: node node_modules/typescript/lib/tsc.js -b; node scripts/build-desktop.mjs. Regression: node scripts/check.mjs phase6/git/results/developer. Electron: python3 scripts/test-desktop.py <output> git; desktop/projects/tasks modes cho regressions cũ. Probe: node scripts/git-sandbox-probe.mjs <output.json>, cần host execution permission cho candidate sandbox; chỉ synthetic paths, kết quả gate phải đánh giá riêng exitcode.
++
++Scope đã đạt là pure snapshot engine/read-only IPC/UI với production reader tắt. **Blocker còn lại**: qualified filesystem/object acquisition boundary cho repo chưa tin cậy. Sau đó mới hỗ trợ actual repo reads, pack/linked-worktree layout, content diff và binding artifact/approval. Không user approval nào được yêu cầu để bỏ mandatory boundary; chưa thay approved requirements.
++
++Sync parser có bounded size/count nhưng chưa production latency/DoS qualification. Git snapshot fixture không chứng minh blob contents hoặc loaded filesystem inode/canonical scope vì engine không đọc disk. Test runtime chỉ macOS arm64/Node24; chưa packaging/multiplatform/release. Project management, task editing/criteria/evidence body viewers và authenticated operator UI còn trong Phase6; native/merge/Phase7 vẫn tắt.
+--- /dev/null
++++ b/scripts/git-desktop-seed.mjs
+@@ -0,0 +1,4 @@
++import {gitReviewFixture} from '../tests/git-review-helpers.ts';
++import {writeFileSync} from 'node:fs';
++const f=await gitReviewFixture();await f.manager.shutdown();f.journal.close();
++writeFileSync(process.argv[2],JSON.stringify({directory:f.directory,root:f.root,path:f.path,projectId:f.current.projectId,runId:f.current.runId,baseCommit:f.baseCommit,targetCommit:f.targetCommit,proposalHash:f.current.approval.proposalHash,gitVersion:f.version,objects:[...f.objects].map(([id,b])=>[id,b.toString('base64')])}));
+--- /dev/null
++++ b/scripts/git-sandbox-probe.mjs
+@@ -0,0 +1,15 @@
++// Synthetic-only qualification probe. No user profiles, repository or secret content.
++import fs from 'node:fs';
++import {spawnSync} from 'node:child_process';
++import {join,resolve} from 'node:path';
++const output=resolve(process.argv[2]??'phase6/git/results/sandbox-probe.json'),root=fs.mkdtempSync('/private/tmp/agent-studio-git-probe-');
++fs.mkdirSync(join(root,'objects'));fs.writeFileSync(join(root,'objects','inside'),'synthetic-inside');fs.writeFileSync(join(root,'outside'),'synthetic-outside');fs.symlinkSync(join(root,'outside'),join(root,'objects','link'));
++const node=fs.realpathSync(process.execPath),records=[];
++let fd;
++try{fd=fs.openSync(root,fs.constants.O_RDONLY|fs.constants.O_DIRECTORY|fs.constants.O_NOFOLLOW);let child;try{child=fs.openSync('/dev/fd/'+fd+'/objects',fs.constants.O_RDONLY|fs.constants.O_DIRECTORY|fs.constants.O_NOFOLLOW);records.push({id:'descriptor-relative',status:'PASS'});}finally{if(child!==undefined)fs.closeSync(child);}}catch(error){records.push({id:'descriptor-relative',status:'BLOCKED',code:error.code});}finally{if(fd!==undefined)fs.closeSync(fd);}
++for(const [id,profile,executable,args] of [
++ ['sandbox-node-control','(version 1)(allow default)',node,['-e','console.log("synthetic-control")']],
++ ...['inside','outside','link'].map(name=>['read-'+name,`(version 1)(allow default)(deny network*)(deny file-write*)(deny file-read-data)(allow file-read-data (subpath "/System")(subpath "/usr/lib")(literal "/bin/cat")(subpath ${JSON.stringify(join(root,'objects'))}))(deny process-exec)(allow process-exec (literal "/bin/cat"))`,'/bin/cat',[join(root,name==='inside'||name==='link'?'objects':'',name)]])]){
++ const r=spawnSync('/usr/bin/sandbox-exec',['-p',profile,executable,...args],{env:{HOME:root,PATH:'/usr/bin:/bin'},encoding:'utf8',timeout:5000,maxBuffer:4096});records.push({id,exitCode:r.status,signal:r.signal,errorCode:r.error?.code??null,stdout:r.stdout,stderr:r.stderr,status:id==='sandbox-node-control'&&r.status===0?'PASS':'BLOCKED'});
++}
++fs.mkdirSync(resolve(output,'..'),{recursive:true});fs.writeFileSync(output,JSON.stringify({recordedAt:new Date().toISOString(),platform:process.platform,arch:process.arch,node:process.version,status:'BLOCKED',reason:'No qualified descriptor-relative or restrictive sandbox reader; no fallback enabled',records},null,2)+'\n');console.log(JSON.stringify(records));
+--- /dev/null
++++ b/scripts/test-desktop.py
+@@ -0,0 +1,24 @@
++"""Actual Electron integration; separate HOME/profile, bounded runtime, retained logs."""
++import json,os,subprocess,sys,tempfile
++from pathlib import Path
++repository=Path(__file__).resolve().parent.parent
++output=(repository/(sys.argv[1] if len(sys.argv)>1 else 'phase6/desktop/results/developer-runtime')).resolve();output.mkdir(parents=True,exist_ok=True)
++import shutil
++node=shutil.which('node')
++mode=sys.argv[2] if len(sys.argv)>2 else 'desktop'
++if mode not in ['desktop','projects','tasks','git']:raise RuntimeError('Unknown desktop test mode')
++prefix='' if mode=='desktop' else mode+'-'
++seed='scripts/'+prefix+'desktop-seed.mjs'
++launcher='tests/'+prefix+'desktop-launch.mjs'
++with tempfile.TemporaryDirectory(prefix='agent-studio-desktop-home-',dir='/private/tmp') as home:
++ config=Path(home)/'fixture.json'
++ subprocess.run([node,seed,str(config)],cwd=repository,check=True,env={'HOME':home,'PATH':str(Path(node).parent)+':/usr/bin:/bin','TMPDIR':home})
++ try:
++  result=subprocess.run([str(repository/'node_modules/electron/dist/Electron.app/Contents/MacOS/Electron'),launcher,str(config),str(output)],cwd=repository,env={'PATH':'/usr/bin:/bin','HOME':home,'TMPDIR':home,'ELECTRON_ENABLE_LOGGING':'1'},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=50)
++  (output/'runtime.log').write_text(result.stdout);print(result.stdout[-6000:]);
++  summary=output/'summary.json'
++  sys.exit(0 if result.returncode==0 and summary.exists() and json.loads(summary.read_text()).get('status')=='PASS' else 1)
++ except subprocess.TimeoutExpired as error:
++  log=(error.stdout or b'');log=log.decode(errors='replace') if isinstance(log,bytes) else log
++  (output/'runtime.log').write_text(log+'\nTIMEOUT 50s\n')
++  (output/'summary.json').write_text(json.dumps({'status':'BLOCKED','reason':'Electron timed out after 50s'},indent=2)+'\n');print(log[-6000:]);sys.exit(1)
+--- /dev/null
++++ b/tests/git-desktop-launch.mjs
+@@ -0,0 +1,4 @@
++import {app} from 'electron';
++process.on('uncaughtException',error=>{console.error(error.stack);app.exit(1);});
++process.on('unhandledRejection',error=>{console.error(error);app.exit(1);});
++import('./git-desktop-smoke.mjs').catch(error=>{console.error(error.stack);app.exit(1);});
+--- /dev/null
++++ b/tests/git-desktop-smoke.mjs
+@@ -0,0 +1,23 @@
++import {app,protocol} from 'electron';
++import {mkdirSync,readFileSync,writeFileSync,chmodSync} from 'node:fs';
++import {join,resolve} from 'node:path';
++import assert from 'node:assert/strict';
++import {SQLiteExecutionJournal} from '@agent-studio/database';
++import {GitSnapshotReview} from '@agent-studio/studio/git';
++import {createStudioWindow} from '../apps/desktop/window.mjs';
++import {configureStudioProject} from '../apps/desktop/project-config.mjs';
++const config=JSON.parse(readFileSync(process.argv[2],'utf8')),output=resolve(process.argv[3]);mkdirSync(output,{recursive:true});app.setPath('userData',join(output,'private-profile'));app.on('window-all-closed',()=>{});protocol.registerSchemesAsPrivileged([{scheme:'studio-app',privileges:{standard:true,secure:true,supportFetchAPI:true,corsEnabled:true}}]);app.enableSandbox();const checks=[];
++async function check(name,fn){await fn();checks.push(name);}
++async function until(fn){for(let i=0;i<100;i++){if(await fn())return;await new Promise(r=>setTimeout(r,50));}throw Error('GIT_DESKTOP_WAIT_TIMEOUT');}
++async function run(){let journal,window;try{await app.whenReady();journal=new SQLiteExecutionJournal(config.directory);const projectHost=configureStudioProject(journal,config.projectId,{approvedRoots:JSON.stringify([config.root])});
++ async function open(reader){window=await createStudioWindow({journal,projectId:config.projectId,projectHost,...(reader?{gitReviewReader:reader}:{}),show:true});await until(()=>window.webContents.executeJavaScript('!!document.querySelector("button.run")'));await window.webContents.executeJavaScript('document.querySelector("button.run").click()');await until(()=>window.webContents.executeJavaScript('!!document.querySelector(".git-review")'));}
++ const js=source=>window.webContents.executeJavaScript(source),read=()=>js('window.agentStudio.read('+JSON.stringify({requestId:'git-ui',kind:'git-review',runId:config.runId})+')');
++ async function screenshot(name){await js('document.querySelector(".git-review").scrollIntoView({block:"start"})');await js('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))');await new Promise(r=>setTimeout(r,100));writeFileSync(join(output,name+'.png'),(await window.webContents.capturePage()).toPNG());}
++ await check('production-default composition shows sandbox blocked and never reads repository',async()=>{await open();const r=await read();assert.equal(r.data.status,'blocked');assert.equal(r.data.reason,'sandbox-unverified');assert.equal(r.data.commitHash,config.targetCommit);assert.equal(await js('document.querySelector(".git-review").innerText.includes("Chưa khả dụng")'),true);await screenshot('git-blocked');});
++ await check('explicit main-fixture in-memory real Git snapshot -> typed IPC -> UI changed paths',async()=>{window.destroy();const objects=new Map(config.objects.map(([id,b])=>[id,Buffer.from(b,'base64')]));await open(new GitSnapshotReview({projectId:config.projectId,runId:config.runId,baseCommit:config.baseCommit},objects));const r=await read();assert.equal(r.data.status,'snapshot');assert.equal(r.data.proposalHash,config.proposalHash);assert.deepEqual(r.data.changes.map(c=>[c.path,c.status]),[['added.ts','added'],['delete.txt','deleted'],['main.ts','modified']]);assert.equal(await js('document.querySelector(".git-review").innerText.includes("main.ts")'),true);await screenshot('git-snapshot');});
++ await check('snapshot never upgrades blob, artifact, working tree or merge verification',async()=>{const r=await read();for(const key of ['blobContentsVerified','artifactVerified','workingTreeVerified','mergeEnabled'])assert.equal(r.data[key],false);assert.equal(await js('document.querySelector(".git-review button")===null'),true);assert.equal(await js('document.querySelector(".git-review").innerText.includes("Chưa có diff nội dung")'),true);});
++ await check('renderer cannot supply object store, base hash, filesystem path or command',async()=>{for(const extra of [{baseCommit:config.baseCommit},{path:config.path},{objects:config.objects},{command:'git diff'}])assert.equal((await js('window.agentStudio.read('+JSON.stringify({requestId:'bad',kind:'git-review',runId:config.runId,...extra})+')')).code,'INVALID_REQUEST');});
++ await check('current project root permissions still fence snapshot read and hide stale UI',async()=>{chmodSync(config.path,0o777);assert.equal((await read()).code,'READ_FAILED');await js('scrollTo(0,0);document.querySelector("header button").click()');await until(()=>js('!document.querySelector("header button").disabled'));assert.equal(await js('document.querySelector(".git-review")===null'),true);chmodSync(config.path,0o700);});
++ writeFileSync(join(output,'summary.json'),JSON.stringify({status:'PASS',electron:process.versions.electron,node:process.versions.node,gitVersion:config.gitVersion,checks,filesystemReader:'BLOCKED',snapshotSource:'Explicit main-process synthetic fixture buffers only'},null,2)+'\n');console.log('GIT SNAPSHOT UI PASS '+checks.length);app.exit(0);
++}catch(error){writeFileSync(join(output,'summary.json'),JSON.stringify({status:'FAIL',checks,error:String(error),stack:error.stack},null,2)+'\n');console.error(error);app.exit(1);}}
++run();
+--- /dev/null
++++ b/tests/git-review-helpers.ts
+@@ -0,0 +1,18 @@
++import {spawnSync} from 'node:child_process';
++import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
++import {join} from 'node:path';
++import {temporary} from './helpers.ts';
++import {workflowFixture} from './workflow-persistence-helpers.ts';
++import {StudioProjectHost} from '@agent-studio/studio/projects';
++import {GitSnapshotReview} from '@agent-studio/studio/git';
++/** Real Git format fixture, empty HOME/env/config and a disposable repository only. */
++export function realGitSnapshot(){
++ const root=temporary('agent-studio-git-root-'),home=temporary('agent-studio-git-home-'),path=join(root,'project');mkdirSync(path,{mode:0o700});const empty=join(home,'empty');mkdirSync(empty,{mode:0o700});
++ const env={PATH:'/usr/bin:/bin',HOME:home,XDG_CONFIG_HOME:home,GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:'/dev/null',GIT_AUTHOR_NAME:'Synthetic fixture',GIT_AUTHOR_EMAIL:'fixture@example.invalid',GIT_COMMITTER_NAME:'Synthetic fixture',GIT_COMMITTER_EMAIL:'fixture@example.invalid',GIT_AUTHOR_DATE:'2026-11-29T00:00:00Z',GIT_COMMITTER_DATE:'2026-11-29T00:00:00Z',GIT_TERMINAL_PROMPT:'0'};
++ const git=(args:string[],input?:string)=>{const r=spawnSync('/usr/bin/git',['-c','core.hooksPath='+empty,'-c','core.fsmonitor=false',...args],{cwd:path,env,encoding:'utf8',input,timeout:10000,maxBuffer:1048576});if(r.status!==0)throw Error('SYNTHETIC_GIT_FAILED '+r.stderr);return r.stdout.trim();};
++ const version=git(['--version']);git(['init','--quiet','--template='+empty]);const blobA=git(['hash-object','-w','--stdin'],'synthetic before\n'),blobB=git(['hash-object','-w','--stdin'],'synthetic after\n');
++ const baseTree=git(['mktree'],`100644 blob ${blobA}\tdelete.txt\n100644 blob ${blobA}\tmain.ts\n`),targetTree=git(['mktree'],`100644 blob ${blobB}\tadded.ts\n100755 blob ${blobB}\tmain.ts\n`),baseCommit=git(['commit-tree',baseTree], 'Synthetic base\n'),targetCommit=git(['commit-tree',targetTree,'-p',baseCommit],'Synthetic target\n');
++ const objects=new Map([baseTree,targetTree,baseCommit,targetCommit].map(id=>[id,readFileSync(join(path,'.git','objects',id.slice(0,2),id.slice(2)))]));
++ return {root,path,home,git,version,baseTree,targetTree,baseCommit,targetCommit,blobA,blobB,objects};
++}
++export async function gitReviewFixture(){const f=await workflowFixture(),snapshot=realGitSnapshot();let run=f.development();run=f.advance(f.advance(run,{type:'completed'}),{type:'completed'});run=f.advance(run,{type:'propose-approval',artifactHash:'f'.repeat(64),commitHash:snapshot.targetCommit});const projectHost=new StudioProjectHost(f.journal,[snapshot.root]);projectHost.register(run.projectId,{name:'Git snapshot fixture',path:snapshot.path,worktrees:[]});const reader=new GitSnapshotReview({projectId:run.projectId,runId:run.runId,baseCommit:snapshot.baseCommit},snapshot.objects);return {...f,...snapshot,current:run,projectHost,reader};}
+--- /dev/null
++++ b/tests/git-review.test.ts
+@@ -0,0 +1,19 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {deflateSync} from 'node:zlib';
++import {StudioReadService,createStudioBridge} from '@agent-studio/studio';
++import type {StudioReadRequest,StudioGitReview} from '@agent-studio/studio';
++import {GitSnapshotReview} from '@agent-studio/studio/git';
++import {gitReviewFixture,realGitSnapshot} from './git-review-helpers.ts';
++const request=(runId:string)=>({requestId:'git',kind:'git-review' as const,runId});
++function view(service:StudioReadService,runId:string):StudioGitReview{const r=service.handle(request(runId));assert.equal(r.ok,true);if(!r.ok||r.kind!=='git-review')throw Error('EXPECTED_GIT_REVIEW');return r.data;}
++
++test('real Git-produced loose commit/tree snapshot yields added/deleted/modified references without blob reads or merge permission',async()=>{const f=await gitReviewFixture();try{const service=new StudioReadService(f.journal,f.current.projectId,f.projectHost,f.reader),data=view(service,f.current.runId);assert.equal(data.status,'snapshot');if(data.status!=='snapshot')throw Error('EXPECTED_SNAPSHOT');assert.equal(data.baseCommit,f.baseCommit);assert.equal(data.commitHash,f.targetCommit);assert.equal(data.proposalHash,f.current.approval!.proposalHash);assert.deepEqual(data.changes.map(c=>[c.path,c.status]),[['added.ts','added'],['delete.txt','deleted'],['main.ts','modified']]);assert.deepEqual(data.changes[2]?.before,{mode:'100644',oid:f.blobA});assert.deepEqual(data.changes[2]?.after,{mode:'100755',oid:f.blobB});assert.equal(f.objects.has(f.blobA),false);assert.equal(data.blobContentsVerified,false);assert.equal(data.workingTreeVerified,false);assert.equal(data.artifactVerified,false);assert.equal(data.mergeEnabled,false);assert.equal(Object.isFrozen(data.changes[2]?.after),true);assert.equal(f.journal.workflows.get(f.current.runId).revision,f.current.revision);}finally{await f.manager.shutdown();f.journal.close();}});
++
++test('production composition stays sandbox-blocked and current project grant fences optional snapshot reader',async()=>{const f=await gitReviewFixture();try{assert.equal(view(new StudioReadService(f.journal,f.current.projectId,f.projectHost),f.current.runId).status,'blocked');assert.deepEqual(new StudioReadService(f.journal,f.current.projectId,undefined,f.reader).handle(request(f.current.runId)),{requestId:'git',ok:false,code:'READ_FAILED'});assert.equal(view(new StudioReadService(f.journal,f.current.projectId,f.projectHost),f.current.runId).status,'blocked');assert.deepEqual(new StudioReadService(f.journal,'foreign-project').handle(request(f.current.runId)),{requestId:'git',ok:false,code:'NOT_FOUND'});}finally{await f.manager.shutdown();f.journal.close();}});
++
++test('missing/packed-only object, checksum corruption and decompression bomb return blocked with fixed diagnostics',()=>{const f=realGitSnapshot(),binding={projectId:'project',runId:'run',proposalHash:'a'.repeat(64),commitHash:f.targetCommit},options={projectId:'project',runId:'run',baseCommit:f.baseCommit};for(const [objects,reason] of [[new Map(),'objects-unavailable'],[new Map([...f.objects].map(([id,b])=>[id,id===f.targetTree?Buffer.from('not zlib'):b])),'invalid-snapshot'],[new Map([...f.objects].map(([id,b])=>[id,id===f.targetTree?deflateSync(Buffer.alloc(300000,65)):b])),'invalid-snapshot']] as const){const review=new GitSnapshotReview(options,objects).review(binding);assert.equal(review.status,'blocked');assert.equal(review.reason,reason);assert.equal(JSON.stringify(review).includes('zlib'),false);}});
++
++test('snapshot reader defensive copy and exact target binding prevent caller mutation or proposal changes from reusing old result',()=>{const f=realGitSnapshot(),binding={projectId:'project',runId:'run',proposalHash:'a'.repeat(64),commitHash:f.targetCommit},reader=new GitSnapshotReview({projectId:'project',runId:'run',baseCommit:f.baseCommit},f.objects);for(const bytes of f.objects.values())bytes.fill(0);f.objects.clear();assert.equal(reader.review(binding).status,'snapshot');assert.equal(reader.review({...binding,runId:'foreign'}).status,'blocked');assert.equal(reader.review({...binding,commitHash:'0'.repeat(40)}).reason,'objects-unavailable');});
++
++test('bridge denies command/hash/path authority and malformed diff transport before exposing any snapshot rows',async()=>{const f=await gitReviewFixture();try{const service=new StudioReadService(f.journal,f.current.projectId,f.projectHost,f.reader),good=view(service,f.current.runId);assert.equal(good.status,'snapshot');if(good.status!=='snapshot')throw Error('EXPECTED_SNAPSHOT');for(const data of [{...good,mergeEnabled:true},{...good,blobContentsVerified:true},{...good,projectId:'foreign'},{...good,changes:new Array(1)},{...good,changes:[{...good.changes[0],path:'../outside'}]},{...good,changes:[{...good.changes[0],path:'.ssh/id_rsa'}]},{...good,changes:[{...good.changes[0],status:'modified'}]},{...good,changes:[...good.changes].reverse()}])assert.deepEqual(await createStudioBridge(f.current.projectId,async()=>({requestId:'git',ok:true,kind:'git-review',data})).read(request(f.current.runId)),{requestId:'git',ok:false,code:'READ_FAILED'});let calls=0;const bridge=createStudioBridge(f.current.projectId,async()=>{calls++;});assert.deepEqual(await bridge.read({...request(f.current.runId),baseCommit:f.baseCommit,command:'git diff'} as unknown as StudioReadRequest),{requestId:null,ok:false,code:'INVALID_REQUEST'});assert.equal(calls,0);}finally{await f.manager.shutdown();f.journal.close();}});
+--- /dev/null
++++ b/tests/qa-git-review.test.ts
+@@ -0,0 +1,25 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {createHash} from 'node:crypto';
++import {deflateSync} from 'node:zlib';
++import {GitSnapshotReview} from '@agent-studio/studio/git';
++import {StudioReadService,createStudioBridge} from '@agent-studio/studio';
++import {workflowFixture} from './workflow-persistence-helpers.ts';
++const hash=(b:Uint8Array)=>createHash('sha1').update(b).digest('hex');
++function fixture(){const objects=new Map<string,Uint8Array>();const object=(type:string,body:Buffer)=>{const bytes=Buffer.concat([Buffer.from(type+' '+body.length+'\0'),body]),id=hash(bytes);objects.set(id,deflateSync(bytes));return id;};const tree=(rows:Array<{name:string;mode?:string;id?:string}>)=>object('tree',Buffer.concat(rows.map(r=>Buffer.concat([Buffer.from((r.mode??'100644')+' '+r.name+'\0'),Buffer.from(r.id??'a'.repeat(40),'hex')]))));const commit=(t:string)=>object('commit',Buffer.from('tree '+t+'\nauthor Synthetic <qa@invalid> 0 +0000\ncommitter Synthetic <qa@invalid> 0 +0000\n\nSynthetic\n'));const base=commit(tree([])),target=commit(tree([{name:'safe.txt'}])),binding={projectId:'qa-project',runId:'qa-run',proposalHash:'b'.repeat(64),commitHash:target};return {objects,object,tree,commit,base,target,binding};}
++
++test('QA-G01 valid zlib stream with trailing garbage is rejected by strict loose object reader',()=>{const f=fixture();f.objects.set(f.target,Buffer.concat([f.objects.get(f.target)!,Buffer.from('UNCONSUMED_TRAILING_BYTES')]));assert.equal(new GitSnapshotReview({projectId:f.binding.projectId,runId:f.binding.runId,baseCommit:f.base},f.objects).review(f.binding).status,'blocked');});
++
++test('QA-G02 commit/tree-only snapshot resolves metadata without any blob store, defensive input copy',()=>{const f=fixture(),reader=new GitSnapshotReview({projectId:f.binding.projectId,runId:f.binding.runId,baseCommit:f.base},f.objects);for(const bytes of f.objects.values())bytes.fill(0);f.objects.clear();const view=reader.review(f.binding);assert.equal(view.status,'snapshot');assert.equal(view.changes.length,1);assert.equal(view.changes[0]!.after?.oid,'a'.repeat(40));assert.equal(view.blobContentsVerified,false);assert.equal(view.workingTreeVerified,false);assert.equal(view.artifactVerified,false);assert.equal(view.mergeEnabled,false);assert.equal(Object.isFrozen(view.changes[0]),true);});
++
++test('QA-G03 corrupt hash, unavailable object, wrong object type, invalid mode/name/duplicate and inflate bomb block',()=>{for(const variant of ['hash','missing','type','mode','duplicate','private','traversal','utf8','bomb'] as const){const f=fixture();let target=f.target;if(variant==='hash')f.objects.set(target,f.objects.get(f.base)!);if(variant==='missing')f.objects.delete(target);if(variant==='type')target=f.object('blob',Buffer.from('tree '+'a'.repeat(40)+'\n\n'));if(variant==='mode')target=f.commit(f.tree([{name:'safe',mode:'777777'}]));if(variant==='duplicate')target=f.commit(f.tree([{name:'same'},{name:'same'}]));if(variant==='private')target=f.commit(f.tree([{name:'.ssh'}]));if(variant==='traversal')target=f.commit(f.tree([{name:'../escape'}]));if(variant==='utf8')target=f.commit(f.object('tree',Buffer.concat([Buffer.from('100644 '),Buffer.from([255,0]),Buffer.alloc(20)])));if(variant==='bomb'){const bytes=Buffer.alloc(300000);target=hash(bytes);f.objects.set(target,deflateSync(bytes));}assert.equal(new GitSnapshotReview({projectId:f.binding.projectId,runId:f.binding.runId,baseCommit:f.base},f.objects).review({...f.binding,commitHash:target}).status,'blocked',variant);}});
++
++test('QA-G04 private subtree, excessive depth and101changes fail entirely instead of partial success',()=>{for(const variant of ['private','depth','changes'] as const){const f=fixture();let tree=f.tree([{name:'safe'}]);if(variant==='private')tree=f.tree([{name:'safe'},{name:'credentials.json'}]);if(variant==='depth')for(let i=0;i<18;i++)tree=f.tree([{name:'nested',mode:'40000',id:tree}]);if(variant==='changes')tree=f.tree(Array.from({length:101},(_,i)=>({name:'safe-'+i.toString().padStart(3,'0')})));const target=f.commit(tree),view=new GitSnapshotReview({projectId:f.binding.projectId,runId:f.binding.runId,baseCommit:f.base},f.objects).review({...f.binding,commitHash:target});assert.equal(view.status,'blocked');assert.deepEqual(view.changes,[]);}});
++
++test('QA-G05 exact run/project binding and missing proposal never become verified snapshots',()=>{const f=fixture(),reader=new GitSnapshotReview({projectId:f.binding.projectId,runId:f.binding.runId,baseCommit:f.base},f.objects);for(const binding of [{...f.binding,projectId:'foreign'},{...f.binding,runId:'foreign'},{...f.binding,proposalHash:null},{...f.binding,commitHash:null}])assert.equal(reader.review(binding).status,'blocked');});
++
++test('QA-G06 production service has no qualified reader and does not claim repository verification',async()=>{const f=await workflowFixture();try{let run=f.development();run=f.advance(f.advance(run,{type:'completed'}),{type:'completed'});run=f.advance(run,{type:'propose-approval',artifactHash:'a'.repeat(64),commitHash:'b'.repeat(40)});const response=new StudioReadService(f.journal,run.projectId).handle({requestId:'qa-git',kind:'git-review',runId:run.runId});assert.equal(response.ok,true);if(!response.ok||response.kind!=='git-review')throw Error('EXPECTED_GIT');assert.equal(response.data.status,'blocked');assert.equal(response.data.reason,'sandbox-unverified');assert.equal(response.data.commitHash,'b'.repeat(40));assert.deepEqual(response.data.changes,[]);assert.equal(response.data.mergeEnabled,false);}finally{await f.manager.shutdown();f.journal.close();}});
++
++test('QA-G07 bridge rejects raw authority, private paths, sparsechanges, wrongidentity and forged verificationflags',async()=>{const f=fixture(),view=new GitSnapshotReview({projectId:f.binding.projectId,runId:f.binding.runId,baseCommit:f.base},f.objects).review(f.binding);assert.equal(view.status,'snapshot');for(const data of [{...view,path:'/PRIVATE'},{...view,projectId:'foreign'},{...view,blobContentsVerified:true},{...view,mergeEnabled:true},{...view,changes:new Array(1)},{...view,changes:[{...view.changes[0],path:'.env'}]},{...view,changes:[{...view.changes[0],status:'added',before:view.changes[0]!.after}]}])assert.deepEqual(await createStudioBridge(f.binding.projectId,async()=>({requestId:'qa-git',ok:true,kind:'git-review',data})).read({requestId:'qa-git',kind:'git-review',runId:f.binding.runId}),{requestId:'qa-git',ok:false,code:'READ_FAILED'});});
++
++test('QA-G08 constructor rejects extra authority, snapshots getters once and caps custom map iteration',()=>{const f=fixture();assert.throws(()=>new GitSnapshotReview({...f.binding,baseCommit:f.base},f.objects),/INVALID/);let reads=0;const binding={projectId:f.binding.projectId,runId:f.binding.runId,get baseCommit(){reads++;return reads===1?f.base:'f'.repeat(40);}};const reader=new GitSnapshotReview(binding,f.objects);assert.equal(reads,1);assert.equal(reader.review(f.binding).status,'snapshot');let yielded=0;const endless={size:0,*[Symbol.iterator](){while(true){yielded++;yield [f.base,f.objects.get(f.base)!] as const;}}} as unknown as ReadonlyMap<string,Uint8Array>;assert.throws(()=>new GitSnapshotReview({projectId:f.binding.projectId,runId:f.binding.runId,baseCommit:f.base},endless),/INVALID/);assert.equal(yielded,67);});

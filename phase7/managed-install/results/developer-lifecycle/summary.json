@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "checks": [
+    "two independently verified managed ASAR/local-adhoc versions built with nine-fuse policy",
+    "fresh managed install atomically binds external schema22 state and generation1",
+    "managed installed v1 executes six real packaged UI/security assertions",
+    "actual managed app shared lock blocks updater; SIGKILL closes only fixture process group",
+    "exclusive updater transaction prevents actual direct managed startup before journal main opens",
+    "process interruption before commit preserves old pointer; after commit durable replay returns exact generation2",
+    "same request replay avoids duplicate promotion and updated v2 executes six packaged assertions",
+    "implicit downgrade denied; explicit historical artifact rollback preserves run/context/rule pins with six packaged assertions",
+    "future schema23 refused with byte-identical state; fixture-only restoration leaves generation/pins unchanged"
+  ],
+  "scenarios": 9,
+  "packagedRuntimeAssertionsNested": 18,
+  "nativeEnabled": false,
+  "mergeEnabled": false,
+  "schemaMigrationPerformed": false,
+  "workerStopAttested": false,
+  "signing": "LOCAL_ADHOC_ONLY",
+  "releaseReady": false,
+  "builds": {
+    "v1": {
+      "root": "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase7/local-release/artifacts/managed-qualified/v1-signed",
+      "app": "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase7/local-release/artifacts/managed-qualified/v1-signed/Agent Studio.app",
+      "packageDigest": "0149cfb035be78af9344e812bc2e84a148ccdfc5ed3f9d1a5f0fa0c8f5931f8b",
+      "payloadDigest": "39287daa86a1e029f70b7991fbe432b74cebd58fb70b29f9ec4663552edb5092",
+      "version": "0.1.0",
+      "fusePolicySatisfied": true,
+      "fusesModified": true,
+      "signingPerformed": "LOCAL_ADHOC_ONLY",
+      "releaseStatus": "BLOCKED"
+    },
+    "v2": {
+      "root": "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase7/local-release/artifacts/managed-qualified/v2-signed",
+      "app": "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase7/local-release/artifacts/managed-qualified/v2-signed/Agent Studio.app",
+      "packageDigest": "839511ea1ca4a35bae5b00d766f7ce6e0d7a518202b64be3a01682770d97c421",
+      "payloadDigest": "d18b74e33949cc66cbe790e287d4979c04c33655c495e05ab96ec3b84c39c969",
+      "version": "0.1.1",
+      "fusePolicySatisfied": true,
+      "fusesModified": true,
+      "signingPerformed": "LOCAL_ADHOC_ONLY",
+      "releaseStatus": "BLOCKED"
+    }
+  },
+  "installRoot": "/private/tmp/agent-studio-managed-e2e-o1kcyayu/installation"
+}

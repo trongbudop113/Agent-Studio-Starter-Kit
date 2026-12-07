@@ -1,0 +1,226 @@
+--- /dev/null
++++ b/CHANGELOG.md
+@@ -0,0 +1,28 @@
++# Changelog
++- v1.0-spec: initial agreed baseline; no implementation or PoC executed.
++- 2026-11-28 Phase 0: Codex test-profile evidence, fixture sandbox isolation and durable checkpoint candidate recorded under poc/; historical blocker reports retained.
++- 2026-11-28 Phase 1 foundation: owner-authorized Provider SDK/core, injected registry, fake adapter, SQLite execution journal, contract/integration tests and reproducible TypeScript toolchain. Claude tests deferred by owner; real adapters disabled. Independent Phase 1 QA not yet executed.
++- 2026-11-28 Phase 1 Codex candidate: official App Server stdio adapter, pinned managed launcher, native auth/status/stream/cancel/resume, bounded protocol/process cleanup and fail-closed profile locks. Independent foundation/Codex QA now PASS after fixes; authorized test-b live smoke and clean offline reproduction PASS. Default real-provider registry disabled, sandbox unknown; Claude remains deferred. Historical initial QA-unavailable status retained in its evidence.
++- 2026-11-28 Phase 1 integration: explicit runtime composition connects CodexAdapter to ExecutionService/injected SQLite journal; real stdio-process fixtures verify persist-before-delivery, reopen metadata, quota pause across restart without launch/fallback, scoped cancel/peer and cleanup, abort/early return/deadline and auth/provenance errors. No real-provider enablement or Phase 2.
++- 2026-11-28 Phase 2: owner-approved E03 headless UUID role/agent/account metadata registries, optimistic revisions/archive, transactional binding history/approval references, persisted managed-mode admission, role snapshots, explicit injected auth/status and account-operation locks, quota/reassignment guards. SQLite v1→v2 migration and multi-process/Codex-process-fixture tests; real providers remain default-disabled, Claude deferred.
++- 2026-11-28 Phase 2 extension: owner-requested Claude/Gemini headless JSONL adapter candidates with verified-host injection and default-disabled status, explicit local cleanup contract, DB v3 stale-account-operation reconciliation receipts/revision fencing and managed shutdown. No real CLI install/auth/account/model run, API billing or Phase 3.
++- 2026-11-28 Phase 2 managed CLI host candidate: exact version/help/entrypoint SHA verification in empty profiles, canonical private profile/workspace/config guards, explicit env/stdin, cross-instance file locks and scoped Claude native auth-status metadata. Gemini identity remains unknown; fixture-only validation, real provider enablement still gated.
++- 2026-11-28 Phase 2 gate closed in the approved headless/candidate/lifecycle scope: same-reviewer final auth-fencing QA, developer and clean-copy build/typecheck/173 tests PASS. Five independent auth negatives added; no implementation changes in closing run. Real-provider/release gates retained; no Phase 3, merge or deployment.
++- 2026-11-28 Phase 3 started with owner approval (ADR012): immutable scoped context versions/hash/budget, SQLite schema4 checkpoint index/recovery claims, fsynced content-addressed artifacts/manifests and pending-hardlink crash reconciliation, portable recovery readback/receipt and atomic context/source-execution fences. Real providers remain disabled; no Phase4/release.
++- 2026-11-28 Phase 3 backup/retention: allowlisted checkpoint JSON export with external digest/scope/schema/hash verification, exclusive private backup files, clean inspection-only restore without DB/admission/claims, approved plan-hash retention metadata keeping latest/claimed checkpoints. No physical purge or credential/profile/database recursive copy.
++- 2026-11-28 Phase 3 readback/token budget: injected trusted counter/readback orchestration, immutable budget/output reserve, lifecycle cancellation/cleanup and schema6 durable prompt/binding admission proof. Synthetic fixtures only; native tokenizer/model/output enforcement and live adoption remain gated.
++- 2026-11-28 Phase 3 execution controls: optional strict model/config/output/tool support contract, prelease core and journal proof fences, schema7 persistent controls, forbidden event/usage violation detection and cancel-after-launch guard. Fake opt-in fixture byte cap; native candidates explicitly reject unsupported controls before host open. No real-provider enablement/Phase4.
++- 2026-11-28 Phase 3 native qualification: official-doc matrix and empty-profile Codex version/schema evidence; strict native tokenizer/model/output/tool qualification remains BLOCKED. Claude managed host/preset add required deny-all tool argument with existing empty built-ins/strict MCP guards; process-fixture QA only, no account/model/API enablement or Phase4.
++- 2026-11-28 Phase 3 recovery policy: fixed hardcoded trusted-fixture upgrade; schema8 immutable source policy, legacy untrusted defaults, fresh sandbox assertion/current capability checks and source-ID fencing before readback/claim/admission. Historical pre-fix QA FAIL preserved; no native enablement/Phase4.
++- 2026-11-28 Phase 3 headless closed under ADR013: cross-provider process portability, bounded live memory adoption with planCAS/audit/publicationbarrier/semanticreplay guard,293tests + isolated QA PASS. Native gates remain disabled; no full DB/account restore. Phase4 activated under ADR014 with pure immutable rules/effective preview/conflict/pinning foundation; persistence/admission integration pending.
++- 2026-11-28 Phase4 persistence/admission: schema10 immutable rule catalog/taskworkflow/execution snapshots, publishCAS/mandatoryfloor/stickyrequired, authoritative pin check aftercaps in beginTX and checkpoint/recovery fences. Real native rules unsupported/disabled; noPhase5.
++- 2026-11-29 Phase4 lifecycle/migration: schema11 immutable drafts/one-shot approve-or-discard, optional archive CAS/mandatory floor, approved exact-plan memory rule-hash migration with immutable audit and fresh-execution barrier. Native disabled; no Phase5. QA dependency-copy provenance is separate from cold installation.
++- 2026-11-29 Phase4 host gateway: immutable instruction envelope, execution-bound default-deny tools, rule/host policy and allowlist enforcement, private bounded file IO, per-instance effect reservations and unknown-outcome/cleanup fencing. Core/journal synthetic process integration and independent isolated QA; native/merge remain disabled, durable reconciliation pending.
++- 2026-11-29 Phase4 durable actions: schema12 immutable intent/outcome/reconciliation receipts, execution lease/pin/tools checks before committed reservation, permanent per-task effect hashes and unresolved task/recovery gates. SIGKILL, managed core/quota and independent negative QA cover restart/replay/ack failure. No automatic replay or signed supervisor authority; native/merge remain off.
++- 2026-11-29 Phase4 acceptance audit: consolidated E05/AC evidence matrix and remaining native/OS/approval gates; G05 tracks missing general fresh-run memory/decision input binding separately from recovery proof. Verified existing checkpoint/source/evidence hashes and historical383-test results; docs-only review, no new runtime test run or phase-transition approval.
++- 2026-11-29 Phase4 G05: schema13 execution-bound mandatory context framing/preparation metadata and atomic latest-memory/input-hash admission proof; no-memory legacy preserved, full recovery proof keeps exact counted bytes. Developer/isolatedQA400PASS, late admission SQL rollback coverage completed; headless closure satisfies owner conditional Phase5 request, native/product gates remain separate.
++- 2026-11-29 Phase5 foundation candidate: immutable canonical graph/version validation, stable role/agent selectors, explicit failure/approval routes and bounded retry metadata. Three independent negative routing failures fixed; independent candidate418PASS. Final isolated independent sign-off pending reviewer credits; no workflow execution/persistence/XState yet.
++- 2026-11-29 Phase5 foundation final independent isolated418PASS completed by same reviewer; pending checkpoint preserved via foundation-completion checkpoint. Persistence milestone adds schema14 exact run pins/append-only transitions and XState5.33.4 snapshots, CAS/idempotency, monotonic retries and proposal-bound approval metadata. Two snapshot QA findings fixed; no provider/core/Git auto-execution or Phase6.
++- 2026-11-29 Phase5 controlled handoff: schema15 sticky control/unique step reservations, authoritative child admission/context/role/rules/ceiling pins, root-task action namespace, explicit core execution/local cleanup and typed terminal handoff atomic with XState. Developer/independentisolated456PASS; no native/merge/scheduler or operator reset for stale unlaunched reservations.
++- 2026-11-29 Phase5 operator reconciliation: schema16 immutable unlaunched-step tombstone/audit, exact plan CAS, supervised bounded callback and admission/operator race fencing. Same node/counters retained, new plan explicit; admitted/terminal executions excluded. Developer/independentisolated474PASS, no native/merge/automatic retry.
++- 2026-11-29 Phase5 gate audit: existing474/evidence hashes verified; controlled full-flow/three-QA-failure E2E and explicit admitted-interrupted workflow recovery remain before headless closure. Conditional Phase6 not activated; docs-only audit, no new runtime test execution or mandatory scheduler requirement.
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,98 @@
++# Agent Studio — Starter Kit v1.0
++Desktop macOS-first, local-first, multi-provider. Specification with headless provider/core and Phase 2 registry implementation; desktop UI is not implemented.
++
++## Current implementation — Phase 5 operator reconciliation
++
++Phase 4 headless now includes G05 fresh-run mandatory memory/decision framing and atomic input admission proof, with400 tests and independent isolated QA. See [status and remaining gates](phase4/STATUS.md), [G05 report](phase4/context/REPORT.md), [QA](phase4/context/QA-REPORT.md) and [checkpoint](phase4/context/results/checkpoint.json). Owner conditionally requested Phase5 after completion; native mapping/OS isolation/real approval authority remain gated and are not reclassified as PASS.
++
++Phase 2 headless/candidate/lifecycle gate is closed after independent auth-fencing QA;
++build, typecheck and 173 tests passed. See [final report](phase2/FINAL-REPORT.md),
++[final QA](phase2/hosts/AUTH-FENCING-QA.md) and [checkpoint](phase2/results/final-checkpoint.json).
++Real-provider enablement remains gated. Owner approved Phase 3 memory/checkpoint/recovery (ADR-012).
++The first headless milestone adds immutable scoped context versions, byte-budget admission, durable checkpoints
++and one-shot portable recovery with readback/reconciliation fences. See [Phase 3 report](phase3/REPORT.md)
++and [independent QA](phase3/QA-REPORT.md).
++The next milestone adds allowlisted portable backup/inspection restore and retention archive plans;
++see [backup/retention report](phase3/backup/REPORT.md).
++
++Owner approved Phase 2 on 2026-11-28 (ADR-010); Claude live-account testing remains deferred; candidate Claude/Gemini adapters and Phase 2 lifecycle follow ADR-011.
++The repository now includes a TypeScript Provider SDK, injected registry, fake provider,
++execution service and SQLite execution journal. This is a headless foundation, not the desktop application.
++An opt-in Codex App Server adapter now has fixture QA and authorized real-account streaming/resume/cancel evidence.
++The default registry keeps real providers disabled. Claude/Gemini JSONL candidates require a verified injected host;
++Managed CLI host candidates now pin executable/version/flags, private profiles and settings with cross-instance locks;
++Claude native-shape status and Gemini unknown identity are covered by fixtures.
++No real CLI installation/auth or account identity is claimed. See the [managed-host report](phase2/hosts/REPORT.md)
++and [provider/lifecycle report](phase2/providers/REPORT.md).
++Explicit composition via `@agent-studio/runtime` connects the Codex adapter to an injected execution journal.
++Process-fixture integration covers durable audit metadata, quota pause across restart and scoped cancellation.
++See [integration report](phase1/INTEGRATION-REPORT.md), [Codex milestone report](phase1/CODEX-REPORT.md)
++and the separate [integration QA](phase1/INTEGRATION-QA.md).
++Phase 2 adds UUID-based account/role/agent registries and transactional binding history in the journal DB,
++with managed execution admission, pinned role snapshots and quota guards.
++See [Phase 2 report](phase2/REPORT.md), [plan](phase2/PLAN.md) and [independent QA](phase2/QA-REPORT.md).
++Phase 0/1 evidence remains in its original locations.
++
++Use Node 24.10+ within the 24.x line. With npm installed:
++
++```sh
++npm ci --ignore-scripts
++npm run check
++npm run demo
++node scripts/demo.mjs quota
++node scripts/demo.mjs cancel
++node scripts/phase2-demo.mjs
++node scripts/phase2-demo.mjs quota
++node scripts/phase2-demo.mjs cancel
++node scripts/phase3-demo.mjs
++node scripts/phase3-backup-demo.mjs
++node scripts/phase3-readback-demo.mjs
++```
++
++If this host has Node but no npm, `python3 scripts/bootstrap-dev.py` installs the pinned
++workspace dev dependencies using integrity-checked npm in a private temporary directory.
++It needs public registry access, reads no user npm configuration and runs no install scripts.
++Then use `node scripts/check.mjs` and `node scripts/demo.mjs` directly.
++
++`check` performs a real compiler build, typechecks tests and runs contract/integration tests.
++The demos use only synthetic profiles/tasks and temporary local databases; no model or account login occurs.
++Plans, results, limitations and the independent-QA status are recorded in [phase1/REPORT.md](phase1/REPORT.md).
++
++## Start
++1. Extract into a new Git repository. Open it in Codex.
++2. Read AGENTS.md, DECISIONS.md and all docs. Paste prompts/MASTER-PROMPT.md.
++3. Execute only Phase 0 in TECHNICAL-POC.md; report evidence and wait for explicit approval.
++4. Never commit credentials or real account identifiers. Use authorized test accounts and a disposable repository.
++Documentation is in Vietnamese with English technical identifiers. Roadmap is indicative, not a delivery commitment.
++
++Phase 3 trusted readback/token-budget orchestration adds frozen budgets, readback cleanup and durable prompt/binding admission proofs. See [report](phase3/readback/REPORT.md), [plan](phase3/readback/PLAN.md) and [independent QA](phase3/readback/QA-REPORT.md). Native tokenizer/model/output enforcement is not enabled; demo counters use synthetic byte units. Legacy byte-budget recovery remains available to trusted callers. This milestone does not close all Phase 3.
++
++Phase 3 execution-controls contracts now pin model/configuration/output/tool mode before admission and persist them in SQLite schema7. Readback recovery requires advertised support; unsupported native candidates reject controls before launch. See [controls report](phase3/controls/REPORT.md), [plan](phase3/controls/PLAN.md) and [independent QA](phase3/controls/QA-REPORT.md). These trusted contracts do not verify a native tokenizer or provide an OS tool sandbox.
++
++Phase 3 native qualification now records an empty-profile Codex schema probe and an [official-documentation matrix](phase3/native/MATRIX.md). Native tokenizer/control enablement remains blocked. Claude managed-host composition adds a required deny-all tool flag alongside empty built-ins/strict MCP configuration; see [report](phase3/native/REPORT.md) and [independent QA](phase3/native/QA-REPORT.md). Fixture sign-off does not certify official CLI enforcement.
++
++Phase 3 recovery now preserves immutable source trust in SQLite schema8 and resets sandbox attestation for each recovery. Unknown legacy policy defaults to untrusted; coordinator preflight and journal admission block trust upgrades or missing current sandbox verification. See [policy report](phase3/policy/REPORT.md), [plan](phase3/policy/PLAN.md) and [independent QA](phase3/policy/QA-REPORT.md). Application assertions still require real external permission enforcement.
++
++See the consolidated [Phase 3 status and remaining gates](phase3/STATUS.md) before planning further work or requesting a phase transition.
++
++Phase 3 headless gate is closed under owner-approved ADR013 with 293 tests and independent isolated QA: [completion report](phase3/completion/REPORT.md), [QA](phase3/completion/QA-REPORT.md), [checkpoint](phase3/completion/results/checkpoint.json). Native qualification remains disabled/blocked; backup adoption is existing-scope memory restore, not full DB/account disaster recovery.
++
++Phase 4 starts with `@agent-studio/rule-engine`: immutable hashed versions, scope selection, deterministic effective preview/pin and fail-closed conflicts/typed permission declarations. That first milestone was a pure foundation; persistence and execution admission are implemented in the next milestone described below. See [plan](phase4/PLAN.md), [report](phase4/REPORT.md) and [QA](phase4/QA-REPORT.md). Demo: `node scripts/phase4-demo.mjs`.
++
++Phase 4 persistence/admission now adds SQLite schema10 immutable rule versions, sticky managed rule admission, agent-derived scope preview and atomic execution pins after capability checks. Checkpoint/recovery enforce source/context rule pins; native adapters reject unsupported rules. See [persistence report](phase4/persistence/REPORT.md), [plan](phase4/persistence/PLAN.md) and [independent QA](phase4/persistence/QA-REPORT.md). Demo: `node scripts/phase4-persistence-demo.mjs`. Host/OS enforcement and signed approval authority remain separate gates.
++
++Phase 4 lifecycle now provides append-only drafts, hash-bound approve/discard decisions, optional rule archival and approved memory rule-hash migration with a fresh-execution publication barrier. Existing pins/claims remain unchanged. See [lifecycle report](phase4/lifecycle/REPORT.md), [plan](phase4/lifecycle/PLAN.md) and [independent QA](phase4/lifecycle/QA-REPORT.md). Demo: `node scripts/phase4-lifecycle-demo.mjs`. Approval references remain trusted application contracts, not signed authority.
++
++Phase 4 host mapping adds an immutable instruction envelope and execution-bound action gateway with default-disabled tools, typed permission/host policy checks, exact allowlists, bounded private file actions and unknown-outcome/cleanup fencing. Core/journal integration uses synthetic JSONL fixtures. See [report](phase4/host/REPORT.md), [independent QA](phase4/host/QA-REPORT.md) and [checkpoint](phase4/host/results/checkpoint.json). Reservations remain per-instance; durable effect reconciliation, OS enforcement and native qualification remain separate gates.
++
++Phase 4 durable actions now adds schema12 append-only intents/outcomes/reconciliation, commit-before-effect dispatch, current lease/pin/tools validation and pending/unknown gates across task admission and recovery. Injected ledger callers can require durability explicitly; legacy gateways remain memory-only. Effect fingerprints stay consumed after reconciliation, including not-applied, so no automatic replay is permitted. See [report](phase4/actions/REPORT.md), [independent QA](phase4/actions/QA-REPORT.md) and [checkpoint](phase4/actions/results/checkpoint.json). Trusted supervisor receipts still require actual worker termination and effect inspection outside the model; native and merge remain disabled.
++
++Phase 5 now has a pure immutable workflow graph/version validator and default role-ID flow, under ADR015. See [plan](phase5/PLAN.md), [report](phase5/REPORT.md), [QA status](phase5/QA-REPORT.md) and [checkpoint](phase5/results/checkpoint.json). Independent final isolated418-test sign-off is now complete; the historical pending checkpoint remains unchanged and is linked by [foundation closure](phase5/foundation-completion/results/checkpoint.json). Native/merge remain disabled.
++
++Phase 5 persistence now adds schema14 immutable workflow versions/run pins and append-only revisions/events, XState5.33.4 persisted snapshots, revision CAS/event idempotency, third-QA-failure owner pause and exact-artifact/commit proposal metadata. See [report](phase5/persistence/REPORT.md), [independent QA](phase5/persistence/QA-REPORT.md) and [checkpoint](phase5/persistence/results/checkpoint.json). This is metadata orchestration; provider/core auto-launch, full handoff integration and real owner/Git authority are not enabled.
++
++Phase 5 controlled handoff now connects explicit workflow work steps to AccountManager/core/journal with unique child-step reservations, authoritative role/context/rule/input admission pins, admitted node permission ceilings and root-task effect dedupe. Terminal events require explicit typed handoff and confirmed cleanup before cursor transition. Developer and independent isolated QA456/456 passed; see [report](phase5/handoff/REPORT.md), [QA](phase5/handoff/QA-REPORT.md) and [checkpoint](phase5/handoff/results/checkpoint.json). Native and merge stay disabled. Stale unlaunched reservations remain fail closed without an operator reset API; no automatic scheduler or whole Phase5 closure.
++
++Phase 5 operator API now reconciles unlaunched reservations with exact plan CAS, trusted supervisor confirmation and immutable tombstones/audit. It keeps the work node and retry counters, fences the old step permanently, and requires a separate explicit plan for any new execution. Any admitted/terminal execution is ineligible. Developer and independent isolated QA474/474 passed; see [report](phase5/reconciliation/REPORT.md), [QA](phase5/reconciliation/QA-REPORT.md) and [checkpoint](phase5/reconciliation/results/checkpoint.json). Native and merge remain disabled; no automatic retry or scheduler.
++
++Phase 5 transition review found two remaining E06 items before Phase6: full controlled core/handoff happy-flow and three-QA-failure E2E evidence, plus an explicit admitted/interrupted-step workflow recovery contract. See [review](phase5/review/REPORT.md), [independent audit](phase5/review/QA-REPORT.md) and [checkpoint](phase5/review/results/checkpoint.json). Latest474-test evidence was hash-audited without rerun; no Phase6 activation or change to native/merge restrictions.
+--- /dev/null
++++ b/phase5/STATUS.md
+@@ -0,0 +1,17 @@
++# Phase5 — Workflow headless đang tiếp diễn
++
++| Milestone | Kết quả | Gate tiếp theo |
++|---|---|---|
++| Pure graph/version foundation | Same reviewer final independent isolated418/418 build/typecheck PASS; [closure checkpoint](foundation-completion/results/checkpoint.json). Historical pending checkpoint/credit interruption giữ nguyên | Không thay graph validation bằng runtime claim |
++| Persistence/run pinning/XState | Schema14 immutable versions/run pins, append-only snapshots/events, CAS/idempotency, retry counters, exact proposal metadata; [report](persistence/REPORT.md), [QA](persistence/QA-REPORT.md), [checkpoint](persistence/results/checkpoint.json) ghi counts cuối | Chỉ metadata orchestration, không actual task launch |
++| Workflow→core admission/handoff | SCOPED PASS456/456 developer/isolated QA; [report](handoff/REPORT.md), [QA](handoff/QA-REPORT.md), [checkpoint](handoff/results/checkpoint.json) | Explicit one-step fixture execution, role-selected child scope/full context/admitted ceiling/root effect dedupe; typed handoff sau journal terminal/local cleanup. Không automatic scheduling |
++| Operator unlaunched reconciliation | SCOPED PASS474/474 developer/isolated QA; [report](reconciliation/REPORT.md), [QA](reconciliation/QA-REPORT.md), [checkpoint](reconciliation/results/checkpoint.json) | Exact plan/receipt tombstone + same-node revision; old step fenced, new plan explicit, no admitted/terminal reset |
++| Real approval/Git/native | BLOCKED/disabled | Trusted approval refs chưa real owner authority; native mapping/OS isolation/provider policy qualification còn gate riêng; không merge |
++
++XState actor không invokes/spawns/timers; restore không tự chạy provider/effect. Quota/auth/cancel/error/owner pause terminal, không tự reset/resume. Task chỉ có một run trong milestone hiện tại; new graph version không migrate run cũ. Global QA failure3 dẫn owner pause; đây chưa full operational AC07 cho development/QA execution thật.
++
++Không Phase6/UI/release/merge/deploy. Controlled core/handoff và operator withdrawal cho unlaunched step đã có API explicit. Tombstone giữ old step fail closed, nhưng operator có thể tạo revision mới rồi lập plan riêng; execution đã admitted/terminal không nằm trong API này. Tiếp theo tổng hợp acceptance end-to-end trước scheduler/E2E hoặc transition; unconfirmed cleanup vẫn cần supervisor/terminal recovery tương ứng. Giữ rules/context/action/quota fences và QA riêng trước bất kỳ auto execution nào. Không gọi toàn Phase5 done từ metadata tests.
++
++## Gate review trước Phase6
++
++Review ngày2026-11-29 và [independent QA](review/QA-REPORT.md) xác nhận còn hai hạng mục E06: controlled core/handoff E2E toàn luồng và ba vòng QA-failed; explicit workflow recovery contract cho step đã admission bị gián đoạn. Các suite metadata/partial integration hiện có chưa thay thế hai bằng chứng này. Xem [review report](review/REPORT.md) và [checkpoint](review/results/checkpoint.json). Conditional Phase6 chưa kích hoạt; không thêm automatic scheduler thành mandatory requirement.
+--- /dev/null
++++ b/phase5/review/CHECKPOINT.md
+@@ -0,0 +1,7 @@
++# Checkpoint — Phase5 gate review
++
++Predecessor phase5/reconciliation/results/checkpoint.json474. Business/tests/requirements không đổi; review docs/evidence only. Đọc REPORT/QA-REPORT và results/checkpoint.json.
++
++Chưa Phase6: còn controlled full-flow E2E, actual-core three-QA-failure closure và workflow-level recovery contract cho interrupted admitted step. Không xác nhận business regression từ coverage gaps. Scheduler tự động không được tự thêm thành mandatory requirement.
++
++Giữ native/merge tắt và external/product gates riêng. Runtime474 là bằng chứng cũ đã audit hash, không runtime run mới. Không commit/merge/deploy/Phase6 hoặc đổi approved requirements trong review.
+--- /dev/null
++++ b/phase5/review/PLAN.md
+@@ -0,0 +1,7 @@
++# Phase5 — Acceptance/transition review
++
++Owner hỏi Phase5 còn gì và cho Phase6 nếu không còn. Lần này đối chiếu docs12/14/15/16, current source/tests, báo cáo và checkpoint474; không suy conditional instruction thành approval bỏ requirement/gate.
++
++Audit read-only business source: xác minh current requirements/source/artifacts/predecessor và actual existing runtime evidence, independent QA đối chiếu coverage. Phân biệt E06 workflow thiếu gì với UI/Git/native/product gates của phase sau; không tự coi optional automatic scheduler là mandatory requirement.
++
++Nếu còn gap thì ghi rõ acceptance/test/implementation cần hoàn tất, chưa switchbranch/Phase6. Review docs/checkpoint mới, giữ milestone history và native/merge tắt. Không chạy lại runtime suite không đổi chỉ để ghi ngày mới.
+--- /dev/null
++++ b/phase5/review/QA-REPORT.md
+@@ -0,0 +1,27 @@
++# Independent gate review — Phase 5 → Phase 6
++
++Ngày2026-11-29, reviewer `/root/phase5_gate_review`. Read-only audit source/docs/existing evidence; không business/test edits, runtime suite mới, provider/auth/network hoặc phase switch. **Chưa đủ bằng chứng chốt toàn Phase5; conditional Phase6 chưa được kích hoạt.** Không phát hiện business bug mới trong review này.
++
++## Evidence đã xác minh
++
++Checkpoint cuối `phase5/reconciliation/results/checkpoint.json`:296 source hashes,30 artifact hashes và30 approved-requirement hashes khớp; predecessor link khớp. Hai suite gần nhất developer và independent isolated đều474/474PASS,0fail/cancel/skip, build/typecheckPASS; review này không chạy lại. Kết quả máy ở `results/qa-verification.json`.
++
++## Phần đã có
++
++Graph/version validation, authoritative run pins, XState persisted counters/CAS/events, exact-artifact/commit proposal metadata, controlled role-selected child execution/handoff, root action dedupe và unlaunched operator reconciliation đều có scoped QA. Native/merge vẫn disabled. Những scoped PASS đó không tự chứng minh cả default workflow đã đi qua core/handoff end-to-end.
++
++## Hai phần tối thiểu còn lại của E06
++
++1. **Controlled end-to-end acceptance evidence.** `tests/workflow-handoff.test.ts` kiểm analysis→review→development→QA và các pause/race riêng; `tests/qa-workflow-handoff.test.ts` có một vòng QA-failed để kiểm root dedupe. Luồng đầy đủ đến exact-commit approval→done trong `tests/workflow-persistence.test.ts` và vòng QA-failed ba lần trong persistence tests/QA-WP05 dùng `workflowFixture`, không controlled coordinator/core. Cần test default happy flow và ba lần development/QA qua actual controlled fake execution + handoff, reopen ở ranh giới phù hợp, chứng minh không có lần execution thứ4 sau owner pause. Đây là thiếu bằng chứng tích hợp của docs12/docs14/AC07, chưa là captured runtime failure.
++
++2. **Workflow recovery contract cho step đã admission/interruption.** Docs12 yêu cầu recovery là explicit state. Hiện `WorkflowNode`/`Condition` không có recovery/resume; runtime biến pause thành final. `WorkflowRepository.finishStep` map interrupted child sang `error`, nên actual SIGKILL test kết thúc `paused-failure`; `WorkflowCoordinator` chỉ execute/finish/cancel/reconcileUnlaunched. Unlaunched reconciliation cố ý từ chối mọi admitted/terminal execution. Core checkpoint/recovery của phase trước không tự trở thành workflow recovery: child admission vẫn gắn sole reserved execution/run visit. Cần hoàn thiện explicit controlled recovery/handoff protocol hoặc owner phê duyệt defer gate này trước khi gọi E06 done; không tự reset counters/actions/quota hoặc replay step cũ. Đây là phần scope đang dang dở đã công bố, không regression mới.
++
++Sau đó cần consolidated completion/independent QA/checkpoint cho Phase5. Không nhất thiết thêm autonomous scheduler: docs12 không bắt buộc tự launch liên tục; explicit controlled caller có thể điều phối nếu toàn bộ transition/admission/recovery contract và acceptance có evidence. Không phát minh scheduler thành blocker.
++
++## Các gate giữ riêng
++
++Real owner authentication, actual Git merge, artifact materialization/verification UI, native/provider/OS isolation và product E2E/security/release còn thuộc gate hoặc phase sau theo scope headless đã duyệt. Không biến chúng thành PASS, nhưng cũng không dùng việc UI/Git/native chưa enable để tự thêm yêu cầu cho pure headless closure. Merge luôn tắt; exact-commit proposal metadata không là positive approved Git merge proof.
++
++## Recommendation
++
++Chưa chuyển Phase6 với điều kiện “nếu không còn gì”. Hoàn tất hai mục E06 phía trên rồi independent QA/closure trong phạm vi headless. Nếu owner muốn đi Phase6 trước recovery, cần quyết định scope/defer rõ ràng theo AGENTS.md, không suy lời conditional hiện tại thành exception. Native và merge tiếp tục tắt.
+--- /dev/null
++++ b/phase5/review/REPORT.md
+@@ -0,0 +1,21 @@
++# Phase5 — Acceptance review trước Phase6
++
++Owner: “phase 5 còn gì ko, nếu ko thì qua phase 6”. **Điều kiện chưa đạt; chưa bắt đầu Phase6.** Đây là source/evidence audit, không requirement change hoặc business bug report.
++
++## Đã có bằng chứng
++
++Graph/version validation, immutable run pinning, XState/CAS/idempotency/retry counters, controlled core admission, typed handoff/permission ceilings/root effect dedupe và unlaunched operator reconciliation đều có scoped independent QA. Runtime gần nhất developer và independent isolated build/typecheck **474/474 PASS**,0fail/cancel/skip. Current296source files/30artifacts/approved requirements và predecessor link khớp trước review docs update; evidence tại results/baseline-verification.json. Không chạy lại suite trong audit này.
++
++## Còn thiếu để chốt E06 headless
++
++1. **Bằng chứng luồng hoàn chỉnh qua core/handoff:** backlog→analysis→analysis review→development→QA→approval→done. Metadata test tới done đã có; controlled core tests hiện mới chứng minh từng chặng và terminal guards. Cần explicit fake-provider end-to-end với role-selected workers, context/rule/version pins, handoff và exact artifact/commit proposal; merge thật vẫn tắt.
++2. **AC07 qua execution thật của fixture:** development/QA chạy qua core, QA-failed→development lặp đủ3lần rồi owner pause; xác nhận không có execution lần4, kể cả reopen/retry event. Hiện third-failure tests nằm ở metadata/XState, core handoff chứng minh một vòng QA failure/dedupe. Đây là coverage gap, chưa khẳng định counter implementation sai.
++3. **Chốt recovery contract cho workflow đã admission bị gián đoạn:** docs12 yêu cầu recovery explicit. Current SIGKILL/source fence/cleanup test kết thúc ở paused-failure; pause node terminal, chưa có workflow-level authorized resume/recovery state. API unlaunched reconciliation không áp dụng admitted/interrupted execution. Cần xác định và kiểm chứng recovery state/receipt/admission phù hợp, giữ no replay/quota/rules/context/action fences; không dùng unlaunched API để reset execution cũ.
++
++Không coi automatic scheduler là requirement bắt buộc mới: docs12 cho graph/orchestration nhưng không mặc định cho chạy nền hoặc tự vượt approval. Có thể chốt headless với controlled explicit orchestration nếu toàn flow/recovery có evidence và owner chấp nhận phạm vi đã rõ.
++
++## Gate giữ riêng
++
++Native mapping/tokenizer/OS/credential isolation, real owner authentication/positive Git merge và full product UI/E2E vẫn là gates/phase tiếp tương ứng; không tự bật chúng để hoàn tất audit Phase5. Phase6 Development Studio/UI/Git chưa bắt đầu. Artifact refs/hash hiện là trusted evidence contract, không content verification/signature service; không báo full product AC08/AC13 PASS.
++
++Khuyến nghị hoàn tất ba mục E06 trên và independent closure QA trước khi thực hiện conditional Phase6. Không cần gọi scoped474PASS là fullPhase5done hoặc thay approved requirements để chuyển sớm.

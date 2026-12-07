@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: QA-SP01 authorization accessor cannot swap unavailable authority into an approving callback
+ok 1 - QA-SP01 authorization accessor cannot swap unavailable authority into an approving callback
+  ---
+  duration_ms: 165.158541
+  type: 'test'
+  ...
+# Subtest: QA-SP02 denied and rejected asynchronous authorization cannot persist changes or leak unhandled rejection
+ok 2 - QA-SP02 denied and rejected asynchronous authorization cannot persist changes or leak unhandled rejection
+  ---
+  duration_ms: 192.356167
+  type: 'test'
+  ...
+# Subtest: QA-SP03 global skill identity/version cannot equivocate across catalogs and CAS rejects stale publication
+ok 3 - QA-SP03 global skill identity/version cannot equivocate across catalogs and CAS rejects stale publication
+  ---
+  duration_ms: 168.4835
+  type: 'test'
+  ...
+# Subtest: QA-SP04 reservation skill insertion fault rolls back workflow step and child context together
+ok 4 - QA-SP04 reservation skill insertion fault rolls back workflow step and child context together
+  ---
+  duration_ms: 223.599542
+  type: 'test'
+  ...
+# Subtest: QA-SP05 enrollment cannot retrofit a reserved legacy run and missing role selection blocks reservation
+ok 5 - QA-SP05 enrollment cannot retrofit a reserved legacy run and missing role selection blocks reservation
+  ---
+  duration_ms: 341.119167
+  type: 'test'
+  ...
+# Subtest: QA-SP06 omitted skill envelope and changed live role never reach provider or persist an execution
+ok 6 - QA-SP06 omitted skill envelope and changed live role never reach provider or persist an execution
+  ---
+  duration_ms: 189.651708
+  type: 'test'
+  ...
+# Subtest: QA-SP07 no-op replacement immutability trigger makes schema23 reopen refuse before database mode/bytes change
+ok 7 - QA-SP07 no-op replacement immutability trigger makes schema23 reopen refuse before database mode/bytes change
+  ---
+  duration_ms: 167.984416
+  type: 'test'
+  ...
+# Subtest: QA-SP08 default and actual managed schema22 preflight refuse schema23 without altering external state bytes
+ok 8 - QA-SP08 default and actual managed schema22 preflight refuse schema23 without altering external state bytes
+  ---
+  duration_ms: 179.50575
+  type: 'test'
+  ...
+# Subtest: QA-SP09 direct pin write helpers require admission transaction and global hash corruption fails reads
+ok 9 - QA-SP09 direct pin write helpers require admission transaction and global hash corruption fails reads
+  ---
+  duration_ms: 203.489959
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1918.247959

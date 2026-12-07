@@ -1,0 +1,100 @@
+✖ office separates workflow owner from worker and durable exact-Agent solo assignments without claiming idle or liveness (211.907917ms)
+✖ recorded running with expired lease remains unverified; polling never recovers or mutates execution (302.149958ms)
+✖ quota is retained alongside completed executions, while Agent role/name changes keep identity and historic role facts (321.234083ms)
+✖ Agent pagination and limited lists preserve full bounded counts without hiding current project or exposing foreign corrupt data (310.787ms)
+✖ office contracts reject forged liveness, sparse responses and getters before use (242.341708ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1483.365625
+
+✖ failing tests:
+
+test at tests/office.test.ts:2:1
+✖ office separates workflow owner from worker and durable exact-Agent solo assignments without claiming idle or liveness (211.907917ms)
+  Error: no such column: s.agent_id
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/office.js:31:356
+      at Array.map (<anonymous>)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/office.js:28:46
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:316:27)
+      at OfficeRepository.tx (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:291:81)
+      at OfficeRepository.read (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/office.js:22:21)
+      at StudioOfficeService.read (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/studio/dist/office-service.js:11:186)
+      at Object.read (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/office-helpers.ts:3:46)
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/office.test.ts:2:182)
+      at async Test.run (node:internal/test_runner/test:1409:7) {
+    code: 'ERR_SQLITE_ERROR',
+    errcode: 1,
+    errstr: 'SQL logic error'
+  }
+
+test at tests/office.test.ts:3:1
+✖ recorded running with expired lease remains unverified; polling never recovers or mutates execution (302.149958ms)
+  Error: no such column: s.agent_id
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/office.js:31:356
+      at Array.map (<anonymous>)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/office.js:28:46
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:316:27)
+      at OfficeRepository.tx (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:291:81)
+      at OfficeRepository.read (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/office.js:22:21)
+      at StudioOfficeService.read (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/studio/dist/office-service.js:11:186)
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/office.test.ts:3:490)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'ERR_SQLITE_ERROR',
+    errcode: 1,
+    errstr: 'SQL logic error'
+  }
+
+test at tests/office.test.ts:4:1
+✖ quota is retained alongside completed executions, while Agent role/name changes keep identity and historic role facts (321.234083ms)
+  Error: REGISTRY_QUOTA_PAUSED
+      at #guard (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/registry.js:37:19)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/registry.js:98:24
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:293:70
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:316:27)
+      at StudioRegistry.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:292:81)
+      at StudioRegistry.updateAgent (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/registry.js:94:33)
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/office.test.ts:4:637)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/office.test.ts:5:1
+✖ Agent pagination and limited lists preserve full bounded counts without hiding current project or exposing foreign corrupt data (310.787ms)
+  Error: no such column: s.agent_id
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/office.js:31:356
+      at Array.map (<anonymous>)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/office.js:28:46
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:316:27)
+      at OfficeRepository.tx (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:291:81)
+      at OfficeRepository.read (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/office.js:22:21)
+      at StudioOfficeService.read (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/studio/dist/office-service.js:11:186)
+      at Object.read (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/office-helpers.ts:3:46)
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/office.test.ts:5:277)
+      at async Test.run (node:internal/test_runner/test:1409:7) {
+    code: 'ERR_SQLITE_ERROR',
+    errcode: 1,
+    errstr: 'SQL logic error'
+  }
+
+test at tests/office.test.ts:6:1
+✖ office contracts reject forged liveness, sparse responses and getters before use (242.341708ms)
+  Error: no such column: s.agent_id
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/office.js:31:356
+      at Array.map (<anonymous>)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/office.js:28:46
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:316:27)
+      at OfficeRepository.tx (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:291:81)
+      at OfficeRepository.read (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/office.js:22:21)
+      at StudioOfficeService.read (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/studio/dist/office-service.js:11:186)
+      at Object.read (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/office-helpers.ts:3:46)
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/office.test.ts:6:146)
+      at async Test.run (node:internal/test_runner/test:1409:7) {
+    code: 'ERR_SQLITE_ERROR',
+    errcode: 1,
+    errstr: 'SQL logic error'
+  }

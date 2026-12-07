@@ -1,0 +1,40 @@
+{
+  "command": "python3 poc/results/hardening-2026-11-28/qa/isolation-adversarial.py <evidence>",
+  "scope": "preflight-only; fresh synthetic filesystem, no auth or model/runtime access",
+  "records": [
+    {
+      "id": "QA-ISO-01",
+      "expected": "Regular fresh workspace accepted",
+      "actual": "accepted",
+      "status": "PASS"
+    },
+    {
+      "id": "QA-ISO-02",
+      "expected": "Workspace root itself cannot be imported as a symlink",
+      "actual": "root symlink rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "QA-ISO-03",
+      "expected": "Imported foreign hardlink rejected",
+      "actual": "hardlink rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "QA-ISO-04",
+      "expected": "Imported foreign symlink rejected",
+      "actual": "child symlink rejected",
+      "status": "PASS"
+    },
+    {
+      "id": "QA-ISO-05",
+      "expected": "Imported special file rejected",
+      "actual": "FIFO rejected without reading it",
+      "status": "PASS"
+    }
+  ],
+  "summary": {
+    "PASS": 5,
+    "FAIL": 0
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "recordedAt": "2026-11-28T14:12:30.784055+00:00",
+  "command": "node --test --test-reporter=tap tests/qa-managed-cli.test.ts",
+  "scope": "Synthetic executables, fresh private fixture profiles only; no real auth/control/model",
+  "observedCases": {
+    "PASS": [
+      "QA-H01",
+      "QA-H02",
+      "QA-H03"
+    ],
+    "FAIL": [
+      "QA-H04"
+    ]
+  },
+  "failure": {
+    "expectedAdapterIdle": false,
+    "observedAdapterIdle": true,
+    "hostActiveLockStillPresent": true
+  },
+  "provenance": "Observed direct QA tool output chunk d0c828. No reconstructed pre-fix TAP log; source fixed subsequently, final rebuild/retest recorded separately."
+}

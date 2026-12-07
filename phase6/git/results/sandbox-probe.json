@@ -1,0 +1,51 @@
+{
+  "recordedAt": "2026-11-29T16:16:56.567Z",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v24.22.3",
+  "status": "BLOCKED",
+  "reason": "No qualified descriptor-relative or restrictive sandbox reader; no fallback enabled",
+  "records": [
+    {
+      "id": "descriptor-relative",
+      "status": "BLOCKED",
+      "code": "ENOENT"
+    },
+    {
+      "id": "sandbox-node-control",
+      "exitCode": 0,
+      "signal": null,
+      "errorCode": null,
+      "stdout": "synthetic-control\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "id": "read-inside",
+      "exitCode": null,
+      "signal": "SIGABRT",
+      "errorCode": null,
+      "stdout": "",
+      "stderr": "",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "read-outside",
+      "exitCode": null,
+      "signal": "SIGABRT",
+      "errorCode": null,
+      "stdout": "",
+      "stderr": "",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "read-link",
+      "exitCode": null,
+      "signal": "SIGABRT",
+      "errorCode": null,
+      "stdout": "",
+      "stderr": "",
+      "status": "BLOCKED"
+    }
+  ]
+}

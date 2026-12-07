@@ -1,0 +1,54 @@
+{
+  "command": "Official App Server lifecycle with three dedicated test profiles",
+  "results": [
+    {
+      "profile": "test-a",
+      "firstTurnStartedMonotonic": 0.277033875,
+      "firstTurnEndedMonotonic": 4.582635125,
+      "stream": {
+        "status": "completed",
+        "deltaCount": 3,
+        "toolObserved": false,
+        "fixedReplyMatched": true
+      },
+      "nativeResumeFreshProcess": {
+        "status": "completed",
+        "deltaCount": 3,
+        "toolObserved": false,
+        "rememberedMarkerMatched": true
+      },
+      "status": "BLOCKED",
+      "failureCategory": "RuntimeError",
+      "cleanupCompleted": true
+    },
+    {
+      "profile": "test-b",
+      "firstTurnStartedMonotonic": 0.277114083,
+      "firstTurnEndedMonotonic": 6.433650791,
+      "stream": {
+        "status": "completed",
+        "deltaCount": 3,
+        "toolObserved": false,
+        "fixedReplyMatched": true
+      },
+      "status": "PASS",
+      "cleanupCompleted": true
+    },
+    {
+      "profile": "test-c",
+      "firstTurnStartedMonotonic": 0.277186916,
+      "firstTurnEndedMonotonic": 6.571208458,
+      "stream": {
+        "status": "completed",
+        "deltaCount": 3,
+        "toolObserved": false,
+        "fixedReplyMatched": true
+      },
+      "status": "PASS",
+      "cleanupCompleted": true
+    }
+  ],
+  "allThreeFirstTurnsOverlap": true,
+  "status": "BLOCKED",
+  "scope": "Trusted synthetic prompts, read-only thread sandbox, OS denial of other profiles; no credential content reads, no quota rotation, no logout yet. Not full credential/Keychain/network isolation."
+}

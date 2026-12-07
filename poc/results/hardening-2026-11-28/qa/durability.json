@@ -1,0 +1,114 @@
+{
+  "recordedAt": "2026-11-28T03:56:23.073Z",
+  "command": "node poc/durable-checkpoint.test.mjs poc/results/hardening-2026-11-28/qa/durability.json",
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "records": [
+    {
+      "id": "D01",
+      "expected": "Immutable history, idempotency, DB immutability guard and exact manifest/blob integrity",
+      "actual": "Two immutable publications; duplicate safe; conflict/regression rejected",
+      "status": "PASS",
+      "durationMs": 93
+    },
+    {
+      "id": "D02",
+      "expected": "Fencing is checked inside SQLite publication transaction; scope is task+agent",
+      "actual": "Stale writer and cross-scope recovery denied",
+      "status": "PASS",
+      "durationMs": 75
+    },
+    {
+      "id": "D03",
+      "expected": "Corrupt latest may fall back only with explicit opt-in, valid newer decisions never bypassed",
+      "actual": "Explicit integrity fallback works; approved-context mismatch pauses",
+      "status": "PASS",
+      "durationMs": 103
+    },
+    {
+      "id": "D04",
+      "expected": "Backup exports only selected validated snapshot, excludes profile markers and unrelated tasks",
+      "actual": "Selected checkpoint restored without profile/unrelated data",
+      "status": "PASS",
+      "durationMs": 197
+    },
+    {
+      "id": "D05",
+      "expected": "Symlink/hardlink store artifacts, invalid manifests and empty artifact saves rejected",
+      "actual": "Invalid paths/schema cannot publish a checkpoint",
+      "status": "PASS",
+      "durationMs": 69
+    },
+    {
+      "id": "D-CRASH-artifact-fsynced",
+      "expected": "SIGKILL at artifact-fsynced; committed state survives; uncommitted snapshot never selected",
+      "actual": "SIGKILL confirmed; latest committed sequence correct; retry succeeds; SQLite integrity ok",
+      "status": "PASS",
+      "durationMs": 172
+    },
+    {
+      "id": "D-CRASH-artifact-published",
+      "expected": "SIGKILL at artifact-published; committed state survives; uncommitted snapshot never selected",
+      "actual": "SIGKILL confirmed; latest committed sequence correct; retry succeeds; SQLite integrity ok",
+      "status": "PASS",
+      "durationMs": 147
+    },
+    {
+      "id": "D-CRASH-artifact-directory-fsynced",
+      "expected": "SIGKILL at artifact-directory-fsynced; committed state survives; uncommitted snapshot never selected",
+      "actual": "SIGKILL confirmed; latest committed sequence correct; retry succeeds; SQLite integrity ok",
+      "status": "PASS",
+      "durationMs": 145
+    },
+    {
+      "id": "D-CRASH-manifest-fsynced",
+      "expected": "SIGKILL at manifest-fsynced; committed state survives; uncommitted snapshot never selected",
+      "actual": "SIGKILL confirmed; latest committed sequence correct; retry succeeds; SQLite integrity ok",
+      "status": "PASS",
+      "durationMs": 165
+    },
+    {
+      "id": "D-CRASH-manifest-published",
+      "expected": "SIGKILL at manifest-published; committed state survives; uncommitted snapshot never selected",
+      "actual": "SIGKILL confirmed; latest committed sequence correct; retry succeeds; SQLite integrity ok",
+      "status": "PASS",
+      "durationMs": 145
+    },
+    {
+      "id": "D-CRASH-manifest-directory-fsynced",
+      "expected": "SIGKILL at manifest-directory-fsynced; committed state survives; uncommitted snapshot never selected",
+      "actual": "SIGKILL confirmed; latest committed sequence correct; retry succeeds; SQLite integrity ok",
+      "status": "PASS",
+      "durationMs": 150
+    },
+    {
+      "id": "D-CRASH-db-before-commit",
+      "expected": "SIGKILL at db-before-commit; committed state survives; uncommitted snapshot never selected",
+      "actual": "SIGKILL confirmed; latest committed sequence correct; retry succeeds; SQLite integrity ok",
+      "status": "PASS",
+      "durationMs": 151
+    },
+    {
+      "id": "D-CRASH-db-after-commit",
+      "expected": "SIGKILL at db-after-commit; committed state survives; uncommitted snapshot never selected",
+      "actual": "SIGKILL confirmed; latest committed sequence correct; retry succeeds; SQLite integrity ok",
+      "status": "PASS",
+      "durationMs": 147
+    },
+    {
+      "id": "D06",
+      "expected": "Restored checkpoint replays through fresh fake provider and fenced journal without duplicate effect",
+      "actual": "Pending effect reconciled once; original worker fenced; context readback matched",
+      "status": "PASS",
+      "durationMs": 73
+    }
+  ],
+  "summary": {
+    "PASS": 14,
+    "FAIL": 0
+  },
+  "limits": "Process SIGKILL/fault injection, not physical power-cut validation. Broker directory must be OS-inaccessible to workers; no production migration."
+}

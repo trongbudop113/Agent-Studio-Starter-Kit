@@ -1,0 +1,14 @@
+{
+  "control": "same UID can read other marker without sandbox",
+  "policy": "(version 1) (allow default) (deny file-read* (literal \"/private/var/folders/l7/558gjyh523z_gw_mr62s_2t00000gn/T/agent-studio-poc-XWzerx/profile-b/marker\"))",
+  "allowed": {
+    "status": 71,
+    "stdout": "",
+    "stderr": "sandbox-exec: sandbox_apply: Operation not permitted\n"
+  },
+  "denied": {
+    "status": 71,
+    "stdout": "",
+    "stderr": "sandbox-exec: sandbox_apply: Operation not permitted\n"
+  }
+}

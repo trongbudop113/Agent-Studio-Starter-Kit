@@ -1,0 +1,45 @@
+TAP version 13
+# Subtest: QA-B01 backup accepted by verification remains verifiable after restore canonicalization
+not ok 1 - QA-B01 backup accepted by verification remains verifiable after restore canonicalization
+  ---
+  duration_ms: 118.866709
+  type: 'test'
+  location: '/Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-backup-retention.test.ts:13:1'
+  failureType: 'testCodeFailure'
+  error: 'BACKUP_MANIFEST_MISMATCH'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    readBackup (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/checkpoint-engine/dist/backup.js:72:15)
+    restoreBackup (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/checkpoint-engine/dist/backup.js:106:5)
+    CheckpointEngine.restoreBackup (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/checkpoint-engine/dist/index.js:222:77)
+    TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-backup-retention.test.ts:24:37)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: QA-B02 nested unknown manifest/context keys cannot reach restored destination despite recomputed digests
+ok 2 - QA-B02 nested unknown manifest/context keys cannot reach restored destination despite recomputed digests
+  ---
+  duration_ms: 380.147625
+  type: 'test'
+  ...
+# Subtest: QA-B03 portable export and inspection restore never reset an existing source recovery claim
+ok 3 - QA-B03 portable export and inspection restore never reset an existing source recovery claim
+  ---
+  duration_ms: 142.714
+  type: 'test'
+  ...
+# Subtest: QA-B04 newer checkpoint invalidates retention proposal across SQLite connections without touching bytes
+ok 4 - QA-B04 newer checkpoint invalidates retention proposal across SQLite connections without touching bytes
+  ---
+  duration_ms: 189.198
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 905.068583

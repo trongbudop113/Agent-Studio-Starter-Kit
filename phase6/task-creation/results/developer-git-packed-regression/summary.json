@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "electron": "45.5.0",
+  "node": "24.22.3",
+  "gitVersion": "git version 2.50.1 (Apple Git-155)",
+  "checks": [
+    "real packed-only repository and registered linked worktree reach actual main IPC UI without memory injection",
+    "corrupt packed bytes are blocked and no old changed paths survive refresh",
+    "linked gitfile outside root never falls back to otherwise valid main packed object store",
+    "symlink index path is denied by descriptor acquisition then restores correctly",
+    "packed and linked support never upgrade content, HEAD, artifact or merge permissions",
+    "registered worktree permission revoke clears task and Git details until restored",
+    "restart reconstructs packed acquisition and selected registered worktree from explicit current config"
+  ],
+  "scope": "Bounded pack-v2/index-v2 and nested registered linked-worktree metadata; no content patch, HEAD or merge verification"
+}

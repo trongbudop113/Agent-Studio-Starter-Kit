@@ -1,0 +1,154 @@
+TAP version 13
+# Subtest: QA-T01 pending proposal must belong to the current approval node, never a work cursor
+not ok 1 - QA-T01 pending proposal must belong to the current approval node, never a work cursor
+  ---
+  duration_ms: 83.684458
+  type: 'test'
+  location: '/Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-task-view.test.ts:15:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+    +   data: {
+    +     agentId: 'f094173e-90bd-425d-a283-42b8be55fb3b',
+    +     eventTotal: 1,
+    +     events: [
+    +       {
+    +         nodeId: 'analysis',
+    +         revision: 1,
+    +         type: 'next'
+    +       }
+    +     ],
+    +     eventsTruncated: false,
+    +     repositoryVerification: 'not-checked',
+    +     review: {
+    +       artifactHash: 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+    +       commitHash: null,
+    +       decision: 'pending',
+    +       nodeId: 'analysis-review',
+    +       proposalHash: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+    +       purpose: 'analysis',
+    +       revision: 1
+    +     },
+    +     stepTotal: 0,
+    +     steps: [],
+    +     stepsTruncated: false,
+    +     taskId: 'b7da88fe-9244-46d0-ad34-f09f51be11db',
+    +     workflow: {
+    +       mergeEnabled: false,
+    +       nativeEnabled: false,
+    +       nodeId: 'analysis',
+    +       pauseReason: null,
+    +       projectId: 'fixture-project',
+    +       qaFailures: 0,
+    +       revision: 1,
+    +       runId: '1a793376-0c9b-4a15-9a5c-34c30394e4e2',
+    +       status: 'work',
+    +       version: 1,
+    +       workflowId: 'workflow-fixture'
+    +     }
+    +   },
+    +   kind: 'task',
+    +   ok: true,
+    -   code: 'READ_FAILED',
+    -   ok: false,
+        requestId: 'qa-task'
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    requestId: 'qa-task'
+    ok: false
+    code: 'READ_FAILED'
+  actual:
+    requestId: 'qa-task'
+    ok: true
+    kind: 'task'
+    data:
+      workflow:
+        runId: '1a793376-0c9b-4a15-9a5c-34c30394e4e2'
+        projectId: 'fixture-project'
+        workflowId: 'workflow-fixture'
+        version: 1
+        revision: 1
+        nodeId: 'analysis'
+        status: 'work'
+        pauseReason: ~
+        qaFailures: 0
+        nativeEnabled: false
+        mergeEnabled: false
+      taskId: 'b7da88fe-9244-46d0-ad34-f09f51be11db'
+      agentId: 'f094173e-90bd-425d-a283-42b8be55fb3b'
+      eventTotal: 1
+      stepTotal: 0
+      eventsTruncated: false
+      stepsTruncated: false
+      events:
+        0:
+          revision: 1
+          type: 'next'
+          nodeId: 'analysis'
+      steps:
+      review:
+        proposalHash: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+        artifactHash: 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'
+        commitHash: ~
+        nodeId: 'analysis-review'
+        revision: 1
+        purpose: 'analysis'
+        decision: 'pending'
+      repositoryVerification: 'not-checked'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-task-view.test.ts:16:341)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: QA-T02 task SQL scope hides corrupt foreign run before materializing its state
+ok 2 - QA-T02 task SQL scope hides corrupt foreign run before materializing its state
+  ---
+  duration_ms: 81.554667
+  type: 'test'
+  ...
+# Subtest: QA-T03 reserved, completed execution and consumed handoff remain separate journal facts
+ok 3 - QA-T03 reserved, completed execution and consumed handoff remain separate journal facts
+  ---
+  duration_ms: 193.335792
+  type: 'test'
+  ...
+# Subtest: QA-T04 latest recorded proposal is pending/rejected for its exact visit, not an earlier approved analysis
+ok 4 - QA-T04 latest recorded proposal is pending/rejected for its exact visit, not an earlier approved analysis
+  ---
+  duration_ms: 113.099167
+  type: 'test'
+  ...
+# Subtest: QA-T05 task DTO rejects sparse/out-of-order events, wrong totals, impossible steps, raw payload and fake verification
+ok 5 - QA-T05 task DTO rejects sparse/out-of-order events, wrong totals, impossible steps, raw payload and fake verification
+  ---
+  duration_ms: 73.613
+  type: 'test'
+  ...
+# Subtest: QA-T06 current root revocation gates task detail before workflow/step reads
+ok 6 - QA-T06 current root revocation gates task detail before workflow/step reads
+  ---
+  duration_ms: 74.770916
+  type: 'test'
+  ...
+# Subtest: QA-T07 bounded latest50 reservations preserve total and reconciliation facts after55 operator withdrawals
+ok 7 - QA-T07 bounded latest50 reservations preserve total and reconciliation facts after55 operator withdrawals
+  ---
+  duration_ms: 781.420458
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 6
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1483.426042

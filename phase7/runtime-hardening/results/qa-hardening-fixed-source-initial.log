@@ -1,0 +1,33 @@
+test_01_valid_sbom_and_snapshot_drift (__main__.HardeningQA) ... ok
+test_02_package_supplied_paths_rejected_before_any_read (__main__.HardeningQA) ... ok
+test_03_missing_required_hash_mismatch_and_limit (__main__.HardeningQA) ... ok
+test_04_source_symlink_and_hardlink_rejected (__main__.HardeningQA) ... ok
+test_05_snapshot_excludes_build_dependency_and_test_dirs (__main__.HardeningQA) ... ok
+test_06_zip_checksum_mismatch_no_activation (__main__.HardeningQA) ... ok
+test_07_zip_traversal_absolute_and_special_denied (__main__.HardeningQA) ... ok
+test_08_zip_symlink_escape_cycle_and_alias_parent_denied (__main__.HardeningQA) ... ok
+test_09_zip_valid_format_activation_never_executes_binary (__main__.HardeningQA) ... ok
+test_10_rehashed_candidate_snapshot_drift_denied (__main__.HardeningQA) ... ok
+test_11_untrusted_candidate_source_path_or_privilege_denied (__main__.HardeningQA) ... ok
+test_12_verify_fixed_source_symlink_denied_before_snapshot (__main__.HardeningQA) ... FAIL
+
+======================================================================
+FAIL: test_12_verify_fixed_source_symlink_denied_before_snapshot (__main__.HardeningQA)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase7/runtime-hardening/results/qa-hardening-negative.py", line 74, in test_12_verify_fixed_source_symlink_denied_before_snapshot
+    with self.assertRaisesRegex(ValueError,'PACKAGE_FILE_DENIED'):h.verify(root,h.p.sha(raw))
+  File "/Users/trongluu/Work/Agent-Studio-Starter-Kit/scripts/prepare-hardened-package.py", line 50, in verify
+    if m['sourceSnapshot']!=source_snapshot():raise ValueError('CANDIDATE_SOURCE_SNAPSHOT_CHANGED')
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1093, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1097, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1152, in _execute_mock_call
+    raise effect
+AssertionError: MUST_NOT_REACH_SNAPSHOT
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.070s
+
+FAILED (failures=1)

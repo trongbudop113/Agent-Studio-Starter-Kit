@@ -1,0 +1,21 @@
+{
+  "source": "Independent QA tool-run observations; no fabricated TAP log for uncaptured first run",
+  "observations": [
+    {
+      "case": "QA-C01/C02/C03",
+      "initial": "First direct test tool output showed 3 FAIL",
+      "recheck": "Saved adversarial-initial.log contains later 3 PASS after fixes landed; filename does not mean pre-fix code",
+      "firstToolChunk": "c2b775"
+    },
+    {
+      "case": "QA-C04",
+      "initial": "profile-mutation-check.log 3 PASS/1 FAIL using then-built dist",
+      "recheck": "Final full rebuild uses frozen profile ref source and all cases PASS"
+    },
+    {
+      "case": "QA-C05",
+      "initial": "executable-mode-check.log 4 PASS/1 FAIL",
+      "recheck": "Final full rebuild repeats binary permission validation and all cases PASS"
+    }
+  ]
+}

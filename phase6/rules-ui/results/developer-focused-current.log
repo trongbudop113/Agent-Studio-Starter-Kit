@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: QA-RU01 valid JSON with unclassifiable scope fails whole read rather than hiding mandatory rule
+ok 1 - QA-RU01 valid JSON with unclassifiable scope fails whole read rather than hiding mandatory rule
+  ---
+  duration_ms: 133.855458
+  type: 'test'
+  ...
+# Subtest: Rules scoped catalog/history/detail verify versions and redact approval refs
+ok 2 - Rules scoped catalog/history/detail verify versions and redact approval refs
+  ---
+  duration_ms: 246.013041
+  type: 'test'
+  ...
+# Subtest: current parent preview differs from immutable child worker pin without migrating context
+ok 3 - current parent preview differs from immutable child worker pin without migrating context
+  ---
+  duration_ms: 179.443959
+  type: 'test'
+  ...
+# Subtest: conflicting and mandatory current rules block parent preview whole but preserve historical pin
+ok 4 - conflicting and mandatory current rules block parent preview whole but preserve historical pin
+  ---
+  duration_ms: 361.250459
+  type: 'test'
+  ...
+# Subtest: malformed unclassifiable catalog blocks instead of dropping potential mandatory rule; foreign run/pin scoped first
+ok 5 - malformed unclassifiable catalog blocks instead of dropping potential mandatory rule; foreign run/pin scoped first
+  ---
+  duration_ms: 180.959958
+  type: 'test'
+  ...
+# Subtest: keyset catalog and version history enforce100 rows with explicit cursors
+ok 6 - keyset catalog and version history enforce100 rows with explicit cursors
+  ---
+  duration_ms: 583.559417
+  type: 'test'
+  ...
+# Subtest: readonly handler and bridge reject write shapes/authority/sparse or forged parent-pin DTOs
+ok 7 - readonly handler and bridge reject write shapes/authority/sparse or forged parent-pin DTOs
+  ---
+  duration_ms: 183.903458
+  type: 'test'
+  ...
+# Subtest: root revocation and journal reopen preserve read scope and historical pin without new authority
+ok 8 - root revocation and journal reopen preserve read scope and historical pin without new authority
+  ---
+  duration_ms: 197.773292
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2017.168875

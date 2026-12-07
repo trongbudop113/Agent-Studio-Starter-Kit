@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: QA-ML01 shared process guard blocks exclusive updater until explicit process guard closes
+ok 1 - QA-ML01 shared process guard blocks exclusive updater until explicit process guard closes
+  ---
+  duration_ms: 4.201917
+  type: 'test'
+  ...
+# Subtest: QA-ML02 exclusive updater denies startup with no state writes
+ok 2 - QA-ML02 exclusive updater denies startup with no state writes
+  ---
+  duration_ms: 2.866583
+  type: 'test'
+  ...
+# Subtest: QA-ML03 wrong state environment cannot silently rebind managed state
+ok 3 - QA-ML03 wrong state environment cannot silently rebind managed state
+  ---
+  duration_ms: 2.550208
+  type: 'test'
+  ...
+# Subtest: QA-ML04 quiescence rejects every nonterminal and active task even with terminal execution
+ok 4 - QA-ML04 quiescence rejects every nonterminal and active task even with terminal execution
+  ---
+  duration_ms: 14.717416
+  type: 'test'
+  ...
+# Subtest: QA-ML05 journal sidecar alias fails before SQLite can touch synthetic target
+ok 5 - QA-ML05 journal sidecar alias fails before SQLite can touch synthetic target
+  ---
+  duration_ms: 2.307958
+  type: 'test'
+  ...
+# Subtest: QA-ML06 rehashed receipt generation must match authoritative SQL generation at startup
+ok 6 - QA-ML06 rehashed receipt generation must match authoritative SQL generation at startup
+  ---
+  duration_ms: 3.175208
+  type: 'test'
+  ...
+# Subtest: QA-ML07 future state schema refuses before exact database bytes change
+ok 7 - QA-ML07 future state schema refuses before exact database bytes change
+  ---
+  duration_ms: 2.470959
+  type: 'test'
+  ...
+# Subtest: QA-ML08 canonical rehashed receipt action/request/maxVersion corruption fails closed
+ok 8 - QA-ML08 canonical rehashed receipt action/request/maxVersion corruption fails closed
+  ---
+  duration_ms: 7.7015
+  type: 'test'
+  ...
+# Subtest: QA-MI01 unsupported future schema is rejected before WAL/configuration or any database mutation
+ok 9 - QA-MI01 unsupported future schema is rejected before WAL/configuration or any database mutation
+  ---
+  duration_ms: 2.158459
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 107.766166

@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: controlled workflow executes role-selected child through core with exact pin/ceiling and durable typed handoff
+ok 1 - controlled workflow executes role-selected child through core with exact pin/ceiling and durable typed handoff
+  ---
+  duration_ms: 181.838292
+  type: 'test'
+  ...
+# Subtest: next worker receives prior handoff metadata, new role context and mandatory parent decisions
+ok 2 - next worker receives prior handoff metadata, new role context and mandatory parent decisions
+  ---
+  duration_ms: 218.751958
+  type: 'test'
+  ...
+# Subtest: metadata advance, parent execution, wrong selector and direct child execution cannot bypass controlled steps
+ok 3 - metadata advance, parent execution, wrong selector and direct child execution cannot bypass controlled steps
+  ---
+  duration_ms: 147.61225
+  type: 'test'
+  ...
+# Subtest: parent context mutation during capabilities await fences child before provider launch
+ok 4 - parent context mutation during capabilities await fences child before provider launch
+  ---
+  duration_ms: 139.558583
+  type: 'test'
+  ...
+# Subtest: node ceiling blocks host actions and durable ledger even when global rules and host floor allow
+ok 5 - node ceiling blocks host actions and durable ledger even when global rules and host floor allow
+  ---
+  duration_ms: 153.887584
+  type: 'test'
+  ...
+# Subtest: journal quota outcome routes controlled workflow and never accepts caller success
+ok 6 - journal quota outcome routes controlled workflow and never accepts caller success
+  ---
+  duration_ms: 149.122375
+  type: 'test'
+  ...
+# Subtest: journal hang outcome routes controlled workflow and never accepts caller success
+ok 7 - journal hang outcome routes controlled workflow and never accepts caller success
+  ---
+  duration_ms: 160.923292
+  type: 'test'
+  ...
+# Subtest: journal error outcome routes controlled workflow and never accepts caller success
+ok 8 - journal error outcome routes controlled workflow and never accepts caller success
+  ---
+  duration_ms: 149.053792
+  type: 'test'
+  ...
+# Subtest: handoff requires matching artifact evidence/context and confirmed local cleanup, SQL fault rolls back all cursor changes
+ok 9 - handoff requires matching artifact evidence/context and confirmed local cleanup, SQL fault rolls back all cursor changes
+  ---
+  duration_ms: 155.912959
+  type: 'test'
+  ...
+# Subtest: actual child SIGKILL leaves workflow cursor unchanged until source fence and explicit supervisor cleanup
+ok 10 - actual child SIGKILL leaves workflow cursor unchanged until source fence and explicit supervisor cleanup
+  ---
+  duration_ms: 213.913792
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1745.432375

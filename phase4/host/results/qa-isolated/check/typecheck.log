@@ -1,0 +1,4 @@
+tests/qa-host-rules.test.ts(58,755): error TS2379: Argument of type '{ tools: "none" | undefined; execution: Readonly<{ executionId: string; projectId: string; taskId: string; }>; rules: EffectiveRules; ... 7 more ...; network?: (url: string, signal: AbortSignal) => Promise<{ status: number; }>; }' is not assignable to parameter of type 'RuleHostOptions' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+  Types of property 'tools' are incompatible.
+    Type '"none" | undefined' is not assignable to type '"none" | "allowed"'.
+      Type 'undefined' is not assignable to type '"none" | "allowed"'.

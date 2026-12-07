@@ -1,0 +1,49 @@
+✔ QA-RC01 analysis receipt rejects modified event body with unchanged payload hash and returns historical exact retry (108.95275ms)
+✖ QA-RC02 default absent authority, merge approval and foreign run never reach authorization (81.396125ms)
+✔ QA-RC03 synchronous host authorization cannot revoke root or move cursor then commit stale proposal (199.1995ms)
+✖ QA-RC04 dialog reload/expiry/foreign sender blocks mutation, postcommit navigation preserves committed response (91.292291ms)
+✔ QA-RC05 review bridge denies authority upgrades, extra receipts, mismatched proposal and unsafe transport errors (108.533333ms)
+✔ QA-RC06 recorded interrupted recovery previews validated enter/resume hashes without raw readback or mutation (219.195458ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 4
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 895.160333
+
+✖ failing tests:
+
+test at tests/qa-review-control.test.ts:24:1
+✖ QA-RC02 default absent authority, merge approval and foreign run never reach authorization (81.396125ms)
+  Error: WORKFLOW_APPROVAL_INVALID
+      at #advance (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:339:27)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:275:43
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:227:27)
+      at WorkflowRepository.tx (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:206:86)
+      at WorkflowRepository.advance (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:275:21)
+      at advance (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/workflow-persistence-helpers.ts:9:154)
+      at Object.approved (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/workflow-persistence-helpers.ts:10:48)
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-review-control.test.ts:24:500)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/qa-review-control.test.ts:28:1
+✖ QA-RC04 dialog reload/expiry/foreign sender blocks mutation, postcommit navigation preserves committed response (91.292291ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'INVALID_REQUEST'
+  - 'STALE'
+  
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-review-control.test.ts:28:855)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'INVALID_REQUEST',
+    expected: 'STALE',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,58 @@
+{
+  "qaReviewedSourceMatches": {
+    "packages/account-manager/src/index.ts": false,
+    "packages/agent-core/src/index.ts": true,
+    "packages/database/src/index.ts": true,
+    "packages/database/src/registry.ts": true,
+    "packages/provider-sdk/src/index.ts": true,
+    "packages/providers/claude-code/src/index.ts": true,
+    "packages/providers/codex/src/factory.ts": true,
+    "packages/providers/codex/src/index.ts": true,
+    "packages/providers/codex/src/transport.ts": true,
+    "packages/providers/fake/src/index.ts": true,
+    "packages/providers/gemini/src/index.ts": true,
+    "packages/providers/headless/src/index.ts": true,
+    "packages/providers/headless/src/managed.ts": true,
+    "packages/providers/headless/src/process.ts": true,
+    "packages/runtime/src/index.ts": true,
+    "tests/managed-cli.test.ts": true,
+    "tests/managed-cli-helpers.ts": true,
+    "tests/managed-cli-env-worker.mjs": true,
+    "tests/fixtures/managed-cli.mjs": true,
+    "tests/qa-managed-cli.test.ts": true,
+    "package-lock.json": true,
+    "scripts/check.mjs": true,
+    "DECISIONS.md": true,
+    "phase2/hosts/PLAN.md": true,
+    "phase2/hosts/POLICY.md": true
+  },
+  "unreviewedSourceDrift": [
+    "packages/account-manager/src/index.ts"
+  ],
+  "additionalUnreviewedTest": "tests/lifecycle.test.ts auth-fencing case added after QA167",
+  "qaEvidenceHashesMatch": true,
+  "counts": {
+    "developer": {
+      "tests": 168,
+      "pass": 168,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "independentQAReviewedBaseline": {
+      "tests": 167,
+      "pass": 167,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "cleanCopy": {
+      "tests": 168,
+      "pass": 168,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  },
+  "sourceTrailingWhitespace": []
+}

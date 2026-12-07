@@ -1,0 +1,21 @@
+✔ office separates workflow owner from worker and durable exact-Agent solo assignments without claiming idle or liveness (484.139459ms)
+✔ recorded running with expired lease remains unverified; polling never recovers or mutates execution (397.664583ms)
+✔ quota is retained alongside completed executions, while Agent role/name changes keep identity and historic role facts (554.903ms)
+✔ Agent pagination and limited lists preserve full bounded counts without hiding current project or exposing foreign corrupt data (564.844542ms)
+✔ office contracts reject forged liveness, sparse responses and getters before use (445.045625ms)
+✔ QA-OF01 corrupted archived flags are rejected rather than coerced into active Agent (396.074625ms)
+✔ QA-OF02 list truncation preserves full counts and never converts absence into idle or live status (521.388625ms)
+✔ QA-OF03 foreign corrupt workflow metadata is excluded by project before materialization (377.971334ms)
+✔ QA-OF04 event future time is labelled provider-recorded future, polling does not rewrite terminal state (466.663083ms)
+✔ QA-OF05 current execution/step worker mismatch and missing event sequence fail whole read (840.773125ms)
+✔ QA-OF06 DTO count and lease/liveness forgeries plus sparse/getter rows never survive bridge (245.25775ms)
+✔ QA-OF07 project grant revoked during materialization is caught by post-read fence without provider work (247.945917ms)
+✔ QA-OF08 observation is read-only and full pagination returns archived identity without treating it assignable (260.439583ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3443.504666

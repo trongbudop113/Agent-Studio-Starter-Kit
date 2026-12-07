@@ -1,0 +1,33 @@
+✔ approved role skill pins reopen before admission and reach actual provider input with durable execution pin (234.844083ms)
+✔ catalog and role profile updates do not hot-rewrite enrolled runs and new runs select latest approved profile (257.776291ms)
+✔ omitted or forged skill reference fails before provider opens and leaves no execution row (196.347792ms)
+✔ SQL fault during execution skill insertion rolls back execution, epoch and related admission atomically (192.951833ms)
+✔ schema23 is explicit opt-in and old managed22/default constructors refuse without mode changes (928.951042ms)
+✖ skill pin remains durable after quota and terminal workflow routing (203.434542ms)
+✖ skill pin remains durable after hang and terminal workflow routing (229.6885ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2327.651667
+
+✖ failing tests:
+
+test at tests/skill-persistence.test.ts:19:49
+✖ skill pin remains durable after quota and terminal workflow routing (203.434542ms)
+  Error: WORKFLOW_HANDOFF_INVALID
+      at WorkflowRepository.finishStep (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:485:19)
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/skill-persistence.test.ts:23:34)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/skill-persistence.test.ts:19:49
+✖ skill pin remains durable after hang and terminal workflow routing (229.6885ms)
+  Error: WORKFLOW_HANDOFF_INVALID
+      at WorkflowRepository.finishStep (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:485:19)
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/skill-persistence.test.ts:23:34)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

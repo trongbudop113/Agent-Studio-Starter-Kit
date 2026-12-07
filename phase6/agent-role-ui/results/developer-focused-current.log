@@ -1,0 +1,92 @@
+TAP version 13
+# Subtest: global registry read is explicit, absent mutation authorization denies before confirmation
+ok 1 - global registry read is explicit, absent mutation authorization denies before confirmation
+  ---
+  duration_ms: 129.374083
+  type: 'test'
+  ...
+# Subtest: global create/update/archive role and agent atomically preserve stable IDs and durable receipts
+not ok 2 - global create/update/archive role and agent atomically preserve stable IDs and durable receipts
+  ---
+  duration_ms: 83.777125
+  type: 'test'
+  location: '/Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/agent-role.test.ts:19:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /ROLE_IN_USE/. Input:
+    
+    'Error: no such column: s.agent_id'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: 'no such column: s.agent_id'
+  stack: |-
+    #guard (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/registry-management.js:29:337)
+    #plan (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/registry-management.js:52:105)
+    file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/registry-management.js:55:57
+    #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:234:27)
+    RegistryManagementRepository.tx (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:215:105)
+    RegistryManagementRepository.plan (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/registry-management.js:55:38)
+    StudioRegistryService.prepare (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/studio/dist/registry-service.js:33:119)
+    apply (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/agent-role.test.ts:19:213)
+    file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/agent-role.test.ts:20:179
+    getActual (node:assert:611:5)
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/agent-role.test.ts:20:168)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: registry CAS detects selected role and target changes; receipt insert fault rolls back entity
+ok 3 - registry CAS detects selected role and target changes; receipt insert fault rolls back entity
+  ---
+  duration_ms: 89.1345
+  type: 'test'
+  ...
+# Subtest: cancel, foreign frame, authority extras and navigation/expiry reject without a global mutation
+ok 4 - cancel, foreign frame, authority extras and navigation/expiry reject without a global mutation
+  ---
+  duration_ms: 233.443583
+  type: 'test'
+  ...
+# Subtest: synchronous global hook cannot bypass current project grant, async hook never authorizes
+ok 5 - synchronous global hook cannot bypass current project grant, async hook never authorizes
+  ---
+  duration_ms: 255.628834
+  type: 'test'
+  ...
+# Subtest: paginated catalog covers all roles and agents once with bounded pages and frozen DTOs
+ok 6 - paginated catalog covers all roles and agents once with bounded pages and frozen DTOs
+  ---
+  duration_ms: 981.215958
+  type: 'test'
+  ...
+# Subtest: agent detail filters project before memory/rule metadata and never exposes account/profile/context text
+ok 7 - agent detail filters project before memory/rule metadata and never exposes account/profile/context text
+  ---
+  duration_ms: 105.369041
+  type: 'test'
+  ...
+# Subtest: registry bridge fixes channels, snapshots canonical request and rejects forged scope/flags/receipt fields
+ok 8 - registry bridge fixes channels, snapshots canonical request and rejects forged scope/flags/receipt fields
+  ---
+  duration_ms: 84.311833
+  type: 'test'
+  ...
+# Subtest: QA-AR01 agent detail rejects sparse transport collections and sparse rule hash references
+ok 9 - QA-AR01 agent detail rejects sparse transport collections and sparse rule hash references
+  ---
+  duration_ms: 120.135166
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 8
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2045.647625

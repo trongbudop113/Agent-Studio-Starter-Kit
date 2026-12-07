@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "electron": "45.5.0",
+  "node": "24.22.3",
+  "checks": [
+    "production project grant exposes global readonly roles but never grants global mutation",
+    "foreign actual preload and renderer authority/secret extras denied before confirmation",
+    "cancel from actual role form records nothing",
+    "same URL reload during held confirmation discards old global mutation",
+    "root revoke during confirmation denies commit and clears stale registry after refresh",
+    "actual role create renders literal name and durable UUID without touching workflows",
+    "actual role edit preserves UUID and increments revision",
+    "actual agent creation binds role metadata without account binding or provider launch",
+    "role in use is rejected before native confirmation",
+    "agent edit/archive and subsequent role archive persist soft deletion and UUID history",
+    "restart resolves exact historical receipt with reordered fields and no global hook",
+    "agent detail displays scoped metadata refs and redacted binding history only",
+    "compact registry keeps native keyboard focus and readable metadata controls"
+  ],
+  "scope": "Global registry metadata CRUD with synthetic main-only authorization/native answers; project-scoped memory/checkpoint/rule refs, redacted binding refs. No human owner proof, account/provider/binding/permission or native/merge enablement."
+}

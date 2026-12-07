@@ -1,0 +1,94 @@
+{
+  "command": "node poc/claude-scope.test.mjs poc/results/hardening-2026-11-28/dev/claude-scope.json",
+  "records": [
+    {
+      "id": "C01",
+      "expected": "Missing CLI must not claim capabilities",
+      "actual": {
+        "enabled": false,
+        "capabilities": {},
+        "provider": "claude-code",
+        "status": "BLOCKED",
+        "reason": "OFFICIAL_BINARY_NOT_INSTALLED"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "C02",
+      "expected": "External OAuth must be rejected",
+      "actual": {
+        "enabled": false,
+        "capabilities": {},
+        "provider": "claude-code",
+        "status": "REJECTED",
+        "reason": "EXTERNAL_CREDENTIAL_HANDLING_UNSUPPORTED"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "C03",
+      "expected": "Bare mode cannot claim subscription auth",
+      "actual": {
+        "enabled": false,
+        "capabilities": {},
+        "provider": "claude-code",
+        "status": "REJECTED",
+        "reason": "BARE_DOES_NOT_USE_SUBSCRIPTION_AUTH"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "C04",
+      "expected": "API must not silently replace subscription",
+      "actual": {
+        "enabled": false,
+        "capabilities": {},
+        "provider": "claude-code",
+        "status": "BLOCKED",
+        "reason": "OWNER_API_OR_CLOUD_APPROVAL_REQUIRED"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "C05",
+      "expected": "Headless capability is not policy approval",
+      "actual": {
+        "enabled": false,
+        "capabilities": {},
+        "provider": "claude-code",
+        "status": "BLOCKED",
+        "reason": "THIRD_PARTY_ORCHESTRATION_POLICY_UNVERIFIED"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "C06",
+      "expected": "Installed CLI is not proof of auth/sandbox/lifecycle",
+      "actual": {
+        "enabled": false,
+        "capabilities": {},
+        "provider": "claude-code",
+        "status": "BLOCKED",
+        "reason": "TECHNICAL_OR_POLICY_EVIDENCE_MISSING"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "C07",
+      "expected": "Even complete fake evidence never enables a nonexistent adapter",
+      "actual": {
+        "enabled": false,
+        "capabilities": {},
+        "provider": "claude-code",
+        "status": "READY_FOR_OWNER_REVIEW",
+        "reason": "IMPLEMENTATION_AND_ENABLEMENT_NOT_PERFORMED"
+      },
+      "status": "PASS"
+    }
+  ],
+  "summary": {
+    "PASS": 7,
+    "FAIL": 0
+  },
+  "scope": "Policy decision fixtures only; no installed Claude, account request, API key, provider auth or model execution"
+}

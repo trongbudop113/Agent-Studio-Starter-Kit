@@ -1,0 +1,25 @@
+✖ QA-RLC01 draft receipt rejects rehashed unrelated logical plan body (89.193125ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 174.888833
+
+✖ failing tests:
+
+test at tests/qa-rule-lifecycle-ui.test.ts:16:1
+✖ QA-RLC01 draft receipt rejects rehashed unrelated logical plan body (89.193125ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-rule-lifecycle-ui.test.ts:16:800)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /CONFLICT/,
+    operator: 'throws',
+    diff: 'simple'
+  }

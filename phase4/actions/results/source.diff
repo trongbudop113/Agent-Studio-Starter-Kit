@@ -1,0 +1,1249 @@
+--- /dev/null
++++ b/CHANGELOG.md
+@@ -0,0 +1,21 @@
++# Changelog
++- v1.0-spec: initial agreed baseline; no implementation or PoC executed.
++- 2026-11-28 Phase 0: Codex test-profile evidence, fixture sandbox isolation and durable checkpoint candidate recorded under poc/; historical blocker reports retained.
++- 2026-11-28 Phase 1 foundation: owner-authorized Provider SDK/core, injected registry, fake adapter, SQLite execution journal, contract/integration tests and reproducible TypeScript toolchain. Claude tests deferred by owner; real adapters disabled. Independent Phase 1 QA not yet executed.
++- 2026-11-28 Phase 1 Codex candidate: official App Server stdio adapter, pinned managed launcher, native auth/status/stream/cancel/resume, bounded protocol/process cleanup and fail-closed profile locks. Independent foundation/Codex QA now PASS after fixes; authorized test-b live smoke and clean offline reproduction PASS. Default real-provider registry disabled, sandbox unknown; Claude remains deferred. Historical initial QA-unavailable status retained in its evidence.
++- 2026-11-28 Phase 1 integration: explicit runtime composition connects CodexAdapter to ExecutionService/injected SQLite journal; real stdio-process fixtures verify persist-before-delivery, reopen metadata, quota pause across restart without launch/fallback, scoped cancel/peer and cleanup, abort/early return/deadline and auth/provenance errors. No real-provider enablement or Phase 2.
++- 2026-11-28 Phase 2: owner-approved E03 headless UUID role/agent/account metadata registries, optimistic revisions/archive, transactional binding history/approval references, persisted managed-mode admission, role snapshots, explicit injected auth/status and account-operation locks, quota/reassignment guards. SQLite v1→v2 migration and multi-process/Codex-process-fixture tests; real providers remain default-disabled, Claude deferred.
++- 2026-11-28 Phase 2 extension: owner-requested Claude/Gemini headless JSONL adapter candidates with verified-host injection and default-disabled status, explicit local cleanup contract, DB v3 stale-account-operation reconciliation receipts/revision fencing and managed shutdown. No real CLI install/auth/account/model run, API billing or Phase 3.
++- 2026-11-28 Phase 2 managed CLI host candidate: exact version/help/entrypoint SHA verification in empty profiles, canonical private profile/workspace/config guards, explicit env/stdin, cross-instance file locks and scoped Claude native auth-status metadata. Gemini identity remains unknown; fixture-only validation, real provider enablement still gated.
++- 2026-11-28 Phase 2 gate closed in the approved headless/candidate/lifecycle scope: same-reviewer final auth-fencing QA, developer and clean-copy build/typecheck/173 tests PASS. Five independent auth negatives added; no implementation changes in closing run. Real-provider/release gates retained; no Phase 3, merge or deployment.
++- 2026-11-28 Phase 3 started with owner approval (ADR012): immutable scoped context versions/hash/budget, SQLite schema4 checkpoint index/recovery claims, fsynced content-addressed artifacts/manifests and pending-hardlink crash reconciliation, portable recovery readback/receipt and atomic context/source-execution fences. Real providers remain disabled; no Phase4/release.
++- 2026-11-28 Phase 3 backup/retention: allowlisted checkpoint JSON export with external digest/scope/schema/hash verification, exclusive private backup files, clean inspection-only restore without DB/admission/claims, approved plan-hash retention metadata keeping latest/claimed checkpoints. No physical purge or credential/profile/database recursive copy.
++- 2026-11-28 Phase 3 readback/token budget: injected trusted counter/readback orchestration, immutable budget/output reserve, lifecycle cancellation/cleanup and schema6 durable prompt/binding admission proof. Synthetic fixtures only; native tokenizer/model/output enforcement and live adoption remain gated.
++- 2026-11-28 Phase 3 execution controls: optional strict model/config/output/tool support contract, prelease core and journal proof fences, schema7 persistent controls, forbidden event/usage violation detection and cancel-after-launch guard. Fake opt-in fixture byte cap; native candidates explicitly reject unsupported controls before host open. No real-provider enablement/Phase4.
++- 2026-11-28 Phase 3 native qualification: official-doc matrix and empty-profile Codex version/schema evidence; strict native tokenizer/model/output/tool qualification remains BLOCKED. Claude managed host/preset add required deny-all tool argument with existing empty built-ins/strict MCP guards; process-fixture QA only, no account/model/API enablement or Phase4.
++- 2026-11-28 Phase 3 recovery policy: fixed hardcoded trusted-fixture upgrade; schema8 immutable source policy, legacy untrusted defaults, fresh sandbox assertion/current capability checks and source-ID fencing before readback/claim/admission. Historical pre-fix QA FAIL preserved; no native enablement/Phase4.
++- 2026-11-28 Phase 3 headless closed under ADR013: cross-provider process portability, bounded live memory adoption with planCAS/audit/publicationbarrier/semanticreplay guard,293tests + isolated QA PASS. Native gates remain disabled; no full DB/account restore. Phase4 activated under ADR014 with pure immutable rules/effective preview/conflict/pinning foundation; persistence/admission integration pending.
++- 2026-11-28 Phase4 persistence/admission: schema10 immutable rule catalog/taskworkflow/execution snapshots, publishCAS/mandatoryfloor/stickyrequired, authoritative pin check aftercaps in beginTX and checkpoint/recovery fences. Real native rules unsupported/disabled; noPhase5.
++- 2026-11-29 Phase4 lifecycle/migration: schema11 immutable drafts/one-shot approve-or-discard, optional archive CAS/mandatory floor, approved exact-plan memory rule-hash migration with immutable audit and fresh-execution barrier. Native disabled; no Phase5. QA dependency-copy provenance is separate from cold installation.
++- 2026-11-29 Phase4 host gateway: immutable instruction envelope, execution-bound default-deny tools, rule/host policy and allowlist enforcement, private bounded file IO, per-instance effect reservations and unknown-outcome/cleanup fencing. Core/journal synthetic process integration and independent isolated QA; native/merge remain disabled, durable reconciliation pending.
++- 2026-11-29 Phase4 durable actions: schema12 immutable intent/outcome/reconciliation receipts, execution lease/pin/tools checks before committed reservation, permanent per-task effect hashes and unresolved task/recovery gates. SIGKILL, managed core/quota and independent negative QA cover restart/replay/ack failure. No automatic replay or signed supervisor authority; native/merge remain off.
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,86 @@
++# Agent Studio — Starter Kit v1.0
++Desktop macOS-first, local-first, multi-provider. Specification with headless provider/core and Phase 2 registry implementation; desktop UI is not implemented.
++
++## Current implementation — Phase 4 started
++
++Phase 2 headless/candidate/lifecycle gate is closed after independent auth-fencing QA;
++build, typecheck and 173 tests passed. See [final report](phase2/FINAL-REPORT.md),
++[final QA](phase2/hosts/AUTH-FENCING-QA.md) and [checkpoint](phase2/results/final-checkpoint.json).
++Real-provider enablement remains gated. Owner approved Phase 3 memory/checkpoint/recovery (ADR-012).
++The first headless milestone adds immutable scoped context versions, byte-budget admission, durable checkpoints
++and one-shot portable recovery with readback/reconciliation fences. See [Phase 3 report](phase3/REPORT.md)
++and [independent QA](phase3/QA-REPORT.md).
++The next milestone adds allowlisted portable backup/inspection restore and retention archive plans;
++see [backup/retention report](phase3/backup/REPORT.md).
++
++Owner approved Phase 2 on 2026-11-28 (ADR-010); Claude live-account testing remains deferred; candidate Claude/Gemini adapters and Phase 2 lifecycle follow ADR-011.
++The repository now includes a TypeScript Provider SDK, injected registry, fake provider,
++execution service and SQLite execution journal. This is a headless foundation, not the desktop application.
++An opt-in Codex App Server adapter now has fixture QA and authorized real-account streaming/resume/cancel evidence.
++The default registry keeps real providers disabled. Claude/Gemini JSONL candidates require a verified injected host;
++Managed CLI host candidates now pin executable/version/flags, private profiles and settings with cross-instance locks;
++Claude native-shape status and Gemini unknown identity are covered by fixtures.
++No real CLI installation/auth or account identity is claimed. See the [managed-host report](phase2/hosts/REPORT.md)
++and [provider/lifecycle report](phase2/providers/REPORT.md).
++Explicit composition via `@agent-studio/runtime` connects the Codex adapter to an injected execution journal.
++Process-fixture integration covers durable audit metadata, quota pause across restart and scoped cancellation.
++See [integration report](phase1/INTEGRATION-REPORT.md), [Codex milestone report](phase1/CODEX-REPORT.md)
++and the separate [integration QA](phase1/INTEGRATION-QA.md).
++Phase 2 adds UUID-based account/role/agent registries and transactional binding history in the journal DB,
++with managed execution admission, pinned role snapshots and quota guards.
++See [Phase 2 report](phase2/REPORT.md), [plan](phase2/PLAN.md) and [independent QA](phase2/QA-REPORT.md).
++Phase 0/1 evidence remains in its original locations.
++
++Use Node 24.10+ within the 24.x line. With npm installed:
++
++```sh
++npm ci --ignore-scripts
++npm run check
++npm run demo
++node scripts/demo.mjs quota
++node scripts/demo.mjs cancel
++node scripts/phase2-demo.mjs
++node scripts/phase2-demo.mjs quota
++node scripts/phase2-demo.mjs cancel
++node scripts/phase3-demo.mjs
++node scripts/phase3-backup-demo.mjs
++node scripts/phase3-readback-demo.mjs
++```
++
++If this host has Node but no npm, `python3 scripts/bootstrap-dev.py` installs the pinned
++workspace dev dependencies using integrity-checked npm in a private temporary directory.
++It needs public registry access, reads no user npm configuration and runs no install scripts.
++Then use `node scripts/check.mjs` and `node scripts/demo.mjs` directly.
++
++`check` performs a real compiler build, typechecks tests and runs contract/integration tests.
++The demos use only synthetic profiles/tasks and temporary local databases; no model or account login occurs.
++Plans, results, limitations and the independent-QA status are recorded in [phase1/REPORT.md](phase1/REPORT.md).
++
++## Start
++1. Extract into a new Git repository. Open it in Codex.
++2. Read AGENTS.md, DECISIONS.md and all docs. Paste prompts/MASTER-PROMPT.md.
++3. Execute only Phase 0 in TECHNICAL-POC.md; report evidence and wait for explicit approval.
++4. Never commit credentials or real account identifiers. Use authorized test accounts and a disposable repository.
++Documentation is in Vietnamese with English technical identifiers. Roadmap is indicative, not a delivery commitment.
++
++Phase 3 trusted readback/token-budget orchestration adds frozen budgets, readback cleanup and durable prompt/binding admission proofs. See [report](phase3/readback/REPORT.md), [plan](phase3/readback/PLAN.md) and [independent QA](phase3/readback/QA-REPORT.md). Native tokenizer/model/output enforcement is not enabled; demo counters use synthetic byte units. Legacy byte-budget recovery remains available to trusted callers. This milestone does not close all Phase 3.
++
++Phase 3 execution-controls contracts now pin model/configuration/output/tool mode before admission and persist them in SQLite schema7. Readback recovery requires advertised support; unsupported native candidates reject controls before launch. See [controls report](phase3/controls/REPORT.md), [plan](phase3/controls/PLAN.md) and [independent QA](phase3/controls/QA-REPORT.md). These trusted contracts do not verify a native tokenizer or provide an OS tool sandbox.
++
++Phase 3 native qualification now records an empty-profile Codex schema probe and an [official-documentation matrix](phase3/native/MATRIX.md). Native tokenizer/control enablement remains blocked. Claude managed-host composition adds a required deny-all tool flag alongside empty built-ins/strict MCP configuration; see [report](phase3/native/REPORT.md) and [independent QA](phase3/native/QA-REPORT.md). Fixture sign-off does not certify official CLI enforcement.
++
++Phase 3 recovery now preserves immutable source trust in SQLite schema8 and resets sandbox attestation for each recovery. Unknown legacy policy defaults to untrusted; coordinator preflight and journal admission block trust upgrades or missing current sandbox verification. See [policy report](phase3/policy/REPORT.md), [plan](phase3/policy/PLAN.md) and [independent QA](phase3/policy/QA-REPORT.md). Application assertions still require real external permission enforcement.
++
++See the consolidated [Phase 3 status and remaining gates](phase3/STATUS.md) before planning further work or requesting a phase transition.
++
++Phase 3 headless gate is closed under owner-approved ADR013 with 293 tests and independent isolated QA: [completion report](phase3/completion/REPORT.md), [QA](phase3/completion/QA-REPORT.md), [checkpoint](phase3/completion/results/checkpoint.json). Native qualification remains disabled/blocked; backup adoption is existing-scope memory restore, not full DB/account disaster recovery.
++
++Phase 4 starts with `@agent-studio/rule-engine`: immutable hashed versions, scope selection, deterministic effective preview/pin and fail-closed conflicts/typed permission declarations. That first milestone was a pure foundation; persistence and execution admission are implemented in the next milestone described below. See [plan](phase4/PLAN.md), [report](phase4/REPORT.md) and [QA](phase4/QA-REPORT.md). Demo: `node scripts/phase4-demo.mjs`.
++
++Phase 4 persistence/admission now adds SQLite schema10 immutable rule versions, sticky managed rule admission, agent-derived scope preview and atomic execution pins after capability checks. Checkpoint/recovery enforce source/context rule pins; native adapters reject unsupported rules. See [persistence report](phase4/persistence/REPORT.md), [plan](phase4/persistence/PLAN.md) and [independent QA](phase4/persistence/QA-REPORT.md). Demo: `node scripts/phase4-persistence-demo.mjs`. Host/OS enforcement and signed approval authority remain separate gates.
++
++Phase 4 lifecycle now provides append-only drafts, hash-bound approve/discard decisions, optional rule archival and approved memory rule-hash migration with a fresh-execution publication barrier. Existing pins/claims remain unchanged. See [lifecycle report](phase4/lifecycle/REPORT.md), [plan](phase4/lifecycle/PLAN.md) and [independent QA](phase4/lifecycle/QA-REPORT.md). Demo: `node scripts/phase4-lifecycle-demo.mjs`. Approval references remain trusted application contracts, not signed authority.
++
++Phase 4 host mapping adds an immutable instruction envelope and execution-bound action gateway with default-disabled tools, typed permission/host policy checks, exact allowlists, bounded private file actions and unknown-outcome/cleanup fencing. Core/journal integration uses synthetic JSONL fixtures. See [report](phase4/host/REPORT.md), [independent QA](phase4/host/QA-REPORT.md) and [checkpoint](phase4/host/results/checkpoint.json). Reservations remain per-instance; durable effect reconciliation, OS enforcement and native qualification remain separate gates.
++
++Phase 4 durable actions now adds schema12 append-only intents/outcomes/reconciliation, commit-before-effect dispatch, current lease/pin/tools validation and pending/unknown gates across task admission and recovery. Injected ledger callers can require durability explicitly; legacy gateways remain memory-only. Effect fingerprints stay consumed after reconciliation, including not-applied, so no automatic replay is permitted. See [report](phase4/actions/REPORT.md), [independent QA](phase4/actions/QA-REPORT.md) and [checkpoint](phase4/actions/results/checkpoint.json). Trusted supervisor receipts still require actual worker termination and effect inspection outside the model; native and merge remain disabled.
+--- /dev/null
++++ b/packages/checkpoint-engine/src/readback.ts
+@@ -0,0 +1,98 @@
++import {normalizeRuleAdmission} from '@agent-studio/rule-engine';
++import type {EffectiveRules,RuleAdmission} from '@agent-studio/rule-engine';
++import {normalizeExecutionControls,normalizeExecutionPolicy} from '@agent-studio/provider-sdk';
++import type {ExecutionControls,ExecutionPolicy} from '@agent-studio/provider-sdk';
++import {hash,buildContext,scope,normalizeBudget,validateCount,normalizeRecoveryProof,strictKeys,validKey} from '@agent-studio/memory-engine';
++import type {MemoryScope,TokenBudget,TokenCounter,RecoveryAdmissionProof} from '@agent-studio/memory-engine';
++import type {SQLiteExecutionJournal} from '@agent-studio/database';
++import type {AccountManager} from '@agent-studio/account-manager';
++import type {AgentEvent} from '@agent-studio/provider-sdk';
++import {CheckpointEngine,buildRecoveryInput} from './index.js';
++import type {Readback} from './index.js';
++export interface ReadbackDriver {
++  readonly ruleEnforcement?:boolean;
++  readonly providerId:string;readonly modelId:string;readonly configurationRef:string;
++  run(request:Readonly<{prompt:string;rules?:EffectiveRules;policy:ExecutionPolicy;controls:ExecutionControls;budget:TokenBudget;selection:Readonly<{bindingId:string;accountId:string;providerId:string}>;signal:AbortSignal}>):Promise<unknown>;
++  stop():Promise<boolean>;
++}
++export interface PreparedRecovery {readonly events:AsyncIterable<AgentEvent>;readonly proof:RecoveryAdmissionProof}
++function cleanReadback(value:unknown):Readback{
++  strictKeys(value,['requirementsHash','approvedDecisionIds','completedSteps','pendingActions','contextHash']);
++  for(const key of ['requirementsHash','contextHash'])if(typeof value[key]!=='string'||!/^[a-f0-9]{64}$/.test(value[key] as string))throw new Error('INVALID_STRUCTURED_READBACK');
++  let bytes=0;
++  const list=(v:unknown,ids=false):readonly string[]=>{
++    if(!Array.isArray(v)||v.length>1000||v.some(x=>typeof x!=='string'||x.length>131072||ids&&!validKey(x)))throw new Error('INVALID_STRUCTURED_READBACK');for(const x of v){bytes+=Buffer.byteLength(x as string);if(bytes>1048576)throw new Error('INVALID_STRUCTURED_READBACK');}return Object.freeze([...v] as string[]);
++  };
++  return Object.freeze({requirementsHash:value['requirementsHash'] as string,contextHash:value['contextHash'] as string,approvedDecisionIds:list(value['approvedDecisionIds'],true),completedSteps:list(value['completedSteps']),pendingActions:list(value['pendingActions'])});
++}
++/** Trusted host orchestration. Counter must be a verified tokenizer for the
++ * configured model; driver must enforce readback-only/no tools outside prompts.
++ * Neither contract by itself enables a native provider or authorizes billing.
++ */
++export class RecoveryCoordinator {
++  readonly #journal:SQLiteExecutionJournal;readonly #engine:CheckpointEngine;readonly #manager:AccountManager;
++  readonly #count:TokenCounter['count'];readonly #driver:Readonly<ReadbackDriver>;
++  #busy=false;#cleanupUnconfirmed=false;
++  constructor(options:{journal:SQLiteExecutionJournal;engine:CheckpointEngine;manager:AccountManager;counter:TokenCounter;driver:ReadbackDriver}){
++    if(!options.engine.usesJournal(options.journal)||!options.manager.usesJournal(options.journal))throw new Error('RECOVERY_JOURNAL_MISMATCH');
++    if(typeof options.counter?.count!=='function'||typeof options.driver?.run!=='function'||typeof options.driver.stop!=='function'||![options.driver.providerId,options.driver.modelId,options.driver.configurationRef].every(validKey))throw new Error('RECOVERY_HOST_NOT_CONFIGURED');
++    this.#journal=options.journal;this.#engine=options.engine;this.#manager=options.manager;this.#count=options.counter.count.bind(options.counter);
++    this.#driver=Object.freeze({...(options.driver.ruleEnforcement!==undefined?{ruleEnforcement:options.driver.ruleEnforcement}:{}),providerId:options.driver.providerId,modelId:options.driver.modelId,configurationRef:options.driver.configurationRef,run:options.driver.run.bind(options.driver),stop:options.driver.stop.bind(options.driver)});
++  }
++  async prepare(source:MemoryScope,expected:Parameters<CheckpointEngine['restore']>[1],receipt:{approvalRef:string;supervisorRef:string;sideEffectsRef:string},
++    options:{executionId:string;budget:TokenBudget;maxContextBytes:number;preparationTimeoutMs?:number;cleanupTimeoutMs?:number;executionTimeoutMs?:number;signal?:AbortSignal;externalSandboxVerified?:boolean;rulePin?:RuleAdmission}):Promise<PreparedRecovery>{
++    if(this.#busy||this.#cleanupUnconfirmed)throw new Error('RECOVERY_PREPARATION_BUSY');
++    const s=scope(source),pin=Object.freeze({contextHash:expected.contextHash,gitHead:expected.gitHead,ruleVersionHashes:Object.freeze([...expected.ruleVersionHashes]),workflowVersion:expected.workflowVersion}),approval=Object.freeze({...receipt});
++    const executionId=options.executionId,budget=normalizeBudget(options.budget),maxBytes=options.maxContextBytes,timeoutMs=options.preparationTimeoutMs??30000,cleanupMs=options.cleanupTimeoutMs??1000,executionTimeoutMs=options.executionTimeoutMs,callerSignal=options.signal,externalSandboxVerified=options.externalSandboxVerified===undefined?false:options.externalSandboxVerified;
++    if(!validKey(executionId)||![approval.approvalRef,approval.supervisorRef,approval.sideEffectsRef].every(validKey)||!Number.isSafeInteger(timeoutMs)||timeoutMs<1||timeoutMs>300000||!Number.isSafeInteger(cleanupMs)||cleanupMs<1||cleanupMs>10000||callerSignal!==undefined&&!(callerSignal instanceof AbortSignal))throw new Error('INVALID_RECOVERY_PREPARATION');
++    if(executionTimeoutMs!==undefined&&(!Number.isSafeInteger(executionTimeoutMs)||executionTimeoutMs<1||executionTimeoutMs>3600000))throw new Error('INVALID_DEADLINE');
++    if(budget.providerId!==this.#driver.providerId||budget.modelId!==this.#driver.modelId||budget.counterRef!==this.#driver.configurationRef)throw new Error('RECOVERY_MODEL_CONFIGURATION_MISMATCH');
++    const rulePin=options.rulePin===undefined?undefined:normalizeRuleAdmission(options.rulePin);
++    const ruleContext={executionId,projectId:s.projectId,agentId:s.agentId,taskId:s.taskId,bindingId:'preflight',accountId:'preflight',providerId:budget.providerId};
++    const effective=this.#journal.rules.admit(ruleContext,rulePin);
++    if(effective&&this.#driver.ruleEnforcement!==true)throw new Error('RECOVERY_RULES_UNSUPPORTED');
++    const origin=this.#journal.memory.recoverySource(s),policy=normalizeExecutionPolicy({trust:origin.policy.trust,externalSandboxVerified});
++    const continuationControls=normalizeExecutionControls({modelId:budget.modelId,configurationRef:budget.counterRef,maxOutputTokens:budget.maxOutputTokens,tools:'allowed'}),readbackControls=normalizeExecutionControls({...continuationControls,tools:'none'});
++    const controller=new AbortController(),release=this.#manager.trackPreparation(controller);this.#busy=true;
++    const cancelled=()=>controller.abort('caller');callerSignal?.addEventListener('abort',cancelled,{once:true});if(callerSignal?.aborted)cancelled();
++    const deadline=performance.now()+timeoutMs,timer=setTimeout(()=>controller.abort('deadline'),timeoutMs);
++    const check=()=>{if(performance.now()>=deadline&&!controller.signal.aborted)controller.abort('deadline');if(controller.signal.aborted)throw new Error(controller.signal.reason==='deadline'?'RECOVERY_PREPARATION_DEADLINE':'RECOVERY_PREPARATION_CANCELLED');};
++    const bounded=<T>(promise:Promise<T>,selectionCheck=false)=>new Promise<T>((resolve,reject)=>{
++      const abort=()=>{controller.signal.removeEventListener('abort',abort);reject(new Error('RECOVERY_PREPARATION_ABORTED'));};
++      promise.then(value=>{controller.signal.removeEventListener('abort',abort);resolve(value);},error=>{controller.signal.removeEventListener('abort',abort);reject(new Error(selectionCheck&&error instanceof Error&&['UNSUPPORTED_EXECUTION_CONTROLS','SANDBOX_REQUIRED','RULE_ENFORCEMENT_UNSUPPORTED'].includes(error.message)?error.message:'RECOVERY_HOST_FAILED'));});
++      if(controller.signal.aborted){abort();return;}controller.signal.addEventListener('abort',abort,{once:true});
++    });
++    let driverStarted=false,cleanupConfirmed=true;
++    const stop=async()=>{
++      if(!driverStarted)return true;let timer:ReturnType<typeof setTimeout>|undefined;
++      try{return await Promise.race([Promise.resolve().then(()=>this.#driver.stop()).then(x=>x===true,()=>false),new Promise<boolean>(r=>timer=setTimeout(()=>r(false),cleanupMs))]);}finally{if(timer)clearTimeout(timer);}
++    };
++    try{
++      check();const first=this.#engine.restore(s,pin);if(this.#journal.rules.required()&&(!this.#journal.rules.execution(origin.executionId)||!this.#journal.rules.execution(first.index.executionId)))throw new Error('RECOVERY_SOURCE_RULE_PIN_REQUIRED');const selection=await bounded(this.#manager.verifyPreparationSelection(s.agentId,controller.signal,continuationControls,policy,!!effective),true);check();
++      if(selection.providerId!==budget.providerId)throw new Error('RECOVERY_MODEL_CONFIGURATION_MISMATCH');
++      const recheck=()=>{
++        check();this.#journal.rules.admit(ruleContext,rulePin);const now=this.#engine.restore(s,pin),current=this.#journal.registry.selection(s.agentId);
++        if(this.#journal.memory.recoverySource(s).executionId!==origin.executionId||now.index.id!==first.index.id||current.binding.id!==selection.bindingId||current.account.id!==selection.accountId||current.account.providerId!==selection.providerId)throw new Error('RECOVERY_PREPARATION_CHANGED');
++      };
++      recheck();const continuation=buildRecoveryInput(first.manifest.context,maxBytes);
++      const prompt=JSON.stringify({context:buildContext(first.manifest.context,maxBytes).text,requirementsHash:hash(first.manifest.context.content.requirements),instruction:'Readback only. Return exactly requirementsHash, approvedDecisionIds, completedSteps, pendingActions, contextHash. No tools or side effects.'});
++      const continuationCount=validateCount(await bounded(Promise.resolve().then(()=>this.#count(Object.freeze({text:continuation,budget,signal:controller.signal})))),continuation,budget);recheck();
++      const readbackCount=validateCount(await bounded(Promise.resolve().then(()=>this.#count(Object.freeze({text:prompt,budget,signal:controller.signal})))),prompt,budget);recheck();
++      await bounded(this.#manager.verifyPreparationSelection(s.agentId,controller.signal,continuationControls,policy,!!effective),true);recheck();
++      driverStarted=true;cleanupConfirmed=false;const result=await bounded(Promise.resolve().then(()=>this.#driver.run(Object.freeze({prompt,...(effective?{rules:effective}:{}),policy,controls:readbackControls,budget,selection,signal:controller.signal}))));recheck();
++      const readback=cleanReadback(result);cleanupConfirmed=await stop();driverStarted=false;if(!cleanupConfirmed)throw new Error('READBACK_CLEANUP_UNCONFIRMED');recheck();
++      const proof=normalizeRecoveryProof({...budget,...selection,contextHash:first.manifest.context.hash,inputHash:continuationCount.inputHash,inputTokens:continuationCount.inputTokens,
++        readbackInputHash:readbackCount.inputHash,readbackTokens:readbackCount.inputTokens,readbackHash:hash(JSON.stringify(readback))});
++      const events=this.#engine.recover(this.#manager,s,pin,readback,approval,{executionId,maxContextBytes:maxBytes,admission:proof,externalSandboxVerified,sourceExecutionId:origin.executionId,...(rulePin?{rulePin}:{}),...(executionTimeoutMs?{timeoutMs:executionTimeoutMs}:{}),...(callerSignal?{signal:callerSignal}:{})});
++      return Object.freeze({events,proof});
++    }catch(error){
++      if(controller.signal.aborted)check();
++      if(error instanceof Error&&/^(ACTION_|RECOVERY_|MANDATORY_|TOKEN_|INVALID_|READBACK_|CONTEXT_|NO_CHECKPOINT|CHECKPOINT_|ACCOUNT_|PREPARATION_|RULE_|SANDBOX_REQUIRED|UNSUPPORTED_EXECUTION_CONTROLS|DISABLED_PROVIDER|POLICY_)/.test(error.message))throw error;
++      throw new Error('RECOVERY_PREPARATION_FAILED');
++    }finally{
++      clearTimeout(timer);callerSignal?.removeEventListener('abort',cancelled);
++      if(driverStarted){controller.abort('cleanup');cleanupConfirmed=await stop();}
++      this.#cleanupUnconfirmed=!cleanupConfirmed;this.#busy=false;release(cleanupConfirmed);
++    }
++  }
++}
+--- /dev/null
++++ b/packages/database/src/actions.ts
+@@ -0,0 +1,65 @@
++import type {DatabaseSync} from 'node:sqlite';
++import {createHash} from 'node:crypto';
++import {validId} from '@agent-studio/provider-sdk';
++import type {HostActionIntent,HostActionReservation,HostActionLedger} from '@agent-studio/rule-engine';
++type Row=Record<string,string|number|null>;
++const hash=(value:unknown)=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
++const digest=(v:unknown)=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
++function keys(v:unknown,allowed:readonly string[]):asserts v is Record<string,unknown>{if(!v||typeof v!=='object'||Array.isArray(v)||Object.keys(v).some(k=>!allowed.includes(k)))throw Error('ACTION_SCHEMA_INVALID');}
++function intent(v:HostActionIntent):HostActionIntent{
++ keys(v,['executionId','actionId','effectiveHash','effectHash','kind']);if(!validId(v.executionId)||!validId(v.actionId)||!digest(v.effectiveHash)||!digest(v.effectHash)||!['write','command','network'].includes(v.kind))throw Error('ACTION_SCHEMA_INVALID');
++ return Object.freeze({executionId:v.executionId,actionId:v.actionId,effectiveHash:v.effectiveHash,effectHash:v.effectHash,kind:v.kind});
++}
++export interface ActionReconciliation {readonly executionId:string;readonly actionId:string;readonly intentHash:string;readonly resolution:'applied'|'not-applied';readonly approvalRef:string;readonly supervisorRef:string;readonly evidenceRef:string}
++export interface ActionRecord extends HostActionReservation {readonly projectId:string;readonly taskId:string;readonly epoch:number;readonly outcome:'pending'|'completed'|'unknown';readonly reconciliation:Readonly<ActionReconciliation>|null}
++/** Append-only receipts. Reconciliation assertions come from a trusted supervisor;
++ * they are not process termination proofs or signed approval credentials.
++ */
++export class ActionRepository implements HostActionLedger {
++ constructor(private readonly db:DatabaseSync,private readonly transaction:<T>(fn:()=>T)=>T,private readonly clock:()=>number){}
++ #live(executionId:string):Row{
++  const row=this.db.prepare(`SELECT e.*,t.active_execution_id,t.expires_at,t.epoch AS task_epoch FROM executions e JOIN execution_tasks t ON t.task_id=e.task_id WHERE e.execution_id=?`).get(executionId) as Row|undefined;
++  if(!row||row['state']!=='running'||row['active_execution_id']!==executionId||row['epoch']!==row['task_epoch']||Number(row['expires_at'])<=this.clock())throw Error('ACTION_STALE_EXECUTION');return row;
++ }
++ pending(taskId:string):boolean{
++  if(!validId(taskId))throw Error('ACTION_SCHEMA_INVALID');return !!this.db.prepare(`SELECT 1 FROM host_action_intents i LEFT JOIN host_action_outcomes o ON o.intent_hash=i.intent_hash LEFT JOIN host_action_reconciliations r ON r.intent_hash=i.intent_hash WHERE i.task_id=? AND r.intent_hash IS NULL AND (o.outcome IS NULL OR o.outcome='unknown') LIMIT 1`).get(taskId);
++ }
++ reserve(source:HostActionIntent):HostActionReservation{
++  const clean=intent(source);return this.transaction(()=>{
++   const execution=this.#live(clean.executionId),pin=this.db.prepare('SELECT effective_json FROM execution_rules WHERE execution_id=?').get(clean.executionId) as Row|undefined;
++   if(!pin)throw Error('ACTION_RULE_PIN_MISMATCH');
++   const rules=JSON.parse(String(pin['effective_json'])) as {hash:string;permissions:Record<string,string>};
++   if(rules.hash!==clean.effectiveHash)throw Error('ACTION_RULE_PIN_MISMATCH');
++   const controls=this.db.prepare('SELECT controls_json FROM execution_controls WHERE execution_id=?').get(clean.executionId) as Row|undefined;
++   if(rules.permissions[clean.kind==='command'?'commands':clean.kind]!=='allow'||controls&&JSON.parse(String(controls['controls_json'])).tools==='none')throw Error('ACTION_PERMISSION_DENIED');
++   if(this.db.prepare('SELECT 1 FROM host_action_intents WHERE execution_id=? AND action_id=? OR project_id=? AND task_id=? AND effect_hash=?').get(clean.executionId,clean.actionId,execution['project_id']!,execution['task_id']!,clean.effectHash))throw Error('ACTION_ALREADY_CONSUMED');
++   if(this.pending(String(execution['task_id'])))throw Error('ACTION_RECONCILIATION_REQUIRED');
++   const body={...clean,projectId:String(execution['project_id']),taskId:String(execution['task_id']),epoch:Number(execution['epoch'])},intentHash=hash(body);
++   this.db.prepare('INSERT INTO host_action_intents VALUES (?,?,?,?,?,?,?,?,?)').run(clean.executionId,clean.actionId,body.projectId,body.taskId,body.epoch,clean.effectiveHash,clean.effectHash,clean.kind,intentHash);
++   return Object.freeze({...clean,intentHash});
++  });
++ }
++ finish(source:HostActionReservation,outcome:'completed'|'unknown'):void{
++  keys(source,['executionId','actionId','effectiveHash','effectHash','kind','intentHash']);const {intentHash,...body}=source,clean=intent(body);if(!digest(intentHash)||!['completed','unknown'].includes(outcome))throw Error('ACTION_SCHEMA_INVALID');
++  this.transaction(()=>{
++   const live=this.#live(clean.executionId),record=this.get(clean.executionId,clean.actionId);if(!record||record.intentHash!==intentHash||record.epoch!==live['epoch']||record.effectHash!==clean.effectHash||record.effectiveHash!==clean.effectiveHash||record.kind!==clean.kind||record.reconciliation)throw Error('ACTION_RESERVATION_MISMATCH');
++   if(record.outcome!=='pending'){if(record.outcome===outcome)return;throw Error('ACTION_OUTCOME_CONFLICT');}
++   this.db.prepare('INSERT INTO host_action_outcomes VALUES (?,?)').run(intentHash,outcome);
++  });
++ }
++ get(executionId:string,actionId:string):ActionRecord|undefined{
++  if(!validId(executionId)||!validId(actionId))throw Error('ACTION_SCHEMA_INVALID');
++  const row=this.db.prepare(`SELECT i.*,o.outcome,r.receipt_json FROM host_action_intents i LEFT JOIN host_action_outcomes o ON o.intent_hash=i.intent_hash LEFT JOIN host_action_reconciliations r ON r.intent_hash=i.intent_hash WHERE i.execution_id=? AND i.action_id=?`).get(executionId,actionId) as Row|undefined;
++  if(!row)return undefined;return Object.freeze({executionId:String(row['execution_id']),actionId:String(row['action_id']),projectId:String(row['project_id']),taskId:String(row['task_id']),epoch:Number(row['epoch']),effectiveHash:String(row['effective_hash']),effectHash:String(row['effect_hash']),kind:row['kind'] as HostActionIntent['kind'],intentHash:String(row['intent_hash']),outcome:(row['outcome']??'pending') as ActionRecord['outcome'],reconciliation:row['receipt_json']?Object.freeze(JSON.parse(String(row['receipt_json'])) as ActionReconciliation):null});
++ }
++ reconcile(source:ActionReconciliation):ActionRecord{
++  keys(source,['executionId','actionId','intentHash','resolution','approvalRef','supervisorRef','evidenceRef']);if(![source.executionId,source.actionId,source.approvalRef,source.supervisorRef,source.evidenceRef].every(validId)||!digest(source.intentHash)||!['applied','not-applied'].includes(source.resolution))throw Error('ACTION_SCHEMA_INVALID');
++  const receipt=Object.freeze({executionId:source.executionId,actionId:source.actionId,intentHash:source.intentHash,resolution:source.resolution,approvalRef:source.approvalRef,supervisorRef:source.supervisorRef,evidenceRef:source.evidenceRef});
++  return this.transaction(()=>{
++   const record=this.get(receipt.executionId,receipt.actionId);if(!record||record.intentHash!==receipt.intentHash||record.outcome==='completed'||record.reconciliation)throw Error('ACTION_RECONCILIATION_CONFLICT');
++   // An expired lease still requires explicit fencing by recoverInterrupted.
++   if(this.db.prepare("SELECT 1 FROM executions WHERE execution_id=? AND state='running'").get(receipt.executionId)||this.db.prepare('SELECT 1 FROM execution_tasks WHERE task_id=? AND active_execution_id IS NOT NULL').get(record.taskId))throw Error('ACTION_SOURCE_NOT_FENCED');
++   this.db.prepare('INSERT INTO host_action_reconciliations VALUES (?,?)').run(receipt.intentHash,JSON.stringify(receipt));return this.get(receipt.executionId,receipt.actionId)!;
++  });
++ }
++}
+--- /dev/null
++++ b/packages/database/src/index.ts
+@@ -0,0 +1,241 @@
++import {RuleRepository} from './rules.js';
++import {ActionRepository} from './actions.js';
++export {ActionRepository} from './actions.js';
++export type {ActionRecord,ActionReconciliation} from './actions.js';
++export {RuleRepository} from './rules.js';
++export type {RuleDraft,RuleDraftInput} from './rules.js';
++import type {RuleAdmission} from '@agent-studio/rule-engine';
++import {DatabaseSync} from 'node:sqlite';
++import {mkdirSync,lstatSync,realpathSync} from 'node:fs';
++import {resolve,join,dirname} from 'node:path';
++import {createHash} from 'node:crypto';
++import {normalizeExecutionPolicy,normalizeExecutionControls,requireExecutionControls,validId,sanitizeAuditEvent,normalizeCapabilities} from '@agent-studio/provider-sdk';
++import type {ExecutionPolicy,ExecutionControls,ProfileReference,AuditEvent,Capabilities} from '@agent-studio/provider-sdk';
++import type {ExecutionContext,ExecutionJournal,ExecutionRecord,ExecutionState,Lease} from '@agent-studio/agent-core';
++import {MemoryRepository} from './memory.js';
++export {MemoryRepository} from './memory.js';
++export type {CheckpointIndex} from './memory.js';
++import {StudioRegistry} from './registry.js';
++export {StudioRegistry} from './registry.js';
++export type {Role,Agent,Account,Binding,BindingApproval,ExecutionIdentity} from './registry.js';
++type Row=Record<string,string|number|null>;
++export class SQLiteExecutionJournal implements ExecutionJournal {
++  readonly #db:DatabaseSync; readonly #clock:()=>number; readonly registry:StudioRegistry;readonly memory:MemoryRepository;readonly rules:RuleRepository;readonly actions:ActionRepository;
++  constructor(directory:string,options:{clock?:()=>number;requireBindings?:boolean}={}) {
++    const owner=process.getuid?.();if(owner===undefined)throw new Error('JOURNAL_POSIX_PERMISSIONS_UNAVAILABLE');
++    const absolute=resolve(directory),missing:string[]=[];
++    // Check every existing ancestor before creating anything through a path alias.
++    for(let cursor=absolute;;cursor=dirname(cursor)){
++      try{const s=lstatSync(cursor);if(!s.isDirectory()||s.isSymbolicLink())throw new Error('JOURNAL_DIRECTORY_DENIED');}
++      catch(e){if((e as NodeJS.ErrnoException).code!=='ENOENT')throw e;missing.unshift(cursor);}
++      if(dirname(cursor)===cursor)break;
++    }
++    for(const path of missing)mkdirSync(path,{mode:0o700});
++    const stat=lstatSync(absolute);
++    if(stat.isSymbolicLink()||!stat.isDirectory()||stat.uid!==owner||(stat.mode&0o077)||realpathSync(absolute)!==absolute)
++      throw new Error('JOURNAL_DIRECTORY_DENIED');
++    const path=join(absolute,'execution.sqlite');
++    for(const candidate of [path,path+'-wal',path+'-shm',path+'-journal']) {
++      try{const s=lstatSync(candidate);if(!s.isFile()||s.isSymbolicLink()||s.nlink!==1||s.uid!==owner)throw new Error('JOURNAL_FILE_DENIED');}
++      catch(e){if((e as NodeJS.ErrnoException).code!=='ENOENT')throw e;}
++    }
++    this.#clock=options.clock??Date.now;this.#db=new DatabaseSync(path);
++    try{
++    this.#db.exec('PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA fullfsync=ON; PRAGMA foreign_keys=ON;');
++    const version=this.#db.prepare('PRAGMA user_version').get() as Row;
++    if(Number(version['user_version'])>12)throw new Error('UNSUPPORTED_JOURNAL_SCHEMA');
++    this.#db.exec(`BEGIN IMMEDIATE;
++      CREATE TABLE IF NOT EXISTS execution_tasks(task_id TEXT PRIMARY KEY,project_id TEXT NOT NULL,epoch INTEGER NOT NULL,
++        active_execution_id TEXT,expires_at INTEGER NOT NULL);
++      CREATE TABLE IF NOT EXISTS executions(execution_id TEXT PRIMARY KEY,task_id TEXT NOT NULL REFERENCES execution_tasks(task_id),
++        project_id TEXT NOT NULL,agent_id TEXT NOT NULL,binding_id TEXT NOT NULL,account_id TEXT NOT NULL,provider_id TEXT NOT NULL,
++        state TEXT NOT NULL CHECK(state IN ('running','completed','cancelled','failed','paused_quota','paused_auth','interrupted')),
++        epoch INTEGER NOT NULL,last_sequence INTEGER NOT NULL DEFAULT 0,retry_after INTEGER,capabilities_json TEXT NOT NULL);
++      CREATE UNIQUE INDEX IF NOT EXISTS one_active_execution_per_task ON executions(task_id) WHERE state='running';
++      CREATE TABLE IF NOT EXISTS execution_events(execution_id TEXT NOT NULL REFERENCES executions(execution_id),
++        sequence INTEGER NOT NULL,event_id TEXT NOT NULL UNIQUE,payload_json TEXT NOT NULL,
++        PRIMARY KEY(execution_id,sequence));
++      CREATE TABLE IF NOT EXISTS studio_settings(key TEXT PRIMARY KEY,value INTEGER NOT NULL);
++      CREATE TABLE IF NOT EXISTS studio_roles(id TEXT PRIMARY KEY,name TEXT NOT NULL,revision INTEGER NOT NULL,archived INTEGER NOT NULL);
++      CREATE TABLE IF NOT EXISTS studio_agents(id TEXT PRIMARY KEY,name TEXT NOT NULL,role_id TEXT NOT NULL REFERENCES studio_roles(id),revision INTEGER NOT NULL,archived INTEGER NOT NULL);
++      CREATE TABLE IF NOT EXISTS studio_accounts(id TEXT PRIMARY KEY,name TEXT NOT NULL,provider_id TEXT NOT NULL,profile_id TEXT NOT NULL,
++        revision INTEGER NOT NULL,archived INTEGER NOT NULL,status TEXT NOT NULL,authenticated INTEGER NOT NULL,identity_verified INTEGER NOT NULL,
++        UNIQUE(provider_id,profile_id));
++      CREATE TABLE IF NOT EXISTS studio_operation_recovery(operation_id TEXT PRIMARY KEY,account_id TEXT NOT NULL REFERENCES studio_accounts(id),approval_id TEXT NOT NULL,policy_ref TEXT NOT NULL,supervisor_ref TEXT NOT NULL,recovered_at INTEGER NOT NULL);
++      CREATE TABLE IF NOT EXISTS studio_account_operations(account_id TEXT PRIMARY KEY REFERENCES studio_accounts(id),operation_id TEXT NOT NULL UNIQUE);
++      CREATE TABLE IF NOT EXISTS studio_bindings(id TEXT PRIMARY KEY,agent_id TEXT NOT NULL REFERENCES studio_agents(id),
++        account_id TEXT NOT NULL REFERENCES studio_accounts(id),started_at INTEGER NOT NULL,ended_at INTEGER);
++      CREATE TABLE IF NOT EXISTS studio_binding_approvals(binding_id TEXT PRIMARY KEY REFERENCES studio_bindings(id),approval_id TEXT NOT NULL,policy_ref TEXT NOT NULL);
++      CREATE UNIQUE INDEX IF NOT EXISTS studio_one_agent_binding ON studio_bindings(agent_id) WHERE ended_at IS NULL;
++      CREATE UNIQUE INDEX IF NOT EXISTS studio_one_account_binding ON studio_bindings(account_id) WHERE ended_at IS NULL;
++      CREATE TABLE IF NOT EXISTS studio_execution_identity(execution_id TEXT PRIMARY KEY REFERENCES executions(execution_id),
++        role_id TEXT NOT NULL REFERENCES studio_roles(id),role_revision INTEGER NOT NULL,role_name TEXT NOT NULL,agent_name TEXT NOT NULL);
++      CREATE TABLE IF NOT EXISTS memory_contexts(project_id TEXT NOT NULL,agent_id TEXT NOT NULL REFERENCES studio_agents(id),task_id TEXT NOT NULL,revision INTEGER NOT NULL,hash TEXT NOT NULL,content_json TEXT NOT NULL,PRIMARY KEY(project_id,agent_id,task_id,revision));
++      CREATE TABLE IF NOT EXISTS memory_checkpoints(id TEXT PRIMARY KEY,project_id TEXT NOT NULL,agent_id TEXT NOT NULL,task_id TEXT NOT NULL,execution_id TEXT NOT NULL REFERENCES executions(execution_id),sequence INTEGER NOT NULL,digest TEXT NOT NULL,context_revision INTEGER NOT NULL,context_hash TEXT NOT NULL,UNIQUE(execution_id,sequence));
++      CREATE TABLE IF NOT EXISTS memory_recovery_claims(checkpoint_id TEXT PRIMARY KEY REFERENCES memory_checkpoints(id),execution_id TEXT NOT NULL UNIQUE,source_execution_id TEXT NOT NULL REFERENCES executions(execution_id),approval_ref TEXT NOT NULL,supervisor_ref TEXT NOT NULL,side_effects_ref TEXT NOT NULL);
++      CREATE TRIGGER IF NOT EXISTS memory_contexts_immutable_update BEFORE UPDATE ON memory_contexts BEGIN SELECT RAISE(ABORT,'IMMUTABLE_CONTEXT'); END;
++      CREATE TRIGGER IF NOT EXISTS memory_contexts_immutable_delete BEFORE DELETE ON memory_contexts BEGIN SELECT RAISE(ABORT,'IMMUTABLE_CONTEXT'); END;
++      CREATE TRIGGER IF NOT EXISTS memory_checkpoints_immutable_update BEFORE UPDATE ON memory_checkpoints BEGIN SELECT RAISE(ABORT,'IMMUTABLE_CHECKPOINT'); END;
++      CREATE TRIGGER IF NOT EXISTS memory_checkpoints_immutable_delete BEFORE DELETE ON memory_checkpoints BEGIN SELECT RAISE(ABORT,'IMMUTABLE_CHECKPOINT'); END;
++      CREATE TABLE IF NOT EXISTS memory_checkpoint_archive(checkpoint_id TEXT PRIMARY KEY REFERENCES memory_checkpoints(id),approval_ref TEXT NOT NULL,plan_hash TEXT NOT NULL);
++      CREATE TABLE IF NOT EXISTS memory_recovery_admission(execution_id TEXT PRIMARY KEY REFERENCES memory_recovery_claims(execution_id),proof_json TEXT NOT NULL);
++      CREATE TABLE IF NOT EXISTS execution_controls(execution_id TEXT PRIMARY KEY REFERENCES executions(execution_id),controls_json TEXT NOT NULL);
++      CREATE TABLE IF NOT EXISTS execution_policy(execution_id TEXT PRIMARY KEY REFERENCES executions(execution_id),policy_json TEXT NOT NULL);
++      CREATE TRIGGER IF NOT EXISTS execution_policy_immutable_update BEFORE UPDATE ON execution_policy BEGIN SELECT RAISE(ABORT,'IMMUTABLE_EXECUTION_POLICY'); END;
++      CREATE TRIGGER IF NOT EXISTS execution_policy_immutable_delete BEFORE DELETE ON execution_policy BEGIN SELECT RAISE(ABORT,'IMMUTABLE_EXECUTION_POLICY'); END;
++      CREATE TABLE IF NOT EXISTS memory_adoptions(id TEXT PRIMARY KEY,project_id TEXT NOT NULL,agent_id TEXT NOT NULL,task_id TEXT NOT NULL,backup_digest TEXT NOT NULL,source_digest TEXT NOT NULL,context_revision INTEGER NOT NULL,plan_hash TEXT NOT NULL,approval_ref TEXT NOT NULL,supervisor_ref TEXT NOT NULL,side_effects_ref TEXT NOT NULL,minimum_epoch INTEGER NOT NULL,UNIQUE(project_id,agent_id,task_id,backup_digest));
++      CREATE UNIQUE INDEX IF NOT EXISTS memory_adoption_source_once ON memory_adoptions(project_id,agent_id,task_id,source_digest);
++      CREATE TABLE IF NOT EXISTS memory_adoption_barriers(project_id TEXT NOT NULL,agent_id TEXT NOT NULL,task_id TEXT NOT NULL,minimum_epoch INTEGER NOT NULL,PRIMARY KEY(project_id,agent_id,task_id));
++      CREATE TRIGGER IF NOT EXISTS memory_adoptions_immutable_update BEFORE UPDATE ON memory_adoptions BEGIN SELECT RAISE(ABORT,'IMMUTABLE_ADOPTION'); END;
++      CREATE TRIGGER IF NOT EXISTS memory_adoptions_immutable_delete BEFORE DELETE ON memory_adoptions BEGIN SELECT RAISE(ABORT,'IMMUTABLE_ADOPTION'); END;
++      CREATE TRIGGER IF NOT EXISTS memory_barrier_no_decrease BEFORE UPDATE ON memory_adoption_barriers WHEN NEW.minimum_epoch<OLD.minimum_epoch BEGIN SELECT RAISE(ABORT,'ADOPTION_BARRIER_DECREASE'); END;
++      CREATE TRIGGER IF NOT EXISTS memory_barrier_no_delete BEFORE DELETE ON memory_adoption_barriers BEGIN SELECT RAISE(ABORT,'IMMUTABLE_ADOPTION_BARRIER'); END;
++      CREATE TABLE IF NOT EXISTS studio_rule_versions(rule_id TEXT NOT NULL,version INTEGER NOT NULL,hash TEXT NOT NULL,body_json TEXT NOT NULL,PRIMARY KEY(rule_id,version));
++      CREATE TABLE IF NOT EXISTS execution_rules(execution_id TEXT PRIMARY KEY REFERENCES executions(execution_id),effective_json TEXT NOT NULL);
++      CREATE TABLE IF NOT EXISTS studio_task_workflows(task_id TEXT PRIMARY KEY,project_id TEXT NOT NULL,agent_id TEXT NOT NULL,workflow_id TEXT NOT NULL);
++      CREATE TRIGGER IF NOT EXISTS rules_immutable_update BEFORE UPDATE ON studio_rule_versions BEGIN SELECT RAISE(ABORT,'IMMUTABLE_RULE_VERSION'); END;
++      CREATE TRIGGER IF NOT EXISTS rules_immutable_delete BEFORE DELETE ON studio_rule_versions BEGIN SELECT RAISE(ABORT,'IMMUTABLE_RULE_VERSION'); END;
++      CREATE TRIGGER IF NOT EXISTS execution_rules_immutable_update BEFORE UPDATE ON execution_rules BEGIN SELECT RAISE(ABORT,'IMMUTABLE_EXECUTION_RULES'); END;
++      CREATE TRIGGER IF NOT EXISTS execution_rules_immutable_delete BEFORE DELETE ON execution_rules BEGIN SELECT RAISE(ABORT,'IMMUTABLE_EXECUTION_RULES'); END;
++      CREATE TRIGGER IF NOT EXISTS task_workflow_immutable_update BEFORE UPDATE ON studio_task_workflows BEGIN SELECT RAISE(ABORT,'IMMUTABLE_TASK_WORKFLOW'); END;
++      CREATE TRIGGER IF NOT EXISTS task_workflow_immutable_delete BEFORE DELETE ON studio_task_workflows BEGIN SELECT RAISE(ABORT,'IMMUTABLE_TASK_WORKFLOW'); END;
++      CREATE TABLE IF NOT EXISTS studio_rule_drafts(id TEXT PRIMARY KEY,rule_id TEXT NOT NULL,version INTEGER NOT NULL,expected_version INTEGER NOT NULL,draft_hash TEXT NOT NULL,body_json TEXT NOT NULL);
++      CREATE TABLE IF NOT EXISTS studio_rule_draft_decisions(draft_id TEXT PRIMARY KEY REFERENCES studio_rule_drafts(id),draft_hash TEXT NOT NULL,decision TEXT NOT NULL CHECK(decision IN ('approve','discard')),approval_ref TEXT NOT NULL,rule_hash TEXT);
++      CREATE TABLE IF NOT EXISTS studio_rule_archives(rule_id TEXT PRIMARY KEY,version INTEGER NOT NULL,approval_ref TEXT NOT NULL,FOREIGN KEY(rule_id,version) REFERENCES studio_rule_versions(rule_id,version));
++      CREATE TABLE IF NOT EXISTS studio_rule_migrations(id TEXT PRIMARY KEY,project_id TEXT NOT NULL,agent_id TEXT NOT NULL,task_id TEXT NOT NULL,plan_hash TEXT NOT NULL UNIQUE,old_context_hash TEXT NOT NULL,new_context_hash TEXT NOT NULL,effective_hash TEXT NOT NULL,approval_ref TEXT NOT NULL,supervisor_ref TEXT NOT NULL,side_effects_ref TEXT NOT NULL,minimum_epoch INTEGER NOT NULL);
++      CREATE TRIGGER IF NOT EXISTS rule_drafts_no_update BEFORE UPDATE ON studio_rule_drafts BEGIN SELECT RAISE(ABORT,'IMMUTABLE_RULE_DRAFT'); END;
++      CREATE TRIGGER IF NOT EXISTS rule_drafts_no_delete BEFORE DELETE ON studio_rule_drafts BEGIN SELECT RAISE(ABORT,'IMMUTABLE_RULE_DRAFT'); END;
++      CREATE TRIGGER IF NOT EXISTS rule_decisions_no_update BEFORE UPDATE ON studio_rule_draft_decisions BEGIN SELECT RAISE(ABORT,'IMMUTABLE_RULE_DECISION'); END;
++      CREATE TRIGGER IF NOT EXISTS rule_decisions_no_delete BEFORE DELETE ON studio_rule_draft_decisions BEGIN SELECT RAISE(ABORT,'IMMUTABLE_RULE_DECISION'); END;
++      CREATE TRIGGER IF NOT EXISTS rule_archives_no_update BEFORE UPDATE ON studio_rule_archives BEGIN SELECT RAISE(ABORT,'IMMUTABLE_RULE_ARCHIVE'); END;
++      CREATE TRIGGER IF NOT EXISTS rule_archives_no_delete BEFORE DELETE ON studio_rule_archives BEGIN SELECT RAISE(ABORT,'IMMUTABLE_RULE_ARCHIVE'); END;
++      CREATE TRIGGER IF NOT EXISTS rule_migrations_no_update BEFORE UPDATE ON studio_rule_migrations BEGIN SELECT RAISE(ABORT,'IMMUTABLE_RULE_MIGRATION'); END;
++      CREATE TRIGGER IF NOT EXISTS rule_migrations_no_delete BEFORE DELETE ON studio_rule_migrations BEGIN SELECT RAISE(ABORT,'IMMUTABLE_RULE_MIGRATION'); END;
++      CREATE TABLE IF NOT EXISTS host_action_intents(execution_id TEXT NOT NULL REFERENCES executions(execution_id),action_id TEXT NOT NULL,project_id TEXT NOT NULL,task_id TEXT NOT NULL,epoch INTEGER NOT NULL,effective_hash TEXT NOT NULL,effect_hash TEXT NOT NULL,kind TEXT NOT NULL CHECK(kind IN ('write','command','network')),intent_hash TEXT NOT NULL UNIQUE,PRIMARY KEY(execution_id,action_id),UNIQUE(project_id,task_id,effect_hash));
++      CREATE TABLE IF NOT EXISTS host_action_outcomes(intent_hash TEXT PRIMARY KEY REFERENCES host_action_intents(intent_hash),outcome TEXT NOT NULL CHECK(outcome IN ('completed','unknown')));
++      CREATE TABLE IF NOT EXISTS host_action_reconciliations(intent_hash TEXT PRIMARY KEY REFERENCES host_action_intents(intent_hash),receipt_json TEXT NOT NULL);
++      CREATE TRIGGER IF NOT EXISTS host_intents_no_update BEFORE UPDATE ON host_action_intents BEGIN SELECT RAISE(ABORT,'IMMUTABLE_ACTION_INTENT'); END;
++      CREATE TRIGGER IF NOT EXISTS host_intents_no_delete BEFORE DELETE ON host_action_intents BEGIN SELECT RAISE(ABORT,'IMMUTABLE_ACTION_INTENT'); END;
++      CREATE TRIGGER IF NOT EXISTS host_outcomes_no_update BEFORE UPDATE ON host_action_outcomes BEGIN SELECT RAISE(ABORT,'IMMUTABLE_ACTION_OUTCOME'); END;
++      CREATE TRIGGER IF NOT EXISTS host_outcomes_no_delete BEFORE DELETE ON host_action_outcomes BEGIN SELECT RAISE(ABORT,'IMMUTABLE_ACTION_OUTCOME'); END;
++      CREATE TRIGGER IF NOT EXISTS host_reconciliations_no_update BEFORE UPDATE ON host_action_reconciliations BEGIN SELECT RAISE(ABORT,'IMMUTABLE_ACTION_RECONCILIATION'); END;
++      CREATE TRIGGER IF NOT EXISTS host_reconciliations_no_delete BEFORE DELETE ON host_action_reconciliations BEGIN SELECT RAISE(ABORT,'IMMUTABLE_ACTION_RECONCILIATION'); END;
++      PRAGMA user_version=12;COMMIT;`);
++    this.actions=new ActionRepository(this.#db,fn=>this.#transaction(fn),this.#clock);
++    this.rules=new RuleRepository(this.#db,fn=>this.#transaction(fn));
++    this.memory=new MemoryRepository(this.#db,fn=>this.#transaction(fn),this.rules,this.actions);
++    this.registry=new StudioRegistry(this.#db,fn=>this.#transaction(()=>{if(!this.bindingsRequired())throw new Error('MANAGED_BINDINGS_REQUIRED');return fn();}),this.#clock);
++    if(options.requireBindings)this.#transaction(()=>{
++      const enabled=this.#db.prepare("SELECT value FROM studio_settings WHERE key='managed_bindings'").get() as Row|undefined;
++      if(!enabled&&this.#db.prepare("SELECT 1 FROM executions WHERE state IN ('running','paused_quota')").get())throw new Error('REGISTRY_LEGACY_EXECUTIONS_REQUIRE_RECONCILIATION');
++      this.#db.prepare("INSERT INTO studio_settings VALUES ('managed_bindings',1) ON CONFLICT(key) DO NOTHING").run();
++    });
++    }catch(error){this.#db.close();throw error;}
++  }
++  bindingsRequired():boolean{return !!this.#db.prepare("SELECT value FROM studio_settings WHERE key='managed_bindings'").get();}
++  close():void{this.#db.close();}
++  #transaction<T>(fn:()=>T):T{
++    this.#db.exec('BEGIN IMMEDIATE');
++    try{const value=fn();this.#db.exec('COMMIT');return value;}catch(e){this.#db.exec('ROLLBACK');throw e;}
++  }
++  begin(context:ExecutionContext,capabilities:Capabilities,ttlMs=35000,profile?:ProfileReference,inputHash?:string,controls?:ExecutionControls,policy?:ExecutionPolicy,rulePin?:RuleAdmission):Lease {
++    if(!Number.isSafeInteger(ttlMs)||ttlMs<1||ttlMs>3605000)throw new Error('INVALID_LEASE_TTL');
++    for(const key of ['executionId','taskId','projectId','agentId','bindingId','accountId','providerId'] as const)
++      if(!validId(context?.[key]))throw new Error('INVALID_EXECUTION_CONTEXT');
++    const safePolicy=normalizeExecutionPolicy(policy===undefined?{trust:'untrusted',externalSandboxVerified:false}:policy);
++    const safeCapabilities=normalizeCapabilities(capabilities),safeControls=controls===undefined?undefined:normalizeExecutionControls(controls);
++    if(safeControls)requireExecutionControls(safeCapabilities,safeControls);
++    return this.#transaction(()=>{
++      if(this.#db.prepare('SELECT 1 FROM executions WHERE execution_id=?').get(context.executionId))throw new Error('EXECUTION_ID_ALREADY_USED');
++      const task=this.#db.prepare('SELECT * FROM execution_tasks WHERE task_id=?').get(context.taskId) as Row|undefined;
++      if(task && task['project_id']!==context.projectId)throw new Error('TASK_PROJECT_MISMATCH');
++      if(task?.['active_execution_id']) {
++        if(Number(task['expires_at'])>this.#clock())throw new Error('TASK_ALREADY_RUNNING');
++        this.#db.prepare("UPDATE executions SET state='interrupted' WHERE execution_id=? AND state='running'").run(task['active_execution_id']);
++      }
++      const latest=this.#db.prepare('SELECT state FROM executions WHERE task_id=? ORDER BY rowid DESC LIMIT 1').get(context.taskId) as Row|undefined;
++      // No scheduler/owner-resolution endpoint exists yet. Fail closed rather than
++      // letting a fresh account/binding silently bypass a persisted quota pause.
++      if(latest?.['state']==='paused_quota')throw new Error('TASK_PAUSED_QUOTA');
++      if(this.actions.pending(context.taskId))throw new Error('ACTION_RECONCILIATION_REQUIRED');
++      this.memory.validateRecoveryAdmission(context,inputHash,safeControls,safePolicy,safeCapabilities);
++      const managed=this.#db.prepare("SELECT value FROM studio_settings WHERE key='managed_bindings'").get();
++      const identity=managed?this.registry.validateExecution(context,profile):undefined;
++      const effective=this.rules.admit(context,rulePin);
++      if(effective&&safeCapabilities.ruleEnforcement!==true)throw new Error('RULE_ENFORCEMENT_UNSUPPORTED');
++      const epoch=Number(task?.['epoch']??0)+1;
++      this.#db.prepare(`INSERT INTO execution_tasks VALUES (?,?,?,?,?) ON CONFLICT(task_id) DO UPDATE SET
++        epoch=excluded.epoch,active_execution_id=excluded.active_execution_id,expires_at=excluded.expires_at`)
++        .run(context.taskId,context.projectId,epoch,context.executionId,this.#clock()+ttlMs);
++      this.#db.prepare('INSERT INTO executions VALUES (?,?,?,?,?,?,?,?,?,0,NULL,?)').run(context.executionId,context.taskId,
++        context.projectId,context.agentId,context.bindingId,context.accountId,context.providerId,'running',epoch,JSON.stringify(safeCapabilities));
++      this.#db.prepare('INSERT INTO execution_policy VALUES (?,?)').run(context.executionId,JSON.stringify(safePolicy));
++      if(safeControls)this.#db.prepare('INSERT INTO execution_controls VALUES (?,?)').run(context.executionId,JSON.stringify(safeControls));
++      if(identity)this.#db.prepare('INSERT INTO studio_execution_identity VALUES (?,?,?,?,?)')
++        .run(identity.executionId,identity.roleId,identity.roleRevision,identity.roleName,identity.agentName);
++      if(effective){
++        this.#db.prepare('INSERT INTO studio_task_workflows VALUES (?,?,?,?) ON CONFLICT(task_id) DO NOTHING').run(context.taskId,context.projectId,context.agentId,effective.context.workflowId);
++        this.#db.prepare('INSERT INTO execution_rules VALUES (?,?)').run(context.executionId,JSON.stringify(effective));
++      }
++      return Object.freeze({executionId:context.executionId,taskId:context.taskId,epoch,...(effective?{rules:effective}:{})});
++    });
++  }
++  append(lease:Lease,event:AuditEvent,state:ExecutionState,retryAfterSeconds:number|null):void {
++    const clean=sanitizeAuditEvent(event);
++    if(clean.executionId!==lease.executionId)throw new Error('EVENT_EXECUTION_MISMATCH');
++    const expectedState=clean.type==='completed'?'completed':clean.type==='error'?
++      clean.code==='RATE_LIMIT'?'paused_quota':clean.code==='AUTH_REQUIRED'?'paused_auth':clean.code==='CANCELLED'?'cancelled':'failed':'running';
++    if(state!==expectedState || retryAfterSeconds!==(clean.type==='error'&&clean.code==='RATE_LIMIT'?clean.retryAfterSeconds??null:null))
++      throw new Error('EVENT_STATE_MISMATCH');
++    this.#transaction(()=>{
++      const task=this.#db.prepare('SELECT * FROM execution_tasks WHERE task_id=?').get(lease.taskId) as Row|undefined;
++      const execution=this.#db.prepare('SELECT * FROM executions WHERE execution_id=?').get(lease.executionId) as Row|undefined;
++      if(!task||!execution||task['epoch']!==lease.epoch||execution['epoch']!==lease.epoch||execution['task_id']!==lease.taskId)
++        throw new Error('STALE_EXECUTION_LEASE');
++      const payload=JSON.stringify(clean),existing=this.#db.prepare('SELECT payload_json FROM execution_events WHERE execution_id=? AND sequence=?')
++        .get(lease.executionId,clean.sequence) as Row|undefined;
++      if(existing){if(existing['payload_json']!==payload)throw new Error('EVENT_IDEMPOTENCY_CONFLICT');return;}
++      if(execution['state']!=='running'||task['active_execution_id']!==lease.executionId||Number(task['expires_at'])<=this.#clock())
++        throw new Error('STALE_EXECUTION_LEASE');
++      if(clean.sequence!==Number(execution['last_sequence'])+1)throw new Error('EVENT_SEQUENCE_MISMATCH');
++      const eventId=createHash('sha256').update(lease.executionId+':'+clean.sequence).digest('hex');
++      this.#db.prepare('INSERT INTO execution_events VALUES (?,?,?,?)').run(lease.executionId,clean.sequence,eventId,payload);
++      this.#db.prepare('UPDATE executions SET state=?,last_sequence=?,retry_after=? WHERE execution_id=?')
++        .run(state,clean.sequence,retryAfterSeconds,lease.executionId);
++      if(state!=='running')this.#db.prepare('UPDATE execution_tasks SET active_execution_id=NULL,expires_at=0 WHERE task_id=?').run(lease.taskId);
++    });
++  }
++  policy(executionId:string):ExecutionPolicy {
++    if(!validId(executionId)||!this.get(executionId))throw new Error('EXECUTION_NOT_FOUND');
++    const row=this.#db.prepare('SELECT policy_json FROM execution_policy WHERE execution_id=?').get(executionId) as Row|undefined;
++    return normalizeExecutionPolicy(row?JSON.parse(String(row['policy_json'])):{trust:'untrusted',externalSandboxVerified:false});
++  }
++  controls(executionId:string):ExecutionControls|undefined {
++    if(!validId(executionId))throw new Error('INVALID_EXECUTION_ID');
++    const row=this.#db.prepare('SELECT controls_json FROM execution_controls WHERE execution_id=?').get(executionId) as Row|undefined;
++    return row?normalizeExecutionControls(JSON.parse(String(row['controls_json']))):undefined;
++  }
++  get(executionId:string):ExecutionRecord|undefined {
++    const row=this.#db.prepare('SELECT * FROM executions WHERE execution_id=?').get(executionId) as Row|undefined;
++    if(!row)return undefined;
++    const capabilities=normalizeCapabilities(JSON.parse(String(row['capabilities_json'])));
++    return Object.freeze({executionId:String(row['execution_id']),taskId:String(row['task_id']),projectId:String(row['project_id']),
++      agentId:String(row['agent_id']),bindingId:String(row['binding_id']),accountId:String(row['account_id']),providerId:String(row['provider_id']),
++      state:row['state'] as ExecutionState,epoch:Number(row['epoch']),lastSequence:Number(row['last_sequence']),
++      retryAfterSeconds:row['retry_after']===null?null:Number(row['retry_after']),capabilities});
++  }
++  events(executionId:string):readonly AuditEvent[]{
++    const rows=this.#db.prepare('SELECT payload_json FROM execution_events WHERE execution_id=? ORDER BY sequence').all(executionId) as Row[];
++    return Object.freeze(rows.map(row=>Object.freeze(JSON.parse(String(row['payload_json'])) as AuditEvent)));
++  }
++  recoverInterrupted():number {
++    return this.#transaction(()=>{
++      const tasks=this.#db.prepare('SELECT task_id,active_execution_id FROM execution_tasks WHERE active_execution_id IS NOT NULL AND expires_at<=?').all(this.#clock()) as Row[];
++      for(const task of tasks){
++        this.#db.prepare("UPDATE executions SET state='interrupted' WHERE execution_id=? AND state='running'").run(task['active_execution_id']!);
++        this.#db.prepare('UPDATE execution_tasks SET epoch=epoch+1,active_execution_id=NULL,expires_at=0 WHERE task_id=?').run(task['task_id']!);
++      }
++      return tasks.length;
++    });
++  }
++}
+--- /dev/null
++++ b/packages/database/src/memory.ts
+@@ -0,0 +1,172 @@
++import type {ActionRepository} from './actions.js';
++import type {RuleRepository} from './rules.js';
++import type {RuleAdmission} from '@agent-studio/rule-engine';
++import {normalizeExecutionPolicy,requireExecutionPolicy} from '@agent-studio/provider-sdk';
++import type {ExecutionPolicy,Capabilities,ExecutionControls} from '@agent-studio/provider-sdk';
++import type {ExecutionContext} from '@agent-studio/agent-core';
++import type {DatabaseSync} from 'node:sqlite';
++import {randomUUID} from 'node:crypto';
++import {scope,strictKeys,normalizeContext,contextHash,validKey,hash,normalizeRecoveryProof} from '@agent-studio/memory-engine';
++import type {MemoryScope,ContextContent,ContextVersion,RecoveryAdmissionProof} from '@agent-studio/memory-engine';
++export interface CheckpointIndex extends MemoryScope {readonly id:string;readonly executionId:string;readonly sequence:number;readonly digest:string;readonly contextRevision:number;readonly contextHash:string}
++type Row=Record<string,string|number|null>;
++export class MemoryRepository {
++  #publishing=false;readonly #db:DatabaseSync;readonly #tx:<T>(fn:()=>T)=>T;
++  readonly #rules:RuleRepository;
++  constructor(db:DatabaseSync,tx:<T>(fn:()=>T)=>T,rules:RuleRepository,private readonly actions:ActionRepository){this.#db=db;this.#tx=tx;this.#rules=rules;}
++  withPublication<T>(fn:()=>T):T{
++    if(this.#publishing)throw new Error('CHECKPOINT_PUBLICATION_REENTRANT');
++    return this.#tx(()=>{this.#publishing=true;try{return fn();}finally{this.#publishing=false;}});
++  }
++  validateRecoveryAdmission(context:ExecutionContext,inputHash?:string,controls?:ExecutionControls,policy?:ExecutionPolicy,capabilities?:Capabilities):void{
++    if(this.actions.pending(context.taskId))throw new Error('ACTION_RECONCILIATION_REQUIRED');
++    const row=this.#db.prepare('SELECT c.*,r.source_execution_id FROM memory_recovery_claims r JOIN memory_checkpoints c ON c.id=r.checkpoint_id WHERE r.execution_id=?').get(context.executionId) as Row|undefined;
++    if(!row)return;const index=this.#index(row),latestRun=this.#db.prepare('SELECT execution_id,state FROM executions WHERE task_id=? ORDER BY rowid DESC LIMIT 1').get(index.taskId) as Row|undefined;
++    if(context.projectId!==index.projectId||context.agentId!==index.agentId||context.taskId!==index.taskId||
++      this.latest(index)?.hash!==index.contextHash||this.latestCheckpoint(index)?.id!==index.id||latestRun?.['execution_id']!==row['source_execution_id']||!['cancelled','failed','interrupted'].includes(String(latestRun?.['state'])))throw new Error('RECOVERY_CONTEXT_CHANGED_AT_ADMISSION');
++    this.#assertRecoveryRuleSource(index,String(row['source_execution_id']));
++    const proof=this.recoveryAdmission(context.executionId);
++    if(proof&&(proof.bindingId!==context.bindingId||proof.accountId!==context.accountId||proof.providerId!==context.providerId||proof.contextHash!==index.contextHash||proof.inputHash!==inputHash))throw new Error('RECOVERY_PROOF_CHANGED_AT_ADMISSION');
++    if(proof&&(!controls||controls.modelId!==proof.modelId||controls.configurationRef!==proof.counterRef||controls.maxOutputTokens!==proof.maxOutputTokens||controls.tools!=='allowed'))throw new Error('RECOVERY_CONTROLS_CHANGED_AT_ADMISSION');
++    const source=this.recoverySource(index),incoming=normalizeExecutionPolicy(policy??{trust:'untrusted',externalSandboxVerified:false});
++    if(incoming.trust!==source.policy.trust)throw new Error('RECOVERY_TRUST_CHANGED_AT_ADMISSION');
++    if(incoming.trust==='untrusted'){if(!capabilities)throw new Error('SANDBOX_REQUIRED');requireExecutionPolicy(capabilities,incoming);}
++  }
++  #assertRecoveryRuleSource(index:CheckpointIndex,sourceExecutionId:string):void {
++    if(this.#rules.required()&&(!this.#rules.execution(index.executionId)||!this.#rules.execution(sourceExecutionId)))throw new Error('RECOVERY_SOURCE_RULE_PIN_REQUIRED');
++  }
++  recoverySource(source:MemoryScope):Readonly<{executionId:string;policy:ExecutionPolicy}> {
++    const s=scope(source);if(this.actions.pending(s.taskId))throw new Error('ACTION_RECONCILIATION_REQUIRED');const row=this.#db.prepare('SELECT execution_id,project_id,agent_id,state FROM executions WHERE task_id=? ORDER BY rowid DESC LIMIT 1').get(s.taskId) as Row|undefined;
++    if(!row||row['project_id']!==s.projectId||row['agent_id']!==s.agentId||!['cancelled','failed','interrupted'].includes(String(row['state'])))throw new Error('RECOVERY_SOURCE_NOT_INTERRUPTED');
++    const saved=this.#db.prepare('SELECT policy_json FROM execution_policy WHERE execution_id=?').get(row['execution_id']!) as Row|undefined;
++    return Object.freeze({executionId:String(row['execution_id']),policy:normalizeExecutionPolicy(saved?JSON.parse(String(saved['policy_json'])):{trust:'untrusted',externalSandboxVerified:false})});
++  }
++  put(source:MemoryScope,expectedRevision:number,content:ContextContent):ContextVersion{
++    const s=scope(source),clean=normalizeContext(content);
++    if(!Number.isSafeInteger(expectedRevision)||expectedRevision<0)throw new Error('INVALID_CONTEXT_REVISION');
++    return this.#tx(()=>{
++      if(!this.#db.prepare('SELECT 1 FROM studio_agents WHERE id=? AND archived=0').get(s.agentId))throw new Error('MEMORY_AGENT_NOT_FOUND');
++      const task=this.#db.prepare('SELECT project_id FROM execution_tasks WHERE task_id=?').get(s.taskId) as Row|undefined;
++      if(task&&task['project_id']!==s.projectId)throw new Error('MEMORY_PROJECT_MISMATCH');
++      const latest=this.latest(s);if((latest?.revision??0)!==expectedRevision)throw new Error('CONTEXT_REVISION_CONFLICT');
++      const revision=expectedRevision+1,digest=contextHash(s,revision,clean);
++      this.#db.prepare('INSERT INTO memory_contexts VALUES (?,?,?,?,?,?)').run(s.projectId,s.agentId,s.taskId,revision,digest,JSON.stringify(clean));
++      return this.get(s,revision)!;
++    });
++  }
++  get(source:MemoryScope,revision:number):ContextVersion|undefined{
++    const s=scope(source);if(!Number.isSafeInteger(revision)||revision<1)throw new Error('INVALID_CONTEXT_REVISION');
++    const row=this.#db.prepare('SELECT * FROM memory_contexts WHERE project_id=? AND agent_id=? AND task_id=? AND revision=?').get(s.projectId,s.agentId,s.taskId,revision) as Row|undefined;
++    if(!row)return undefined;const content=normalizeContext(JSON.parse(String(row['content_json'])) as ContextContent),digest=contextHash(s,revision,content);
++    if(digest!==row['hash'])throw new Error('CONTEXT_CHECKSUM_MISMATCH');return Object.freeze({...s,revision,hash:digest,content});
++  }
++  latest(source:MemoryScope):ContextVersion|undefined{
++    const s=scope(source),row=this.#db.prepare('SELECT revision FROM memory_contexts WHERE project_id=? AND agent_id=? AND task_id=? ORDER BY revision DESC LIMIT 1').get(s.projectId,s.agentId,s.taskId) as Row|undefined;
++    return row?this.get(s,Number(row['revision'])):undefined;
++  }
++  #index(row:Row):CheckpointIndex{return Object.freeze({id:String(row['id']),projectId:String(row['project_id']),agentId:String(row['agent_id']),taskId:String(row['task_id']),executionId:String(row['execution_id']),sequence:Number(row['sequence']),digest:String(row['digest']),contextRevision:Number(row['context_revision']),contextHash:String(row['context_hash'])});}
++  publish(source:MemoryScope,executionId:string,sequence:number,revision:number,digest:string):CheckpointIndex{
++    const s=scope(source);if(!validKey(executionId)||!Number.isSafeInteger(sequence)||sequence<1||!/^[a-f0-9]{64}$/.test(digest))throw new Error('INVALID_CHECKPOINT');
++    const publish=()=>{
++      const context=this.latest(s);if(!context||context.revision!==revision)throw new Error('CHECKPOINT_CONTEXT_CHANGED');
++      const execution=this.#db.prepare('SELECT * FROM executions WHERE execution_id=?').get(executionId) as Row|undefined;
++      if(!execution||execution['project_id']!==s.projectId||execution['agent_id']!==s.agentId||execution['task_id']!==s.taskId||execution['last_sequence']!==sequence||execution['state']==='running'||execution['state']==='interrupted')throw new Error('CHECKPOINT_EXECUTION_NOT_STABLE');
++      const barrier=this.#db.prepare('SELECT minimum_epoch FROM memory_adoption_barriers WHERE project_id=? AND agent_id=? AND task_id=?').get(s.projectId,s.agentId,s.taskId) as Row|undefined;
++      if(barrier&&Number(execution['epoch'])<Number(barrier['minimum_epoch']))throw new Error('CHECKPOINT_PREADOPTION_EXECUTION');
++      // An older task execution must not publish after another execution began.
++      const task=this.#db.prepare('SELECT epoch FROM execution_tasks WHERE task_id=?').get(s.taskId) as Row;
++      if(task['epoch']!==execution['epoch'])throw new Error('STALE_CHECKPOINT_WRITER');
++      const old=this.#db.prepare('SELECT * FROM memory_checkpoints WHERE execution_id=? AND sequence=?').get(executionId,sequence) as Row|undefined;
++      if(old){if(old['digest']!==digest)throw new Error('CHECKPOINT_SEQUENCE_CONFLICT');return this.#index(old);}
++      const id=randomUUID();this.#db.prepare('INSERT INTO memory_checkpoints VALUES (?,?,?,?,?,?,?,?,?)').run(id,s.projectId,s.agentId,s.taskId,executionId,sequence,digest,revision,context.hash);
++      return this.#index(this.#db.prepare('SELECT * FROM memory_checkpoints WHERE id=?').get(id) as Row);
++    };return this.#publishing?publish():this.#tx(publish);
++  }
++  latestCheckpoint(source:MemoryScope):CheckpointIndex|undefined{
++    const s=scope(source),row=this.#db.prepare('SELECT * FROM memory_checkpoints WHERE project_id=? AND agent_id=? AND task_id=? ORDER BY rowid DESC LIMIT 1').get(s.projectId,s.agentId,s.taskId) as Row|undefined;
++    return row?this.#index(row):undefined;
++  }
++  checkpointHistory(source:MemoryScope):readonly CheckpointIndex[]{
++    const s=scope(source);return Object.freeze((this.#db.prepare('SELECT * FROM memory_checkpoints WHERE project_id=? AND agent_id=? AND task_id=? ORDER BY rowid DESC').all(s.projectId,s.agentId,s.taskId) as Row[]).map(row=>this.#index(row)));
++  }
++  retentionPlan(source:MemoryScope,keepLast:number):Readonly<{scope:MemoryScope;keepLast:number;protectedIds:readonly string[];archiveIds:readonly string[];hash:string}>{
++    const s=scope(source);if(!Number.isSafeInteger(keepLast)||keepLast<1||keepLast>10000)throw new Error('INVALID_RETENTION_POLICY');
++    const history=this.checkpointHistory(s),protectedIds:string[]=[],archiveIds:string[]=[];
++    for(const [i,index] of history.entries()){
++      if(i<keepLast||this.#db.prepare('SELECT 1 FROM memory_recovery_claims WHERE checkpoint_id=?').get(index.id))protectedIds.push(index.id);
++      else if(!this.#db.prepare('SELECT 1 FROM memory_checkpoint_archive WHERE checkpoint_id=?').get(index.id))archiveIds.push(index.id);
++    }
++    const body={scope:s,keepLast,protectedIds:Object.freeze(protectedIds),archiveIds:Object.freeze(archiveIds)};
++    return Object.freeze({...body,hash:hash(JSON.stringify({...body,contextHash:this.latest(s)?.hash??null,history:history.map(x=>[x.id,x.digest])}))});
++  }
++  archiveCheckpoints(source:MemoryScope,keepLast:number,expectedPlanHash:string,approvalRef:string):number{
++    if(!validKey(approvalRef)||!/^[a-f0-9]{64}$/.test(expectedPlanHash))throw new Error('INVALID_RETENTION_APPROVAL');
++    return this.#tx(()=>{
++      const plan=this.retentionPlan(source,keepLast);if(plan.hash!==expectedPlanHash)throw new Error('RETENTION_PLAN_CHANGED');
++      for(const id of plan.archiveIds)this.#db.prepare('INSERT INTO memory_checkpoint_archive VALUES (?,?,?)').run(id,approvalRef,plan.hash);
++      return plan.archiveIds.length;
++    });
++  }
++  checkpointArchived(id:string):boolean{
++    if(!validKey(id))throw new Error('INVALID_CHECKPOINT_ID');return !!this.#db.prepare('SELECT 1 FROM memory_checkpoint_archive WHERE checkpoint_id=?').get(id);
++  }
++  adoptionPlan(source:MemoryScope,incoming:ContextContent,sourceDigest:string,backupDigest:string):Readonly<{hash:string;revision:number;minimumEpoch:number}>{
++    const s=scope(source),content=normalizeContext(incoming),current=this.latest(s);
++    if(!current||![sourceDigest,backupDigest].every(x=>/^[a-f0-9]{64}$/.test(x)))throw new Error('ADOPTION_AUTHORITY_REQUIRED');
++    for(const key of ['requirements','decisions','ruleVersionHashes','workflowVersion','completedSteps','pendingActions'] as const)
++      if(JSON.stringify(content[key])!==JSON.stringify(current.content[key]))throw new Error('ADOPTION_AUTHORITY_MISMATCH');
++    if(this.#db.prepare('SELECT 1 FROM memory_adoptions WHERE project_id=? AND agent_id=? AND task_id=? AND (backup_digest=? OR source_digest=?)').get(s.projectId,s.agentId,s.taskId,backupDigest,sourceDigest))throw new Error('ADOPTION_ALREADY_APPLIED');
++    const agent=this.#db.prepare('SELECT id,revision,archived FROM studio_agents WHERE id=?').get(s.agentId) as Row|undefined;
++    if(!agent||agent['archived']!==0)throw new Error('ADOPTION_AGENT_UNAVAILABLE');
++    const task=this.#db.prepare('SELECT * FROM execution_tasks WHERE task_id=?').get(s.taskId) as Row|undefined;
++    if(task&&task['project_id']!==s.projectId)throw new Error('ADOPTION_SCOPE_MISMATCH');
++    const latest=this.#db.prepare('SELECT * FROM executions WHERE task_id=? ORDER BY rowid DESC LIMIT 1').get(s.taskId) as Row|undefined;
++    if(latest&&latest['agent_id']!==s.agentId)throw new Error('ADOPTION_SCOPE_MISMATCH');
++    if(latest&&['running','paused_quota','paused_auth'].includes(String(latest['state'])))throw new Error('ADOPTION_TASK_NOT_QUIESCENT');
++    const claims=this.#db.prepare('SELECT r.* FROM memory_recovery_claims r JOIN memory_checkpoints c ON c.id=r.checkpoint_id WHERE c.project_id=? AND c.agent_id=? AND c.task_id=? ORDER BY r.checkpoint_id').all(s.projectId,s.agentId,s.taskId);
++    const proofs=this.#db.prepare('SELECT p.* FROM memory_recovery_admission p JOIN memory_recovery_claims r ON r.execution_id=p.execution_id JOIN memory_checkpoints c ON c.id=r.checkpoint_id WHERE c.project_id=? AND c.agent_id=? AND c.task_id=? ORDER BY p.execution_id').all(s.projectId,s.agentId,s.taskId);
++    const minimumEpoch=Number(task?.['epoch']??0)+1;
++    return Object.freeze({revision:current.revision+1,minimumEpoch,hash:hash(JSON.stringify({scope:s,sourceDigest,backupDigest,currentHash:current.hash,content,agent,task:task??null,latest:latest??null,claims,proofs,checkpoint:this.latestCheckpoint(s)??null,barrier:this.#db.prepare('SELECT * FROM memory_adoption_barriers WHERE project_id=? AND agent_id=? AND task_id=?').get(s.projectId,s.agentId,s.taskId)??null}))});
++  }
++  adopt(source:MemoryScope,incoming:ContextContent,sourceDigest:string,backupDigest:string,planHash:string,receipt:{approvalRef:string;supervisorRef:string;sideEffectsRef:string}):Readonly<{id:string;context:ContextVersion;sourceClaims:'unknown';executable:false}>{
++    const s=scope(source),content=normalizeContext(incoming);strictKeys(receipt,['approvalRef','supervisorRef','sideEffectsRef']);const approval=Object.freeze({...receipt});
++    if(![approval.approvalRef,approval.supervisorRef,approval.sideEffectsRef].every(validKey)||!/^[a-f0-9]{64}$/.test(planHash))throw new Error('INVALID_ADOPTION_RECEIPT');
++    return this.#tx(()=>{
++      const plan=this.adoptionPlan(s,content,sourceDigest,backupDigest);if(plan.hash!==planHash)throw new Error('ADOPTION_PLAN_CHANGED');
++      const id=randomUUID(),digest=contextHash(s,plan.revision,content);
++      this.#db.prepare('INSERT INTO memory_contexts VALUES (?,?,?,?,?,?)').run(s.projectId,s.agentId,s.taskId,plan.revision,digest,JSON.stringify(content));
++      this.#db.prepare('INSERT INTO memory_adoptions VALUES (?,?,?,?,?,?,?,?,?,?,?,?)').run(id,s.projectId,s.agentId,s.taskId,backupDigest,sourceDigest,plan.revision,planHash,approval.approvalRef,approval.supervisorRef,approval.sideEffectsRef,plan.minimumEpoch);
++      this.#db.prepare('INSERT INTO memory_adoption_barriers VALUES (?,?,?,?) ON CONFLICT(project_id,agent_id,task_id) DO UPDATE SET minimum_epoch=MAX(minimum_epoch,excluded.minimum_epoch)').run(s.projectId,s.agentId,s.taskId,plan.minimumEpoch);
++      return Object.freeze({id,context:this.get(s,plan.revision)!,sourceClaims:'unknown' as const,executable:false as const});
++    });
++  }
++  recoveryAdmission(executionId:string):RecoveryAdmissionProof|undefined{
++    if(!validKey(executionId))throw new Error('INVALID_EXECUTION_ID');
++    const row=this.#db.prepare('SELECT proof_json FROM memory_recovery_admission WHERE execution_id=?').get(executionId) as Row|undefined;
++    return row?normalizeRecoveryProof(JSON.parse(String(row['proof_json'])) as RecoveryAdmissionProof):undefined;
++  }
++  claimRecovery(index:CheckpointIndex,newExecutionId:string,receipt:{approvalRef:string;supervisorRef:string;sideEffectsRef:string},sourceProof?:RecoveryAdmissionProof,expectedSourceExecutionId?:string,rulePin?:RuleAdmission):void{
++    const s=scope(index);if(![newExecutionId,receipt?.approvalRef,receipt?.supervisorRef,receipt?.sideEffectsRef].every(validKey))throw new Error('INVALID_RECOVERY_RECEIPT');
++    if(expectedSourceExecutionId!==undefined&&!validKey(expectedSourceExecutionId))throw new Error('INVALID_RECOVERY_SOURCE');
++    const proof=sourceProof?normalizeRecoveryProof(sourceProof):undefined;
++    this.#tx(()=>{
++      if(this.actions.pending(s.taskId))throw new Error('ACTION_RECONCILIATION_REQUIRED');
++      const latest=this.latestCheckpoint(s),context=this.latest(s);
++      if(!latest||latest.id!==index.id||latest.digest!==index.digest||context?.hash!==index.contextHash)throw new Error('RECOVERY_CONTEXT_CHANGED');
++      const original=this.#db.prepare('SELECT * FROM executions WHERE task_id=? ORDER BY rowid DESC LIMIT 1').get(s.taskId) as Row;
++      if(!original||!['cancelled','failed','interrupted'].includes(String(original['state']))||original['agent_id']!==s.agentId||original['project_id']!==s.projectId)throw new Error('RECOVERY_SOURCE_NOT_INTERRUPTED');
++      this.#assertRecoveryRuleSource(index,String(original['execution_id']));
++      if(expectedSourceExecutionId!==undefined&&original['execution_id']!==expectedSourceExecutionId)throw new Error('RECOVERY_SOURCE_CHANGED');
++      if(this.#db.prepare("SELECT 1 FROM executions WHERE task_id=? AND state='running'").get(s.taskId))throw new Error('RECOVERY_TASK_RUNNING');
++      if(this.#db.prepare('SELECT 1 FROM executions WHERE execution_id=?').get(newExecutionId))throw new Error('RECOVERY_EXECUTION_ALREADY_EXISTS');
++      if(this.#db.prepare('SELECT 1 FROM memory_recovery_claims WHERE checkpoint_id=? OR execution_id=?').get(index.id,newExecutionId))throw new Error('RECOVERY_ALREADY_CLAIMED');
++      if(proof){
++        const selection=this.#db.prepare('SELECT b.id AS binding_id,a.id AS account_id,a.provider_id FROM studio_bindings b JOIN studio_accounts a ON a.id=b.account_id WHERE b.agent_id=? AND b.ended_at IS NULL').get(s.agentId) as Row|undefined;
++        if(selection?.['binding_id']!==proof.bindingId||selection['account_id']!==proof.accountId||selection['provider_id']!==proof.providerId||proof.contextHash!==index.contextHash)throw new Error('RECOVERY_PROOF_BINDING_CHANGED');
++      }
++      this.#rules.admit({executionId:newExecutionId,projectId:s.projectId,agentId:s.agentId,taskId:s.taskId,bindingId:proof?.bindingId??'preflight',accountId:proof?.accountId??'preflight',providerId:proof?.providerId??'preflight'},rulePin);
++      this.#db.prepare('INSERT INTO memory_recovery_claims VALUES (?,?,?,?,?,?)').run(index.id,newExecutionId,original['execution_id']!,receipt.approvalRef,receipt.supervisorRef,receipt.sideEffectsRef);
++      if(proof)this.#db.prepare('INSERT INTO memory_recovery_admission VALUES (?,?)').run(newExecutionId,JSON.stringify(proof));
++    });
++  }
++}
+--- /dev/null
++++ b/packages/providers/headless/src/rule-host.ts
+@@ -0,0 +1,103 @@
++import type {Stats} from 'node:fs';
++import {constants as C,openSync,closeSync,fstatSync,lstatSync,realpathSync,readdirSync,readSync,writeFileSync,fsyncSync} from 'node:fs';
++import {isAbsolute,join,dirname} from 'node:path';
++import {createHash} from 'node:crypto';
++import {compileHostInstructions} from '@agent-studio/rule-engine';
++import type {EffectiveRules,Permissions,HostInstructionEnvelope,HostActionLedger,HostActionReservation} from '@agent-studio/rule-engine';
++import {validId} from '@agent-studio/provider-sdk';
++export interface HostPolicy extends Permissions {readonly read:'deny'|'allow'}
++interface Base {readonly executionId:string;readonly actionId:string}
++export type HostAction=Base&(
++ {readonly kind:'read';readonly path:string}|{readonly kind:'write';readonly path:string;readonly text:string}|
++ {readonly kind:'command';readonly commandId:string}|{readonly kind:'network';readonly url:string}|{readonly kind:'merge'});
++export type HostActionResult=Readonly<{kind:'read';text:string;sha256:string}|{kind:'write';bytes:number;sha256:string}|{kind:'command';exitCode:number}|{kind:'network';status:number}>;
++export interface RuleHostOptions {
++ readonly execution:Readonly<{executionId:string;projectId:string;taskId:string}>;readonly rules:EffectiveRules;readonly expectedHash:string;
++ readonly ledger?:HostActionLedger;readonly requireDurableLedger?:boolean;readonly workspace:string;readonly tools?:'none'|'allowed';readonly policy:HostPolicy;readonly commandIds:readonly string[];readonly origins:readonly string[];readonly maxActions?:number;
++ readonly command?:(commandId:string,signal:AbortSignal)=>Promise<{exitCode:number}>;
++ readonly network?:(url:string,signal:AbortSignal)=>Promise<{status:number}>;
++}
++function keys(v:unknown,allowed:readonly string[]):asserts v is Record<string,unknown>{if(!v||typeof v!=='object'||Array.isArray(v)||Object.keys(v).some(k=>!allowed.includes(k)))throw new Error('HOST_ACTION_INVALID');}
++const hash=(v:string|Buffer)=>createHash('sha256').update(v).digest('hex');
++function protectedName(name:string):boolean{return /^\./.test(name)||/^(agents|claude|gemini)\.md$/i.test(name)||/(auth|credential|secret|token|cookie|session|config|password|private)/i.test(name);}
++function relativePath(value:unknown):string{
++ if(typeof value!=='string'||!value||value.length>512||value.split('/').some(part=>!part||!/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$/.test(part)||part.includes('..')||protectedName(part)))throw new Error('HOST_FILE_DENIED');return value;
++}
++function privateDir(path:string):Stats{
++ for(let at=path;;at=dirname(at)){const s=lstatSync(at);if(s.isSymbolicLink()||!s.isDirectory())throw new Error('HOST_FILE_DENIED');if(dirname(at)===at)break;}
++ const s=lstatSync(path);if(realpathSync(path)!==path||s.uid!==process.getuid?.()||(s.mode&0o077))throw new Error('HOST_FILE_DENIED');return s;
++}
++function httpsURL(text:unknown):URL{
++ if(typeof text!=='string'||text.length>4096)throw new Error('HOST_NETWORK_DENIED');let url:URL;try{url=new URL(text);}catch{throw new Error('HOST_NETWORK_DENIED');}
++ if(url.protocol!=='https:'||url.username||url.password||url.hash||url.href!==text)throw new Error('HOST_NETWORK_DENIED');return url;
++}
++/** Trusted host dispatcher. Filesystem checks are NOT an OS sandbox; injected
++ * command/network handlers must respect signal and cannot bypass this boundary.
++ * Action reservations are per-instance, never cross-restart exactly-once proof.
++ */
++export class RuleHostGateway {
++ readonly #ledger:HostActionLedger|undefined;readonly #envelope:HostInstructionEnvelope;readonly #executionId:string;readonly #root:string;readonly #identity:Readonly<{ino:number;dev:number}>;
++ readonly #tools:'none'|'allowed';readonly #policy:HostPolicy;readonly #commands:ReadonlySet<string>;readonly #origins:ReadonlySet<string>;readonly #max:number;
++ readonly #command:RuleHostOptions['command'];readonly #network:RuleHostOptions['network'];readonly #ids=new Set<string>();readonly #effects=new Set<string>();#pending=0;#cleanupUnconfirmed=false;
++ constructor(options:RuleHostOptions){
++  if(options.requireDurableLedger!==undefined&&typeof options.requireDurableLedger!=='boolean')throw new Error('HOST_LEDGER_INVALID');
++  if(options.ledger){if(typeof options.ledger.reserve!=='function'||typeof options.ledger.finish!=='function')throw new Error('HOST_LEDGER_INVALID');this.#ledger=Object.freeze({reserve:options.ledger.reserve.bind(options.ledger),finish:options.ledger.finish.bind(options.ledger)});}else this.#ledger=undefined;
++  if(options.requireDurableLedger&&!this.#ledger)throw new Error('HOST_DURABLE_LEDGER_REQUIRED');
++  keys(options.execution,['executionId','projectId','taskId']);if(![options.execution.executionId,options.execution.projectId,options.execution.taskId].every(validId))throw new Error('HOST_BINDING_INVALID');
++  this.#envelope=compileHostInstructions(options.rules,options.expectedHash);if(this.#envelope.context.projectId!==options.execution.projectId||this.#envelope.context.taskId!==options.execution.taskId)throw new Error('HOST_BINDING_INVALID');this.#executionId=options.execution.executionId;
++  this.#tools=options.tools===undefined?'none':options.tools;if(this.#tools!=='none'&&this.#tools!=='allowed')throw new Error('HOST_POLICY_INVALID');
++  keys(options.policy,['read','network','write','commands','merge']);for(const k of ['read','network','write','commands'] as const)if(!['deny','allow'].includes(options.policy[k]))throw new Error('HOST_POLICY_INVALID');if(!['deny','approval-required'].includes(options.policy.merge))throw new Error('HOST_POLICY_INVALID');
++  this.#policy=Object.freeze({read:options.policy.read,network:options.policy.network,write:options.policy.write,commands:options.policy.commands,merge:options.policy.merge});
++  if(!Array.isArray(options.commandIds)||options.commandIds.length>128||options.commandIds.some(x=>!validId(x))||new Set(options.commandIds).size!==options.commandIds.length||!Array.isArray(options.origins)||options.origins.length>128||options.origins.some(x=>typeof x!=='string'))throw new Error('HOST_ALLOWLIST_INVALID');
++  this.#commands=new Set(options.commandIds);const origins=options.origins.map(x=>{const url=httpsURL(x+'/');if(url.origin!==x)throw new Error('HOST_ALLOWLIST_INVALID');return x;});if(new Set(origins).size!==origins.length)throw new Error('HOST_ALLOWLIST_INVALID');this.#origins=new Set(origins);
++  if(options.command!==undefined&&typeof options.command!=='function'||options.network!==undefined&&typeof options.network!=='function')throw new Error('HOST_HANDLER_INVALID');this.#command=options.command;this.#network=options.network;
++  this.#max=options.maxActions??128;if(!Number.isSafeInteger(this.#max)||this.#max<1||this.#max>1000)throw new Error('HOST_ACTION_LIMIT');
++  if(typeof options.workspace!=='string'||!isAbsolute(options.workspace))throw new Error('HOST_FILE_DENIED');this.#root=options.workspace;const root=privateDir(this.#root);this.#identity=Object.freeze({ino:root.ino,dev:root.dev});
++  let entries=0;const preflight=(directory:string)=>{for(const name of readdirSync(directory)){if(++entries>5000)throw new Error('HOST_WORKSPACE_LIMIT');const s=lstatSync(join(directory,name));if(s.isSymbolicLink()||!s.isDirectory()&&!s.isFile()||s.isFile()&&s.nlink!==1)throw new Error('HOST_FILE_DENIED');if(!protectedName(name)&&s.isDirectory())preflight(join(directory,name));}};preflight(this.#root);
++ }
++ get durability():'persistent'|'memory-only'{return this.#ledger?'persistent':'memory-only';}
++ get envelope():HostInstructionEnvelope{return this.#envelope;}
++ get idle():boolean{return this.#pending===0&&!this.#cleanupUnconfirmed;}
++ #check(signal:AbortSignal):void{if(!(signal instanceof AbortSignal))throw new Error('HOST_SIGNAL_INVALID');if(signal.aborted)throw new Error('HOST_ACTION_CANCELLED');}
++ #path(path:string):string{
++  const root=privateDir(this.#root);if(root.ino!==this.#identity.ino||root.dev!==this.#identity.dev)throw new Error('HOST_FILE_DENIED');const parts=path.split('/');let current=this.#root;
++  for(const part of parts.slice(0,-1)){current=join(current,part);privateDir(current);}return join(current,parts.at(-1)!);
++ }
++ async dispatch(source:HostAction,signal:AbortSignal):Promise<HostActionResult>{
++  this.#check(signal);if(this.#cleanupUnconfirmed)throw new Error('HOST_CLEANUP_UNCONFIRMED');if(this.#tools==='none')throw new Error('HOST_TOOLS_DISABLED');keys(source,['executionId','actionId','kind','path','text','commandId','url']);if(source.executionId!==this.#executionId||!validId(source.actionId))throw new Error('HOST_BINDING_INVALID');
++  let action:HostAction;switch(source.kind){
++   case 'read':keys(source,['executionId','actionId','kind','path']);action=Object.freeze({executionId:source.executionId,actionId:source.actionId,kind:'read',path:relativePath(source.path)});break;
++   case 'write':keys(source,['executionId','actionId','kind','path','text']);if(typeof source.text!=='string'||Buffer.byteLength(source.text)>262144)throw new Error('HOST_ACTION_INVALID');action=Object.freeze({executionId:source.executionId,actionId:source.actionId,kind:'write',path:relativePath(source.path),text:source.text});break;
++   case 'command':keys(source,['executionId','actionId','kind','commandId']);if(!validId(source.commandId))throw new Error('HOST_ACTION_INVALID');action=Object.freeze({executionId:source.executionId,actionId:source.actionId,kind:'command',commandId:source.commandId});break;
++   case 'network':keys(source,['executionId','actionId','kind','url']);action=Object.freeze({executionId:source.executionId,actionId:source.actionId,kind:'network',url:httpsURL(source.url).href});break;
++   case 'merge':keys(source,['executionId','actionId','kind']);action=Object.freeze({executionId:source.executionId,actionId:source.actionId,kind:'merge'});break;
++   default:throw new Error('HOST_ACTION_INVALID');
++  }
++  if(this.#ids.has(action.actionId))throw new Error('HOST_ACTION_ALREADY_CONSUMED');if(this.#ids.size>=this.#max)throw new Error('HOST_ACTION_LIMIT');this.#ids.add(action.actionId);
++  const {actionId:ignored,...payload}=action;void ignored;const effectHash=hash(JSON.stringify(payload));if(action.kind!=='read'&&this.#effects.has(effectHash))throw new Error('HOST_EFFECT_ALREADY_CONSUMED');if(action.kind!=='read')this.#effects.add(effectHash);
++  this.#check(signal);if(action.kind==='merge')throw new Error('HOST_MERGE_APPROVAL_UNAVAILABLE');
++  if(action.kind==='read'&&this.#policy.read!=='allow'||action.kind==='write'&&(this.#policy.write!=='allow'||this.#envelope.permissions.write!=='allow')||action.kind==='command'&&(this.#policy.commands!=='allow'||this.#envelope.permissions.commands!=='allow'||!this.#commands.has(action.commandId))||action.kind==='network'&&(this.#policy.network!=='allow'||this.#envelope.permissions.network!=='allow'||!this.#origins.has(new URL(action.url).origin)))throw new Error('HOST_PERMISSION_DENIED');
++  if(action.kind==='command'&&!this.#command||action.kind==='network'&&!this.#network)throw new Error('HOST_ACTION_UNSUPPORTED');
++  let reservation:HostActionReservation|undefined;
++  if(this.#ledger&&action.kind!=='read'){const {executionId:ignoredExecution,...effect}=payload;void ignoredExecution;try{reservation=this.#ledger.reserve(Object.freeze({executionId:this.#executionId,actionId:action.actionId,effectiveHash:this.#envelope.effectiveHash,effectHash:hash(JSON.stringify(effect)),kind:action.kind}));if(!reservation||!/^[a-f0-9]{64}$/.test(reservation.intentHash))throw new Error();}catch{throw new Error('HOST_LEDGER_DENIED');}}
++  this.#pending++;
++  try{
++   this.#check(signal);const result=await this.#perform(action,signal);if(signal.aborted)throw new Error('HOST_EFFECT_OUTCOME_UNKNOWN');
++   if(reservation)try{this.#ledger!.finish(reservation,'completed');}catch{this.#cleanupUnconfirmed=true;throw new Error('HOST_EFFECT_OUTCOME_UNKNOWN');}
++   return result;
++  }catch(error){if(reservation)try{this.#ledger!.finish(reservation,'unknown');}catch{this.#cleanupUnconfirmed=true;}throw error;}finally{this.#pending--;}
++ }
++ async #perform(action:Exclude<HostAction,{kind:'merge'}>,signal:AbortSignal):Promise<HostActionResult>{
++
++   if(action.kind==='read'||action.kind==='write'){
++    let fd:number|undefined,created=false;try{
++     const path=this.#path(action.path);if(action.kind==='read'){const s=lstatSync(path);if(!s.isFile()||s.isSymbolicLink())throw new Error();}
++     fd=openSync(path,action.kind==='read'?C.O_RDONLY|C.O_NOFOLLOW|C.O_NONBLOCK:C.O_WRONLY|C.O_CREAT|C.O_EXCL|C.O_NOFOLLOW|C.O_NONBLOCK,0o600);if(action.kind==='write')created=true;const s=fstatSync(fd);if(!s.isFile()||s.nlink!==1||s.uid!==process.getuid?.()||(s.mode&0o077)||s.size>262144)throw new Error();this.#check(signal);
++     if(action.kind==='read'){const buffer=Buffer.alloc(262145);let size=0;for(;;){const n=readSync(fd,buffer,size,buffer.length-size,size);size+=n;if(size>262144)throw new Error();if(!n)break;}const data=buffer.subarray(0,size);return Object.freeze({kind:'read',text:data.toString('utf8'),sha256:hash(data)});}
++     writeFileSync(fd,action.text);fsyncSync(fd);return Object.freeze({kind:'write',bytes:Buffer.byteLength(action.text),sha256:hash(action.text)});
++    }catch{throw new Error(created?'HOST_EFFECT_OUTCOME_UNKNOWN':'HOST_FILE_DENIED');}finally{if(fd!==undefined)try{closeSync(fd);}catch{this.#cleanupUnconfirmed=true;throw new Error(created?'HOST_EFFECT_OUTCOME_UNKNOWN':'HOST_FILE_DENIED');}}
++   }
++   if(action.kind==='command'){let result:{exitCode:number};try{result=await this.#command!(action.commandId,signal);}catch{throw new Error('HOST_EFFECT_OUTCOME_UNKNOWN');}if(signal.aborted)throw new Error('HOST_EFFECT_OUTCOME_UNKNOWN');try{keys(result,['exitCode']);if(!Number.isSafeInteger(result.exitCode)||result.exitCode<0||result.exitCode>255)throw new Error();return Object.freeze({kind:'command',exitCode:result.exitCode});}catch{throw new Error('HOST_EFFECT_OUTCOME_UNKNOWN');}}
++   let result:{status:number};try{result=await this.#network!(action.url,signal);}catch{throw new Error('HOST_EFFECT_OUTCOME_UNKNOWN');}if(signal.aborted)throw new Error('HOST_EFFECT_OUTCOME_UNKNOWN');try{keys(result,['status']);if(!Number.isSafeInteger(result.status)||result.status<100||result.status>599)throw new Error();return Object.freeze({kind:'network',status:result.status});}catch{throw new Error('HOST_EFFECT_OUTCOME_UNKNOWN');}
++ }
++}
+--- /dev/null
++++ b/packages/rule-engine/src/index.ts
+@@ -0,0 +1,67 @@
++import {createHash} from 'node:crypto';
++export type RuleScope=Readonly<{type:'global'}|{type:'project'|'role'|'workflow'|'task';id:string}>;
++export interface RuleInput {readonly id:string;readonly version:number;readonly scope:RuleScope;readonly kind:'instruction'|'permission';readonly key:string;readonly value:string;readonly mandatory:boolean;readonly approvalRef:string}
++export interface RuleVersion extends RuleInput {readonly hash:string}
++export interface RuleContext {readonly projectId:string;readonly roleId:string;readonly workflowId:string;readonly taskId:string}
++export interface Permissions {readonly network:'deny'|'allow';readonly write:'deny'|'allow';readonly commands:'deny'|'allow';readonly merge:'deny'|'approval-required'}
++export interface EffectiveRules {readonly context:RuleContext;readonly versions:readonly RuleVersion[];readonly ruleVersionHashes:readonly string[];readonly instructions:Readonly<Record<string,string>>;readonly permissions:Permissions;readonly hash:string}
++const digest=(v:unknown)=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
++const id=(v:unknown):v is string=>typeof v==='string'&&/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(v);
++function keys(value:unknown,allowed:readonly string[]):asserts value is Record<string,unknown>{if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).some(k=>!allowed.includes(k)))throw new Error('INVALID_RULE_SCHEMA');}
++function normalized(input:RuleInput):RuleInput{
++ keys(input,['id','version','scope','kind','key','value','mandatory','approvalRef']);
++ if(!id(input.id)||!id(input.key)||!id(input.approvalRef)||!Number.isSafeInteger(input.version)||input.version<1||typeof input.mandatory!=='boolean'||!['instruction','permission'].includes(input.kind)||typeof input.value!=='string'||!input.value.trim()||input.value.length>32768)throw new Error('INVALID_RULE');
++ const s=input.scope;keys(s,s?.type==='global'?['type']:['type','id']);let scope:RuleScope;
++ if(s.type==='global')scope=Object.freeze({type:'global'});
++ else{if(!['project','role','workflow','task'].includes(s.type)||!id(s.id))throw new Error('INVALID_RULE_SCOPE');scope=Object.freeze({type:s.type,id:s.id});}
++ if(input.kind==='permission'&&(!['network','write','commands','merge'].includes(input.key)||!(input.key==='merge'?['deny','approval-required']:['deny','allow']).includes(input.value)))throw new Error('INVALID_RULE_PERMISSION');
++ return Object.freeze({id:input.id,version:input.version,scope,kind:input.kind,key:input.key,value:input.value,mandatory:input.mandatory,approvalRef:input.approvalRef});
++}
++export function createRuleVersion(input:RuleInput):RuleVersion {const rule=normalized(input);return Object.freeze({...rule,hash:digest(rule)});}
++export function verifyRuleVersion(input:RuleVersion):RuleVersion{
++ keys(input,['id','version','scope','kind','key','value','mandatory','approvalRef','hash']);
++ const {hash,...body}=input,rule=createRuleVersion(body);if(hash!==rule.hash)throw new Error('RULE_HASH_MISMATCH');return rule;
++}
++/** Pure preview/pinning, not an external permission grant or OS boundary. */
++export function resolveRules(source:readonly RuleVersion[],sourceContext:RuleContext):EffectiveRules{
++ keys(sourceContext,['projectId','roleId','workflowId','taskId']);if(![sourceContext.projectId,sourceContext.roleId,sourceContext.workflowId,sourceContext.taskId].every(id))throw new Error('INVALID_RULE_CONTEXT');
++ const context=Object.freeze({projectId:sourceContext.projectId,roleId:sourceContext.roleId,workflowId:sourceContext.workflowId,taskId:sourceContext.taskId});
++ if(!Array.isArray(source)||source.length>1000)throw new Error('RULE_SET_LIMIT');
++ const clean=source.map(verifyRuleVersion),scopeIds={project:context.projectId,role:context.roleId,workflow:context.workflowId,task:context.taskId};
++ const selected=clean.filter(r=>r.scope.type==='global'||scopeIds[r.scope.type]===r.scope.id).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:a.version-b.version);
++ if(new Set(selected.map(r=>r.id)).size!==selected.length)throw new Error('AMBIGUOUS_RULE_VERSION');
++ if(Buffer.byteLength(JSON.stringify(selected))>262144)throw new Error('RULE_SET_LIMIT');
++ const chosen=new Map<string,RuleVersion>();
++ for(const r of selected){const k=r.kind+':'+r.key,old=chosen.get(k);if(old&&old.value!==r.value)throw new Error(old.mandatory||r.mandatory?'MANDATORY_RULE_CONFLICT':'RULE_CONFLICT');if(!old||r.mandatory)chosen.set(k,r);}
++ const permissions:Record<string,string>={network:'deny',write:'deny',commands:'deny',merge:'deny'},instructions:Record<string,string>=Object.create(null) as Record<string,string>;
++ for(const r of chosen.values())if(r.kind==='permission')permissions[r.key]=r.value;else instructions[r.key]=r.value;
++ const body={context,versions:Object.freeze(selected),ruleVersionHashes:Object.freeze(selected.map(r=>r.hash)),instructions:Object.freeze(instructions),permissions:Object.freeze(permissions) as unknown as Permissions};
++ return Object.freeze({...body,hash:digest(body)});
++}
++export function verifyEffectivePin(effective:EffectiveRules,expectedHash:string):void{
++ keys(effective,['context','versions','ruleVersionHashes','instructions','permissions','hash']);
++ const actual=resolveRules(effective.versions,effective.context);
++ if(actual.hash!==expectedHash||effective.hash!==expectedHash||JSON.stringify(actual.instructions)!==JSON.stringify(effective.instructions)||JSON.stringify(actual.permissions)!==JSON.stringify(effective.permissions)||JSON.stringify(actual.ruleVersionHashes)!==JSON.stringify(effective.ruleVersionHashes))throw new Error('RULE_PIN_MISMATCH');
++}
++
++export interface RuleAdmission {readonly workflowId:string;readonly effectiveHash:string}
++export interface HostActionIntent {readonly executionId:string;readonly actionId:string;readonly effectiveHash:string;readonly effectHash:string;readonly kind:'write'|'command'|'network'}
++export interface HostActionReservation extends HostActionIntent {readonly intentHash:string}
++/** Trusted persistence boundary, synchronous commit before dispatch. No payloads. */
++export interface HostActionLedger {
++ reserve(intent:HostActionIntent):HostActionReservation;
++ finish(reservation:HostActionReservation,outcome:'completed'|'unknown'):void;
++}
++export function normalizeRuleAdmission(value:unknown):RuleAdmission {
++ keys(value,['workflowId','effectiveHash']);if(!id(value['workflowId'])||typeof value['effectiveHash']!=='string'||!/^[a-f0-9]{64}$/.test(value['effectiveHash']))throw new Error('INVALID_RULE_ADMISSION');
++ return Object.freeze({workflowId:value['workflowId'],effectiveHash:value['effectiveHash']});
++}
++
++export interface HostInstructionEnvelope {readonly schemaVersion:1;readonly effectiveHash:string;readonly context:RuleContext;readonly ruleVersionHashes:readonly string[];readonly instructions:readonly Readonly<{key:string;text:string}>[];readonly permissions:Permissions;readonly content:string}
++/** Structured host input only. Never writes provider instruction files. */
++export function compileHostInstructions(source:EffectiveRules,expectedHash:string):HostInstructionEnvelope{
++ verifyEffectivePin(source,expectedHash);const pin=resolveRules(source.versions,source.context);
++ const instructions=Object.freeze(Object.entries(pin.instructions).sort(([a],[b])=>a<b?-1:a>b?1:0).map(([key,text])=>Object.freeze({key,text})));
++ const body={schemaVersion:1 as const,effectiveHash:pin.hash,context:pin.context,ruleVersionHashes:pin.ruleVersionHashes,instructions,permissions:pin.permissions};
++ return Object.freeze({...body,content:JSON.stringify(body)});
++}
+--- /dev/null
++++ b/phase4/actions/CHECKPOINT.md
+@@ -0,0 +1,7 @@
++# Checkpoint — Durable host actions
++
++Tiếp tục từ `phase4/host/results/checkpoint.json` trên `codex/phase-4-rule-engine`. Đọc PLAN, REPORT, QA-DESIGN, QA-REPORT và results/checkpoint.json trước khi sửa. Repository chưa có commit; không merge/deploy.
++
++Schema 12 intents/outcomes/reconciliation immutable; commit trước effect, current lease/pin/tools guards, per-task permanent effect digest, unresolved admission/recovery fencing. Gateway phải inject ledger và yêu cầu durability khi cần; legacy memory-only vẫn được phân biệt rõ.
++
++Không auto retry unknown hoặc not-applied. Supervisor thực sự dừng worker, kiểm tra effect, sau đó dùng exact-intent receipt; receipt không chứng minh OS termination và không bỏ quota/claims/policy. Native/merge giữ tắt, không Phase 5. Kết quả thực và provenance trong verification/checkpoint, predecessor giữ nguyên.
+--- /dev/null
++++ b/phase4/actions/PLAN.md
+@@ -0,0 +1,9 @@
++# Phase 4 — Durable action ledger
++
++Tiếp nối host/results/checkpoint.json, owner tiếp tục Phase 4. Native và merge giữ tắt, không Phase 5 hoặc provider/account/network/command thật.
++
++Schema 12: immutable action intent, outcome và reconciliation receipts. Reservation commit trước privileged effect; execution/pin/lease được đối chiếu trong transaction. Fingerprint payload bỏ execution/action IDs, unique trong project/task để chống replay qua restart và execution mới; không lưu path, text, URL hoặc output vào ledger. Reads không có side effect nên không nằm trong ledger.
++
++Gateway nhận trusted injected ledger, tùy chọn yêu cầu durability để fail closed khi thiếu. Legacy gateway vẫn chỉ in-memory và không được gọi là durable. Pending/unknown intent chặn admission execution mới và privileged action mới. Hoàn tất outcome chỉ từ lease còn hiệu lực, chưa reconciliation. Reconciliation ràng buộc exact intent hash, source đã fence/no active task, approval/supervisor/evidence refs; đây là trusted host assertions, chưa signed authority hoặc proof tiến trình thật đã dừng.
++
++Không auto retry kể cả receipt not-applied: fingerprint vẫn consumed. Không suy unknown thành success; không replay payload sau crash. Test crash thực bằng child termination ở trước/sau effect, reopen DB, concurrent reservation, stale completion, wrong scope/pin, cancel/expired lease và reconciliation. Independent QA isolated source build với hash-verified installed dependencies, không cold npm ci.
+--- /dev/null
++++ b/phase4/actions/QA-DESIGN.md
+@@ -0,0 +1,33 @@
++# Independent QA design audit — Durable action ledger/reconciliation
++
++Ngày2026-11-29, same reviewer `/root/phase0_qa`. Trước implementation, chưa runtime signoff hoặc approved-requirement change. Không business edits, native/provider/model/auth/network/command thật.
++
++## Reservation và persistence
++
++Reservation cần same SQLite writer transaction, current execution/project/task/epoch lease, stored effective pin và controls/tools; commit trước external effect. Unique effect scope spans executions/action IDs trong cùng project/task. Canonical effect digest không chứa execution/action IDs; policy xác định semantic payload rõ ràng, không tự infer external exactly-once. Privileged write/command/network là effects; read baseline không bị permanent unique-effect lock như write. Merge vẫn denied trước reservation.
++
++Schema/permission/allowlist/preabort denials không tạo durable pending intent hoặc sẽ gây persistent no-effect task lock. Sau reserve nhưng trước effect/crash hoặc sau effect mất ack thì conservative pending/unknown. Outcome completed chỉ sau actual result validation/noabort/FD close confirmed và durable DB acknowledgment; ack failure không trả completed. All IDs/digests permanent, kể cả reconciliation not-applied, không auto replay/reset.
++
++Không persist raw write text, URL query/tool args/results/exceptions: digest canonical payload trong RAM, lưu typed metadata/scope/epoch/pin/effect/intent hash. Refs bounded identifiers, không credential/evidence dumps. Ledger interface shared/pure hoặc structurally compatible; DB/core không import provider implementation.
++
++## Fencing và reconciliation
++
++Unresolved pending/unknown chặn new task admission và privileged dispatch bằng DB query, không chỉ gateway memory. Gateway reserve/outcome method refs snapshot; pending gồm reservation/effect/ack nếu async. Optional absent ledger phải explicit memory-only/unsupported durability; không gọi legacy path durable.
++
++Reconcile exact intent hash + source epoch sau DB-fenced source/no active task và trusted approval/supervisor/evidence refs. Reconcile chỉ pending/unknown, không completed→not-applied contradiction. Outcome/reconcile CAS cùng writer transaction; late old outcomes sau reconciliation phải reject. Duplicate outcome policy explicit, không unknown→completed silent upgrade. Completed/unknown/reconciliation rows immutable, no reset reservation/effect uniqueness.
++
++DB fence/supervisor ref không chứng minh OS worker/uncooperative callback đã dừng. Caller phải thực sự supervise resources; docs không hứa physical stop, signed authority hoặc external exactly-once. Không clear quota/auth pause, claims/proofs/policies/account history để reconcile.
++
++Recovery nên kiểm unresolved trước coordinator count/readback/claim và trong claim transaction, không chờ begin cuối làm consume recovery claim vô ích. Migration/adoption metadata không được xóa/unlock durable action ledger; unresolved vẫn block new execution.
++
++## Negative QA dự kiến
++
++- Reserve canonical scope/epoch/pin/tools mismatch, expired lease/terminal source, wrong action/intent hash, duplicates qua new action/execution và gateway/reopen.
++- Pre-effect permission denial zero durable intent; durable commit failure zero handler dispatch; crash after reservation, after effect, before/after outcome ack.
++- Completed/unknown outcome immutability, same/contradictory duplicate ack, pending task gate xuyên process; unknown handler/output/redaction và DB ack failure.
++- Supervisor-reconcile preconditions, wrong/stale refs/hash/source epoch/active task, applied/not-applied permanent consumed marker, no quota/claim reset.
++- Outcome vs reconciliation concurrency và old writer late result; no model/provider rerun dù not-applied.
++- Genuine schema11→12/reopen, SQL rollback/immutability and raw ledger snapshots, recovery preclaim gate.
++- Independent isolated source copy/new build + verified installed dependency trees/fresh workspace links; no cold npmci/publisher claim.
++
++Trusted JS host/refs và OS/native enablement gates không đổi; không Phase5, release/merge/deploy hoặc production data.
+--- /dev/null
++++ b/phase4/actions/QA-REPORT.md
+@@ -0,0 +1,42 @@
++# QA độc lập — Durable action ledger/reconciliation
++
++Ngày2026-11-29. **SCOPED PASS** cho trusted headless durable metadata/action gateway integration. Same reviewer `/root/phase0_qa`, không đổi account hoặc business edits; chỉ QA worker/tests/design/evidence/report. Không provider/model/auth/profile/control/token/network/command thật hoặc production DB. Effects chỉ file tạm/callback giả; Node children chỉ SQLite/process fixtures.
++
++## Audit và provenance
++
++Đọc ActionRepository/schema12, shared HostActionLedger contract, gateway reservation/outcome flow, journal begin và recovery gates. Intents/outcomes/reconciliation append-only; DB binds current running execution/lease epoch, source pin/typed permissions/tools. Canonical privileged effect fingerprint do gateway tính, bỏ execution/action IDs; per project/task uniqueness giữ qua execution/gateway restart. Không lưu raw payload hoặc result. Reads không nằm trong durable effect ledger, merge vẫn blocked.
++
++Không có actionable business finding trong scope source cuối. Candidate full383PASS và final isolated383PASS, không fabricated pre-fix QA failure. Initial developer fixture/type errors về execution projection/default param/extra record fields thuộc developer evidence; QA không gọi chúng là independently executed failures. Design review ở QA-DESIGN.md không phải runtime failure capture.
++
++## Independent negative tests
++
++| Case | Expected và actual |
++|---|---|
++| AL01 atomic reserve | SQL insert fault trả fixed ledger denial,0fake handler calls,0intents/pending; không dispatch trước committed reservation. PASS |
++| AL02 payload minimization | Actual write và fake network callback để lại2 metadata intents; raw SQL tables không chứa write text/path/URL/query marker hoặc handler result. File effect chứa đúng synthetic payload ngoài ledger. PASS |
++| AL03 actual concurrency | Hai Node processes/two SQLite connections reserve khác effect trong cùng task; đúng1success,1ACTION_RECONCILIATION_REQUIRED,1intent. Không actual external effect. PASS |
++| AL04 repository guard | Raw repo từ chối wrong pin, expired/terminal execution và stored tools=none, không pending row; không chỉ dựa gateway. PASS |
++| AL05 lost ack | Insert outcome failure sau file effect không báo success; file tồn tại, intent pending, gateway idle=false, expired/fenced task vẫn block admission. PASS |
++| AL06 unknown/reconcile | Same unknown ack idempotent khi source còn live, contradictory completed conflict; malformed receipt không unlock. not-applied không xóa fingerprint; next execution/new action vẫn không replay, late completion reject. PASS |
++| AL07 recovery gate | Pending/unknown chặn coordinator trước counter/driver và claimTX,0calls/0claims/proof. Sau exact reconciliation có thể claim cùng requested recovery ID: failure trước đó chưa consume claim. PASS |
++| AL08 genuine11→12 | Drop new tables ở disposable schema11, migrate12 giữ source execution pin, không tự sinh intents; mới reserve có pending record đúng. PASS |
++| AL09 trusted wiring | Method mutation sau gateway construction không thay bound reserve/finish; thiếu required ledger reject, optional legacy explicit memory-only. PASS |
++| AL10 immutable completion | Completed không được reconcile thành not-applied; separate connection đọc cùng receipt/outcome, late unknown ack reject. PASS |
++
++Developer11 cases bổ sung3actual SIGKILL child stages (before-effect/after-effect/after-completed-ack), reopen/replay, preabort/permissions, missing ledger, unknown/cancel/late writer, immutable schema; managed core integration completed-replay và unknown+quota giữ pause. Các stage test dùng synthetic worker marker, không real provider acknowledgment hoặc physical power-cut proof.
++
++## Isolated build và dependency provenance
++
++Runner: `python3 phase4/actions/results/qa-isolated-final/run.py`. Private source copy133files, loại dist/node_modules/tsbuildinfo/.git; fresh internal workspace links và rebuild source, không developer dist. Build/typecheck exit0; full TAP **383PASS/0FAIL/0skipped** =362baseline+11developer+10QA. Actual final logs tại `results/qa-isolated-final/check/`; candidate logs giữ tại qa-candidate.
++
++Reused installed TypeScript5.9.3/@types-node24.10.1/undici-types7.16.0,3trees/252files được so lock versions và file SHA/size/mode+aggregate tree digests trước/sau copy/run. HOME rỗng, envallowlist PATH/HOME/TMPDIR=/private/tmp. Không npm/cache/network/auth configs, **không cold npmci/tarball integrity/publisher authenticity proof**. reproduction.json ghi workspace/source+dependency hashes và unchanged checks. Không demo riêng.
++
++Final source/evidence hash manifest tại `results/qa-final/source-hashes.json`, gồm PLAN/DECISIONS/design/docs10/11/13 và actual copied source; exclude mutable developer REPORT/README/CHANGELOG/checkpoint.
++
++## State semantics và giới hạn
++
++Reservation tồn tại trước effect; pending/unknown cần trusted reconciliation trước admission/recovery/privileged dispatch mới. Outcome completed chỉ ack lúc lease còn live; mất ack hoặc lease hết hạn có thể để pending dù effect đã xảy ra. Supervisor phải fence DB source và thực sự supervise resource termination; API refs không chứng minh callback/OS worker thật đã dừng. Reconciliation không xóa quota/auth pause, claims/policy/history. not-applied cũng không cấp auto-retry; permanent fingerprint tiếp tục chặn.
++
++Hash payload do trusted gateway/host cung cấp; raw repository không thể chứng minh hash mô tả đúng external operation chỉ từ digest. Stored pin/hash refs và immutable SQLite rows không là signed authority hoặc chống DB owner gỡ triggers/forge files. Injected ledger được tin là synchronous persistence contract; durability getter không tự audit storage implementation. Optional memory-only path vẫn tồn tại và không được gọi durable.
++
++Duplicate prevention theo exact canonical payload/project/task, không semantic equivalence của hai payload khác nhau hoặc cross-task/cross-product exactly-once. Receipts là trusted bounded refs, không evidence verifier/service; unknown→reconcile không rollback external side effect. Uncooperative callback và sameUID filesystem TOCTOU còn theo host QA gate; native providers/rule mapping/OS permissions chưa verified và vẫn disabled/unsupported. Không wholePhase4, Phase5, release, merge/deploy hoặc production enablement từ scoped signoff này.
+--- /dev/null
++++ b/phase4/actions/REPORT.md
+@@ -0,0 +1,33 @@
++# Phase 4 — Durable action ledger và reconciliation
++
++Milestone headless tiếp nối `phase4/host/results/checkpoint.json`, branch `codex/phase-4-rule-engine`. Không chuyển Phase 5 hoặc bật native/merge. Approved requirements và ADR giữ nguyên.
++
++## Triển khai và kết quả kỹ thuật
++
++Schema 12 thêm append-only intents, outcomes và reconciliation receipts. `journal.actions.reserve` kiểm tra execution đang chạy, epoch/lease hiện hành, stored effective pin, typed permission và stored tools mode trong SQLite writer transaction; commit intent trước effect. Ledger chỉ lưu IDs, scope, epoch, kind và hashes; không ghi raw file text/path, URL, callback output hoặc exception. Gateway vẫn kiểm host floor/allowlist riêng trước reservation.
++
++Gateway nhận injected synchronous ledger và snapshot method references. `requireDurableLedger:true` chặn khi thiếu ledger; getter `durability` phân biệt `persistent` và `memory-only`. Legacy callers không có ledger vẫn là contract cũ, chưa có durability. Production/native adapter không được bật hoặc tự nhận durable enforcement từ API này.
++
++Effect hash được tạo từ canonical typed payload, bỏ execution/action IDs, unique trong project/task. Reservation không bị xóa sau completed, unknown hoặc reconciliation; cùng payload vẫn bị chặn trong gateway mới, connection mới hay execution mới. Đây là chính sách conservative: cả thao tác hợp lệ muốn lặp lại cùng command ID/URL cũng chưa được retry trong task; chưa có dịch vụ cấp phép retry. Các payload khác nhau nhưng gây cùng external effect vẫn cần semantic idempotency của trusted handler/provider.
++
++Outcome completed chỉ ghi sau result validation, abort check và xác nhận file descriptor đã đóng. Outcome unknown hoặc mất ack giữ evidence chưa rõ; ack lỗi không trả success và đặt sticky cleanup guard. Same-outcome ack idempotent trong live lease; contradictory outcome và unknown→completed bị chặn. Sau execution terminal/expired/fenced hoặc reconciliation, late outcome bị từ chối.
++
++Pending/unknown chưa reconciliation chặn privileged reservation tiếp và admission execution mới. Recovery source/preflight, claim transaction và final admission cũng kiểm gate, tránh dùng counter/readback hoặc tiêu thụ one-shot claim trước reconciliation. Quota pause giữ ưu tiên và không bị receipt xóa.
++
++Reconciliation one-shot đối chiếu exact intent hash, chỉ pending/unknown, source không còn running và không active task execution; expired lease cần explicit fencing. Receipt `applied` hoặc `not-applied` phải có approval/supervisor/evidence references hợp lệ. Receipt chỉ bổ sung lịch sử, không đổi outcome/pin/policy/claims/binding/quota hoặc tự thực thi action. Fingerprint vẫn consumed kể cả not-applied.
++
++## Bằng chứng kiểm thử
++
++Root bổ sung 11 cases: persistent payload-free receipts/reopen/replay, permission/preabort/missing-ledger, unknown/reconciliation, cancel/late completion, ack failure, SIGKILL trước effect/sau effect/sau ack, schema 11→12 thực sự tạo bảng mới, và managed core/journal completion/quota integration. Lượt developer-retest build/typecheck và 373/373 tests PASS trước khi thêm negative QA độc lập.
++
++Kết quả cuối: developer và independent isolated QA đều build/typecheck PASS, TAP **383/383 PASS, 0 fail/cancel/skip** (362 baseline + 11 root + 10 QA mới). Chi tiết và source/evidence hashes nằm trong `QA-REPORT.md`, `results/verification.json`, `results/checkpoint.json`. Giữ nguyên các log FAIL/typecheck từ fixture ban đầu; không đổi log lịch sử thành PASS. QA dùng fresh source copy/build với installed dependency trees đã kiểm hash; không có cold npm ci/registry integrity proof mới. Không model/account/auth/network/command thật, không đọc credential stores.
++
++## Rủi ro và giới hạn
++
++- Trusted ledger/host policy/handlers và supervisor receipts là authority nội bộ, chưa signed approval hay OS process-termination proof. Supervisor phải thực sự dừng worker cũ trước khi xác nhận reconciliation; DB fencing không ngăn callback cũ đã chạy tiếp gây effect.
++- Không bảo đảm external exactly-once. Crash trước effect và sau effect đều có thể để pending; phải kiểm tra artifact/service thật trước receipt, không suy từ trạng thái DB.
++- File actions vẫn dùng private paths/FD checks của milestone trước, không phải OS sandbox, chưa loại bỏ mọi same-UID TOCTOU. Command/network chỉ callbacks tổng hợp; native capability và provider policy qualification vẫn gate riêng.
++- Mất ack/close lỗi giữ gateway idle=false; không có reset tự động. Cần supervisor lifecycle xử lý instance cũ, không tạo gateway mới để bỏ qua unresolved evidence.
++- Reads không phải effects và không có ledger reservation; vẫn cần explicit read host floor/tools. Merge luôn chặn. Không purge/retention hoặc credential backup mới.
++
++Milestone này không đóng toàn bộ Phase 4. Bước tiếp là tổng hợp các acceptance/gate còn lại của Phase 4 để quyết định hạng mục kế tiếp; vendor mapping, OS/native qualification và approval authority còn tách riêng.
+--- /dev/null
++++ b/tests/action-ledger-helpers.ts
+@@ -0,0 +1,19 @@
++import {randomUUID} from 'node:crypto';
++import {SQLiteExecutionJournal} from '@agent-studio/database';
++import {RuleHostGateway} from '@agent-studio/provider-headless';
++import type {RuleHostOptions} from '@agent-studio/provider-headless';
++import {studio} from './phase2-helpers.ts';
++import {input,temporary} from './helpers.ts';
++import {denyHostPolicy} from './host-rule-helpers.ts';
++export async function actionFixture(){
++ const f=await studio({ruleEnforcement:true});
++ for(const key of ['write','commands','network'] as const)f.journal.rules.publish({id:'permit-'+key,version:1,scope:{type:'global'},kind:'permission',key,value:'allow',mandatory:false,approvalRef:'fixture-owner'},0);
++ const context=input({agentId:f.agent.id,bindingId:f.binding.id,accountId:f.account.id,profile:{id:f.account.profileId,providerId:'fake'}}),rules=f.journal.rules.preview({projectId:context.projectId,agentId:context.agentId,taskId:context.taskId,workflowId:'fixture-workflow'}),pin={workflowId:rules.context.workflowId,effectiveHash:rules.hash},caps=f.fake.capabilities();
++ f.journal.close();let now=1000;const journal=new SQLiteExecutionJournal(f.directory,{clock:()=>now});
++ const begin=(executionId:string=randomUUID())=>{const run={...context,executionId};const lease=journal.begin(run,caps,100,run.profile,undefined,undefined,{trust:'trusted-fixture',externalSandboxVerified:false},pin);return {run:{executionId:run.executionId,projectId:run.projectId,taskId:run.taskId},lease};};
++ const current=begin(context.executionId),workspace=temporary('action-workspace-');
++ const options:RuleHostOptions={execution:current.run,rules,expectedHash:rules.hash,workspace,tools:'allowed',policy:{...denyHostPolicy,read:'allow',write:'allow',commands:'allow',network:'allow'},commandIds:['fixture-check','fixture-other'],origins:['https://fixture.example'],ledger:journal.actions,requireDurableLedger:true,command:async()=>({exitCode:0}),network:async()=>({status:200})};
++ const cancel=()=>journal.append(current.lease,{type:'error',code:'CANCELLED',executionId:context.executionId,sequence:1,timestamp:new Date().toISOString()},'cancelled',null);
++ return {directory:f.directory,journal,context,rules,pin,caps,workspace,options,current,begin,cancel,expire(){now=1200;return journal.recoverInterrupted();},gateway:new RuleHostGateway(options)};
++}
++export const actionReceipt=(executionId:string,actionId:string,intentHash:string)=>({executionId,actionId,intentHash,resolution:'applied' as const,approvalRef:'fixture-owner',supervisorRef:'fixture-stopped',evidenceRef:'fixture-observed'});
+--- /dev/null
++++ b/tests/action-ledger-integration.test.ts
+@@ -0,0 +1,33 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {randomUUID} from 'node:crypto';
++import {RuleHostGateway} from '@agent-studio/provider-headless';
++import {SQLiteExecutionJournal} from '@agent-studio/database';
++import type {AgentEvent} from '@agent-studio/provider-sdk';
++import {studio,managedInput} from './phase2-helpers.ts';
++import {temporary,collect} from './helpers.ts';
++import {denyHostPolicy} from './host-rule-helpers.ts';
++import {actionReceipt} from './action-ledger-helpers.ts';
++
++for(const unknown of [false,true])test('managed core/journal durable '+(unknown?'unknown pauses admission and preserves quota':'completed action cannot replay in fresh execution'),async()=>{
++ const f=await studio({ruleEnforcement:true}),workspace=temporary('action-core-'),taskId=randomUUID();let effects=0,launches=0;
++ f.journal.rules.publish({id:'allow-command',version:1,scope:{type:'global'},kind:'permission',key:'commands',value:'allow',mandatory:false,approvalRef:'fixture-owner'},0);
++ const rules=f.journal.rules.preview({projectId:'fixture-project',agentId:f.agent.id,taskId,workflowId:'fixture-workflow'}),rulePin={workflowId:rules.context.workflowId,effectiveHash:rules.hash};
++ f.fake.execute=async function*(request){
++  launches++;let seq=0;const event=(payload:Record<string,unknown>)=>({executionId:request.executionId,sequence:++seq,timestamp:new Date().toISOString(),...payload}) as AgentEvent;
++  yield event({type:'started'});
++  const gateway=new RuleHostGateway({execution:{executionId:request.executionId,projectId:request.projectId,taskId:request.taskId},rules:request.rules!,expectedHash:f.journal.rules.execution(request.executionId)!.hash,workspace,tools:'allowed',policy:{...denyHostPolicy,commands:'allow'},commandIds:['fixture-check'],origins:[],ledger:f.journal.actions,requireDurableLedger:true,command:async()=>{effects++;if(unknown)throw Error('SYNTHETIC_UNKNOWN');return {exitCode:0};}});
++  try{yield event({type:'tool_request',toolName:'host-command',arguments:{actionId:'core-action'}});await gateway.dispatch({executionId:request.executionId,actionId:'core-action',kind:'command',commandId:'fixture-check'},request.signal);yield event({type:'tool_result',succeeded:true});yield event({type:'completed'});}
++  catch{yield event(unknown?{type:'error',code:'RATE_LIMIT',retryAfterSeconds:60}:{type:'error',code:'PROVIDER_ERROR'});}
++ };
++ try{
++  const run=managedInput(f.agent.id,{taskId,rulePin}),events=await collect(f.manager.execute(run));assert.equal(events.at(-1)?.type,unknown?'error':'completed');assert.equal(effects,1);
++  const other=new SQLiteExecutionJournal(f.directory);try{assert.equal(other.actions.get(run.executionId,'core-action')?.outcome,unknown?'unknown':'completed');}finally{other.close();}
++  if(unknown){
++   await assert.rejects(collect(f.manager.execute(managedInput(f.agent.id,{taskId,rulePin}))),/TASK_PAUSED_QUOTA/);assert.equal(launches,1);
++   const intent=f.journal.actions.get(run.executionId,'core-action')!;f.journal.actions.reconcile(actionReceipt(run.executionId,'core-action',intent.intentHash));assert.equal(f.journal.actions.pending(taskId),false);assert.equal(f.journal.get(run.executionId)?.state,'paused_quota');
++   await assert.rejects(collect(f.manager.execute(managedInput(f.agent.id,{taskId,rulePin}))),/TASK_PAUSED_QUOTA/);assert.equal(launches,1);
++  }else{const next=await collect(f.manager.execute(managedInput(f.agent.id,{taskId,rulePin})));assert.equal(next.at(-1)?.type,'error');assert.equal(effects,1);assert.equal(launches,2);}
++  assert.equal((await f.manager.shutdown()).canCloseJournal,true);
++ }finally{f.journal.close();}
++});
+--- /dev/null
++++ b/tests/action-ledger-worker.mjs
+@@ -0,0 +1,14 @@
++import {SQLiteExecutionJournal} from '@agent-studio/database';
++import {RuleHostGateway} from '@agent-studio/provider-headless';
++import {writeFileSync} from 'node:fs';
++import {join} from 'node:path';
++const [directory,workspace,executionId,mode]=process.argv.slice(2);
++const journal=new SQLiteExecutionJournal(directory,{clock:()=>1000}),rules=journal.rules.execution(executionId);
++const ready=()=>{process.stdout.write('ACTION_READY\n');setInterval(()=>{},1000);};
++const gateway=new RuleHostGateway({execution:{executionId,projectId:rules.context.projectId,taskId:rules.context.taskId},rules,expectedHash:rules.hash,workspace,tools:'allowed',policy:{read:'deny',write:'allow',commands:'allow',network:'deny',merge:'deny'},commandIds:['fixture-check'],origins:[],ledger:journal.actions,requireDurableLedger:true,command:async()=>{
++ if(mode==='after-effect')writeFileSync(join(workspace,'marker.txt'),'SYNTHETIC_EFFECT',{flag:'wx',mode:0o600});
++ ready();return await new Promise(()=>{});
++}});
++if(mode==='completed'){
++ await gateway.dispatch({executionId,actionId:'worker-action',kind:'write',path:'result.txt',text:'SYNTHETIC_EFFECT'},new AbortController().signal);ready();
++}else await gateway.dispatch({executionId,actionId:'worker-action',kind:'command',commandId:'fixture-check'},new AbortController().signal);
+--- /dev/null
++++ b/tests/action-ledger.test.ts
+@@ -0,0 +1,83 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {join} from 'node:path';
++import {existsSync,readFileSync} from 'node:fs';
++import {spawn} from 'node:child_process';
++import {once} from 'node:events';
++import {fileURLToPath} from 'node:url';
++import {DatabaseSync} from 'node:sqlite';
++import {SQLiteExecutionJournal} from '@agent-studio/database';
++import {RuleHostGateway} from '@agent-studio/provider-headless';
++import {actionFixture,actionReceipt} from './action-ledger-helpers.ts';
++const signal=()=>new AbortController().signal;
++
++test('durable write commits intent/outcome without payload and prevents replay after reopen/new execution',async()=>{
++ const f=await actionFixture();try{
++  const action={executionId:f.context.executionId,actionId:'first',kind:'write' as const,path:'result.txt',text:'SYNTHETIC_PRIVATE_OUTPUT'};
++  assert.equal(f.gateway.durability,'persistent');await f.gateway.dispatch(action,signal());const record=f.journal.actions.get(action.executionId,action.actionId)!;
++  assert.equal(record.outcome,'completed');assert.equal(JSON.stringify(record).includes(action.text),false);assert.equal(JSON.stringify(record).includes(action.path),false);
++  const other=new SQLiteExecutionJournal(f.directory,{clock:()=>1000});try{await assert.rejects(new RuleHostGateway({...f.options,ledger:other.actions}).dispatch({...action,actionId:'second'},signal()),/LEDGER_DENIED/);assert.deepEqual(other.actions.get(action.executionId,action.actionId),record);}finally{other.close();}
++  f.cancel();const next=f.begin();await assert.rejects(new RuleHostGateway({...f.options,execution:next.run}).dispatch({...action,executionId:next.run.executionId,actionId:'third'},signal()),/LEDGER_DENIED/);assert.equal(readFileSync(join(f.workspace,'result.txt'),'utf8'),action.text);
++ }finally{f.journal.close();}
++});
++
++test('permission/schema/preabort failures have no durable intent, missing durable ledger fails closed',async()=>{
++ const f=await actionFixture();try{
++  const action={executionId:f.context.executionId,actionId:'denied',kind:'command' as const,commandId:'fixture-check'};
++  await assert.rejects(new RuleHostGateway({...f.options,tools:'none'}).dispatch(action,signal()),/TOOLS_DISABLED/);assert.equal(f.journal.actions.get(action.executionId,action.actionId),undefined);
++  const controller=new AbortController();controller.abort();await assert.rejects(f.gateway.dispatch(action,controller.signal),/CANCELLED/);assert.equal(f.journal.actions.pending(f.context.taskId),false);
++  const {ledger:ignored,...withoutLedger}=f.options;void ignored;assert.throws(()=>new RuleHostGateway(withoutLedger),/DURABLE_LEDGER_REQUIRED/);assert.equal(new RuleHostGateway({...withoutLedger,requireDurableLedger:false}).durability,'memory-only');
++ }finally{f.journal.close();}
++});
++
++test('unknown outcome blocks task admission and fresh dispatch until fenced exact reconciliation; no replay after not-applied',async()=>{
++ const f=await actionFixture();try{
++  const action={executionId:f.context.executionId,actionId:'unknown',kind:'command' as const,commandId:'fixture-check'};
++  await assert.rejects(new RuleHostGateway({...f.options,command:async()=>{throw Error('PRIVATE_CALLBACK');}}).dispatch(action,signal()),/^Error: HOST_EFFECT_OUTCOME_UNKNOWN$/);
++  const record=f.journal.actions.get(action.executionId,action.actionId)!;assert.equal(record.outcome,'unknown');const receipt=actionReceipt(action.executionId,action.actionId,record.intentHash);
++  assert.throws(()=>f.journal.actions.reconcile(receipt),/NOT_FENCED/);f.expire();assert.throws(()=>f.begin(),/RECONCILIATION_REQUIRED/);
++  assert.throws(()=>f.journal.actions.reconcile({...receipt,intentHash:'0'.repeat(64)}),/CONFLICT/);
++  f.journal.actions.reconcile({...receipt,resolution:'not-applied'});assert.equal(f.journal.actions.pending(f.context.taskId),false);
++  assert.throws(()=>f.journal.actions.reconcile(receipt),/CONFLICT/);assert.throws(()=>f.journal.actions.finish({executionId:record.executionId,actionId:record.actionId,effectiveHash:record.effectiveHash,effectHash:record.effectHash,kind:record.kind,intentHash:record.intentHash},'completed'),/STALE/);
++  const next=f.begin(),gateway=new RuleHostGateway({...f.options,execution:next.run});await assert.rejects(gateway.dispatch({...action,executionId:next.run.executionId,actionId:'again'},signal()),/LEDGER_DENIED/);
++  assert.equal((await gateway.dispatch({...action,executionId:next.run.executionId,actionId:'different',commandId:'fixture-other'},signal())).kind,'command');
++ }finally{f.journal.close();}
++});
++
++test('cancel while handler pending keeps unknown fenced; late completion cannot acknowledge after reconciliation',async()=>{
++ const f=await actionFixture();let release!:()=>void;try{
++  const controller=new AbortController(),gateway=new RuleHostGateway({...f.options,command:async()=>{await new Promise<void>(r=>release=r);return {exitCode:0};}}),action={executionId:f.context.executionId,actionId:'held',kind:'command' as const,commandId:'fixture-check'};
++  const promise=gateway.dispatch(action,controller.signal);assert.equal(gateway.idle,false);f.cancel();controller.abort();assert.throws(()=>f.begin(),/RECONCILIATION_REQUIRED/);
++  const record=f.journal.actions.get(action.executionId,action.actionId)!;assert.equal(record.outcome,'pending');
++  // Synthetic supervisor receipt only; real caller must terminate the old worker first.
++  f.journal.actions.reconcile(actionReceipt(action.executionId,action.actionId,record.intentHash));release();await assert.rejects(promise,/UNKNOWN/);assert.equal(gateway.idle,false);assert.equal(f.journal.actions.get(action.executionId,action.actionId)?.outcome,'pending');
++ }finally{release?.();f.journal.close();}
++});
++
++test('outcome acknowledgement failure never reports success and retains pending evidence',async()=>{
++ const f=await actionFixture();try{
++  const gateway=new RuleHostGateway({...f.options,ledger:{reserve:f.journal.actions.reserve.bind(f.journal.actions),finish(){throw Error('PRIVATE_STORAGE');}}});
++  await assert.rejects(gateway.dispatch({executionId:f.context.executionId,actionId:'ack',kind:'write',path:'result.txt',text:'SYNTHETIC'},signal()),/^Error: HOST_EFFECT_OUTCOME_UNKNOWN$/);assert.equal(existsSync(join(f.workspace,'result.txt')),true);assert.equal(f.journal.actions.get(f.context.executionId,'ack')?.outcome,'pending');assert.equal(gateway.idle,false);f.expire();assert.throws(()=>f.begin(),/RECONCILIATION_REQUIRED/);
++ }finally{f.journal.close();}
++});
++
++for(const mode of ['before-effect','after-effect','completed'])test('SIGKILL '+mode+' persists reservation/outcome and prevents automatic replay',async()=>{
++ const f=await actionFixture();const child=spawn(process.execPath,[fileURLToPath(new URL('./action-ledger-worker.mjs',import.meta.url)),f.directory,f.workspace,f.context.executionId,mode],{stdio:['ignore','pipe','pipe'],env:{PATH:'/usr/bin:/bin',TMPDIR:'/private/tmp'}});let stderr='';child.stderr!.on('data',x=>stderr+=x);
++ try{
++  await new Promise<void>((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('CHILD_READY_TIMEOUT '+stderr)),5000);child.stdout!.on('data',x=>{if(String(x).includes('ACTION_READY')){clearTimeout(timer);resolve();}});child.once('exit',()=>{clearTimeout(timer);reject(Error('EARLY_EXIT '+stderr));});child.once('error',reject);});
++  const exited=once(child,'exit');child.kill('SIGKILL');await exited;
++  const other=new SQLiteExecutionJournal(f.directory,{clock:()=>1200});try{
++   const record=other.actions.get(f.context.executionId,'worker-action')!;assert.equal(record.outcome,mode==='completed'?'completed':'pending');assert.equal(existsSync(join(f.workspace,'marker.txt')),mode==='after-effect');assert.equal(existsSync(join(f.workspace,'result.txt')),mode==='completed');other.recoverInterrupted();
++   if(mode!=='completed'){assert.throws(()=>f.begin(),/RECONCILIATION_REQUIRED/);other.actions.reconcile({...actionReceipt(record.executionId,record.actionId,record.intentHash),resolution:mode==='after-effect'?'applied':'not-applied'});}
++   const next=f.begin(),gateway=new RuleHostGateway({...f.options,execution:next.run});await assert.rejects(gateway.dispatch(mode==='completed'?{executionId:next.run.executionId,actionId:'retry',kind:'write',path:'result.txt',text:'SYNTHETIC_EFFECT'}:{executionId:next.run.executionId,actionId:'retry',kind:'command',commandId:'fixture-check'},signal()),/LEDGER_DENIED/);
++  }finally{other.close();}
++ }finally{if(child.exitCode===null&&child.signalCode===null){const exited=once(child,'exit');child.kill('SIGKILL');await exited;}f.journal.close();}
++});
++
++test('schema11 migration creates immutable ledger without altering execution pins',async()=>{
++ const f=await actionFixture();await f.gateway.dispatch({executionId:f.context.executionId,actionId:'done',kind:'command',commandId:'fixture-check'},signal());const record=f.journal.actions.get(f.context.executionId,'done');f.journal.close();
++ const db=new DatabaseSync(join(f.directory,'execution.sqlite'));try{assert.throws(()=>db.exec('DELETE FROM host_action_intents'),/IMMUTABLE/);assert.throws(()=>db.exec('UPDATE host_action_outcomes SET outcome=\'unknown\''),/IMMUTABLE/);db.exec('PRAGMA user_version=11');}finally{db.close();}
++ const journal=new SQLiteExecutionJournal(f.directory,{clock:()=>1000});try{assert.deepEqual(journal.actions.get(f.context.executionId,'done'),record);assert.equal(journal.rules.execution(f.context.executionId)?.hash,f.rules.hash);}finally{journal.close();}
++ const legacy=await actionFixture();legacy.journal.close();const old=new DatabaseSync(join(legacy.directory,'execution.sqlite'));old.exec('DROP TABLE host_action_reconciliations; DROP TABLE host_action_outcomes; DROP TABLE host_action_intents; PRAGMA user_version=11');old.close();
++ const migrated=new SQLiteExecutionJournal(legacy.directory,{clock:()=>1000});try{assert.equal(migrated.actions.pending(legacy.context.taskId),false);await new RuleHostGateway({...legacy.options,ledger:migrated.actions}).dispatch({executionId:legacy.context.executionId,actionId:'migrated',kind:'command',commandId:'fixture-check'},signal());assert.equal(migrated.actions.get(legacy.context.executionId,'migrated')?.outcome,'completed');assert.equal(migrated.rules.execution(legacy.context.executionId)?.hash,legacy.rules.hash);}finally{migrated.close();}
++});
+--- /dev/null
++++ b/tests/qa-action-ledger-worker.mjs
+@@ -0,0 +1,4 @@
++// QA-only SQLite reservation race. No effect handlers, auth/model/network.
++import {SQLiteExecutionJournal} from '@agent-studio/database';
++const [directory,intentJSON]=process.argv.slice(2),journal=new SQLiteExecutionJournal(directory,{clock:()=>1000});
++try{const r=journal.actions.reserve(JSON.parse(intentJSON));console.log(JSON.stringify({status:'reserved',intentHash:r.intentHash}));}catch(e){console.log(JSON.stringify({status:'rejected',reason:e.message}));}finally{journal.close();}
+--- /dev/null
++++ b/tests/qa-action-ledger.test.ts
+@@ -0,0 +1,62 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {randomUUID} from 'node:crypto';
++import {join} from 'node:path';
++import {existsSync,readFileSync} from 'node:fs';
++import {spawn} from 'node:child_process';
++import {fileURLToPath} from 'node:url';
++import {DatabaseSync} from 'node:sqlite';
++import {SQLiteExecutionJournal} from '@agent-studio/database';
++import {RuleHostGateway} from '@agent-studio/provider-headless';
++import {CheckpointEngine,RecoveryCoordinator} from '@agent-studio/checkpoint-engine';
++import {AccountManager} from '@agent-studio/account-manager';
++import {ProviderRegistry} from '@agent-studio/provider-sdk';
++import type {HostActionIntent,HostActionReservation} from '@agent-studio/rule-engine';
++import {actionFixture,actionReceipt} from './action-ledger-helpers.ts';
++import {temporary} from './helpers.ts';
++import {content,expected,receipt} from './phase3-helpers.ts';
++import {budget} from './readback-helpers.ts';
++const signal=()=>new AbortController().signal;
++const reservation=(record:HostActionReservation):HostActionReservation=>({executionId:record.executionId,actionId:record.actionId,effectiveHash:record.effectiveHash,effectHash:record.effectHash,kind:record.kind,intentHash:record.intentHash});
++const intent=(f:Awaited<ReturnType<typeof actionFixture>>,actionId='qa-intent',effectHash='a'.repeat(64)):HostActionIntent=>({executionId:f.context.executionId,actionId,effectiveHash:f.rules.hash,effectHash,kind:'command'});
++const db=(directory:string)=>new DatabaseSync(join(directory,'execution.sqlite'));
++
++ test('QA-AL01 intent transaction failure dispatches zero effects and leaves no durable pending row',async()=>{
++ const f=await actionFixture(),raw=db(f.directory);let effects=0;try{raw.exec("CREATE TRIGGER qa_reserve_failure BEFORE INSERT ON host_action_intents BEGIN SELECT RAISE(ABORT,'SYNTHETIC_PRIVATE_STORAGE'); END;");const g=new RuleHostGateway({...f.options,command:async()=>{effects++;return {exitCode:0};}});await assert.rejects(g.dispatch({executionId:f.context.executionId,actionId:'reserve-fails',kind:'command',commandId:'fixture-check'},signal()),e=>e instanceof Error&&e.message==='HOST_LEDGER_DENIED');assert.equal(effects,0);assert.equal(f.journal.actions.pending(f.context.taskId),false);assert.equal(raw.prepare('SELECT COUNT(*) AS n FROM host_action_intents').get()!['n'],0);}finally{raw.close();f.journal.close();}
++});
++
++test('QA-AL02 raw DB outcomes contain no write text, paths, query strings or handler results',async()=>{
++ const f=await actionFixture(),raw=db(f.directory);try{const text='SYNTHETIC_PRIVATE_LEDGER_PAYLOAD',path='ledger-artifact.txt',url='https://fixture.example/resource?opaque=SYNTHETIC_PRIVATE_QUERY';await f.gateway.dispatch({executionId:f.context.executionId,actionId:'private-write',kind:'write',path,text},signal());await f.gateway.dispatch({executionId:f.context.executionId,actionId:'private-url',kind:'network',url},signal());const tables=['host_action_intents','host_action_outcomes','host_action_reconciliations'],serialized=JSON.stringify(tables.map(t=>raw.prepare('SELECT * FROM '+t).all()));for(const secret of [text,path,url,'SYNTHETIC_PRIVATE_QUERY'])assert.equal(serialized.includes(secret),false);assert.equal(raw.prepare('SELECT COUNT(*) AS n FROM host_action_intents').get()!['n'],2);assert.equal(readFileSync(join(f.workspace,path),'utf8'),text);}finally{raw.close();f.journal.close();}
++});
++
++test('QA-AL03 actual process/connection race admits one reservation and blocks other task effect',async()=>{
++ const f=await actionFixture(),raw=db(f.directory);try{const worker=fileURLToPath(new URL('./qa-action-ledger-worker.mjs',import.meta.url));const run=(i:HostActionIntent)=>new Promise<Record<string,string>>((resolve,reject)=>{const child=spawn(process.execPath,[worker,f.directory,JSON.stringify(i)],{env:{PATH:'/usr/bin:/bin',HOME:temporary('qa-action-worker-home-'),TMPDIR:'/private/tmp'},stdio:['ignore','pipe','pipe']});let out='';child.stdout.on('data',b=>out+=b.toString());child.on('error',reject);child.on('close',code=>{try{assert.equal(code,0);resolve(JSON.parse(out));}catch(e){reject(e);}});});const outcomes=await Promise.all([run(intent(f,'race-a','a'.repeat(64))),run(intent(f,'race-b','b'.repeat(64)))]);assert.equal(outcomes.filter(o=>o['status']==='reserved').length,1);assert.equal(outcomes.filter(o=>o['reason']==='ACTION_RECONCILIATION_REQUIRED').length,1);assert.equal(raw.prepare('SELECT COUNT(*) AS n FROM host_action_intents').get()!['n'],1);}finally{raw.close();f.journal.close();}
++});
++
++test('QA-AL04 repository rejects wrong pin, terminal/expired lease and stored no-tools even without gateway',async()=>{
++ for(const mode of ['pin','expired','terminal','tools'] as const){const f=await actionFixture();try{let i=intent(f);if(mode==='pin')i={...i,effectiveHash:'0'.repeat(64)};else if(mode==='expired')f.expire();else if(mode==='terminal')f.cancel();else{f.cancel();const executionId=randomUUID(),controls={modelId:'qa-model',configurationRef:'qa-config',maxOutputTokens:10,tools:'none' as const},caps={...f.caps,executionControls:[{...controls,tools:['none'] as const}]};f.journal.begin({...f.context,executionId},caps,100,f.context.profile,undefined,controls,{trust:'trusted-fixture',externalSandboxVerified:false},f.pin);i={...i,executionId};}assert.throws(()=>f.journal.actions.reserve(i),mode==='pin'?/RULE_PIN_MISMATCH/:mode==='tools'?/PERMISSION_DENIED/:/STALE_EXECUTION/);assert.equal(f.journal.actions.pending(f.context.taskId),false);}finally{f.journal.close();}}
++});
++
++test('QA-AL05 outcome insert failure after effect stays pending and keeps gateway cleanup unconfirmed',async()=>{
++ const f=await actionFixture(),raw=db(f.directory);try{raw.exec("CREATE TRIGGER qa_ack_failure BEFORE INSERT ON host_action_outcomes BEGIN SELECT RAISE(ABORT,'PRIVATE_ACK_FAILURE'); END;");await assert.rejects(f.gateway.dispatch({executionId:f.context.executionId,actionId:'ack-fails',kind:'write',path:'ack-result.txt',text:'Synthetic'},signal()),e=>e instanceof Error&&e.message==='HOST_EFFECT_OUTCOME_UNKNOWN');assert.equal(existsSync(join(f.workspace,'ack-result.txt')),true);assert.equal(f.journal.actions.get(f.context.executionId,'ack-fails')?.outcome,'pending');assert.equal(f.gateway.idle,false);f.expire();assert.throws(()=>f.begin(),/RECONCILIATION_REQUIRED/);}finally{raw.close();f.journal.close();}
++});
++
++test('QA-AL06 immutable unknown + not-applied receipt never frees fingerprint for another execution',async()=>{
++ const f=await actionFixture(),raw=db(f.directory);try{const r=f.journal.actions.reserve(intent(f));f.journal.actions.finish(r,'unknown');f.journal.actions.finish(r,'unknown');assert.throws(()=>f.journal.actions.finish(r,'completed'),/OUTCOME_CONFLICT/);f.cancel();assert.throws(()=>f.journal.actions.reconcile({...actionReceipt(r.executionId,r.actionId,r.intentHash),evidenceRef:''}),/SCHEMA_INVALID/);assert.equal(f.journal.actions.pending(f.context.taskId),true);f.journal.actions.reconcile({...actionReceipt(r.executionId,r.actionId,r.intentHash),resolution:'not-applied'});const next=f.begin();assert.throws(()=>f.journal.actions.reserve({...intent(f,'new-id'),executionId:next.run.executionId}),/ALREADY_CONSUMED/);assert.throws(()=>raw.exec('DELETE FROM host_action_reconciliations'),/IMMUTABLE/);assert.throws(()=>f.journal.actions.finish(r,'completed'),/STALE_EXECUTION|MISMATCH/);}finally{raw.close();f.journal.close();}
++});
++
++test('QA-AL07 recovery unresolved gate runs before tokenizer/driver/claim and preserves requested recovery ID',async()=>{
++ const f=await actionFixture(),raw=db(f.directory);try{const s={projectId:f.context.projectId,agentId:f.context.agentId,taskId:f.context.taskId},version=f.journal.memory.put(s,0,{...content,workflowVersion:f.pin.workflowId,ruleVersionHashes:f.rules.ruleVersionHashes});f.cancel();const engine=new CheckpointEngine(f.journal,temporary('qa-actions-recovery-'));const index=engine.save(s,{executionId:f.context.executionId,sequence:1,gitHead:null,worktreeDiff:'Synthetic',artifacts:{},testEvidence:['fixture'],modelSettings:{model:null}});const next=f.begin(),r=f.journal.actions.reserve({...intent(f,'unresolved-recovery'),executionId:next.run.executionId});f.journal.actions.finish(r,'unknown');f.journal.append(next.lease,{type:'error',code:'CANCELLED',executionId:next.run.executionId,sequence:1,timestamp:new Date().toISOString()},'cancelled',null);let counters=0,drivers=0;const manager=new AccountManager(f.journal,new ProviderRegistry()),coordinator=new RecoveryCoordinator({journal:f.journal,engine,manager,counter:{async count(){counters++;throw Error('must not count');}},driver:{providerId:'fake',modelId:budget.modelId,configurationRef:budget.counterRef,ruleEnforcement:true,async run(){drivers++;throw Error('must not run');},async stop(){return true;}}}),id=randomUUID();await assert.rejects(coordinator.prepare(s,expected(version),receipt,{executionId:id,budget,maxContextBytes:4096,rulePin:f.pin}),/ACTION_RECONCILIATION_REQUIRED/);assert.equal(counters,0);assert.equal(drivers,0);assert.equal(f.journal.memory.recoveryAdmission(id),undefined);assert.equal(raw.prepare('SELECT COUNT(*) AS n FROM memory_recovery_claims').get()!['n'],0);assert.throws(()=>f.journal.memory.claimRecovery(index,id,receipt,undefined,next.run.executionId,f.pin),/RECONCILIATION_REQUIRED/);f.journal.actions.reconcile(actionReceipt(r.executionId,r.actionId,r.intentHash));f.journal.memory.claimRecovery(index,id,receipt,undefined,next.run.executionId,f.pin);assert.equal(raw.prepare('SELECT COUNT(*) AS n FROM memory_recovery_claims').get()!['n'],1);}finally{raw.close();f.journal.close();}
++});
++
++test('QA-AL08 true schema11 absence migrates without altering source pin or auto-generating intents',async()=>{
++ const f=await actionFixture(),pin=f.journal.rules.execution(f.context.executionId)!.hash;f.journal.close();const raw=db(f.directory);raw.exec('DROP TABLE host_action_reconciliations; DROP TABLE host_action_outcomes; DROP TABLE host_action_intents; PRAGMA user_version=11');raw.close();const journal=new SQLiteExecutionJournal(f.directory,{clock:()=>1000});try{assert.equal(journal.rules.execution(f.context.executionId)?.hash,pin);assert.equal(journal.actions.pending(f.context.taskId),false);const r=journal.actions.reserve(intent(f));assert.equal(journal.actions.get(r.executionId,r.actionId)?.outcome,'pending');}finally{journal.close();}
++});
++
++test('QA-AL09 gateway ledger methods snapshot and optional absence explicitly reports memory-only',async()=>{
++ const f=await actionFixture();try{f.journal.actions.reserve=()=>{throw Error('MUTATED_RESERVE');};f.journal.actions.finish=()=>{throw Error('MUTATED_FINISH');};await f.gateway.dispatch({executionId:f.context.executionId,actionId:'snapshot-ledger',kind:'command',commandId:'fixture-check'},signal());assert.equal(f.journal.actions.get(f.context.executionId,'snapshot-ledger')?.outcome,'completed');const {ledger:ignored,...base}=f.options;void ignored;assert.throws(()=>new RuleHostGateway(base),/DURABLE_LEDGER_REQUIRED/);assert.equal(new RuleHostGateway({...base,requireDurableLedger:false}).durability,'memory-only');}finally{f.journal.close();}
++});
++
++test('QA-AL10 completed outcome cannot be reconciled contradictory; separate connections see immutable outcome',async()=>{
++ const f=await actionFixture();try{const r=f.journal.actions.reserve(intent(f));f.journal.actions.finish(r,'completed');f.cancel();const other=new SQLiteExecutionJournal(f.directory,{clock:()=>1000});try{assert.equal(other.actions.get(r.executionId,r.actionId)?.outcome,'completed');assert.throws(()=>other.actions.reconcile({...actionReceipt(r.executionId,r.actionId,r.intentHash),resolution:'not-applied'}),/RECONCILIATION_CONFLICT/);assert.equal(other.actions.get(r.executionId,r.actionId)?.reconciliation,null);const original=reservation(r);assert.throws(()=>other.actions.finish(original,'unknown'),/STALE_EXECUTION|OUTCOME_CONFLICT/);}finally{other.close();}}finally{f.journal.close();}
++});

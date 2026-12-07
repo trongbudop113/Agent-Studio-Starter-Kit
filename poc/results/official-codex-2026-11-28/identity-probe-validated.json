@@ -1,0 +1,27 @@
+{
+  "method": "Official App Server initialize + account/read(refreshToken=false)",
+  "profiles": [
+    {
+      "profile": "test-a",
+      "status": "IDENTITY_METADATA_AVAILABLE",
+      "metadataField": "email"
+    },
+    {
+      "profile": "test-b",
+      "status": "IDENTITY_METADATA_AVAILABLE",
+      "metadataField": "email"
+    },
+    {
+      "profile": "test-c",
+      "status": "IDENTITY_METADATA_AVAILABLE",
+      "metadataField": "email"
+    }
+  ],
+  "allThreeIdentityMetadataDistinct": true,
+  "comparisonBasis": "email",
+  "canonicalAccountIdsVerified": false,
+  "limitation": "If basis=email, this proves distinct provider-exposed emails only, not canonical account IDs",
+  "identityPersistence": "None; metadata compared in memory only, then discarded",
+  "status": "PASS",
+  "scope": "Identity metadata only; concurrency/logout/isolation/runtime generation not tested"
+}

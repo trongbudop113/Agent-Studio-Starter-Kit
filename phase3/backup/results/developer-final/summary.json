@@ -1,0 +1,30 @@
+{
+  "recordedAt": "2026-11-28T14:39:34.147Z",
+  "node": "v24.22.3",
+  "platform": "darwin",
+  "arch": "arm64",
+  "records": [
+    {
+      "id": "build",
+      "command": "node node_modules/typescript/lib/tsc.js -b --pretty false",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 55
+    },
+    {
+      "id": "typecheck",
+      "command": "node node_modules/typescript/lib/tsc.js -p tsconfig.tests.json --noEmit --pretty false",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 935
+    },
+    {
+      "id": "tests",
+      "command": "node --test --test-reporter=tap tests/backup-retention.test.ts tests/codex-runtime.test.ts tests/codex.test.ts tests/core.test.ts tests/headless.test.ts tests/journal.test.ts tests/lifecycle.test.ts tests/managed-cli.test.ts tests/memory-checkpoint.test.ts tests/phase2-codex.test.ts tests/qa-auth-fencing.test.ts tests/qa-backup-retention.test.ts tests/qa-codex.test.ts tests/qa-foundation.test.ts tests/qa-integration.test.ts tests/qa-managed-cli.test.ts tests/qa-phase2.test.ts tests/qa-phase3.test.ts tests/qa-providers-lifecycle.test.ts tests/qa-smoke.test.ts tests/registry.test.ts tests/sdk.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 14420
+    }
+  ],
+  "status": "PASS"
+}

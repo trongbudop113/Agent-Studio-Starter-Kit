@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "phase": 7,
+  "recordedAt": "2026-12-04T16:13:33.728Z",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "auditStatus": "PASS",
+  "auditScope": "Static declarations and previous closing-evidence integrity; not a new native/OS/release qualification",
+  "phase6Checkpoint": "phase6/completion/results/checkpoint.json",
+  "phase6CheckpointSha256": "afb8bba4596fd140b325a542cbb218c012c71f48b8b71c2b03e0d174275c66f0",
+  "verifiedArtifacts": 527,
+  "verifiedRuntimeSources": 346,
+  "requirementChanges": [
+    {
+      "path": "DECISIONS.md",
+      "before": "dc469810e7c44cb469b18141d118cc5badd49907f4d12cc9357b5e1400fcc1e4",
+      "after": "fb0b9b048ee42680364f30125e5d3ec50609b1a468aa238c448972a8b14535a0",
+      "authorization": "Owner conditional Phase7 instruction recorded in ADR018"
+    }
+  ],
+  "sourceDeclarations": {
+    "sandbox": true,
+    "contextIsolation": true,
+    "nodeIntegrationDisabled": true,
+    "webSecurity": true,
+    "noInsecureContent": true,
+    "fixedLocalProtocol": true,
+    "denyRendererNetwork": true,
+    "denyPermissions": true,
+    "frozenNarrowPreload": true,
+    "productionAuthorityNotWired": true
+  },
+  "gitignore": {
+    "protectedProfiles": [
+      "phase6/completion/results/developer-runtime-label-final/private-profile/Preferences",
+      "phase6/rule-lifecycle-ui/results/developer-runtime-initial/private-profile/Local Storage/leveldb/LOG",
+      "phase6/accounts-ui/results/example/empty-state/execution.sqlite",
+      "phase7/security/results/example/private-profile/Preferences",
+      "phase7/results/example/empty-state/execution.sqlite"
+    ],
+    "reviewableArtifacts": [
+      "phase6/completion/results/checkpoint.json",
+      "phase6/completion/QA-REPORT.md",
+      "phase7/PLAN.md",
+      "phase7/results/gitignore-before-fix.json"
+    ],
+    "passed": true,
+    "profileContentsRead": false
+  },
+  "inheritedEvidence": {
+    "tests": 784,
+    "electronChecks": 148
+  },
+  "installed": {
+    "node": "v24.22.3",
+    "platform": "darwin",
+    "arch": "arm64",
+    "electron": "45.5.0"
+  },
+  "releaseGates": [
+    {
+      "id": "native-worker-credential-isolation",
+      "status": "BLOCKED",
+      "reason": "Native/untrusted workloads remain disabled; actual OS/profile boundary not qualified for enablement."
+    },
+    {
+      "id": "provider-policy-account-tests",
+      "status": "BLOCKED",
+      "reason": "Real provider policy/auth/identity/account qualification remains separately gated; Claude account test deferred."
+    },
+    {
+      "id": "trusted-owner-supervisor",
+      "status": "BLOCKED",
+      "reason": "Production authority not wired; fixture authorization is not actual owner or supervisor evidence."
+    },
+    {
+      "id": "dependency-advisory-provenance-review",
+      "status": "OPEN",
+      "reason": "Installed pinned copies/hash reproduction exist; current advisory/support/provenance review not completed."
+    },
+    {
+      "id": "application-package-sign-notarize",
+      "status": "OPEN",
+      "reason": "Renderer/preload bundle exists; no qualified Agent Studio installer, signed/notarized artifact or update/rollback E2E."
+    },
+    {
+      "id": "owner-release-approval",
+      "status": "NOT_REQUESTED",
+      "reason": "Phase7 authorization does not approve distribution, deploy or merge."
+    }
+  ],
+  "releaseReady": false,
+  "releaseStatus": "BLOCKED",
+  "expectedExitCode": 2,
+  "nativeEnabled": false,
+  "mergeEnabled": false,
+  "references": [
+    {
+      "title": "Electron Security",
+      "url": "https://www.electronjs.org/docs/latest/tutorial/security",
+      "reviewedOn": "2026-12-04"
+    },
+    {
+      "title": "Electron Code Signing",
+      "url": "https://www.electronjs.org/docs/latest/tutorial/code-signing",
+      "reviewedOn": "2026-12-04"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "recordedAt": "2026-11-28T03:23:32.396Z",
+  "command": "node poc/results/recheck-2026-11-28/qa/edge-cases.mjs <evidence>",
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "darwin"
+  },
+  "records": [
+    {
+      "id": "RQA-01",
+      "expected": "Retain provider retryAfter=3600; never replace by 60",
+      "actual": "Expected values to be strictly equal:\n\n60 !== 3600\n",
+      "status": "FAIL"
+    },
+    {
+      "id": "RQA-02",
+      "expected": "Unknown retryAfter stays null/unknown; zero remains zero",
+      "actual": "Expected values to be strictly equal:\n\n60 !== null\n",
+      "status": "FAIL"
+    },
+    {
+      "id": "RQA-03",
+      "expected": "Capability cancel=true provides cancel(runId) and cancels active stream",
+      "actual": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'undefined'\n- 'function'\n",
+      "status": "FAIL"
+    },
+    {
+      "id": "RQA-04",
+      "expected": "Empty artifact map rejected before manifest publication",
+      "actual": "Expected values to be strictly equal:\n\nfalse !== true\n",
+      "status": "FAIL"
+    },
+    {
+      "id": "RQA-05",
+      "expected": "Saving checkpoint cannot silently repair/overwrite a corrupt existing content-addressed artifact",
+      "actual": "Expected values to be strictly equal:\n\nfalse !== true\n",
+      "status": "FAIL"
+    },
+    {
+      "id": "RQA-06",
+      "expected": "Readback missing all mandatory fields must not pass equality of undefined values",
+      "actual": "Missing expected exception.",
+      "status": "FAIL"
+    },
+    {
+      "id": "RQA-07",
+      "expected": "Merge approval without a concrete commit hash denied",
+      "actual": "Missing expected exception.",
+      "status": "FAIL"
+    },
+    {
+      "id": "RQA-08",
+      "expected": "Mandatory BLOCKED yields nonzero process exit and explicit blocked gate",
+      "actual": "Expected \"actual\" to be strictly unequal to: 0",
+      "status": "FAIL"
+    },
+    {
+      "id": "RQA-09",
+      "expected": "Valid fixture restore succeeds before mismatch test; incomplete expected context rejected",
+      "actual": "Expected context missing blocks restore",
+      "status": "PASS"
+    }
+  ],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 8
+  }
+}

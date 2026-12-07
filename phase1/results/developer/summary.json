@@ -1,0 +1,30 @@
+{
+  "recordedAt": "2026-11-28T09:12:16.522Z",
+  "node": "v24.22.3",
+  "platform": "darwin",
+  "arch": "arm64",
+  "records": [
+    {
+      "id": "build",
+      "command": "node node_modules/typescript/lib/tsc.js -b --pretty false",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 295
+    },
+    {
+      "id": "typecheck",
+      "command": "node node_modules/typescript/lib/tsc.js -p tsconfig.tests.json --noEmit --pretty false",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 732
+    },
+    {
+      "id": "tests",
+      "command": "node --test --test-reporter=tap tests/core.test.ts tests/journal.test.ts tests/sdk.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 1087
+    }
+  ],
+  "status": "PASS"
+}

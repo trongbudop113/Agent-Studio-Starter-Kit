@@ -1,0 +1,1124 @@
+--- /dev/null
++++ b/CHANGELOG.md
+@@ -0,0 +1,30 @@
++# Changelog
++- v1.0-spec: initial agreed baseline; no implementation or PoC executed.
++- 2026-11-28 Phase 0: Codex test-profile evidence, fixture sandbox isolation and durable checkpoint candidate recorded under poc/; historical blocker reports retained.
++- 2026-11-28 Phase 1 foundation: owner-authorized Provider SDK/core, injected registry, fake adapter, SQLite execution journal, contract/integration tests and reproducible TypeScript toolchain. Claude tests deferred by owner; real adapters disabled. Independent Phase 1 QA not yet executed.
++- 2026-11-28 Phase 1 Codex candidate: official App Server stdio adapter, pinned managed launcher, native auth/status/stream/cancel/resume, bounded protocol/process cleanup and fail-closed profile locks. Independent foundation/Codex QA now PASS after fixes; authorized test-b live smoke and clean offline reproduction PASS. Default real-provider registry disabled, sandbox unknown; Claude remains deferred. Historical initial QA-unavailable status retained in its evidence.
++- 2026-11-28 Phase 1 integration: explicit runtime composition connects CodexAdapter to ExecutionService/injected SQLite journal; real stdio-process fixtures verify persist-before-delivery, reopen metadata, quota pause across restart without launch/fallback, scoped cancel/peer and cleanup, abort/early return/deadline and auth/provenance errors. No real-provider enablement or Phase 2.
++- 2026-11-28 Phase 2: owner-approved E03 headless UUID role/agent/account metadata registries, optimistic revisions/archive, transactional binding history/approval references, persisted managed-mode admission, role snapshots, explicit injected auth/status and account-operation locks, quota/reassignment guards. SQLite v1→v2 migration and multi-process/Codex-process-fixture tests; real providers remain default-disabled, Claude deferred.
++- 2026-11-28 Phase 2 extension: owner-requested Claude/Gemini headless JSONL adapter candidates with verified-host injection and default-disabled status, explicit local cleanup contract, DB v3 stale-account-operation reconciliation receipts/revision fencing and managed shutdown. No real CLI install/auth/account/model run, API billing or Phase 3.
++- 2026-11-28 Phase 2 managed CLI host candidate: exact version/help/entrypoint SHA verification in empty profiles, canonical private profile/workspace/config guards, explicit env/stdin, cross-instance file locks and scoped Claude native auth-status metadata. Gemini identity remains unknown; fixture-only validation, real provider enablement still gated.
++- 2026-11-28 Phase 2 gate closed in the approved headless/candidate/lifecycle scope: same-reviewer final auth-fencing QA, developer and clean-copy build/typecheck/173 tests PASS. Five independent auth negatives added; no implementation changes in closing run. Real-provider/release gates retained; no Phase 3, merge or deployment.
++- 2026-11-28 Phase 3 started with owner approval (ADR012): immutable scoped context versions/hash/budget, SQLite schema4 checkpoint index/recovery claims, fsynced content-addressed artifacts/manifests and pending-hardlink crash reconciliation, portable recovery readback/receipt and atomic context/source-execution fences. Real providers remain disabled; no Phase4/release.
++- 2026-11-28 Phase 3 backup/retention: allowlisted checkpoint JSON export with external digest/scope/schema/hash verification, exclusive private backup files, clean inspection-only restore without DB/admission/claims, approved plan-hash retention metadata keeping latest/claimed checkpoints. No physical purge or credential/profile/database recursive copy.
++- 2026-11-28 Phase 3 readback/token budget: injected trusted counter/readback orchestration, immutable budget/output reserve, lifecycle cancellation/cleanup and schema6 durable prompt/binding admission proof. Synthetic fixtures only; native tokenizer/model/output enforcement and live adoption remain gated.
++- 2026-11-28 Phase 3 execution controls: optional strict model/config/output/tool support contract, prelease core and journal proof fences, schema7 persistent controls, forbidden event/usage violation detection and cancel-after-launch guard. Fake opt-in fixture byte cap; native candidates explicitly reject unsupported controls before host open. No real-provider enablement/Phase4.
++- 2026-11-28 Phase 3 native qualification: official-doc matrix and empty-profile Codex version/schema evidence; strict native tokenizer/model/output/tool qualification remains BLOCKED. Claude managed host/preset add required deny-all tool argument with existing empty built-ins/strict MCP guards; process-fixture QA only, no account/model/API enablement or Phase4.
++- 2026-11-28 Phase 3 recovery policy: fixed hardcoded trusted-fixture upgrade; schema8 immutable source policy, legacy untrusted defaults, fresh sandbox assertion/current capability checks and source-ID fencing before readback/claim/admission. Historical pre-fix QA FAIL preserved; no native enablement/Phase4.
++- 2026-11-28 Phase 3 headless closed under ADR013: cross-provider process portability, bounded live memory adoption with planCAS/audit/publicationbarrier/semanticreplay guard,293tests + isolated QA PASS. Native gates remain disabled; no full DB/account restore. Phase4 activated under ADR014 with pure immutable rules/effective preview/conflict/pinning foundation; persistence/admission integration pending.
++- 2026-11-28 Phase4 persistence/admission: schema10 immutable rule catalog/taskworkflow/execution snapshots, publishCAS/mandatoryfloor/stickyrequired, authoritative pin check aftercaps in beginTX and checkpoint/recovery fences. Real native rules unsupported/disabled; noPhase5.
++- 2026-11-29 Phase4 lifecycle/migration: schema11 immutable drafts/one-shot approve-or-discard, optional archive CAS/mandatory floor, approved exact-plan memory rule-hash migration with immutable audit and fresh-execution barrier. Native disabled; no Phase5. QA dependency-copy provenance is separate from cold installation.
++- 2026-11-29 Phase4 host gateway: immutable instruction envelope, execution-bound default-deny tools, rule/host policy and allowlist enforcement, private bounded file IO, per-instance effect reservations and unknown-outcome/cleanup fencing. Core/journal synthetic process integration and independent isolated QA; native/merge remain disabled, durable reconciliation pending.
++- 2026-11-29 Phase4 durable actions: schema12 immutable intent/outcome/reconciliation receipts, execution lease/pin/tools checks before committed reservation, permanent per-task effect hashes and unresolved task/recovery gates. SIGKILL, managed core/quota and independent negative QA cover restart/replay/ack failure. No automatic replay or signed supervisor authority; native/merge remain off.
++- 2026-11-29 Phase4 acceptance audit: consolidated E05/AC evidence matrix and remaining native/OS/approval gates; G05 tracks missing general fresh-run memory/decision input binding separately from recovery proof. Verified existing checkpoint/source/evidence hashes and historical383-test results; docs-only review, no new runtime test run or phase-transition approval.
++- 2026-11-29 Phase4 G05: schema13 execution-bound mandatory context framing/preparation metadata and atomic latest-memory/input-hash admission proof; no-memory legacy preserved, full recovery proof keeps exact counted bytes. Developer/isolatedQA400PASS, late admission SQL rollback coverage completed; headless closure satisfies owner conditional Phase5 request, native/product gates remain separate.
++- 2026-11-29 Phase5 foundation candidate: immutable canonical graph/version validation, stable role/agent selectors, explicit failure/approval routes and bounded retry metadata. Three independent negative routing failures fixed; independent candidate418PASS. Final isolated independent sign-off pending reviewer credits; no workflow execution/persistence/XState yet.
++- 2026-11-29 Phase5 foundation final independent isolated418PASS completed by same reviewer; pending checkpoint preserved via foundation-completion checkpoint. Persistence milestone adds schema14 exact run pins/append-only transitions and XState5.33.4 snapshots, CAS/idempotency, monotonic retries and proposal-bound approval metadata. Two snapshot QA findings fixed; no provider/core/Git auto-execution or Phase6.
++- 2026-11-29 Phase5 controlled handoff: schema15 sticky control/unique step reservations, authoritative child admission/context/role/rules/ceiling pins, root-task action namespace, explicit core execution/local cleanup and typed terminal handoff atomic with XState. Developer/independentisolated456PASS; no native/merge/scheduler or operator reset for stale unlaunched reservations.
++- 2026-11-29 Phase5 operator reconciliation: schema16 immutable unlaunched-step tombstone/audit, exact plan CAS, supervised bounded callback and admission/operator race fencing. Same node/counters retained, new plan explicit; admitted/terminal executions excluded. Developer/independentisolated474PASS, no native/merge/automatic retry.
++- 2026-11-29 Phase5 gate audit: existing474/evidence hashes verified; controlled full-flow/three-QA-failure E2E and explicit admitted-interrupted workflow recovery remain before headless closure. Conditional Phase6 not activated; docs-only audit, no new runtime test execution or mandatory scheduler requirement.
++- 2026-11-29 Phase5 headless completion: schema17 immutable interrupted-source recovery entry/resume, structured operator readback, pinned source trust/effects and actual controlled full-flow/three-QA-failure E2E. Worker-revision plan-CAS QA finding fixed; developer/independentisolated489PASS. Conditional Phase6 scope carries native/merge disabled; no portable checkpoint/native restore or real approval/Git claim.
++- 2026-11-29 Phase6 started per ADR016: project-scoped read queries, minimal workflow DTOs and fixed validated read-only bridge. Two object-coercion DTO QA findings fixed; independentisolated502PASS. No Electron/React window, write IPC, native/merge, Phase7 or release enablement.
+--- /dev/null
++++ b/DECISIONS.md
+@@ -0,0 +1,80 @@
++# Decision register
++| ID | Decision | Status |
++|---|---|---|
++| ADR-001 | Agent Studio; macOS-first Electron, React, TypeScript, Node, SQLite | Approved baseline |
++| ADR-002 | Provider adapters; Codex first, Claude next, Gemini future | Approved baseline; feasibility pending |
++| ADR-003 | Agent identity and memory independent of account/provider | Approved |
++| ADR-004 | Dynamic roles and versioned workflows | Approved |
++| ADR-005 | XState orchestration; Git worktrees | Approved baseline |
++| ADR-006 | No mandatory API key where authorized subscription integration exists | Conditional on provider policy |
++| ADR-007 | Human approval before merge and material decision changes | Approved |
++| ADR-008 | Recovery uses portable context, not hidden reasoning | Approved |
++New ADR: ID, date, context, options, decision, consequences, owner approval. Never silently overwrite approved decisions.
++
++## ADR-009 — Phase 1 authorization and Claude deferral
++
++- Date: 2026-11-28 (Asia/Ho_Chi_Minh).
++- Context: Phase 0 has qualified Codex runtime evidence and independently tested isolation/durable-checkpoint candidates. Claude technical verification and final combined QA remain incomplete.
++- Owner instruction: “tôi chưa có tài khoản nên test lại sau. tiếp phase 1 nha”.
++- Decision: Owner approves starting Phase 1 Provider SDK/core and explicitly defers Claude account testing. Preserve historical Phase 0 BLOCKED findings; this is permission to proceed with recorded exceptions, not a retroactive test PASS.
++- Scope: typed provider contract, injected registry, fake adapter contract tests and durable execution core. Claude remains disabled; no Claude installation/account test/API billing is authorized or inferred. Codex production adapter enablement still requires verified policy and enforcement capabilities.
++- Consequences: Phase 0 limitations stay tracked; no release, merge, deployment or Phase 2 permission follows from this approval. Independent QA is still required at milestones.
++- Status: Owner-approved transition/scope; ADR-001–008 remain unchanged.
++
++## ADR-010 — Phase 2 authorization
++
++- Date: 2026-11-28 (Asia/Ho_Chi_Minh).
++- Owner instruction: “tiếp phase 2”, sau đề xuất account/role/agent registry, UUID ổn định, binding transactional/history và quota guard.
++- Decision: bắt đầu E03 theo phase2/PLAN.md; owner chấp nhận chuyển gate từ kết quả Phase 1 đã báo cáo (91 tests và scoped independent QA PASS), không suy thành release approval.
++- Scope: headless registry và managed execution integration; giữ Codex disabled mặc định, untrusted blocked và Claude deferred. Không sửa ADR-001–009 hoặc tự cấp Phase 3/merge/deploy.
++- Status: Owner-approved transition; mọi hạn chế/evidence lịch sử giữ nguyên.
++
++## ADR-011 — Claude/Gemini candidate và tiếp tục Phase 2 lifecycle
++
++- Date: 2026-11-28 (Asia/Ho_Chi_Minh).
++- Owner yêu cầu bổ sung Claude/Gemini; sau clarification chọn “Hoàn thiện Phase 2: phục hồi stale auth operation và lifecycle”.
++- Scope: adapter candidates qua CLI JSONL/documented protocol, tests fixture và stale-operation/lifecycle reconciliation; không Phase 3. Policy, binary/config/auth và identity thật vẫn là gate trước enablement.
++- Không suy yêu cầu thành API billing, token collection, OAuth routing hoặc real-account tests/install chưa được cho phép; Claude account test vẫn chưa có. Provider thật default disabled và untrusted blocked.
++- Giữ nguyên ADR-001–010 và evidence cũ; gate release/merge/deploy không đổi.
++
++## ADR-012 — Phase 3 authorization
++
++- Date: 2026-11-28 (Asia/Ho_Chi_Minh).
++- Owner instruction: “bắt đầu Phase 3”, sau Phase2 scoped closure173tests + independent QA.
++- Decision: bắt đầu E04 memory/checkpoint/recovery headless, giữ context/agent/task độc lập account/provider; immutable version/hash, scope checks, durable checkpoint publication và recovery readback/reconciliation gates. Không automatic side-effect replay hoặc quota bypass.
++- Không mở gate real provider/Claude/Gemini auth/isolation, không Phase4/rule engine/workflow/UI/release/merge/deploy. Những hạn chế/evidence Phase0–2 giữ nguyên.
++- Status: Owner-approved phase transition; approved baseline ADR001–011 không đổi.
++
++## ADR-013 — Conditional Phase 4 transition after headless Phase 3 QA
++
++- Date: 2026-11-28 (Asia/Ho_Chi_Minh).
++- Owner yêu cầu giải quyết Phase3 rồi Phase4; sau giải thích native tokenizer/enforcement/account blockers, owner chọn “Đồng ý: giữ native tắt, chuyển sau khi QA headless đạt”.
++- Decision: hoàn tất cross-provider portability và bounded backup memory adoption vào existing live journal, chốt independent headless QA rồi bắt đầu E05/rule engine Phase4. Native qualification là gate riêng trước enablement, không bị đổi thành PASS.
++- Backup adoption giữ target ledger/claims/policy, chỉ approved memory trong scope hiện có; không full DB/account disaster restore, không credential import hay automatic execution. Physical purge không được cấp quyền từ transition này.
++- Không approval real-provider/API/billing/auth mới, release/merge/deploy, Phase5/workflow/UI hoặc bỏ mandatory permission enforcement ngoài model. ADR001–012 và evidence cũ giữ nguyên.
++- Status: owner-approved scope exception/conditional transition; phase switch chỉ sau headless QA PASS.
++
++## ADR-014 — Phase 4 activation
++
++- Date: 2026-11-28 (Asia/Ho_Chi_Minh).
++- ADR013 condition satisfied: Phase3 developer và independent isolated clean-copy build/typecheck293testsPASS, checkpoint phase3/completion/results/checkpoint.json, QA headless scoped signoff.
++- Decision: activate owner-authorized Phase4 E05 on codex/phase-4-rule-engine. First milestone pure immutable rule versions/effective preview/conflict/pinning, then persistence and execution integration; not whole Phase4 completion.
++- Native remains disabled/qualification BLOCKED; no Phase5/workflow/UI/release/merge/deploy or new auth/API/billing scope. This records execution of existing owner approval, not independent approval by agent.
++
++## ADR-015 — Conditional Phase 5 headless activation
++
++- Date: 2026-11-29 (Asia/Ho_Chi_Minh).
++- Owner instruction: “nếu done thì tiếp tục phase 5”, sau acceptance review Phase4 và G05 còn mở.
++- Condition satisfied: G05 authoritative fresh-run memory/input binding đã implemented; developer và independent isolated build/typecheck400testsPASS, checkpoint phase4/context/results/checkpoint.json. E05 headless được chốt trong phạm vi đã kiểm chứng, không tuyên bố native/product qualification.
++- Decision: thực hiện conditional owner instruction bằng E06 headless trên codex/phase-5-workflow. Mốc đầu pure immutable workflow graph/version validation; durable run orchestration sử dụng XState theo ADR005 ở mốc sau, không thay bằng custom executor.
++- Scope carries forward native-disabled restrictions: G01 native mapping, G02 OS/process/credential isolation và G03 real approval authority còn gate trước enablement/feature tương ứng. Không native account/model/network test, API/billing, UI, positive Git merge, release/deploy hoặc Phase6 approval mới.
++- Consequences: không đổi approved requirements/ADR001–014 hoặc rewrite evidence cũ; Phase5 foundation không được gọi workflow runtime/E2E/wholePhase5 PASS. Independent QA/checkpoint tiếp tục bắt buộc.
++
++## ADR-016 — Conditional Phase 6 activation after headless Phase 5
++
++- Date: 2026-11-29 (Asia/Ho_Chi_Minh).
++- Owner instruction: “tiếp tục hoàn thiện 2 phần còn lại của Phase 5 rồi kiểm thử QA độc lập, đạt thì chuyển Phase 6, giữ native và merge tắt”.
++- Condition satisfied: controlled core/handoff full-flow và three-QA-failure E2E, explicit interrupted-source recovery/readback/resume đã implemented; developer và independent isolated build/typecheck489testsPASS. Checkpoint phase5/completion/results/checkpoint.json chốt E06 headless, không native/product qualification.
++- Decision: bắt đầu E07 Development Studio trên codex/phase-6-development-studio. Milestone đầu read-only project-bound main/renderer DTO/bridge contract và studio read service, sau đó Electron/React UI/project/Git tooling theo baseline; không thay Electron/React bằng framework khác hoặc gọi pure contract là desktop app hoàn chỉnh.
++- Native, merge, real owner/OS/provider enablement giữ gate riêng/tắt; không Phase7/security-release, deployment, signing, credential hoặc API/billing scope mới. Workflow continuation không được gọi portable checkpoint/native restore proof.
++- Status: ghi nhận thực hiện conditional owner instruction sau evidence, không approval độc lập do agent tự cấp. Independent QA/checkpoint bắt buộc mỗi milestone; ADR001–015 và historical evidence giữ nguyên.
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,102 @@
++# Agent Studio — Starter Kit v1.0
++Desktop macOS-first, local-first, multi-provider. Specification with headless provider/core and Phase 2 registry implementation; desktop UI is not implemented.
++
++## Current implementation — Phase 6 Studio read-only foundation
++
++Phase 4 headless now includes G05 fresh-run mandatory memory/decision framing and atomic input admission proof, with400 tests and independent isolated QA. See [status and remaining gates](phase4/STATUS.md), [G05 report](phase4/context/REPORT.md), [QA](phase4/context/QA-REPORT.md) and [checkpoint](phase4/context/results/checkpoint.json). Owner conditionally requested Phase5 after completion; native mapping/OS isolation/real approval authority remain gated and are not reclassified as PASS.
++
++Phase 2 headless/candidate/lifecycle gate is closed after independent auth-fencing QA;
++build, typecheck and 173 tests passed. See [final report](phase2/FINAL-REPORT.md),
++[final QA](phase2/hosts/AUTH-FENCING-QA.md) and [checkpoint](phase2/results/final-checkpoint.json).
++Real-provider enablement remains gated. Owner approved Phase 3 memory/checkpoint/recovery (ADR-012).
++The first headless milestone adds immutable scoped context versions, byte-budget admission, durable checkpoints
++and one-shot portable recovery with readback/reconciliation fences. See [Phase 3 report](phase3/REPORT.md)
++and [independent QA](phase3/QA-REPORT.md).
++The next milestone adds allowlisted portable backup/inspection restore and retention archive plans;
++see [backup/retention report](phase3/backup/REPORT.md).
++
++Owner approved Phase 2 on 2026-11-28 (ADR-010); Claude live-account testing remains deferred; candidate Claude/Gemini adapters and Phase 2 lifecycle follow ADR-011.
++The repository now includes a TypeScript Provider SDK, injected registry, fake provider,
++execution service and SQLite execution journal. This is a headless foundation, not the desktop application.
++An opt-in Codex App Server adapter now has fixture QA and authorized real-account streaming/resume/cancel evidence.
++The default registry keeps real providers disabled. Claude/Gemini JSONL candidates require a verified injected host;
++Managed CLI host candidates now pin executable/version/flags, private profiles and settings with cross-instance locks;
++Claude native-shape status and Gemini unknown identity are covered by fixtures.
++No real CLI installation/auth or account identity is claimed. See the [managed-host report](phase2/hosts/REPORT.md)
++and [provider/lifecycle report](phase2/providers/REPORT.md).
++Explicit composition via `@agent-studio/runtime` connects the Codex adapter to an injected execution journal.
++Process-fixture integration covers durable audit metadata, quota pause across restart and scoped cancellation.
++See [integration report](phase1/INTEGRATION-REPORT.md), [Codex milestone report](phase1/CODEX-REPORT.md)
++and the separate [integration QA](phase1/INTEGRATION-QA.md).
++Phase 2 adds UUID-based account/role/agent registries and transactional binding history in the journal DB,
++with managed execution admission, pinned role snapshots and quota guards.
++See [Phase 2 report](phase2/REPORT.md), [plan](phase2/PLAN.md) and [independent QA](phase2/QA-REPORT.md).
++Phase 0/1 evidence remains in its original locations.
++
++Use Node 24.10+ within the 24.x line. With npm installed:
++
++```sh
++npm ci --ignore-scripts
++npm run check
++npm run demo
++node scripts/demo.mjs quota
++node scripts/demo.mjs cancel
++node scripts/phase2-demo.mjs
++node scripts/phase2-demo.mjs quota
++node scripts/phase2-demo.mjs cancel
++node scripts/phase3-demo.mjs
++node scripts/phase3-backup-demo.mjs
++node scripts/phase3-readback-demo.mjs
++```
++
++If this host has Node but no npm, `python3 scripts/bootstrap-dev.py` installs the pinned
++workspace dev dependencies using integrity-checked npm in a private temporary directory.
++It needs public registry access, reads no user npm configuration and runs no install scripts.
++Then use `node scripts/check.mjs` and `node scripts/demo.mjs` directly.
++
++`check` performs a real compiler build, typechecks tests and runs contract/integration tests.
++The demos use only synthetic profiles/tasks and temporary local databases; no model or account login occurs.
++Plans, results, limitations and the independent-QA status are recorded in [phase1/REPORT.md](phase1/REPORT.md).
++
++## Start
++1. Extract into a new Git repository. Open it in Codex.
++2. Read AGENTS.md, DECISIONS.md and all docs. Paste prompts/MASTER-PROMPT.md.
++3. Execute only Phase 0 in TECHNICAL-POC.md; report evidence and wait for explicit approval.
++4. Never commit credentials or real account identifiers. Use authorized test accounts and a disposable repository.
++Documentation is in Vietnamese with English technical identifiers. Roadmap is indicative, not a delivery commitment.
++
++Phase 3 trusted readback/token-budget orchestration adds frozen budgets, readback cleanup and durable prompt/binding admission proofs. See [report](phase3/readback/REPORT.md), [plan](phase3/readback/PLAN.md) and [independent QA](phase3/readback/QA-REPORT.md). Native tokenizer/model/output enforcement is not enabled; demo counters use synthetic byte units. Legacy byte-budget recovery remains available to trusted callers. This milestone does not close all Phase 3.
++
++Phase 3 execution-controls contracts now pin model/configuration/output/tool mode before admission and persist them in SQLite schema7. Readback recovery requires advertised support; unsupported native candidates reject controls before launch. See [controls report](phase3/controls/REPORT.md), [plan](phase3/controls/PLAN.md) and [independent QA](phase3/controls/QA-REPORT.md). These trusted contracts do not verify a native tokenizer or provide an OS tool sandbox.
++
++Phase 3 native qualification now records an empty-profile Codex schema probe and an [official-documentation matrix](phase3/native/MATRIX.md). Native tokenizer/control enablement remains blocked. Claude managed-host composition adds a required deny-all tool flag alongside empty built-ins/strict MCP configuration; see [report](phase3/native/REPORT.md) and [independent QA](phase3/native/QA-REPORT.md). Fixture sign-off does not certify official CLI enforcement.
++
++Phase 3 recovery now preserves immutable source trust in SQLite schema8 and resets sandbox attestation for each recovery. Unknown legacy policy defaults to untrusted; coordinator preflight and journal admission block trust upgrades or missing current sandbox verification. See [policy report](phase3/policy/REPORT.md), [plan](phase3/policy/PLAN.md) and [independent QA](phase3/policy/QA-REPORT.md). Application assertions still require real external permission enforcement.
++
++See the consolidated [Phase 3 status and remaining gates](phase3/STATUS.md) before planning further work or requesting a phase transition.
++
++Phase 3 headless gate is closed under owner-approved ADR013 with 293 tests and independent isolated QA: [completion report](phase3/completion/REPORT.md), [QA](phase3/completion/QA-REPORT.md), [checkpoint](phase3/completion/results/checkpoint.json). Native qualification remains disabled/blocked; backup adoption is existing-scope memory restore, not full DB/account disaster recovery.
++
++Phase 4 starts with `@agent-studio/rule-engine`: immutable hashed versions, scope selection, deterministic effective preview/pin and fail-closed conflicts/typed permission declarations. That first milestone was a pure foundation; persistence and execution admission are implemented in the next milestone described below. See [plan](phase4/PLAN.md), [report](phase4/REPORT.md) and [QA](phase4/QA-REPORT.md). Demo: `node scripts/phase4-demo.mjs`.
++
++Phase 4 persistence/admission now adds SQLite schema10 immutable rule versions, sticky managed rule admission, agent-derived scope preview and atomic execution pins after capability checks. Checkpoint/recovery enforce source/context rule pins; native adapters reject unsupported rules. See [persistence report](phase4/persistence/REPORT.md), [plan](phase4/persistence/PLAN.md) and [independent QA](phase4/persistence/QA-REPORT.md). Demo: `node scripts/phase4-persistence-demo.mjs`. Host/OS enforcement and signed approval authority remain separate gates.
++
++Phase 4 lifecycle now provides append-only drafts, hash-bound approve/discard decisions, optional rule archival and approved memory rule-hash migration with a fresh-execution publication barrier. Existing pins/claims remain unchanged. See [lifecycle report](phase4/lifecycle/REPORT.md), [plan](phase4/lifecycle/PLAN.md) and [independent QA](phase4/lifecycle/QA-REPORT.md). Demo: `node scripts/phase4-lifecycle-demo.mjs`. Approval references remain trusted application contracts, not signed authority.
++
++Phase 4 host mapping adds an immutable instruction envelope and execution-bound action gateway with default-disabled tools, typed permission/host policy checks, exact allowlists, bounded private file actions and unknown-outcome/cleanup fencing. Core/journal integration uses synthetic JSONL fixtures. See [report](phase4/host/REPORT.md), [independent QA](phase4/host/QA-REPORT.md) and [checkpoint](phase4/host/results/checkpoint.json). Reservations remain per-instance; durable effect reconciliation, OS enforcement and native qualification remain separate gates.
++
++Phase 4 durable actions now adds schema12 append-only intents/outcomes/reconciliation, commit-before-effect dispatch, current lease/pin/tools validation and pending/unknown gates across task admission and recovery. Injected ledger callers can require durability explicitly; legacy gateways remain memory-only. Effect fingerprints stay consumed after reconciliation, including not-applied, so no automatic replay is permitted. See [report](phase4/actions/REPORT.md), [independent QA](phase4/actions/QA-REPORT.md) and [checkpoint](phase4/actions/results/checkpoint.json). Trusted supervisor receipts still require actual worker termination and effect inspection outside the model; native and merge remain disabled.
++
++Phase 5 now has a pure immutable workflow graph/version validator and default role-ID flow, under ADR015. See [plan](phase5/PLAN.md), [report](phase5/REPORT.md), [QA status](phase5/QA-REPORT.md) and [checkpoint](phase5/results/checkpoint.json). Independent final isolated418-test sign-off is now complete; the historical pending checkpoint remains unchanged and is linked by [foundation closure](phase5/foundation-completion/results/checkpoint.json). Native/merge remain disabled.
++
++Phase 5 persistence now adds schema14 immutable workflow versions/run pins and append-only revisions/events, XState5.33.4 persisted snapshots, revision CAS/event idempotency, third-QA-failure owner pause and exact-artifact/commit proposal metadata. See [report](phase5/persistence/REPORT.md), [independent QA](phase5/persistence/QA-REPORT.md) and [checkpoint](phase5/persistence/results/checkpoint.json). This is metadata orchestration; provider/core auto-launch, full handoff integration and real owner/Git authority are not enabled.
++
++Phase 5 controlled handoff now connects explicit workflow work steps to AccountManager/core/journal with unique child-step reservations, authoritative role/context/rule/input admission pins, admitted node permission ceilings and root-task effect dedupe. Terminal events require explicit typed handoff and confirmed cleanup before cursor transition. Developer and independent isolated QA456/456 passed; see [report](phase5/handoff/REPORT.md), [QA](phase5/handoff/QA-REPORT.md) and [checkpoint](phase5/handoff/results/checkpoint.json). Native and merge stay disabled. Stale unlaunched reservations remain fail closed without an operator reset API; no automatic scheduler or whole Phase5 closure.
++
++Phase 5 operator API now reconciles unlaunched reservations with exact plan CAS, trusted supervisor confirmation and immutable tombstones/audit. It keeps the work node and retry counters, fences the old step permanently, and requires a separate explicit plan for any new execution. Any admitted/terminal execution is ineligible. Developer and independent isolated QA474/474 passed; see [report](phase5/reconciliation/REPORT.md), [QA](phase5/reconciliation/QA-REPORT.md) and [checkpoint](phase5/reconciliation/results/checkpoint.json). Native and merge remain disabled; no automatic retry or scheduler.
++
++Phase 5 transition review found two remaining E06 items before Phase6: full controlled core/handoff happy-flow and three-QA-failure E2E evidence, plus an explicit admitted/interrupted-step workflow recovery contract. See [review](phase5/review/REPORT.md), [independent audit](phase5/review/QA-REPORT.md) and [checkpoint](phase5/review/results/checkpoint.json). Latest474-test evidence was hash-audited without rerun; no Phase6 activation or change to native/merge restrictions.
++
++Phase5 headless closure now includes full controlled core/handoff E2E, three real fake-provider development/QA failure loops and explicit interrupted-source workflow recovery/readback/resume. Developer and independent isolated QA489/489 passed; see [completion report](phase5/completion/REPORT.md), [QA](phase5/completion/QA-REPORT.md) and [checkpoint](phase5/completion/results/checkpoint.json). Owner authorized Phase6 after these results; native/merge and real OS/owner/Git/product gates remain disabled/separate.
++
++Phase6 has started under ADR016 with a project-bound read service and fixed read-only Studio bridge/DTO contract. It exposes bounded workflow cursor summaries with native/merge disabled and rejects unexpected request/transport authority fields. Independent isolated QA502/502 passed; see [plan](phase6/PLAN.md), [report](phase6/REPORT.md), [QA](phase6/QA-REPORT.md) and [checkpoint](phase6/results/checkpoint.json). Electron/React UI and actual preload/main IPC integration are next milestones; this contract is not a desktop app or OS sandbox qualification.
+--- /dev/null
++++ b/package-lock.json
+@@ -0,0 +1,253 @@
++{
++  "name": "agent-studio",
++  "version": "0.1.0",
++  "lockfileVersion": 3,
++  "requires": true,
++  "packages": {
++    "": {
++      "name": "agent-studio",
++      "version": "0.1.0",
++      "workspaces": [
++        "packages/provider-sdk",
++        "packages/agent-core",
++        "packages/database",
++        "packages/providers/fake",
++        "packages/providers/codex",
++        "packages/runtime",
++        "packages/account-manager",
++        "packages/providers/headless",
++        "packages/providers/claude-code",
++        "packages/providers/gemini",
++        "packages/memory-engine",
++        "packages/checkpoint-engine",
++        "packages/rule-engine",
++        "packages/workflow-engine",
++        "packages/studio"
++      ],
++      "devDependencies": {
++        "@types/node": "24.10.1",
++        "typescript": "5.9.3"
++      },
++      "engines": {
++        "node": ">=24.10.0 <25"
++      }
++    },
++    "node_modules/@agent-studio/account-manager": {
++      "resolved": "packages/account-manager",
++      "link": true
++    },
++    "node_modules/@agent-studio/agent-core": {
++      "resolved": "packages/agent-core",
++      "link": true
++    },
++    "node_modules/@agent-studio/checkpoint-engine": {
++      "resolved": "packages/checkpoint-engine",
++      "link": true
++    },
++    "node_modules/@agent-studio/database": {
++      "resolved": "packages/database",
++      "link": true
++    },
++    "node_modules/@agent-studio/memory-engine": {
++      "resolved": "packages/memory-engine",
++      "link": true
++    },
++    "node_modules/@agent-studio/provider-claude-code": {
++      "resolved": "packages/providers/claude-code",
++      "link": true
++    },
++    "node_modules/@agent-studio/provider-codex": {
++      "resolved": "packages/providers/codex",
++      "link": true
++    },
++    "node_modules/@agent-studio/provider-fake": {
++      "resolved": "packages/providers/fake",
++      "link": true
++    },
++    "node_modules/@agent-studio/provider-gemini": {
++      "resolved": "packages/providers/gemini",
++      "link": true
++    },
++    "node_modules/@agent-studio/provider-headless": {
++      "resolved": "packages/providers/headless",
++      "link": true
++    },
++    "node_modules/@agent-studio/provider-sdk": {
++      "resolved": "packages/provider-sdk",
++      "link": true
++    },
++    "node_modules/@agent-studio/rule-engine": {
++      "resolved": "packages/rule-engine",
++      "link": true
++    },
++    "node_modules/@agent-studio/runtime": {
++      "resolved": "packages/runtime",
++      "link": true
++    },
++    "node_modules/@types/node": {
++      "version": "24.10.1",
++      "resolved": "https://registry.npmjs.org/@types/node/-/node-24.10.1.tgz",
++      "integrity": "sha512-GNWcUTRBgIRJD5zj+Tq0fKOJ5XZajIiBroOF0yvj2bSU1WvNdYS/dn9UxwsujGW4JX06dnHyjV2y9rRaybH0iQ==",
++      "dev": true,
++      "license": "MIT",
++      "dependencies": {
++        "undici-types": "~7.16.0"
++      }
++    },
++    "node_modules/typescript": {
++      "version": "5.9.3",
++      "resolved": "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz",
++      "integrity": "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==",
++      "dev": true,
++      "license": "Apache-2.0",
++      "bin": {
++        "tsc": "bin/tsc",
++        "tsserver": "bin/tsserver"
++      },
++      "engines": {
++        "node": ">=14.17"
++      }
++    },
++    "node_modules/undici-types": {
++      "version": "7.16.0",
++      "resolved": "https://registry.npmjs.org/undici-types/-/undici-types-7.16.0.tgz",
++      "integrity": "sha512-Zz+aZWSj8LE6zoxD+xrjh4VfkIG8Ya6LvYkZqtUQGJPZjYl53ypCaUwWqo7eI0x66KBGeRo+mlBEkMSeSZ38Nw==",
++      "dev": true,
++      "license": "MIT"
++    },
++    "packages/account-manager": {
++      "name": "@agent-studio/account-manager",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/agent-core": "0.1.0",
++        "@agent-studio/database": "0.1.0",
++        "@agent-studio/provider-sdk": "0.1.0",
++        "@agent-studio/rule-engine": "0.1.0"
++      }
++    },
++    "packages/agent-core": {
++      "name": "@agent-studio/agent-core",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/provider-sdk": "0.1.0",
++        "@agent-studio/rule-engine": "0.1.0"
++      }
++    },
++    "packages/checkpoint-engine": {
++      "name": "@agent-studio/checkpoint-engine",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/account-manager": "0.1.0",
++        "@agent-studio/database": "0.1.0",
++        "@agent-studio/memory-engine": "0.1.0",
++        "@agent-studio/provider-sdk": "0.1.0",
++        "@agent-studio/rule-engine": "0.1.0"
++      }
++    },
++    "packages/database": {
++      "name": "@agent-studio/database",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/agent-core": "0.1.0",
++        "@agent-studio/memory-engine": "0.1.0",
++        "@agent-studio/provider-sdk": "0.1.0",
++        "@agent-studio/rule-engine": "0.1.0",
++        "@agent-studio/workflow-engine": "0.1.0"
++      }
++    },
++    "packages/memory-engine": {
++      "name": "@agent-studio/memory-engine",
++      "version": "0.1.0"
++    },
++    "packages/provider-sdk": {
++      "name": "@agent-studio/provider-sdk",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/rule-engine": "0.1.0"
++      }
++    },
++    "packages/providers/claude-code": {
++      "name": "@agent-studio/provider-claude-code",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/provider-headless": "0.1.0"
++      }
++    },
++    "packages/providers/codex": {
++      "name": "@agent-studio/provider-codex",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/provider-sdk": "0.1.0"
++      }
++    },
++    "packages/providers/fake": {
++      "name": "@agent-studio/provider-fake",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/provider-sdk": "0.1.0",
++        "@agent-studio/rule-engine": "0.1.0"
++      }
++    },
++    "packages/providers/gemini": {
++      "name": "@agent-studio/provider-gemini",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/provider-headless": "0.1.0"
++      }
++    },
++    "packages/providers/headless": {
++      "name": "@agent-studio/provider-headless",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/provider-sdk": "0.1.0",
++        "@agent-studio/rule-engine": "0.1.0"
++      }
++    },
++    "packages/rule-engine": {
++      "name": "@agent-studio/rule-engine",
++      "version": "0.1.0"
++    },
++    "packages/runtime": {
++      "name": "@agent-studio/runtime",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/agent-core": "0.1.0",
++        "@agent-studio/provider-codex": "0.1.0",
++        "@agent-studio/provider-sdk": "0.1.0",
++        "@agent-studio/database": "0.1.0",
++        "@agent-studio/account-manager": "0.1.0"
++      }
++    },
++    "packages/workflow-engine": {
++      "name": "@agent-studio/workflow-engine",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/rule-engine": "0.1.0",
++        "xstate": "5.33.4"
++      }
++    },
++    "node_modules/@agent-studio/workflow-engine": {
++      "resolved": "packages/workflow-engine",
++      "link": true
++    },
++    "node_modules/xstate": {
++      "version": "5.33.4",
++      "resolved": "https://registry.npmjs.org/xstate/-/xstate-5.33.4.tgz",
++      "integrity": "sha512-eGNMu3BNqU0Z85P+ouYG5OCZqIABU+QsW6vUieFt9p9gOGs3C+BL10Exg7XdRPSXPQKlP6XoYpYf93r9VmW8mQ==",
++      "license": "MIT",
++      "engines": {}
++    },
++    "packages/studio": {
++      "name": "@agent-studio/studio",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/database": "0.1.0",
++        "@agent-studio/provider-sdk": "0.1.0"
++      }
++    },
++    "node_modules/@agent-studio/studio": {
++      "resolved": "packages/studio",
++      "link": true
++    }
++  }
++}
+--- /dev/null
++++ b/package.json
+@@ -0,0 +1,44 @@
++{
++  "name": "agent-studio",
++  "version": "0.1.0",
++  "private": true,
++  "type": "module",
++  "engines": {
++    "node": ">=24.10.0 <25"
++  },
++  "packageManager": "npm@11.6.2",
++  "workspaces": [
++    "packages/provider-sdk",
++    "packages/agent-core",
++    "packages/database",
++    "packages/providers/fake",
++    "packages/providers/codex",
++    "packages/runtime",
++    "packages/account-manager",
++    "packages/providers/headless",
++    "packages/providers/claude-code",
++    "packages/providers/gemini",
++    "packages/memory-engine",
++    "packages/checkpoint-engine",
++    "packages/rule-engine",
++    "packages/workflow-engine",
++    "packages/studio"
++  ],
++  "scripts": {
++    "build": "node node_modules/typescript/lib/tsc.js -b",
++    "typecheck": "node node_modules/typescript/lib/tsc.js -p tsconfig.tests.json --noEmit",
++    "pretypecheck": "node node_modules/typescript/lib/tsc.js -b",
++    "pretest": "node node_modules/typescript/lib/tsc.js -b",
++    "test": "node --test tests/*.test.ts",
++    "check": "node scripts/check.mjs",
++    "demo": "node scripts/demo.mjs",
++    "demo:phase2": "node scripts/phase2-demo.mjs",
++    "demo:phase3": "node scripts/phase3-demo.mjs",
++    "demo:backup": "node scripts/phase3-backup-demo.mjs",
++    "demo:readback": "node scripts/phase3-readback-demo.mjs"
++  },
++  "devDependencies": {
++    "@types/node": "24.10.1",
++    "typescript": "5.9.3"
++  }
++}
+--- /dev/null
++++ b/packages/database/src/workflows.ts
+@@ -0,0 +1,312 @@
++import type {DatabaseSync} from 'node:sqlite';
++import {createHash} from 'node:crypto';
++import {createWorkflowVersion,verifyWorkflowVersion,initialWorkflowSnapshot,transitionWorkflow,verifyWorkflowSnapshot,controlWorkflowRecovery} from '@agent-studio/workflow-engine';
++import type {WorkflowInput,WorkflowVersion,WorkflowSnapshot,WorkflowCatalog,Condition} from '@agent-studio/workflow-engine';
++import {validId,normalizeWorkflowStepPin,normalizeExecutionControls,normalizeExecutionPolicy} from '@agent-studio/provider-sdk';
++import type {ExecutionControls,ExecutionPolicy,WorkflowStepPin,WorkflowExecutionCeiling,FreshContextPin,Capabilities} from '@agent-studio/provider-sdk';
++import type {ExecutionContext} from '@agent-studio/agent-core';
++import type {MemoryRepository} from './memory.js';
++import type {RuleRepository} from './rules.js';
++import {buildContext,normalizeContext,contextHash,hash as bytesHash} from '@agent-studio/memory-engine';
++import type {Permissions,EffectiveRules,RuleAdmission} from '@agent-studio/rule-engine';
++import {resolveRules} from '@agent-studio/rule-engine';
++import type {ActionRepository} from './actions.js';
++type Row=Record<string,string|number|null>;
++const hash=(v:unknown)=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
++const digest=(v:unknown):v is string=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
++function keys(v:unknown,allowed:readonly string[]):asserts v is Record<string,unknown>{if(!v||typeof v!=='object'||Array.isArray(v)||Object.keys(v).some(k=>!allowed.includes(k)))throw Error('WORKFLOW_SCHEMA_INVALID');}
++function frozen<T>(v:T):T{if(v&&typeof v==='object'){Object.values(v).forEach(frozen);Object.freeze(v);}return v;}
++export interface WorkflowRunInput {readonly runId:string;readonly projectId:string;readonly taskId:string;readonly agentId:string;readonly workflowId:string;readonly version:number;readonly workflowHash:string}
++export interface WorkflowApprovalTarget {readonly proposalHash:string;readonly nodeId:string;readonly revision:number;readonly artifactHash:string;readonly commitHash:string|null}
++export interface WorkflowRun extends WorkflowRunInput {readonly revision:number;readonly state:WorkflowSnapshot;readonly approval:WorkflowApprovalTarget|null}
++export type WorkflowRunEvent=Readonly<{eventId:string;type:Condition;proposalHash?:string;artifactHash?:string;commitHash?:string;approvalRef?:string}|{eventId:string;type:'propose-approval';artifactHash:string;commitHash?:string}>;
++export interface WorkflowStep {
++ readonly executionId:string;readonly runId:string;readonly revision:number;readonly nodeId:string;readonly workflowHash:string;readonly projectId:string;readonly taskId:string;readonly rootTaskId:string;readonly agentId:string;
++ readonly bindingId:string;readonly accountId:string;readonly accountRevision:number;readonly roleId:string;readonly roleRevision:number;readonly parentHash:string;readonly parentRevision:number;
++ readonly contextHash:string;readonly inputHash:string;readonly requestHash:string;readonly rulePin:RuleAdmission;readonly permissions:Permissions;readonly policy:ExecutionPolicy;readonly controls:ExecutionControls;readonly stepHash:string;
++ readonly recoverySourceId?:string;
++}
++export interface WorkflowRecoveryReadback {readonly contextHash:string;readonly requirementsHash:string;readonly approvedDecisionIds:readonly string[];readonly completedSteps:readonly string[];readonly pendingActions:readonly string[];readonly effectsHash:string}
++export interface WorkflowRecoveryPlan {readonly sourceExecutionId:string;readonly runId:string;readonly revision:number;readonly nodeId:string;readonly stage:'enter'|'resume';readonly planHash:string;readonly readback:WorkflowRecoveryReadback}
++export interface WorkflowRecoveryReceipt {readonly approvalRef:string;readonly supervisorRef:string;readonly sideEffectsRef:string;readonly cleanupRef:string;readonly readback:WorkflowRecoveryReadback}
++export interface HandoffEvidence {readonly requirementsHash:string;readonly changes:readonly Readonly<{ref:string;sha256:string}>[];readonly tests:readonly Readonly<{ref:string;sha256:string}>[];readonly blockers:readonly string[];readonly nextActions:readonly string[]}
++export interface WorkflowHandoff {readonly executionId:string;readonly sequence:number;readonly decision:'completed'|'qa-failed'|'requirements-conflict';readonly evidence:HandoffEvidence;readonly cleanupRef:string}
++export interface UnlaunchedStepPlan {readonly executionId:string;readonly runId:string;readonly revision:number;readonly nodeId:string;readonly stepHash:string;readonly planHash:string}
++export interface OperatorStepReceipt {readonly approvalRef:string;readonly supervisorRef:string;readonly evidenceRef:string}
++export interface StepReconciliation extends OperatorStepReceipt {readonly executionId:string;readonly runId:string;readonly sourceRevision:number;readonly targetRevision:number;readonly stepHash:string;readonly planHash:string;readonly eventId:string;readonly receiptHash:string}
++/** Trusted metadata orchestrator. Never invokes providers, commands, Git or merge. */
++export class WorkflowRepository {
++ constructor(private readonly db:DatabaseSync,private readonly tx:<T>(f:()=>T)=>T,private readonly actions:ActionRepository,private readonly memory:MemoryRepository,private readonly rules:RuleRepository){}
++ #catalog():WorkflowCatalog{
++  return {roles:(this.db.prepare('SELECT id FROM studio_roles WHERE archived=0 ORDER BY id').all() as Row[]).map(r=>String(r['id'])),agents:(this.db.prepare('SELECT a.id FROM studio_agents a JOIN studio_roles r ON r.id=a.role_id WHERE a.archived=0 AND r.archived=0 ORDER BY a.id').all() as Row[]).map(r=>String(r['id']))};
++ }
++ publish(input:WorkflowInput,expectedVersion:number):WorkflowVersion{
++  if(!Number.isSafeInteger(expectedVersion)||expectedVersion<0)throw Error('WORKFLOW_VERSION_CONFLICT');
++  return this.tx(()=>{
++   const version=createWorkflowVersion(input,this.#catalog());if(version.version!==expectedVersion+1)throw Error('WORKFLOW_VERSION_CONFLICT');
++   const latest=this.db.prepare('SELECT version,project_id FROM workflow_versions WHERE workflow_id=? ORDER BY version DESC LIMIT 1').get(version.id) as Row|undefined;
++   if(Number(latest?.['version']??0)!==expectedVersion)throw Error('WORKFLOW_VERSION_CONFLICT');if(latest&&latest['project_id']!==version.projectId)throw Error('WORKFLOW_SCOPE_MISMATCH');
++   this.db.prepare('INSERT INTO workflow_versions VALUES (?,?,?,?,?)').run(version.id,version.version,version.projectId,version.hash,JSON.stringify(version));return version;
++  });
++ }
++ version(workflowId:string,version:number):WorkflowVersion{
++  if(!validId(workflowId)||!Number.isSafeInteger(version)||version<1)throw Error('WORKFLOW_REFERENCE_INVALID');const row=this.db.prepare('SELECT * FROM workflow_versions WHERE workflow_id=? AND version=?').get(workflowId,version) as Row|undefined;if(!row)throw Error('WORKFLOW_NOT_FOUND');
++  const v=JSON.parse(String(row['body_json'])) as WorkflowVersion,roles=new Set<string>(),agents=new Set<string>();
++  for(const n of v.graph.nodes)if(n.kind==='work'){if(n.selector.kind==='role')roles.add(n.selector.roleId);else agents.add(n.selector.agentId);}
++  const clean=verifyWorkflowVersion(v,{roles:[...roles],agents:[...agents]});if(clean.id!==workflowId||clean.version!==version||clean.projectId!==row['project_id']||clean.hash!==row['hash'])throw Error('WORKFLOW_VERSION_CORRUPT');return clean;
++ }
++ #guard(s:WorkflowRunInput):void{
++  const agent=this.db.prepare('SELECT a.id FROM studio_agents a JOIN studio_roles r ON r.id=a.role_id WHERE a.id=? AND a.archived=0 AND r.archived=0').get(s.agentId);if(!agent)throw Error('WORKFLOW_AGENT_UNAVAILABLE');
++  const task=this.db.prepare('SELECT * FROM execution_tasks WHERE task_id=?').get(s.taskId) as Row|undefined;
++  if(task&&task['project_id']!==s.projectId)throw Error('WORKFLOW_SCOPE_MISMATCH');if(task?.['active_execution_id'])throw Error('WORKFLOW_TASK_NOT_QUIESCENT');
++  const latest=this.db.prepare('SELECT * FROM executions WHERE task_id=? ORDER BY rowid DESC LIMIT 1').get(s.taskId) as Row|undefined;
++  if(latest&&(latest['agent_id']!==s.agentId||latest['project_id']!==s.projectId))throw Error('WORKFLOW_SCOPE_MISMATCH');
++  if(latest&&['running','paused_quota','paused_auth'].includes(String(latest['state'])))throw Error('WORKFLOW_TASK_PAUSED');
++  if(this.actions.pending(s.taskId))throw Error('ACTION_RECONCILIATION_REQUIRED');
++  const binding=this.db.prepare('SELECT * FROM studio_task_workflows WHERE task_id=?').get(s.taskId) as Row|undefined;
++  if(binding&&(binding['project_id']!==s.projectId||binding['agent_id']!==s.agentId||binding['workflow_id']!==s.workflowId))throw Error('WORKFLOW_SCOPE_MISMATCH');
++  const memory=this.db.prepare('SELECT content_json FROM memory_contexts WHERE project_id=? AND agent_id=? AND task_id=? ORDER BY revision DESC LIMIT 1').get(s.projectId,s.agentId,s.taskId) as Row|undefined;
++  if(memory&&JSON.parse(String(memory['content_json'])).workflowVersion!==s.workflowId)throw Error('WORKFLOW_MEMORY_MISMATCH');
++ }
++ createRun(source:WorkflowRunInput):WorkflowRun{
++  keys(source,['runId','projectId','taskId','agentId','workflowId','version','workflowHash']);if(![source.runId,source.projectId,source.taskId,source.agentId,source.workflowId].every(validId)||!digest(source.workflowHash))throw Error('WORKFLOW_RUN_INVALID');const input=Object.freeze({...source});
++  return this.tx(()=>{
++   this.#guard(input);const version=this.version(input.workflowId,input.version);if(version.projectId!==input.projectId||version.hash!==input.workflowHash)throw Error('WORKFLOW_PIN_MISMATCH');verifyWorkflowVersion(version,this.#catalog());
++   if(this.db.prepare('SELECT 1 FROM workflow_runs WHERE run_id=? OR task_id=?').get(input.runId,input.taskId))throw Error('WORKFLOW_RUN_ALREADY_EXISTS');
++   this.db.prepare('INSERT INTO workflow_runs VALUES (?,?,?,?,?,?,?)').run(input.runId,input.projectId,input.taskId,input.agentId,input.workflowId,input.version,input.workflowHash);
++   this.db.prepare('INSERT INTO studio_task_workflows VALUES (?,?,?,?) ON CONFLICT(task_id) DO NOTHING').run(input.taskId,input.projectId,input.agentId,input.workflowId);
++   const run:WorkflowRun={...input,revision:0,state:initialWorkflowSnapshot(version),approval:null};this.#save(run);return frozen(run);
++  });
++ }
++ #save(run:WorkflowRun):void{
++  const body=JSON.stringify(run);this.db.prepare('INSERT INTO workflow_run_revisions VALUES (?,?,?,?)').run(run.runId,run.revision,body,hash(run));
++ }
++ get(runId:string,revision?:number):WorkflowRun{
++  if(!validId(runId)||revision!==undefined&&(!Number.isSafeInteger(revision)||revision<0))throw Error('WORKFLOW_REFERENCE_INVALID');
++  const row=(revision===undefined?this.db.prepare('SELECT * FROM workflow_run_revisions WHERE run_id=? ORDER BY revision DESC LIMIT 1').get(runId):this.db.prepare('SELECT * FROM workflow_run_revisions WHERE run_id=? AND revision=?').get(runId,revision)) as Row|undefined;if(!row)throw Error('WORKFLOW_RUN_NOT_FOUND');
++  const run=JSON.parse(String(row['body_json'])) as WorkflowRun,identity=this.db.prepare('SELECT * FROM workflow_runs WHERE run_id=?').get(runId) as Row|undefined;
++  if(hash(run)!==row['hash']||run.runId!==runId||run.revision!==row['revision']||!identity||run.projectId!==identity['project_id']||run.agentId!==identity['agent_id']||run.taskId!==identity['task_id']||run.workflowId!==identity['workflow_id']||run.version!==identity['version']||run.workflowHash!==identity['workflow_hash']||run.state.workflowHash!==run.workflowHash)throw Error('WORKFLOW_RUN_CORRUPT');
++  verifyWorkflowSnapshot(this.version(run.workflowId,run.version),run.state);
++  return frozen(run);
++ }
++ listRuns(projectId:string,limit=50):readonly WorkflowRun[]{
++  if(!validId(projectId)||!Number.isSafeInteger(limit)||limit<1||limit>100)throw Error('WORKFLOW_REFERENCE_INVALID');
++  const rows=this.db.prepare('SELECT run_id FROM workflow_runs WHERE project_id=? ORDER BY run_id LIMIT ?').all(projectId,limit) as Row[];return Object.freeze(rows.map(r=>this.get(String(r['run_id']))));
++ }
++ getProjectRun(projectId:string,runId:string):WorkflowRun|undefined{
++  if(!validId(projectId)||!validId(runId))throw Error('WORKFLOW_REFERENCE_INVALID');
++  if(!this.db.prepare('SELECT 1 FROM workflow_runs WHERE project_id=? AND run_id=?').get(projectId,runId))return undefined;
++  return this.get(runId);
++ }
++ advance(runId:string,expectedRevision:number,source:WorkflowRunEvent):WorkflowRun{
++  return this.tx(()=>this.#advance(runId,expectedRevision,source));
++ }
++ #advance(runId:string,expectedRevision:number,source:WorkflowRunEvent,authority?:string):WorkflowRun{
++  keys(source,['eventId','type','proposalHash','artifactHash','commitHash','approvalRef']);if(!validId(source.eventId)||!Number.isSafeInteger(expectedRevision)||expectedRevision<0)throw Error('WORKFLOW_EVENT_INVALID');
++  const event=Object.freeze({...source}),payload=hash({expectedRevision,event});
++  {
++   const old=this.db.prepare('SELECT * FROM workflow_run_events WHERE run_id=? AND event_id=?').get(runId,event.eventId) as Row|undefined;
++   if(old){if(old['payload_hash']!==payload)throw Error('WORKFLOW_EVENT_ID_CONFLICT');return this.get(runId,Number(old['revision']));}
++   const before=this.get(runId);if(before.revision!==expectedRevision)throw Error('WORKFLOW_REVISION_CONFLICT');this.#guard(before);
++   if(before.state.recovery)throw Error('WORKFLOW_RECOVERY_ACTIVE');
++   const version=this.version(before.workflowId,before.version),node=version.graph.nodes.find(n=>n.id===before.state.nodeId)!;if(node.kind==='pause'||node.kind==='done')throw Error('WORKFLOW_TERMINAL');
++   if(this.db.prepare('SELECT 1 FROM workflow_controlled_runs WHERE run_id=?').get(runId)){
++    if(node.kind==='work'&&!authority)throw Error('WORKFLOW_HANDOFF_REQUIRED');
++    if(this.db.prepare('SELECT 1 FROM workflow_steps s LEFT JOIN workflow_step_finishes f ON f.execution_id=s.execution_id LEFT JOIN workflow_step_reconciliations r ON r.execution_id=s.execution_id WHERE s.run_id=? AND f.execution_id IS NULL AND r.execution_id IS NULL AND s.execution_id<>?').get(runId,authority??''))throw Error('WORKFLOW_STEP_UNRESOLVED');
++   }
++   let state=before.state,approval:WorkflowApprovalTarget|null=null;
++   if(event.type==='propose-approval'){
++    keys(event,['eventId','type','artifactHash','commitHash']);if(node.kind!=='approval'||before.approval||!digest(event.artifactHash)||node.purpose==='merge'&&(typeof event.commitHash!=='string'||!/^[a-f0-9]{40}$/.test(event.commitHash))||node.purpose==='analysis'&&event.commitHash!==undefined)throw Error('WORKFLOW_APPROVAL_INVALID');
++    const target={nodeId:node.id,revision:before.revision+1,artifactHash:event.artifactHash,commitHash:event.commitHash??null};approval=Object.freeze({...target,proposalHash:hash({runId,workflowHash:version.hash,...target})});
++   }else{
++    if(node.kind==='approval'){
++     keys(event,['eventId','type','proposalHash','artifactHash','commitHash','approvalRef']);const p=before.approval;
++     if(!p||!['approved','rejected'].includes(event.type)||!validId(event.approvalRef)||event.proposalHash!==p.proposalHash||event.artifactHash!==p.artifactHash||(event.commitHash??null)!==p.commitHash)throw Error('WORKFLOW_APPROVAL_MISMATCH');
++    }else keys(event,['eventId','type']);
++    state=transitionWorkflow(version,before.state,event.type);
++   }
++   const run:WorkflowRun={...before,revision:before.revision+1,state,approval};this.#save(run);
++   this.db.prepare('INSERT INTO workflow_run_events VALUES (?,?,?,?,?)').run(runId,event.eventId,payload,run.revision,JSON.stringify(event));return frozen(run);
++  }
++ }
++ enableControlled(runId:string,revision:number):void{
++  this.tx(()=>{const run=this.get(runId);if(run.revision!==revision)throw Error('WORKFLOW_REVISION_CONFLICT');this.#guard(run);if(this.db.prepare('SELECT 1 FROM workflow_controlled_runs WHERE run_id=?').get(runId))return;this.db.prepare('INSERT INTO workflow_controlled_runs VALUES (?)').run(runId);});
++ }
++ step(executionId:string):WorkflowStep{
++  if(!validId(executionId))throw Error('WORKFLOW_REFERENCE_INVALID');const row=this.db.prepare('SELECT body_json,hash FROM workflow_steps WHERE execution_id=?').get(executionId) as Row|undefined;if(!row)throw Error('WORKFLOW_STEP_NOT_FOUND');const step=JSON.parse(String(row['body_json'])) as WorkflowStep;const {stepHash,...body}=step;if(hash(body)!==stepHash||stepHash!==row['hash']||step.executionId!==executionId)throw Error('WORKFLOW_STEP_CORRUPT');return frozen(step);
++ }
++ #worker(agentId:string){
++  const r=this.db.prepare(`SELECT a.role_id,r.revision AS role_revision,b.id AS binding_id,c.id AS account_id,c.revision AS account_revision FROM studio_agents a JOIN studio_roles r ON r.id=a.role_id JOIN studio_bindings b ON b.agent_id=a.id AND b.ended_at IS NULL JOIN studio_accounts c ON c.id=b.account_id WHERE a.id=? AND a.archived=0 AND r.archived=0 AND c.archived=0 AND c.authenticated=1 AND c.identity_verified=1 AND c.status='ready'`).get(agentId) as Row|undefined;
++  if(!r)throw Error('WORKFLOW_WORKER_UNAVAILABLE');return r;
++ }
++ stepInput(runId:string,request:string):string{
++  if(!validId(runId)||typeof request!=='string'||Buffer.byteLength(request)>262144)throw Error('WORKFLOW_STEP_INVALID');
++  const previous=this.db.prepare('SELECT f.receipt_json FROM workflow_step_finishes f JOIN workflow_steps s ON s.execution_id=f.execution_id WHERE s.run_id=? ORDER BY s.revision DESC LIMIT 1').get(runId) as Row|undefined;
++  const recovery=this.db.prepare('SELECT e.body_json,e.body_hash FROM workflow_recovery_entries e JOIN workflow_recovery_resumes r ON r.source_execution_id=e.source_execution_id WHERE e.run_id=? ORDER BY r.revision DESC LIMIT 1').get(runId) as Row|undefined;
++  if(recovery&&hash(JSON.parse(String(recovery['body_json'])))!==recovery['body_hash'])throw Error('WORKFLOW_RECOVERY_CORRUPT');
++  return JSON.stringify({request,previousHandoff:previous?JSON.parse(String(previous['receipt_json'])) as unknown:null,...(recovery?{workflowRecovery:JSON.parse(String(recovery['body_json'])) as unknown}:{})});
++ }
++ planStep(runId:string,revision:number,options:{executionId:string;agentId:string;request:string;controls:ExecutionControls;policy:ExecutionPolicy}):WorkflowStep{
++  keys(options,['executionId','agentId','request','controls','policy']);if(!validId(options.executionId)||!validId(options.agentId)||typeof options.request!=='string'||Buffer.byteLength(options.request)>262144)throw Error('WORKFLOW_STEP_INVALID');
++  const controls=normalizeExecutionControls(options.controls),policy=normalizeExecutionPolicy(options.policy),executionId=options.executionId,agentId=options.agentId,request=options.request;
++  return this.tx(()=>{
++   const run=this.get(runId);if(run.revision!==revision)throw Error('WORKFLOW_REVISION_CONFLICT');this.#guard(run);
++   if(run.state.recovery)throw Error('WORKFLOW_RECOVERY_ACTIVE');
++   const continuation=this.db.prepare('SELECT e.source_execution_id FROM workflow_recovery_entries e JOIN workflow_recovery_resumes r ON r.source_execution_id=e.source_execution_id WHERE e.run_id=? AND r.revision=?').get(runId,run.revision) as Row|undefined;
++   if(continuation)this.#recoverySource(String(continuation['source_execution_id']));
++   const sources=this.db.prepare('SELECT source_execution_id FROM workflow_recovery_entries WHERE run_id=?').all(runId) as Row[];
++   if(sources.some(s=>this.step(String(s['source_execution_id'])).policy.trust==='untrusted')&&policy.trust!=='untrusted')throw Error('WORKFLOW_RECOVERY_TRUST_UPGRADE');
++   if(!this.db.prepare('SELECT 1 FROM workflow_controlled_runs WHERE run_id=?').get(runId))throw Error('WORKFLOW_CONTROL_REQUIRED');
++   const node=this.version(run.workflowId,run.version).graph.nodes.find(n=>n.id===run.state.nodeId)!;if(node.kind!=='work')throw Error('WORKFLOW_NOT_WORK_NODE');
++   if(this.db.prepare('SELECT 1 FROM workflow_steps WHERE run_id=? AND revision=? OR execution_id=?').get(runId,revision,executionId)||this.db.prepare('SELECT 1 FROM executions WHERE execution_id=?').get(executionId))throw Error('WORKFLOW_STEP_ALREADY_RESERVED');
++   const worker=this.#worker(agentId);if(node.selector.kind==='role'?node.selector.roleId!==worker['role_id']:node.selector.agentId!==agentId)throw Error('WORKFLOW_SELECTOR_MISMATCH');
++   const parent=this.memory.latest({projectId:run.projectId,agentId:run.agentId,taskId:run.taskId});if(!parent)throw Error('WORKFLOW_PARENT_CONTEXT_REQUIRED');
++   const taskId='ws-'+hash({runId,revision}),s={projectId:run.projectId,agentId,taskId};
++   const effective=this.rules.preview({...s,workflowId:run.workflowId});const content=normalizeContext({...parent.content,ruleVersionHashes:effective.ruleVersionHashes,workflowVersion:run.workflowId}),digest=contextHash(s,1,content);
++   if(this.memory.latest(s))throw Error('WORKFLOW_CHILD_CONTEXT_EXISTS');
++   const context=JSON.parse(buildContext({...s,revision:1,hash:digest,content},262144).text) as unknown;
++   const input=JSON.stringify({schemaVersion:1,kind:'fresh-context',executionId,context,request:this.stepInput(runId,request)});if(Buffer.byteLength(input)>262144)throw Error('MANDATORY_CONTEXT_BUDGET_EXCEEDED');
++   this.db.prepare('INSERT INTO memory_contexts VALUES (?,?,?,?,?,?)').run(s.projectId,s.agentId,s.taskId,1,digest,JSON.stringify(content));
++   this.db.prepare('INSERT INTO memory_input_preparations VALUES (?,?,?,?,?,?,?)').run(bytesHash(input),executionId,s.projectId,s.agentId,s.taskId,1,digest);
++   const permissions:Permissions=Object.freeze({write:node.permissions.write==='allow'&&effective.permissions.write==='allow'?'allow':'deny',commands:node.permissions.commands==='allow'&&effective.permissions.commands==='allow'?'allow':'deny',network:node.permissions.network==='allow'&&effective.permissions.network==='allow'?'allow':'deny',merge:'deny'});
++   const body={executionId,runId,revision,nodeId:node.id,workflowHash:run.workflowHash,projectId:run.projectId,taskId,rootTaskId:run.taskId,agentId,bindingId:String(worker['binding_id']),accountId:String(worker['account_id']),accountRevision:Number(worker['account_revision']),roleId:String(worker['role_id']),roleRevision:Number(worker['role_revision']),parentHash:parent.hash,parentRevision:parent.revision,contextHash:digest,inputHash:bytesHash(input),requestHash:bytesHash(request),rulePin:{workflowId:run.workflowId,effectiveHash:effective.hash},permissions,policy,controls,...(continuation?{recoverySourceId:String(continuation['source_execution_id'])}:{})},stepHash=hash(body),step={...body,stepHash};
++   this.db.prepare('INSERT INTO workflow_steps VALUES (?,?,?,?,?,?,?,?)').run(executionId,runId,revision,taskId,run.taskId,run.projectId,JSON.stringify(step),stepHash);return frozen(step);
++  });
++ }
++ validateStep(context:ExecutionContext,inputHash:string|undefined,controls:ExecutionControls|undefined,policy:ExecutionPolicy,pin:WorkflowStepPin|undefined,effective:EffectiveRules|undefined,fresh:FreshContextPin|undefined,capabilities:Capabilities):WorkflowExecutionCeiling|undefined{
++  if(this.db.prepare('SELECT 1 FROM workflow_controlled_runs c JOIN workflow_runs r ON r.run_id=c.run_id WHERE r.task_id=?').get(context.taskId))throw Error('WORKFLOW_PARENT_EXECUTION_DENIED');
++  const row=this.db.prepare('SELECT execution_id FROM workflow_steps WHERE task_id=? OR execution_id=?').get(context.taskId,context.executionId) as Row|undefined;
++  if(!row){if(pin)throw Error('WORKFLOW_STEP_NOT_FOUND');return undefined;}
++  if(!pin)throw Error('WORKFLOW_STEP_PIN_REQUIRED');const clean=normalizeWorkflowStepPin(pin),step=this.step(String(row['execution_id'])),run=this.get(step.runId);
++  this.assertStepUnreconciled(step.executionId);
++  if(step.recoverySourceId){const source=this.#recoverySource(step.recoverySourceId);if(source.step.policy.trust==='untrusted'&&policy.trust!=='untrusted')throw Error('WORKFLOW_RECOVERY_TRUST_UPGRADE');}
++  if(run.state.recovery)throw Error('WORKFLOW_RECOVERY_ACTIVE');
++  if(clean.executionId!==context.executionId||clean.stepHash!==step.stepHash||step.executionId!==context.executionId||step.taskId!==context.taskId||step.projectId!==context.projectId||step.agentId!==context.agentId||step.bindingId!==context.bindingId||step.accountId!==context.accountId||step.inputHash!==inputHash||step.rulePin.effectiveHash!==effective?.hash||step.contextHash!==fresh?.contextHash||JSON.stringify(step.controls)!==JSON.stringify(controls)||JSON.stringify(step.policy)!==JSON.stringify(policy))throw Error('WORKFLOW_STEP_MISMATCH');
++  if(run.revision!==step.revision||run.state.nodeId!==step.nodeId||run.workflowHash!==step.workflowHash||this.db.prepare('SELECT 1 FROM workflow_step_finishes WHERE execution_id=?').get(step.executionId))throw Error('WORKFLOW_STEP_STALE');this.#guard(run);
++  const worker=this.#worker(step.agentId),parent=this.memory.latest({projectId:run.projectId,agentId:run.agentId,taskId:run.taskId});
++  if(worker['binding_id']!==step.bindingId||worker['account_revision']!==step.accountRevision||worker['role_id']!==step.roleId||worker['role_revision']!==step.roleRevision||parent?.hash!==step.parentHash)throw Error('WORKFLOW_STEP_AUTHORITY_CHANGED');
++  if(capabilities.workflowEnforcement!==true||capabilities.ruleEnforcement!==true)throw Error('WORKFLOW_ENFORCEMENT_UNSUPPORTED');
++  return frozen({runId:step.runId,nodeId:step.nodeId,revision:step.revision,permissions:step.permissions});
++ }
++ finishStep(runId:string,revision:number,source:WorkflowHandoff):WorkflowRun{
++  keys(source,['executionId','sequence','decision','evidence','cleanupRef']);if(!validId(source.executionId)||!validId(source.cleanupRef)||!Number.isSafeInteger(source.sequence)||source.sequence<1||!['completed','qa-failed','requirements-conflict'].includes(source.decision))throw Error('WORKFLOW_HANDOFF_INVALID');
++  const e=source.evidence;keys(e,['requirementsHash','changes','tests','blockers','nextActions']);if(!digest(e.requirementsHash))throw Error('WORKFLOW_HANDOFF_INVALID');
++  const refs=(v:readonly Readonly<{ref:string;sha256:string}>[])=>{if(!Array.isArray(v)||v.length>128)throw Error('WORKFLOW_HANDOFF_INVALID');return v.map(r=>{keys(r,['ref','sha256']);if(!validId(r.ref)||!digest(r.sha256))throw Error('WORKFLOW_HANDOFF_INVALID');return {ref:r.ref,sha256:r.sha256};});};
++  const ids=(v:readonly string[])=>{if(!Array.isArray(v)||v.length>128||v.some(x=>!validId(x)))throw Error('WORKFLOW_HANDOFF_INVALID');return [...v];};
++  const receipt=frozen({executionId:source.executionId,sequence:source.sequence,decision:source.decision,evidence:{requirementsHash:e.requirementsHash,changes:refs(e.changes),tests:refs(e.tests),blockers:ids(e.blockers),nextActions:ids(e.nextActions)},cleanupRef:source.cleanupRef}),receiptHash=hash({runId,revision,receipt});
++  return this.tx(()=>{
++   this.assertStepUnreconciled(receipt.executionId);
++   const old=this.db.prepare('SELECT * FROM workflow_step_finishes WHERE execution_id=?').get(receipt.executionId) as Row|undefined;if(old){if(old['hash']!==receiptHash)throw Error('WORKFLOW_HANDOFF_CONFLICT');return this.get(runId,Number(old['revision']));}
++   const step=this.step(receipt.executionId),run=this.get(runId);if(step.runId!==runId||step.revision!==revision||run.revision!==revision||run.state.nodeId!==step.nodeId)throw Error('WORKFLOW_STEP_STALE');
++   const execution=this.db.prepare('SELECT * FROM executions WHERE execution_id=?').get(step.executionId) as Row|undefined;
++   if(!execution||execution['last_sequence']!==receipt.sequence||['running'].includes(String(execution['state'])))throw Error('WORKFLOW_EXECUTION_NOT_TERMINAL');
++   if(!this.db.prepare('SELECT 1 FROM workflow_step_admissions WHERE execution_id=?').get(step.executionId))throw Error('WORKFLOW_STEP_NOT_ADMITTED');
++   const proof=this.memory.inputPin(step.executionId),rules=this.rules.execution(step.executionId);if(proof?.inputHash!==step.inputHash||proof.contextHash!==step.contextHash||rules?.hash!==step.rulePin.effectiveHash)throw Error('WORKFLOW_STEP_EVIDENCE_MISMATCH');
++   const parent=this.memory.latest({projectId:run.projectId,taskId:run.taskId,agentId:run.agentId});if(parent?.hash!==step.parentHash||bytesHash(parent.content.requirements)!==receipt.evidence.requirementsHash)throw Error('WORKFLOW_HANDOFF_CONTEXT_CHANGED');
++   if(this.actions.pending(step.rootTaskId))throw Error('ACTION_RECONCILIATION_REQUIRED');
++   if(!this.db.prepare('SELECT 1 FROM workflow_step_cleanup WHERE execution_id=? AND cleanup_ref=?').get(step.executionId,receipt.cleanupRef))throw Error('WORKFLOW_CLEANUP_UNCONFIRMED');
++   const type:Condition=execution['state']==='completed'?receipt.decision:execution['state']==='paused_quota'?'quota':execution['state']==='paused_auth'?'auth-required':execution['state']==='cancelled'?'cancelled':'error';
++   const after=this.#advance(runId,revision,{eventId:'step-'+step.executionId,type},step.executionId);
++   this.db.prepare('INSERT INTO workflow_step_finishes VALUES (?,?,?,?,?)').run(step.executionId,after.revision,receiptHash,JSON.stringify(receipt),after.state.nodeId);return after;
++  });
++ }
++ confirmStepCleanup(executionId:string,cleanupRef:string):void{
++  if(!validId(executionId)||!validId(cleanupRef))throw Error('WORKFLOW_HANDOFF_INVALID');this.tx(()=>{this.assertStepUnreconciled(executionId);this.step(executionId);const e=this.db.prepare('SELECT state FROM executions WHERE execution_id=?').get(executionId) as Row|undefined;if(!e||e['state']==='running')throw Error('WORKFLOW_EXECUTION_NOT_TERMINAL');this.db.prepare('INSERT INTO workflow_step_cleanup VALUES (?,?) ON CONFLICT(execution_id) DO NOTHING').run(executionId,cleanupRef);});
++ }
++ assertStepUnreconciled(executionId:string):void{
++  if(!validId(executionId))throw Error('WORKFLOW_REFERENCE_INVALID');if(this.db.prepare('SELECT 1 FROM workflow_step_reconciliations WHERE execution_id=?').get(executionId))throw Error('WORKFLOW_STEP_RECONCILED');
++ }
++ #unlaunchedState(executionId:string):{run:WorkflowRun;step:WorkflowStep;plan:UnlaunchedStepPlan}{
++  const step=this.step(executionId);this.assertStepUnreconciled(executionId);const run=this.get(step.runId);
++  if(run.revision!==step.revision||run.state.nodeId!==step.nodeId||run.workflowHash!==step.workflowHash||this.version(run.workflowId,run.version).graph.nodes.find(n=>n.id===run.state.nodeId)?.kind!=='work')throw Error('WORKFLOW_STEP_STALE');
++  if(!this.db.prepare('SELECT 1 FROM workflow_controlled_runs WHERE run_id=?').get(run.runId))throw Error('WORKFLOW_CONTROL_REQUIRED');
++  // Absence of a live lease is insufficient: any admitted/terminal execution is
++  // outside this API, and its history must never be reset into an unlaunched step.
++  if(this.db.prepare('SELECT 1 FROM executions WHERE execution_id=? OR task_id=?').get(executionId,step.taskId)||this.db.prepare('SELECT 1 FROM workflow_step_admissions WHERE execution_id=?').get(executionId)||this.db.prepare('SELECT 1 FROM workflow_step_cleanup WHERE execution_id=?').get(executionId)||this.db.prepare('SELECT 1 FROM workflow_step_finishes WHERE execution_id=?').get(executionId)||this.db.prepare('SELECT 1 FROM memory_recovery_claims WHERE execution_id=?').get(executionId)||this.db.prepare('SELECT 1 FROM host_action_intents WHERE execution_id=?').get(executionId))throw Error('WORKFLOW_STEP_ALREADY_LAUNCHED');
++  const tasks=this.db.prepare('SELECT * FROM execution_tasks WHERE task_id=? OR task_id IN (SELECT task_id FROM workflow_steps WHERE root_task_id=?) ORDER BY task_id').all(run.taskId,run.taskId) as Row[];
++  if(tasks.some(t=>t['active_execution_id']!==null))throw Error('WORKFLOW_TASK_NOT_QUIESCENT');
++  const pauses=this.db.prepare("SELECT e.execution_id,e.state FROM executions e WHERE (e.task_id=? OR e.task_id IN (SELECT task_id FROM workflow_steps WHERE root_task_id=?)) AND e.state IN ('running','paused_quota','paused_auth') ORDER BY e.execution_id").all(run.taskId,run.taskId);
++  if(pauses.length)throw Error('WORKFLOW_TASK_PAUSED');if(this.actions.pending(run.taskId))throw Error('ACTION_RECONCILIATION_REQUIRED');
++  const parent=this.memory.latest({projectId:run.projectId,agentId:run.agentId,taskId:run.taskId}),child=this.memory.latest({projectId:step.projectId,agentId:step.agentId,taskId:step.taskId});
++  // Capture nullable current authority, even when the old worker was archived,
++  // unbound or changed. Operator withdrawal must not require the stale plan to
++  // become valid again. New planning still applies all normal live guards.
++  const worker=this.db.prepare(`SELECT a.id,a.revision,a.archived,a.role_id,r.revision AS role_revision,r.archived AS role_archived,b.id AS binding_id,c.id AS account_id,c.revision AS account_revision,c.archived AS account_archived,c.status,c.authenticated,c.identity_verified FROM studio_agents a LEFT JOIN studio_roles r ON r.id=a.role_id LEFT JOIN studio_bindings b ON b.agent_id=a.id AND b.ended_at IS NULL LEFT JOIN studio_accounts c ON c.id=b.account_id WHERE a.id=?`).get(step.agentId)??null;
++  const owner=this.db.prepare('SELECT id,revision,archived,role_id FROM studio_agents WHERE id=?').get(run.agentId)??null;
++  const catalog=this.db.prepare('SELECT rule_id,version,hash FROM studio_rule_versions ORDER BY rule_id,version').all(),archives=this.db.prepare('SELECT rule_id,version,approval_ref FROM studio_rule_archives ORDER BY rule_id').all();
++  const preparation=this.db.prepare('SELECT * FROM memory_input_preparations WHERE execution_id=? ORDER BY input_hash').all(executionId),barriers=this.db.prepare('SELECT * FROM memory_adoption_barriers WHERE project_id=? AND (task_id=? OR task_id=?) ORDER BY task_id,agent_id').all(run.projectId,run.taskId,step.taskId);
++  const operations=this.db.prepare('SELECT o.account_id,o.operation_id FROM studio_account_operations o JOIN studio_bindings b ON b.account_id=o.account_id WHERE b.agent_id=? AND b.ended_at IS NULL ORDER BY o.account_id').all(step.agentId);
++  const planHash=hash({stepHash:step.stepHash,run,parent:parent?{hash:parent.hash,revision:parent.revision}:null,child:child?{hash:child.hash,revision:child.revision}:null,worker,owner,catalog,archives,preparation,barriers,operations,tasks});
++  return {run,step,plan:frozen({executionId,runId:run.runId,revision:run.revision,nodeId:step.nodeId,stepHash:step.stepHash,planHash})};
++ }
++ planUnlaunchedReconciliation(executionId:string):UnlaunchedStepPlan{return this.tx(()=>this.#unlaunchedState(executionId).plan);}
++ reconciliation(executionId:string):StepReconciliation|undefined{
++  if(!validId(executionId))throw Error('WORKFLOW_REFERENCE_INVALID');const row=this.db.prepare('SELECT body_json,body_hash FROM workflow_step_reconciliations WHERE execution_id=?').get(executionId) as Row|undefined;if(!row)return undefined;
++  const body=JSON.parse(String(row['body_json'])) as Omit<StepReconciliation,'receiptHash'>;if(body.executionId!==executionId||hash(body)!==row['body_hash'])throw Error('WORKFLOW_RECONCILIATION_CORRUPT');return frozen({...body,receiptHash:String(row['body_hash'])});
++ }
++ reconcileUnlaunched(executionId:string,expectedPlanHash:string,source:OperatorStepReceipt):WorkflowRun{
++  keys(source,['approvalRef','supervisorRef','evidenceRef']);if(!validId(executionId)||!digest(expectedPlanHash)||![source.approvalRef,source.supervisorRef,source.evidenceRef].every(validId))throw Error('WORKFLOW_RECONCILIATION_INVALID');
++  const receipt=frozen({approvalRef:source.approvalRef,supervisorRef:source.supervisorRef,evidenceRef:source.evidenceRef}),requestHash=hash({executionId,expectedPlanHash,receipt});
++  return this.tx(()=>{
++   const old=this.db.prepare('SELECT request_hash,run_id,revision FROM workflow_step_reconciliations WHERE execution_id=?').get(executionId) as Row|undefined;
++   if(old){if(old['request_hash']!==requestHash)throw Error('WORKFLOW_RECONCILIATION_CONFLICT');this.reconciliation(executionId);return this.get(String(old['run_id']),Number(old['revision']));}
++   const {run,step,plan}=this.#unlaunchedState(executionId);if(plan.planHash!==expectedPlanHash)throw Error('WORKFLOW_RECONCILIATION_PLAN_CHANGED');
++   const next:WorkflowRun={...run,revision:run.revision+1};this.#save(next);
++   const eventId='operator-'+hash({executionId,runId:run.runId}),body={executionId,runId:run.runId,sourceRevision:run.revision,targetRevision:next.revision,stepHash:step.stepHash,planHash:plan.planHash,eventId,...receipt};
++   this.db.prepare('INSERT INTO workflow_run_events VALUES (?,?,?,?,?)').run(run.runId,eventId,requestHash,next.revision,JSON.stringify({type:'operator-unlaunched-reconciliation',executionId,stepHash:step.stepHash,planHash:plan.planHash,...receipt}));
++   this.db.prepare('INSERT INTO workflow_step_reconciliations VALUES (?,?,?,?,?,?)').run(executionId,run.runId,next.revision,requestHash,JSON.stringify(body),hash(body));
++   return frozen(next);
++  });
++ }
++ #recoverySource(executionId:string){
++  const step=this.step(executionId),run=this.get(step.runId);this.assertStepUnreconciled(executionId);
++  const execution=this.db.prepare('SELECT * FROM executions WHERE execution_id=?').get(executionId) as Row|undefined,task=this.db.prepare('SELECT * FROM execution_tasks WHERE task_id=?').get(step.taskId) as Row|undefined;
++  if(!execution||execution['state']!=='interrupted'||!task||task['active_execution_id']!==null||Number(task['epoch'])<=Number(execution['epoch']))throw Error('WORKFLOW_RECOVERY_SOURCE_NOT_FENCED');
++  const active=this.db.prepare("SELECT 1 FROM executions WHERE (task_id=? OR task_id IN (SELECT task_id FROM workflow_steps WHERE root_task_id=?)) AND state IN ('running','paused_quota','paused_auth')").get(run.taskId,run.taskId);
++  if(active||this.db.prepare('SELECT 1 FROM execution_tasks WHERE (task_id=? OR task_id IN (SELECT task_id FROM workflow_steps WHERE root_task_id=?)) AND active_execution_id IS NOT NULL').get(run.taskId,run.taskId))throw Error('WORKFLOW_TASK_NOT_QUIESCENT');
++  if(this.actions.pending(run.taskId))throw Error('ACTION_RECONCILIATION_REQUIRED');
++  const proof=this.memory.inputPin(executionId),rules=this.rules.execution(executionId),parent=this.memory.latest({projectId:run.projectId,taskId:run.taskId,agentId:run.agentId});
++  const admitted=this.db.prepare('SELECT * FROM workflow_step_admissions WHERE execution_id=?').get(executionId),cleanup=this.db.prepare('SELECT cleanup_ref FROM workflow_step_cleanup WHERE execution_id=?').get(executionId) as Row|undefined;
++  if(!admitted||proof?.contextHash!==step.contextHash||proof.inputHash!==step.inputHash||rules?.hash!==step.rulePin.effectiveHash||parent?.hash!==step.parentHash)throw Error('WORKFLOW_RECOVERY_SOURCE_CHANGED');
++  if(!cleanup)throw Error('WORKFLOW_CLEANUP_UNCONFIRMED');
++  const context=this.memory.get({projectId:step.projectId,agentId:step.agentId,taskId:step.taskId},proof.revision);if(context?.hash!==step.contextHash)throw Error('WORKFLOW_RECOVERY_CONTEXT_CHANGED');
++  const current=this.db.prepare('SELECT rule_id,MAX(version) AS version FROM studio_rule_versions WHERE NOT EXISTS(SELECT 1 FROM studio_rule_archives a WHERE a.rule_id=studio_rule_versions.rule_id) GROUP BY rule_id ORDER BY rule_id').all() as Row[];
++  if(resolveRules(current.map(r=>this.rules.get(String(r['rule_id']),Number(r['version']))!),rules.context).hash!==rules.hash)throw Error('WORKFLOW_RECOVERY_RULES_CHANGED');
++  const effects=this.db.prepare('SELECT i.execution_id,i.action_id,i.effect_hash,i.intent_hash,i.kind,o.outcome,r.receipt_json FROM host_action_intents i LEFT JOIN host_action_outcomes o ON o.intent_hash=i.intent_hash LEFT JOIN host_action_reconciliations r ON r.intent_hash=i.intent_hash WHERE i.project_id=? AND i.task_id=? ORDER BY i.intent_hash').all(run.projectId,run.taskId);
++  const readback:WorkflowRecoveryReadback=frozen({contextHash:context.hash,requirementsHash:bytesHash(context.content.requirements),approvedDecisionIds:context.content.decisions.map(d=>d.id),completedSteps:[...context.content.completedSteps],pendingActions:[...context.content.pendingActions],effectsHash:hash(effects)});
++  return {step,run,execution,task,proof,rules,parent,cleanupRef:String(cleanup['cleanup_ref']),readback,effects};
++ }
++ #recoveryPlan(executionId:string,stage:'enter'|'resume'){
++  if(stage!=='enter'&&stage!=='resume')throw Error('WORKFLOW_RECOVERY_STAGE_INVALID');const source=this.#recoverySource(executionId),{step,run}=source;
++  const entry=this.db.prepare('SELECT * FROM workflow_recovery_entries WHERE source_execution_id=?').get(executionId) as Row|undefined;
++  if(entry&&hash(JSON.parse(String(entry['body_json'])))!==entry['body_hash'])throw Error('WORKFLOW_RECOVERY_CORRUPT');
++  if(stage==='enter'){
++   if(run.revision!==step.revision||run.state.nodeId!==step.nodeId||run.state.recovery||entry||this.db.prepare('SELECT 1 FROM workflow_step_finishes WHERE execution_id=?').get(executionId))throw Error('WORKFLOW_RECOVERY_STATE_INVALID');
++  }else if(!entry||run.revision!==entry['revision']||!run.state.recovery||run.state.nodeId!==step.nodeId||this.db.prepare('SELECT 1 FROM workflow_recovery_resumes WHERE source_execution_id=?').get(executionId))throw Error('WORKFLOW_RECOVERY_STATE_INVALID');
++  const catalog=this.db.prepare('SELECT rule_id,version,hash FROM studio_rule_versions ORDER BY rule_id,version').all();
++  const worker=this.db.prepare('SELECT a.id,a.revision,a.archived,a.role_id,r.revision AS role_revision,r.archived AS role_archived,b.id AS binding_id,c.id AS account_id,c.revision AS account_revision,c.status,c.archived AS account_archived,c.authenticated,c.identity_verified FROM studio_agents a LEFT JOIN studio_roles r ON r.id=a.role_id LEFT JOIN studio_bindings b ON b.agent_id=a.id AND b.ended_at IS NULL LEFT JOIN studio_accounts c ON c.id=b.account_id WHERE a.id=?').get(step.agentId)??null;
++  const owner=this.db.prepare('SELECT a.id,a.revision,a.role_id,a.archived,r.revision AS role_revision,r.archived AS role_archived FROM studio_agents a LEFT JOIN studio_roles r ON r.id=a.role_id WHERE a.id=?').get(run.agentId)??null;
++  const operations=this.db.prepare('SELECT o.* FROM studio_account_operations o JOIN studio_bindings b ON b.account_id=o.account_id WHERE b.agent_id IN (?,?) AND b.ended_at IS NULL ORDER BY o.account_id').all(step.agentId,run.agentId);
++  const planHash=hash({stage,run,stepHash:step.stepHash,sourceSequence:source.execution['last_sequence'],sourceEpoch:source.execution['epoch'],fencedEpoch:source.task['epoch'],proof:source.proof,parentHash:source.parent.hash,cleanupRef:source.cleanupRef,readback:source.readback,catalog,worker,owner,operations});
++  return {...source,plan:frozen({sourceExecutionId:executionId,runId:run.runId,revision:run.revision,nodeId:step.nodeId,stage,planHash,readback:source.readback})};
++ }
++ planRecovery(executionId:string,stage:'enter'|'resume'):WorkflowRecoveryPlan{return this.tx(()=>this.#recoveryPlan(executionId,stage).plan);}
++ applyRecovery(executionId:string,stage:'enter'|'resume',expectedHash:string,input:WorkflowRecoveryReceipt):WorkflowRun{
++  keys(input,['approvalRef','supervisorRef','sideEffectsRef','cleanupRef','readback']);if(!validId(executionId)||!digest(expectedHash)||![input.approvalRef,input.supervisorRef,input.sideEffectsRef,input.cleanupRef].every(validId)||!['enter','resume'].includes(stage))throw Error('WORKFLOW_RECOVERY_RECEIPT_INVALID');
++  const b=input.readback;keys(b,['contextHash','requirementsHash','approvedDecisionIds','completedSteps','pendingActions','effectsHash']);
++  const list=(v:readonly string[])=>{if(!Array.isArray(v)||v.length>1000||v.some(t=>typeof t!=='string'||t.length>131072))throw Error('WORKFLOW_RECOVERY_READBACK_INVALID');return [...v];};
++  const receipt=frozen({approvalRef:input.approvalRef,supervisorRef:input.supervisorRef,sideEffectsRef:input.sideEffectsRef,cleanupRef:input.cleanupRef,readback:{contextHash:b.contextHash,requirementsHash:b.requirementsHash,approvedDecisionIds:list(b.approvedDecisionIds),completedSteps:list(b.completedSteps),pendingActions:list(b.pendingActions),effectsHash:b.effectsHash}}),requestHash=hash({executionId,stage,expectedHash,receipt});
++  return this.tx(()=>{
++   const table=stage==='enter'?'workflow_recovery_entries':'workflow_recovery_resumes',old=this.db.prepare(`SELECT * FROM ${table} WHERE source_execution_id=?`).get(executionId) as Row|undefined;
++   if(old){if(old['request_hash']!==requestHash)throw Error('WORKFLOW_RECOVERY_CONFLICT');if(hash(JSON.parse(String(old['body_json'])))!==old['body_hash'])throw Error('WORKFLOW_RECOVERY_CORRUPT');return this.get(String(old['run_id']),Number(old['revision']));}
++   const p=this.#recoveryPlan(executionId,stage);if(p.plan.planHash!==expectedHash)throw Error('WORKFLOW_RECOVERY_PLAN_CHANGED');
++   if(p.cleanupRef!==receipt.cleanupRef||JSON.stringify(p.readback)!==JSON.stringify(receipt.readback))throw Error('WORKFLOW_RECOVERY_READBACK_MISMATCH');
++   const version=this.version(p.run.workflowId,p.run.version),state=controlWorkflowRecovery(version,p.run.state,stage==='enter'?'enter':'resume'),after:WorkflowRun={...p.run,revision:p.run.revision+1,state,approval:null};this.#save(after);
++   const body={kind:'workflow-recovery',stage,sourceExecutionId:executionId,sourceSequence:p.execution['last_sequence'],sourceContextHash:p.step.contextHash,sourceInputHash:p.step.inputHash,sourceRuleHash:p.step.rulePin.effectiveHash,sourcePolicy:p.step.policy,readbackHash:hash(p.readback),effectsHash:p.readback.effectsHash,approvalRef:receipt.approvalRef,supervisorRef:receipt.supervisorRef,sideEffectsRef:receipt.sideEffectsRef,cleanupRef:receipt.cleanupRef};
++   this.db.prepare(`INSERT INTO ${table} VALUES (?,?,?,?,?,?)`).run(executionId,p.run.runId,after.revision,requestHash,JSON.stringify(body),hash(body));
++   this.db.prepare('INSERT INTO workflow_run_events VALUES (?,?,?,?,?)').run(p.run.runId,'recovery-'+hash({executionId,stage}),requestHash,after.revision,JSON.stringify(body));
++   if(stage==='enter')this.db.prepare('INSERT INTO workflow_step_finishes VALUES (?,?,?,?,?)').run(executionId,after.revision,requestHash,JSON.stringify(body),state.nodeId);
++   return frozen(after);
++  });
++ }
++}
+--- /dev/null
++++ b/packages/studio/package.json
+@@ -0,0 +1,8 @@
++{
++  "name":"@agent-studio/studio",
++  "version":"0.1.0",
++  "private":true,
++  "type":"module",
++  "exports":{".":{"types":"./dist/index.d.ts","import":"./dist/index.js"}},
++  "dependencies":{"@agent-studio/database":"0.1.0","@agent-studio/provider-sdk":"0.1.0"}
++}
+--- /dev/null
++++ b/packages/studio/src/index.ts
+@@ -0,0 +1,49 @@
++import type {SQLiteExecutionJournal,WorkflowRun} from '@agent-studio/database';
++import {validId} from '@agent-studio/provider-sdk';
++export const STUDIO_READ_CHANNEL='studio:read' as const;
++export type StudioReadRequest=Readonly<{requestId:string;kind:'workflow';runId:string}|{requestId:string;kind:'workflows';limit:number}>;
++export interface StudioWorkflowSummary {readonly runId:string;readonly projectId:string;readonly workflowId:string;readonly version:number;readonly revision:number;readonly nodeId:string;readonly status:'start'|'work'|'approval'|'pause'|'done'|'recovering';readonly pauseReason:'owner'|'failure'|'cancelled'|'quota'|'auth'|null;readonly qaFailures:number;readonly nativeEnabled:false;readonly mergeEnabled:false}
++export type StudioReadResponse=Readonly<{requestId:string;ok:true;kind:'workflow';data:StudioWorkflowSummary}|{requestId:string;ok:true;kind:'workflows';data:readonly StudioWorkflowSummary[]}|{requestId:string|null;ok:false;code:'INVALID_REQUEST'|'NOT_FOUND'|'READ_FAILED'}>;
++function keys(v:unknown,allowed:readonly string[]):asserts v is Record<string,unknown>{if(!v||typeof v!=='object'||Array.isArray(v)||Object.keys(v).some(k=>!allowed.includes(k)))throw Error('STUDIO_SCHEMA_INVALID');}
++export function normalizeStudioRequest(source:unknown):StudioReadRequest{
++ keys(source,['requestId','kind','runId','limit']);source={...source};keys(source,['requestId','kind','runId','limit']);const requestId=source['requestId'];if(!validId(requestId))throw Error('STUDIO_REQUEST_INVALID');
++ if(source['kind']==='workflow'){keys(source,['requestId','kind','runId']);if(!validId(source['runId']))throw Error('STUDIO_REQUEST_INVALID');return Object.freeze({requestId,kind:'workflow',runId:source['runId']});}
++ if(source['kind']==='workflows'){keys(source,['requestId','kind','limit']);const limit=source['limit'];if(!Number.isSafeInteger(limit)||Number(limit)<1||Number(limit)>100)throw Error('STUDIO_REQUEST_INVALID');return Object.freeze({requestId,kind:'workflows',limit:Number(limit)});}
++ throw Error('STUDIO_REQUEST_INVALID');
++}
++export function decodeStudioRequest(text:string):StudioReadRequest{if(typeof text!=='string'||Buffer.byteLength(text)>2048)throw Error('STUDIO_REQUEST_TOO_LARGE');try{return normalizeStudioRequest(JSON.parse(text) as unknown);}catch{throw Error('STUDIO_REQUEST_INVALID');}}
++function summary(source:unknown,projectId:string):StudioWorkflowSummary{
++ keys(source,['runId','projectId','workflowId','version','revision','nodeId','status','pauseReason','qaFailures','nativeEnabled','mergeEnabled']);const x={...source};
++ if(![x['runId'],x['projectId'],x['workflowId'],x['nodeId']].every(validId)||x['projectId']!==projectId||!Number.isSafeInteger(x['version'])||Number(x['version'])<1||!Number.isSafeInteger(x['revision'])||Number(x['revision'])<0||typeof x['status']!=='string'||!['start','work','approval','pause','done','recovering'].includes(x['status'])||!(x['pauseReason']===null||typeof x['pauseReason']==='string'&&['owner','failure','cancelled','quota','auth'].includes(x['pauseReason']))||!Number.isSafeInteger(x['qaFailures'])||Number(x['qaFailures'])<0||Number(x['qaFailures'])>3||x['nativeEnabled']!==false||x['mergeEnabled']!==false||x['status']==='pause'&&x['pauseReason']===null||x['status']!=='pause'&&x['pauseReason']!==null)throw Error('STUDIO_RESPONSE_INVALID');
++ return Object.freeze({runId:x['runId'] as string,projectId,workflowId:x['workflowId'] as string,version:Number(x['version']),revision:Number(x['revision']),nodeId:x['nodeId'] as string,status:x['status'] as StudioWorkflowSummary['status'],pauseReason:x['pauseReason'] as StudioWorkflowSummary['pauseReason'],qaFailures:Number(x['qaFailures']),nativeEnabled:false,mergeEnabled:false});
++}
++function response(value:unknown,request:StudioReadRequest,projectId:string):StudioReadResponse{
++ keys(value,['requestId','ok','kind','data','code']);value={...value};keys(value,['requestId','ok','kind','data','code']);if(value['requestId']!==request.requestId)throw Error('STUDIO_RESPONSE_INVALID');
++ if(value['ok']===false){keys(value,['requestId','ok','code']);if(typeof value['code']!=='string'||!['INVALID_REQUEST','NOT_FOUND','READ_FAILED'].includes(value['code']))throw Error('STUDIO_RESPONSE_INVALID');return Object.freeze({requestId:request.requestId,ok:false,code:value['code'] as 'INVALID_REQUEST'|'NOT_FOUND'|'READ_FAILED'});}
++ keys(value,['requestId','ok','kind','data']);if(value['ok']!==true||value['kind']!==request.kind)throw Error('STUDIO_RESPONSE_INVALID');
++ if(request.kind==='workflow'){const data=summary(value['data'],projectId);if(data.runId!==request.runId)throw Error('STUDIO_RESPONSE_INVALID');return Object.freeze({requestId:request.requestId,ok:true,kind:'workflow',data});}
++ const rows=value['data'];if(!Array.isArray(rows))throw Error('STUDIO_RESPONSE_INVALID');const count=rows.length;if(count>request.limit)throw Error('STUDIO_RESPONSE_INVALID');const data:StudioWorkflowSummary[]=[];for(let i=0;i<count;i++)data.push(summary(rows[i],projectId));if(new Set(data.map(d=>d.runId)).size!==data.length)throw Error('STUDIO_RESPONSE_INVALID');return Object.freeze({requestId:request.requestId,ok:true,kind:'workflows',data:Object.freeze(data)});
++}
++const failure=(id:string|null,code:'INVALID_REQUEST'|'NOT_FOUND'|'READ_FAILED'):StudioReadResponse=>Object.freeze({requestId:id,ok:false,code});
++/** Main-process service only. Trusted constructor supplies scope, never renderer. */
++export class StudioReadService {
++ readonly #projectId:string;readonly #journal:SQLiteExecutionJournal;
++ constructor(journal:SQLiteExecutionJournal,projectId:string){if(!validId(projectId))throw Error('STUDIO_PROJECT_INVALID');this.#journal=journal;this.#projectId=projectId;}
++ #view(run:WorkflowRun):StudioWorkflowSummary{
++  if(run.projectId!==this.#projectId)throw Error('STUDIO_NOT_FOUND');const version=this.#journal.workflows.version(run.workflowId,run.version),node=version.graph.nodes.find(n=>n.id===run.state.nodeId);if(!node)throw Error('STUDIO_READ_FAILED');
++  return summary({runId:run.runId,projectId:run.projectId,workflowId:run.workflowId,version:run.version,revision:run.revision,nodeId:run.state.nodeId,status:run.state.recovery?'recovering':node.kind,pauseReason:node.kind==='pause'?node.reason:null,qaFailures:run.state.counters.qaFailures,nativeEnabled:false,mergeEnabled:false},this.#projectId);
++ }
++ handle(raw:unknown):StudioReadResponse{
++  let request:StudioReadRequest;try{request=normalizeStudioRequest(raw);}catch{return failure(null,'INVALID_REQUEST');}
++  try{
++   if(request.kind==='workflow'){const run=this.#journal.workflows.getProjectRun(this.#projectId,request.runId);if(!run)return failure(request.requestId,'NOT_FOUND');return Object.freeze({requestId:request.requestId,ok:true,kind:'workflow',data:this.#view(run)});}
++   return Object.freeze({requestId:request.requestId,ok:true,kind:'workflows',data:Object.freeze(this.#journal.workflows.listRuns(this.#projectId,request.limit).map(r=>this.#view(r)))});
++  }catch(error){return failure(request.requestId,error instanceof Error&&['WORKFLOW_RUN_NOT_FOUND','STUDIO_NOT_FOUND'].includes(error.message)?'NOT_FOUND':'READ_FAILED');}
++ }
++}
++export interface StudioBridge {read(request:StudioReadRequest):Promise<StudioReadResponse>}
++/** Only fixed read channel; no Node, journal or generic invoke exposed. */
++export function createStudioBridge(projectId:string,send:(channel:typeof STUDIO_READ_CHANNEL,request:StudioReadRequest)=>Promise<unknown>):StudioBridge{
++ if(!validId(projectId)||typeof send!=='function')throw Error('STUDIO_BRIDGE_INVALID');const transport=send;
++ return Object.freeze({async read(raw:StudioReadRequest){let request:StudioReadRequest;try{request=normalizeStudioRequest(raw);}catch{return failure(null,'INVALID_REQUEST');}try{return response(await transport(STUDIO_READ_CHANNEL,request),request,projectId);}catch{return failure(request.requestId,'READ_FAILED');}}});
++}
+--- /dev/null
++++ b/packages/studio/tsconfig.json
+@@ -0,0 +1,6 @@
++{
++  "extends":"../../tsconfig.base.json",
++  "compilerOptions":{"rootDir":"src","outDir":"dist"},
++  "references":[{"path":"../database"},{"path":"../provider-sdk"}],
++  "include":["src/**/*.ts"]
++}
+--- /dev/null
++++ b/phase6/CHECKPOINT.md
+@@ -0,0 +1,5 @@
++# Checkpoint — Development Studio read-only foundation
++
++Predecessor phase5/completion/results/checkpoint.json489; ADR016 activation, branch codex/phase-6-development-studio. Newstudio pure contract/main-read service, project-bound SQL lookup/projection, fixed validated read-only bridge. Không actual Electron/React UI/IPC integration hoặc Node exposure claim.
++
++Đọc PLAN/REPORT/QA-REPORT/results checkpoint trước tiếp tục. Actual Phase5 closure và two Phase6 DTO negative FAIL evidence giữ nguyên; finalcount/hash/provenance ghi verification. Native/merge tắt, chưa Phase7/UI-security qualification/release/deploy.
+--- /dev/null
++++ b/phase6/PLAN.md
+@@ -0,0 +1,9 @@
++# Phase6 — Development Studio
++
++Conditional owner transition sau headless Phase5 QA489, ADR016. Branch codex/phase-6-development-studio. Native và merge tắt, không Phase7/release/deploy.
++
++Mốc đầu main/renderer read-only contract: exact bounded request schema, fixed channel, trusted host project scope, minimal serializable workflow summaries từ authoritative journal, no XState/internal snapshot/approval refs/raw context/provider diagnostics. Bridge snapshot/validate cả request và response, không generic invoke arbitrary channel hoặc expose journal/Node. Read errors fixed; cross-project run không visible. Không mutation/native/merge endpoint.
++
++Đây là foundation cho Electron preload/main và React UI theo ADR001, chưa Electron/React app/platform window/contextIsolation verification. Các mốc sau xây desktop shell với contextIsolation=true/nodeIntegration=false, project/worktree registration, actual-state workflow/task views, controlled approval/operator UI và Git read/review tooling. Không silently thêm privileged renderer actions hoặc claim isolation chỉ từ DTO validation.
++
++Tests positive/negative/caller mutation/projection/transport corruption/crossproject/noauthority cùng independent isolated QA/checkpoint. Không external package mới hoặc model/account/network/Git command thật trong mốc contract.
+--- /dev/null
++++ b/phase6/QA-REPORT.md
+@@ -0,0 +1,27 @@
++# Independent QA — Phase6 read-only Studio contract
++
++Reviewer `/root/phase5_gate_review`, ngày2026-11-29. Phạm vi package `@agent-studio/studio` và truy vấn journal theo project, tiếp nối checkpoint Phase5 và ADR016. Không business edits; QA chỉ synthetic fixtures/SQLite/local build, không provider/auth/network/native/Git execution.
++
++## Findings
++
++Đã capture actual **2FAIL**: response status và error code dùng object có `toString()` bị chấp nhận và trả nguyên object chứa private field. Evidence `results/qa-negative-initial/tests.log` cùng summary giữ failing source/compiled/test/log hashes. Developer sửa strict primitive checks, canonical copies/getter capture một lần; retest PASS. Đây là lỗi DTO/transport contract, không tuyên bố exploit Electron thật.
++
++Design review yêu cầu project filter trước materialization; developer thêm SQL-scoped `getProjectRun`. Test foreign record bị cố ý làm corrupt trả NOT_FOUND. Chỉ capture PASS sau fix, không claim đã chạy pre-fix FAIL cho trường hợp này.
++
++QA candidate buildPASS/typecheckFAIL do negative accessor fixture thiếu explicit malformed-input cast; sửa test typing, giữ log `results/qa-isolated-candidate/`. Không runtime/business finding.
++
++## Independent coverage
++
++7 QA cases kiểm tra primitive enum/code; foreign-corrupt invisibility; malformed/privileged request không gọi transport; UTF8 byte limit; wrong correlation/run/project, extra authority/context, invalid state/counter/native flag; duplicate/oversized lists; getter capture một lần, fixed channel, immutable copied response; accessor diagnostics redaction. Root6 cases kiểm tra authoritative cursor/recovery projection, caller mutation, scope/bounds và fixed safe errors. Status là workflow cursor hiện tại, không execution liveness/quota estimate.
++
++## Verification
++
++Actual final isolated **502PASS/0FAIL/0skipped/0cancelled** =489baseline+6root+7QA; build/typecheck exit0. Runner `python3 phase6/results/qa-isolated-final/run.py` tạo fresh private source copy163files, fresh workspace links/build, không dùng developer dist. Reproduction xác nhận source/dependencies không đổi trước/sau. Logs tại results/qa-isolated-final/check/.
++
++4 installed pinned dependency trees TypeScript5.9.3/@types-node24.10.1/undici-types7.16.0/XState5.33.4,384files được verify version/hash/size/mode/tree digest source-copy. Empty HOME/env allowlist, không network/install/auth configs. **Không cold npmci hoặc publisher signature proof**; existing skipLibCheck declaration limitation giữ nguyên, project source/tests strict vẫn kiểm tra. Source/evidence hashes tại results/qa-final/source-hashes.json.
++
++## Kết luận và giới hạn
++
++**SCOPED PASS cho mốc read-only Studio contract.** Constructor giữ trusted project scope; bridge chỉ expose read qua fixed channel, request/response exact schemas, không authority mutation. Không blocker trong phạm vi này sau fixes.
++
++Chưa Electron preload/main IPC thật, renderer/window, React UI, contextIsolation/nodeIntegration verification, authenticated host/project/worktree registration hoặc OS/security boundary. Native/merge vẫn tắt; các gate tài khoản thật/provider/Git/artifact/approval authority tiếp tục riêng. Không claim hoàn tất toàn Phase6, không Phase7/release/deploy approval. Mốc sau cần desktop shell và integration QA riêng.
+--- /dev/null
++++ b/phase6/REPORT.md
+@@ -0,0 +1,27 @@
++# Phase6 — Development Studio read-only foundation
++
++Owner cho Phase6 sau hoàn tất hai gap Phase5 và independent QA. Phase5 headless chốt489PASS tại phase5/completion/results/checkpoint.json; ADR016 ghi activation trên codex/phase-6-development-studio. Native và merge vẫn tắt, không Phase7/release/deploy/production data.
++
++## Implementation và kế hoạch
++
++Package @agent-studio/studio cung cấp request/response DTO, fixed studio:read channel, StudioReadService và createStudioBridge. Main/service nhận project scope từ trusted constructor, renderer không chọn/override project. Request chỉ read workflow hoặc bounded list1..100, IDs bounded/exact schema; JSON decoder giới hạn2048 UTF8 bytes. Không generic invoke/channel tùy ý hoặc command/execute/approve/merge endpoint.
++
++WorkflowRepository.getProjectRun lọc project/run bằng SQL trước materialize state; foreign run bị NOT_FOUND kể cả state của nó corrupt. listRuns lọc project/boundedlimit. Service projection chỉ run/workflow/version/revision/node, cursor kind/recovery/pause reason/QA-failure count, native/merge disabled flags. Không raw actor/context/requirements/approval/profile/binding/account/step authority hoặc diagnostics. Cursor status không phải execution liveness/progress/quota estimate; không bịa dữ liệu còn unknown.
++
++Bridge snapshot/normalize request trước await, validate correlation/kind/project/run IDs, exact primitive DTO/enums/list bounds/coherence và clone/freeze output. Unexpected transport data hoặc errors thành fixed READ_FAILED, không echo raw exception/message/stack. Response mảng giữ bounded count được snapshot trước projection. Service/bridge không mutate journal hoặc workflow; read-only feature flags không bật provider/Git.
++
++Đây là contract/service foundation cho Electron main/preload và React UI theo ADR001. **Chưa có desktop window/Electron preload integration/React screens**, chưa runtime verify contextIsolation/nodeIntegration hoặc OS sandbox. Không gọi pure bridge tests là Electron IPC security proof. Tiếp theo sẽ là desktop shell, project/worktree registration và actual state views với permission boundary kiểm chứng; write/approval/operator IPC cần milestone/QA riêng.
++
++## Tests và findings
++
++Root6 cases kiểm minimal actual-status projection/fixedchannel/immutability, malformed+oversize/unauthorized requests zero transport calls, constructor project scope/list, request snapshot/response forgery, recovering state projection không lộ source receipt, fixed error khi DB/transport lỗi.
++
++Independent QA bắt2 actual FAIL: coercible status/error-code object được pass bởi String(...) enum check và trả nguyên object. Đã yêu cầu primitive string trước enum, snapshot getter values trước validate/projection và fixed safe result. Negative FAIL logs giữ ở results/qa-negative-initial; retest PASS. Project-scoped lookup trước materialization là hardening theo source review; không gọi nó là captured runtime failure nếu chỉ có post-fix PASS.
++
++**Final developer và independent isolated QA: build/typecheck PASS,502/502 tests PASS,0fail/cancel/skip** (489baseline+6root+7QA). Source copy163files và4 installed dependency trees384files đã kiểm SHA/size/mode. Dependency provenance và hashes ở QA-REPORT.md, results/verification.json và checkpoint. QA isolated candidate typecheckFAIL do negative accessor fixture thiếu malformed-input cast; sửa typing fixture và giữ log, không gọi là business finding. Chỉ internal workspace/lock/reference changes, không external dependency/install/network/provider/account/token access mới. Isolated source build dùng4 installed trees đã kiểm hash, không cold npmci/publisher proof; skipLibCheck limitation của XState từ Phase5 giữ nguyên.
++
++## Rủi ro và gate còn lại
++
++Trusted constructor project ID là host authority, chưa authenticated project selection/UI/IPC sender check. Injected transport không là actual Electron IPC; future binding phải contextIsolation=true/nodeIntegration=false, validate sender, channel/payload và không expose Node/generic invoke cho renderer. Read service trả summaries của known workflow records, chưa project registry/permissions/product dashboard hoàn chỉnh.
++
++No write/native/merge route từ contract không chứng minh toàn ứng dụng sandbox hoặc true owner authentication. Native/OS/credential/real approval/Git qualification vẫn gate riêng. Scoped PASS chỉ cho phép tiếp Development Studio milestone tiếp, không đóng toàn Phase6 hoặc Phase7/release.
+--- /dev/null
++++ b/tests/qa-studio.test.ts
+@@ -0,0 +1,41 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {StudioReadService,createStudioBridge,decodeStudioRequest,STUDIO_READ_CHANNEL} from '@agent-studio/studio';
++import type {StudioReadRequest} from '@agent-studio/studio';
++import {workflowFixture} from './workflow-persistence-helpers.ts';
++import {randomUUID} from 'node:crypto';
++import {DatabaseSync} from 'node:sqlite';
++import {join} from 'node:path';
++const request={requestId:'qa-read',kind:'workflow' as const,runId:'placeholder'};
++
++for(const field of ['status','code'] as const)test('QA-ST01 transport coercible '+field+' object cannot become a valid primitive DTO field',async()=>{
++ const f=await workflowFixture();try{const service=new StudioReadService(f.journal,f.run.projectId),req={...request,runId:f.run.runId},good=service.handle(req);assert.equal(good.ok,true);const bad=field==='status'?{...good,data:{...(good.ok&&good.kind==='workflow'?good.data:{}),status:{toString:()=> 'start',private:'SYNTHETIC_PRIVATE_OBJECT'}}}:{requestId:req.requestId,ok:false,code:{toString:()=> 'READ_FAILED',private:'SYNTHETIC_PRIVATE_OBJECT'}};const bridge=createStudioBridge(f.run.projectId,async()=>bad),actual=await bridge.read(req);assert.deepEqual(actual,{requestId:req.requestId,ok:false,code:'READ_FAILED'});}finally{await f.manager.shutdown();f.journal.close();}
++});
++
++test('QA-ST02 foreign project record is denied before materializing its private/corrupt state',async()=>{
++ const f=await workflowFixture(),raw=new DatabaseSync(join(f.directory,'execution.sqlite'));try{const v=f.journal.workflows.publish({id:'foreign-workflow',projectId:'foreign-project',version:1,approvalRef:'qa-owner',graph:f.graph},0),other=f.journal.workflows.createRun({runId:randomUUID(),projectId:v.projectId,taskId:randomUUID(),agentId:f.agent.id,workflowId:v.id,version:1,workflowHash:v.hash});raw.exec('DROP TRIGGER workflow_revisions_no_update');raw.prepare("UPDATE workflow_run_revisions SET body_json='{}' WHERE run_id=?").run(other.runId);const service=new StudioReadService(f.journal,f.run.projectId);assert.deepEqual(service.handle({...request,runId:other.runId}),{requestId:request.requestId,ok:false,code:'NOT_FOUND'});}finally{raw.close();await f.manager.shutdown();f.journal.close();}
++});
++
++test('QA-ST03 privileged/malformed requests cannot reach transport and decoder counts UTF8 bytes',async()=>{
++ let calls=0;const bridge=createStudioBridge('project-fixture',async()=>{calls++;return {};});
++ for(const raw of [null,[],{requestId:'x',kind:'workflow',runId:'r',channel:'execute'},{requestId:'x',kind:'workflow',runId:'r',nativeEnabled:true},{requestId:'x',kind:'workflows',limit:Infinity},{requestId:'x',kind:'workflows',limit:'1'},{requestId:'x',kind:'execute',runId:'r'},{requestId:'x',kind:'workflows',limit:1,accountId:'private'}])assert.deepEqual(await bridge.read(raw as StudioReadRequest),{requestId:null,ok:false,code:'INVALID_REQUEST'});
++ assert.equal(calls,0);assert.deepEqual(Object.keys(bridge),['read']);assert.equal(Object.isFrozen(bridge),true);assert.throws(()=>decodeStudioRequest('é'.repeat(1025)),/TOO_LARGE/);
++});
++
++test('QA-ST04 foreign identities, extra authority, invalid state and duplicate or oversized list fail closed',async()=>{
++ const f=await workflowFixture();try{const req={...request,runId:f.run.runId},good=new StudioReadService(f.journal,f.run.projectId).handle(req);if(!good.ok||good.kind!=='workflow')throw Error('EXPECTED_SUMMARY');
++  for(const bad of [{...good,data:{...good.data,runId:'different'}},{...good,data:{...good.data,projectId:'different'}},{...good,actor:{secret:'PRIVATE'}},{...good,data:{...good.data,status:'invented'}},{...good,data:{...good.data,status:'pause',pauseReason:null}},{...good,data:{...good.data,pauseReason:{toString:()=> 'owner'}}},{...good,data:{...good.data,qaFailures:4}},{...good,data:{...good.data,nativeEnabled:true}},{...good,data:{...good.data,context:{secret:'PRIVATE'}}}])assert.deepEqual(await createStudioBridge(f.run.projectId,async()=>bad).read(req),{requestId:req.requestId,ok:false,code:'READ_FAILED'});
++  for(const [limit,rows] of [[1,[good.data,good.data]],[2,[good.data,good.data]]] as const){const list={requestId:req.requestId,ok:true,kind:'workflows',data:rows};assert.deepEqual(await createStudioBridge(f.run.projectId,async()=>list).read({requestId:req.requestId,kind:'workflows',limit}),{requestId:req.requestId,ok:false,code:'READ_FAILED'});}
++ }finally{await f.manager.shutdown();f.journal.close();}
++});
++
++test('QA-ST05 getter values captured once and returned list cannot mutate journal or later views',async()=>{
++ const f=await workflowFixture();try{const service=new StudioReadService(f.journal,f.run.projectId),req={...request,runId:f.run.runId},good=service.handle(req);if(!good.ok||good.kind!=='workflow')throw Error('EXPECTED_SUMMARY');let statusReads=0,requestReads=0;const raw={requestId:req.requestId,kind:'workflow',get runId(){requestReads++;return requestReads===1?req.runId:'wrong';}};const row={...good.data,get status(){statusReads++;return statusReads===1?'start':{private:'PRIVATE'};}};let channel:string|undefined;const result=await createStudioBridge(f.run.projectId,async(c,captured)=>{channel=c;assert.equal(captured.kind,'workflow');if(captured.kind==='workflow')assert.equal(captured.runId,req.runId);return {...good,data:row};}).read(raw as StudioReadRequest);assert.equal(result.ok,true);assert.equal(requestReads,1);assert.equal(statusReads,1);assert.equal(channel,STUDIO_READ_CHANNEL);
++  const list=await createStudioBridge(f.run.projectId,async(_c,r)=>service.handle(r)).read({requestId:'list',kind:'workflows',limit:1});if(!list.ok||list.kind!=='workflows')throw Error('EXPECTED_LIST');assert.equal(Object.isFrozen(list.data),true);assert.equal(Object.isFrozen(list.data[0]),true);assert.throws(()=>{(list.data as unknown[]).push({});});assert.throws(()=>{(list.data[0] as unknown as {nodeId:string}).nodeId='fake';});assert.deepEqual(service.handle(req),good);
++ }finally{await f.manager.shutdown();f.journal.close();}
++});
++
++test('QA-ST06 thrown accessor diagnostics are redacted at request and response boundary',async()=>{
++ let calls=0;const invalid={requestId:'x',kind:'workflows',get limit(){throw Error('SYNTHETIC_PRIVATE_ACCESSOR');}};const bridge=createStudioBridge('project-fixture',async()=>{calls++;return {};});assert.deepEqual(await bridge.read(invalid as unknown as StudioReadRequest),{requestId:null,ok:false,code:'INVALID_REQUEST'});assert.equal(calls,0);
++ const broken={requestId:'x',ok:false,get code(){throw Error('SYNTHETIC_PRIVATE_ACCESSOR');}};assert.deepEqual(await createStudioBridge('project-fixture',async()=>broken).read({requestId:'x',kind:'workflows',limit:1}),{requestId:'x',ok:false,code:'READ_FAILED'});
++});
+--- /dev/null
++++ b/tests/studio.test.ts
+@@ -0,0 +1,33 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {randomUUID} from 'node:crypto';
++import {StudioReadService,createStudioBridge,decodeStudioRequest,normalizeStudioRequest,STUDIO_READ_CHANNEL} from '@agent-studio/studio';
++import type {StudioReadRequest} from '@agent-studio/studio';
++import {workflowFixture} from './workflow-persistence-helpers.ts';
++import {interruptedWorkflowFixture,recoveryReceipt} from './workflow-completion-helpers.ts';
++
++test('studio fixed read bridge projects real workflow status without internal actor/context/authority fields',async()=>{
++ const f=await workflowFixture();try{const service=new StudioReadService(f.journal,f.run.projectId),calls:string[]=[],bridge=createStudioBridge(f.run.projectId,async(channel,request)=>{calls.push(channel);return service.handle(request);});const response=await bridge.read({requestId:'read-one',kind:'workflow',runId:f.run.runId});assert.equal(response.ok,true);if(!response.ok||response.kind!=='workflow')throw Error('EXPECTED_SUMMARY');assert.equal(response.data.status,'start');assert.equal(response.data.revision,0);assert.equal(response.data.nativeEnabled,false);assert.equal(response.data.mergeEnabled,false);for(const key of ['actor','context','approvalRef','bindingId','accountId','profile','stepHash','permissions'])assert.equal(Object.hasOwn(response.data,key),false);assert.deepEqual(calls,[STUDIO_READ_CHANNEL]);assert.equal(Object.isFrozen(bridge),true);assert.deepEqual(Object.keys(bridge),['read']);assert.equal(Object.isFrozen(response.data),true);}finally{f.journal.close();}
++});
++
++test('request decoding rejects malformed/extra/mutation channel and enforces bounds before transport',async()=>{
++ assert.deepEqual(decodeStudioRequest('{"requestId":"one","kind":"workflows","limit":5}'),{requestId:'one',kind:'workflows',limit:5});for(const text of ['[]','null','{bad','{"requestId":"one","kind":"execute","limit":1}','{"requestId":"one","kind":"workflow","runId":"run","projectId":"other"}'])assert.throws(()=>decodeStudioRequest(text));assert.throws(()=>decodeStudioRequest('x'.repeat(2049)),/TOO_LARGE/);for(const limit of [0,-1,101,1.5,NaN])assert.throws(()=>normalizeStudioRequest({requestId:'one',kind:'workflows',limit}));let calls=0;const bridge=createStudioBridge('project-fixture',async()=>{calls++;return {};});const invalid=await bridge.read({requestId:'one',kind:'merge',runId:'fake'} as unknown as StudioReadRequest);assert.equal(invalid.ok,false);assert.equal(calls,0);
++});
++
++test('trusted project scope hides foreign run and bounded list cannot override scope',async()=>{
++ const f=await workflowFixture();try{const other=new StudioReadService(f.journal,'foreign-project');assert.deepEqual(other.handle({requestId:'one',kind:'workflow',runId:f.run.runId}),{requestId:'one',ok:false,code:'NOT_FOUND'});const list=other.handle({requestId:'two',kind:'workflows',limit:1});assert.equal(list.ok,true);if(list.ok&&list.kind==='workflows')assert.equal(list.data.length,0);const current=new StudioReadService(f.journal,f.run.projectId).handle({requestId:'three',kind:'workflows',limit:1});assert.equal(current.ok,true);if(current.ok&&current.kind==='workflows')assert.equal(current.data[0]?.runId,f.run.runId);assert.throws(()=>f.journal.workflows.listRuns(f.run.projectId,101));}finally{f.journal.close();}
++});
++
++test('bridge snapshots request before await and rejects wrong correlation, project and authority metadata',async()=>{
++ const f=await workflowFixture();try{const service=new StudioReadService(f.journal,f.run.projectId),request={requestId:'snapshot',kind:'workflow' as const,runId:f.run.runId};let release!:(v:unknown)=>void,captured!:StudioReadRequest;const bridge=createStudioBridge(f.run.projectId,async(_c,r)=>{captured=r;return new Promise(resolve=>release=resolve);});const pending=bridge.read(request);request.runId='changed';assert.equal(captured.kind,'workflow');if(captured.kind==='workflow')assert.equal(captured.runId,f.run.runId);release(service.handle(captured));assert.equal((await pending).ok,true);
++  const good=service.handle({requestId:'bad',kind:'workflow',runId:f.run.runId});if(!good.ok||good.kind!=='workflow')throw Error('EXPECTED_SUMMARY');for(const bad of [{...good,requestId:'wrong'},{...good,data:{...good.data,projectId:'foreign'}},{...good,data:{...good.data,approvalRef:'private'}},{...good,data:{...good.data,mergeEnabled:true}}]){const result=await createStudioBridge(f.run.projectId,async()=>bad).read({requestId:'bad',kind:'workflow',runId:f.run.runId});assert.deepEqual(result,{requestId:'bad',ok:false,code:'READ_FAILED'});}
++ }finally{f.journal.close();}
++});
++
++test('studio reports recovering state accurately without exposing recovery receipt or source context',async()=>{
++ const f=await interruptedWorkflowFixture();try{const plan=f.journal.workflows.planRecovery(f.step.executionId,'enter');const run=f.coordinator.applyRecovery(plan,recoveryReceipt(plan));const result=new StudioReadService(f.journal,run.projectId).handle({requestId:'recovery-view',kind:'workflow',runId:run.runId});assert.equal(result.ok,true);if(result.ok&&result.kind==='workflow'){assert.equal(result.data.status,'recovering');assert.equal(result.data.nodeId,'analysis');assert.equal(result.data.qaFailures,0);assert.equal(JSON.stringify(result).includes('fixture-worker-stopped'),false);assert.equal(JSON.stringify(result).includes(f.contextVersion.content.requirements),false);}}finally{await f.manager.shutdown();f.journal.close();}
++});
++
++test('service and transport failures return fixed safe errors, no raw provider/database diagnostics',async()=>{
++ const f=await workflowFixture(),service=new StudioReadService(f.journal,f.run.projectId);f.journal.close();const result=service.handle({requestId:'closed',kind:'workflow',runId:f.run.runId});assert.deepEqual(result,{requestId:'closed',ok:false,code:'READ_FAILED'});const bridge=createStudioBridge('project-fixture',async()=>{throw Error('SYNTHETIC_PRIVATE_DIAGNOSTIC');});assert.deepEqual(await bridge.read({requestId:'safe',kind:'workflow',runId:randomUUID()}),{requestId:'safe',ok:false,code:'READ_FAILED'});
++});
+--- /dev/null
++++ b/tsconfig.json
+@@ -0,0 +1,50 @@
++{
++  "files": [],
++  "references": [
++    {
++      "path": "packages/provider-sdk"
++    },
++    {
++      "path": "packages/agent-core"
++    },
++    {
++      "path": "packages/database"
++    },
++    {
++      "path": "packages/providers/fake"
++    },
++    {
++      "path": "packages/providers/codex"
++    },
++    {
++      "path": "packages/runtime"
++    },
++    {
++      "path": "packages/account-manager"
++    },
++    {
++      "path": "packages/providers/headless"
++    },
++    {
++      "path": "packages/providers/claude-code"
++    },
++    {
++      "path": "packages/providers/gemini"
++    },
++    {
++      "path": "packages/memory-engine"
++    },
++    {
++      "path": "packages/checkpoint-engine"
++    },
++    {
++      "path": "packages/rule-engine"
++    },
++    {
++      "path": "packages/workflow-engine"
++    },
++    {
++      "path": "packages/studio"
++    }
++  ]
++}

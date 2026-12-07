@@ -1,0 +1,87 @@
+✖ managed session holds a real shared SQLite transaction until closed and excludes updater (1730.043958ms)
+✖ future-schema managed boot refuses before state mode/bytes change and releases guard (72.231541ms)
+✖ managed bootstrap requires path-bound current artifact and exact state environment (53.829083ms)
+✔ QA-MI01 unsupported future schema is rejected before WAL/configuration or any database mutation (2.496833ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1926.956
+
+✖ failing tests:
+
+test at tests/managed-lifecycle.test.ts:11:1
+✖ managed session holds a real shared SQLite transaction until closed and excludes updater (1730.043958ms)
+  AssertionError [ERR_ASSERTION]: {"status": "BLOCKED", "reason": "MANAGED_OPERATION_REFUSED"}
+  python3: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+  2026-12-05 10:50:36.007 xcodebuild[19627:287531]  DVTFilePathFSEvents: Failed to start fs event stream.
+  2026-12-05 10:50:36.205 xcodebuild[19627:287530] [MT] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr(3), error = Error Domain=NSPOSIXErrorDomain Code=5 "Input/output error". Using NSCachesDirectory instead.
+  python3: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+  
+  
+  2 !== 0
+  
+      at fixture (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/managed-lifecycle.test.ts:8:210)
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/managed-lifecycle.test.ts:11:110)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/managed-lifecycle.test.ts:12:1
+✖ future-schema managed boot refuses before state mode/bytes change and releases guard (72.231541ms)
+  AssertionError [ERR_ASSERTION]: {"status": "BLOCKED", "reason": "MANAGED_OPERATION_REFUSED"}
+  python3: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+  
+  
+  2 !== 0
+  
+      at fixture (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/managed-lifecycle.test.ts:8:210)
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/managed-lifecycle.test.ts:12:106)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/managed-lifecycle.test.ts:13:1
+✖ managed bootstrap requires path-bound current artifact and exact state environment (53.829083ms)
+  AssertionError [ERR_ASSERTION]: {"status": "BLOCKED", "reason": "MANAGED_OPERATION_REFUSED"}
+  python3: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+  
+  
+  2 !== 0
+  
+      at fixture (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/managed-lifecycle.test.ts:8:210)
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/managed-lifecycle.test.ts:13:104)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

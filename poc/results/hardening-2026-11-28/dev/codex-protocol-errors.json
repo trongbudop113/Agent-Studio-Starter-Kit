@@ -1,0 +1,41 @@
+{
+  "command": "python3 poc/codex-protocol-errors.py <evidence>",
+  "records": [
+    {
+      "id": "RPC01",
+      "method": "poc/not-a-method",
+      "expected": "Official RPC rejects invalid request with numeric error code",
+      "actual": {
+        "method": "poc/not-a-method",
+        "numericCode": -32600
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "RPC02",
+      "method": "turn/interrupt",
+      "expected": "Official RPC rejects invalid request with numeric error code",
+      "actual": {
+        "method": "turn/interrupt",
+        "numericCode": -32600
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "RPC03",
+      "method": "thread/resume",
+      "expected": "Official RPC rejects invalid request with numeric error code",
+      "actual": {
+        "method": "thread/resume",
+        "numericCode": -32600
+      },
+      "status": "PASS"
+    }
+  ],
+  "summary": {
+    "PASS": 3,
+    "FAIL": 0
+  },
+  "cleanupCompleted": true,
+  "scope": "Fresh ephemeral unauthenticated profile, local protocol errors only. No model calls, real accounts or auth-store reads; no raw RPC error messages persisted."
+}

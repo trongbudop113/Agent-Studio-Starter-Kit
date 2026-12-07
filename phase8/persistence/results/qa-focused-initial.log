@@ -1,0 +1,92 @@
+TAP version 13
+# Subtest: QA-SP01 authorization accessor cannot swap unavailable authority into an approving callback
+ok 1 - QA-SP01 authorization accessor cannot swap unavailable authority into an approving callback
+  ---
+  duration_ms: 195.504583
+  type: 'test'
+  ...
+# Subtest: QA-SP02 denied and rejected asynchronous authorization cannot persist changes or leak unhandled rejection
+ok 2 - QA-SP02 denied and rejected asynchronous authorization cannot persist changes or leak unhandled rejection
+  ---
+  duration_ms: 207.248542
+  type: 'test'
+  ...
+# Subtest: QA-SP03 global skill identity/version cannot equivocate across catalogs and CAS rejects stale publication
+ok 3 - QA-SP03 global skill identity/version cannot equivocate across catalogs and CAS rejects stale publication
+  ---
+  duration_ms: 197.848083
+  type: 'test'
+  ...
+# Subtest: QA-SP04 reservation skill insertion fault rolls back workflow step and child context together
+ok 4 - QA-SP04 reservation skill insertion fault rolls back workflow step and child context together
+  ---
+  duration_ms: 222.889625
+  type: 'test'
+  ...
+# Subtest: QA-SP05 enrollment cannot retrofit a reserved legacy run and missing role selection blocks reservation
+ok 5 - QA-SP05 enrollment cannot retrofit a reserved legacy run and missing role selection blocks reservation
+  ---
+  duration_ms: 387.847291
+  type: 'test'
+  ...
+# Subtest: QA-SP06 omitted skill envelope and changed live role never reach provider or persist an execution
+not ok 6 - QA-SP06 omitted skill envelope and changed live role never reach provider or persist an execution
+  ---
+  duration_ms: 225.967042
+  type: 'test'
+  location: '/Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/skill-persistence-qa.test.ts:37:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /AUTHORITY_CHANGED|SELECTOR|MISMATCH/. Input:
+    
+    'Error: RULE_PIN_STALE'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: 'RULE_PIN_STALE'
+  stack: |-
+    RuleRepository.admit (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/rules.js:150:19)
+    file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:323:42
+    #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:275:27)
+    SQLiteExecutionJournal.begin (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:301:33)
+    ExecutionService.execute (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/agent-core/dist/index.js:135:35)
+    async Object.next (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/account-manager/dist/index.js:129:32)
+    async WorkflowCoordinator.execute (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/runtime/dist/workflow.js:22:26)
+    async collect (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/helpers.ts:27:48)
+    async waitForActual (node:assert:646:5)
+    async strict.rejects (node:assert:769:25)
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/skill-persistence-qa.test.ts:39:617)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: QA-SP07 no-op replacement immutability trigger makes schema23 reopen refuse before database mode/bytes change
+ok 7 - QA-SP07 no-op replacement immutability trigger makes schema23 reopen refuse before database mode/bytes change
+  ---
+  duration_ms: 188.895792
+  type: 'test'
+  ...
+# Subtest: QA-SP08 default and actual managed schema22 preflight refuse schema23 without altering external state bytes
+ok 8 - QA-SP08 default and actual managed schema22 preflight refuse schema23 without altering external state bytes
+  ---
+  duration_ms: 205.549125
+  type: 'test'
+  ...
+# Subtest: QA-SP09 direct pin write helpers require admission transaction and global hash corruption fails reads
+ok 9 - QA-SP09 direct pin write helpers require admission transaction and global hash corruption fails reads
+  ---
+  duration_ms: 212.152292
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 8
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2227.145666

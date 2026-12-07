@@ -1,0 +1,1629 @@
+diff --git a/.gitignore b/.gitignore
+new file mode 100644
+index 0000000..9e9c87c
+--- /dev/null
++++ b/.gitignore
+@@ -0,0 +1,13 @@
++node_modules/
++dist/
++*.tsbuildinfo
++.test-dist/
++.DS_Store
++.env
++.env.*
++!.env.example
++auth.json
++.codex-home/
++.claude-home/
++*.sqlite-wal
++*.sqlite-shm
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+new file mode 100644
+index 0000000..70dd246
+--- /dev/null
++++ b/CHANGELOG.md
+@@ -0,0 +1,4 @@
++# Changelog
++- v1.0-spec: initial agreed baseline; no implementation or PoC executed.
++- 2026-11-28 Phase 0: Codex test-profile evidence, fixture sandbox isolation and durable checkpoint candidate recorded under poc/; historical blocker reports retained.
++- 2026-11-28 Phase 1 foundation: owner-authorized Provider SDK/core, injected registry, fake adapter, SQLite execution journal, contract/integration tests and reproducible TypeScript toolchain. Claude tests deferred by owner; real adapters disabled. Independent Phase 1 QA not yet executed.
+diff --git a/DECISIONS.md b/DECISIONS.md
+new file mode 100644
+index 0000000..5e79a75
+--- /dev/null
++++ b/DECISIONS.md
+@@ -0,0 +1,22 @@
++# Decision register
++| ID | Decision | Status |
++|---|---|---|
++| ADR-001 | Agent Studio; macOS-first Electron, React, TypeScript, Node, SQLite | Approved baseline |
++| ADR-002 | Provider adapters; Codex first, Claude next, Gemini future | Approved baseline; feasibility pending |
++| ADR-003 | Agent identity and memory independent of account/provider | Approved |
++| ADR-004 | Dynamic roles and versioned workflows | Approved |
++| ADR-005 | XState orchestration; Git worktrees | Approved baseline |
++| ADR-006 | No mandatory API key where authorized subscription integration exists | Conditional on provider policy |
++| ADR-007 | Human approval before merge and material decision changes | Approved |
++| ADR-008 | Recovery uses portable context, not hidden reasoning | Approved |
++New ADR: ID, date, context, options, decision, consequences, owner approval. Never silently overwrite approved decisions.
++
++## ADR-009 — Phase 1 authorization and Claude deferral
++
++- Date: 2026-11-28 (Asia/Ho_Chi_Minh).
++- Context: Phase 0 has qualified Codex runtime evidence and independently tested isolation/durable-checkpoint candidates. Claude technical verification and final combined QA remain incomplete.
++- Owner instruction: “tôi chưa có tài khoản nên test lại sau. tiếp phase 1 nha”.
++- Decision: Owner approves starting Phase 1 Provider SDK/core and explicitly defers Claude account testing. Preserve historical Phase 0 BLOCKED findings; this is permission to proceed with recorded exceptions, not a retroactive test PASS.
++- Scope: typed provider contract, injected registry, fake adapter contract tests and durable execution core. Claude remains disabled; no Claude installation/account test/API billing is authorized or inferred. Codex production adapter enablement still requires verified policy and enforcement capabilities.
++- Consequences: Phase 0 limitations stay tracked; no release, merge, deployment or Phase 2 permission follows from this approval. Independent QA is still required at milestones.
++- Status: Owner-approved transition/scope; ADR-001–008 remain unchanged.
+diff --git a/README.md b/README.md
+new file mode 100644
+index 0000000..403e202
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,35 @@
++# Agent Studio — Starter Kit v1.0
++Desktop macOS-first, local-first, multi-provider. This is a specification, not a working application.
++
++## Current implementation — Phase 1
++
++Owner approved Phase 1 on 2026-11-28 and deferred Claude testing (ADR-009).
++The repository now includes a TypeScript Provider SDK, injected registry, fake provider,
++execution service and SQLite execution journal. This is a headless foundation, not the desktop application.
++Real Codex/Claude adapters are not enabled; Phase 0 evidence remains under `poc/`.
++
++Use Node 24.10+ within the 24.x line. With npm installed:
++
++```sh
++npm ci --ignore-scripts
++npm run check
++npm run demo
++node scripts/demo.mjs quota
++node scripts/demo.mjs cancel
++```
++
++If this host has Node but no npm, `python3 scripts/bootstrap-dev.py` installs the pinned
++workspace dev dependencies using integrity-checked npm in a private temporary directory.
++It needs public registry access, reads no user npm configuration and runs no install scripts.
++Then use `node scripts/check.mjs` and `node scripts/demo.mjs` directly.
++
++`check` performs a real compiler build, typechecks tests and runs contract/integration tests.
++The demos use only synthetic profiles/tasks and temporary local databases; no model or account login occurs.
++Plans, results, limitations and the independent-QA status are recorded in [phase1/REPORT.md](phase1/REPORT.md).
++
++## Start
++1. Extract into a new Git repository. Open it in Codex.
++2. Read AGENTS.md, DECISIONS.md and all docs. Paste prompts/MASTER-PROMPT.md.
++3. Execute only Phase 0 in TECHNICAL-POC.md; report evidence and wait for explicit approval.
++4. Never commit credentials or real account identifiers. Use authorized test accounts and a disposable repository.
++Documentation is in Vietnamese with English technical identifiers. Roadmap is indicative, not a delivery commitment.
+diff --git a/package-lock.json b/package-lock.json
+new file mode 100644
+index 0000000..57b02f3
+--- /dev/null
++++ b/package-lock.json
+@@ -0,0 +1,98 @@
++{
++  "name": "agent-studio",
++  "version": "0.1.0",
++  "lockfileVersion": 3,
++  "requires": true,
++  "packages": {
++    "": {
++      "name": "agent-studio",
++      "version": "0.1.0",
++      "workspaces": [
++        "packages/provider-sdk",
++        "packages/agent-core",
++        "packages/database",
++        "packages/providers/fake"
++      ],
++      "devDependencies": {
++        "@types/node": "24.10.1",
++        "typescript": "5.9.3"
++      },
++      "engines": {
++        "node": ">=24.10.0 <25"
++      }
++    },
++    "node_modules/@agent-studio/agent-core": {
++      "resolved": "packages/agent-core",
++      "link": true
++    },
++    "node_modules/@agent-studio/database": {
++      "resolved": "packages/database",
++      "link": true
++    },
++    "node_modules/@agent-studio/provider-fake": {
++      "resolved": "packages/providers/fake",
++      "link": true
++    },
++    "node_modules/@agent-studio/provider-sdk": {
++      "resolved": "packages/provider-sdk",
++      "link": true
++    },
++    "node_modules/@types/node": {
++      "version": "24.10.1",
++      "resolved": "https://registry.npmjs.org/@types/node/-/node-24.10.1.tgz",
++      "integrity": "sha512-GNWcUTRBgIRJD5zj+Tq0fKOJ5XZajIiBroOF0yvj2bSU1WvNdYS/dn9UxwsujGW4JX06dnHyjV2y9rRaybH0iQ==",
++      "dev": true,
++      "license": "MIT",
++      "dependencies": {
++        "undici-types": "~7.16.0"
++      }
++    },
++    "node_modules/typescript": {
++      "version": "5.9.3",
++      "resolved": "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz",
++      "integrity": "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==",
++      "dev": true,
++      "license": "Apache-2.0",
++      "bin": {
++        "tsc": "bin/tsc",
++        "tsserver": "bin/tsserver"
++      },
++      "engines": {
++        "node": ">=14.17"
++      }
++    },
++    "node_modules/undici-types": {
++      "version": "7.16.0",
++      "resolved": "https://registry.npmjs.org/undici-types/-/undici-types-7.16.0.tgz",
++      "integrity": "sha512-Zz+aZWSj8LE6zoxD+xrjh4VfkIG8Ya6LvYkZqtUQGJPZjYl53ypCaUwWqo7eI0x66KBGeRo+mlBEkMSeSZ38Nw==",
++      "dev": true,
++      "license": "MIT"
++    },
++    "packages/agent-core": {
++      "name": "@agent-studio/agent-core",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/provider-sdk": "0.1.0"
++      }
++    },
++    "packages/database": {
++      "name": "@agent-studio/database",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/agent-core": "0.1.0",
++        "@agent-studio/provider-sdk": "0.1.0"
++      }
++    },
++    "packages/provider-sdk": {
++      "name": "@agent-studio/provider-sdk",
++      "version": "0.1.0"
++    },
++    "packages/providers/fake": {
++      "name": "@agent-studio/provider-fake",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/provider-sdk": "0.1.0"
++      }
++    }
++  }
++}
+diff --git a/package.json b/package.json
+new file mode 100644
+index 0000000..df6ee15
+--- /dev/null
++++ b/package.json
+@@ -0,0 +1,19 @@
++{
++  "name": "agent-studio",
++  "version": "0.1.0",
++  "private": true,
++  "type": "module",
++  "engines": { "node": ">=24.10.0 <25" },
++  "packageManager": "npm@11.6.2",
++  "workspaces": ["packages/provider-sdk", "packages/agent-core", "packages/database", "packages/providers/fake"],
++  "scripts": {
++    "build": "node node_modules/typescript/lib/tsc.js -b",
++    "typecheck": "node node_modules/typescript/lib/tsc.js -p tsconfig.tests.json --noEmit",
++    "pretypecheck": "node node_modules/typescript/lib/tsc.js -b",
++    "pretest": "node node_modules/typescript/lib/tsc.js -b",
++    "test": "node --test tests/*.test.ts",
++    "check": "node scripts/check.mjs",
++    "demo": "node scripts/demo.mjs"
++  },
++  "devDependencies": { "@types/node": "24.10.1", "typescript": "5.9.3" }
++}
+diff --git a/packages/agent-core/package.json b/packages/agent-core/package.json
+new file mode 100644
+index 0000000..9d1ed42
+--- /dev/null
++++ b/packages/agent-core/package.json
+@@ -0,0 +1,5 @@
++{
++  "name": "@agent-studio/agent-core", "version": "0.1.0", "private": true, "type": "module",
++  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
++  "dependencies": { "@agent-studio/provider-sdk": "0.1.0" }
++}
+diff --git a/packages/agent-core/src/index.ts b/packages/agent-core/src/index.ts
+new file mode 100644
+index 0000000..9c82c8a
+--- /dev/null
++++ b/packages/agent-core/src/index.ts
+@@ -0,0 +1,149 @@
++import {auditEvent,snapshotEvent,validateEvent,validId,ProviderUnavailableError} from '@agent-studio/provider-sdk';
++import type {AgentEvent,AuditEvent,Capabilities,Capability,ExecutionRequest,ProfileReference,ProviderAdapter,ProviderRegistry,ErrorCode} from '@agent-studio/provider-sdk';
++export type ExecutionState='running'|'completed'|'cancelled'|'failed'|'paused_quota'|'paused_auth'|'interrupted';
++export interface ExecutionContext {
++  readonly executionId:string; readonly taskId:string; readonly projectId:string; readonly agentId:string;
++  readonly bindingId:string; readonly accountId:string; readonly providerId:string;
++}
++export interface Lease { readonly executionId:string; readonly taskId:string; readonly epoch:number }
++export interface ExecutionRecord extends ExecutionContext {
++  readonly state:ExecutionState; readonly epoch:number; readonly lastSequence:number;
++  readonly retryAfterSeconds:number|null; readonly capabilities:Capabilities;
++}
++export interface ExecutionJournal {
++  begin(context:ExecutionContext,capabilities:Capabilities,ttlMs:number):Lease;
++  append(lease:Lease,event:AuditEvent,state:ExecutionState,retryAfterSeconds:number|null):void;
++  get(executionId:string):ExecutionRecord|undefined;
++  events(executionId:string):readonly AuditEvent[];
++  recoverInterrupted():number;
++}
++export interface RunInput extends ExecutionContext {
++  readonly profile:ProfileReference; readonly input:string;
++  readonly requiredCapabilities?:readonly Capability[];
++  readonly trust:'trusted-fixture'|'untrusted';
++  readonly externalSandboxVerified:boolean;
++  readonly signal?:AbortSignal; readonly timeoutMs?:number;
++}
++function validateInput(input:RunInput):void {
++  if(!input || typeof input!=='object')throw new Error('INVALID_RUN_INPUT');
++  for(const key of ['executionId','taskId','projectId','agentId','bindingId','accountId','providerId'] as const)
++    if(!validId(input[key]))throw new Error('INVALID_EXECUTION_CONTEXT');
++  if(!validId(input.profile?.id) || input.profile.providerId!==input.providerId || typeof input.input!=='string' || input.input.length>262144)
++    throw new Error('INVALID_RUN_INPUT');
++  if(!['trusted-fixture','untrusted'].includes(input.trust) || typeof input.externalSandboxVerified!=='boolean')throw new Error('INVALID_TRUST_POLICY');
++  if(input.timeoutMs!==undefined && (!Number.isSafeInteger(input.timeoutMs)||input.timeoutMs<1||input.timeoutMs>3600000))throw new Error('INVALID_DEADLINE');
++  if(input.signal!==undefined && !(input.signal instanceof AbortSignal))throw new Error('INVALID_ABORT_SIGNAL');
++  if(input.requiredCapabilities!==undefined && (!Array.isArray(input.requiredCapabilities)||input.requiredCapabilities.some(name=>
++    !['streaming','cancel','nativeResume','usage','structuredOutput','sandbox'].includes(name))))throw new Error('INVALID_REQUIRED_CAPABILITIES');
++}
++function stateFor(event:AgentEvent):ExecutionState {
++  if(event.type==='completed')return 'completed';
++  if(event.type!=='error')return 'running';
++  return event.code==='RATE_LIMIT'?'paused_quota':event.code==='AUTH_REQUIRED'?'paused_auth':event.code==='CANCELLED'?'cancelled':'failed';
++}
++function nextOrAbort<T>(promise:Promise<T>,signal:AbortSignal):Promise<T> {
++  return new Promise((resolve,reject)=>{
++    const aborted=()=>{cleanup();reject(new Error('EXECUTION_ABORTED'));};
++    const cleanup=()=>signal.removeEventListener('abort',aborted);
++    if(signal.aborted){aborted();return;}
++    signal.addEventListener('abort',aborted,{once:true});
++    promise.then(value=>{cleanup();resolve(value);},error=>{cleanup();reject(error instanceof ProviderUnavailableError?error:new Error('PROVIDER_STREAM_ERROR'));});
++  });
++}
++export class ExecutionService {
++  readonly #registry:ProviderRegistry; readonly #journal:ExecutionJournal;
++  readonly #active=new Map<string,AbortController>();
++  constructor(registry:ProviderRegistry,journal:ExecutionJournal){this.#registry=registry;this.#journal=journal;}
++  cancel(executionId:string):boolean {
++    const active=this.#active.get(executionId);if(!active)return false;
++    active.abort('cancel');return true;
++  }
++  async *execute(source:RunInput):AsyncGenerator<AgentEvent> {
++    validateInput(source);
++    // Capture caller-owned binding/profile/options before the first async boundary.
++    const input:RunInput=Object.freeze({executionId:source.executionId,taskId:source.taskId,projectId:source.projectId,
++      agentId:source.agentId,bindingId:source.bindingId,accountId:source.accountId,providerId:source.providerId,
++      profile:Object.freeze({id:source.profile.id,providerId:source.profile.providerId}),input:source.input,
++      trust:source.trust,externalSandboxVerified:source.externalSandboxVerified,
++      ...(source.requiredCapabilities?{requiredCapabilities:Object.freeze([...source.requiredCapabilities])}:{}),
++      ...(source.signal?{signal:source.signal}:{}),...(source.timeoutMs!==undefined?{timeoutMs:source.timeoutMs}:{})});
++    if(this.#active.has(input.executionId))throw new Error('EXECUTION_ALREADY_ACTIVE');
++    const context:ExecutionContext={executionId:input.executionId,taskId:input.taskId,projectId:input.projectId,
++      agentId:input.agentId,bindingId:input.bindingId,accountId:input.accountId,providerId:input.providerId};
++    const controller=new AbortController();
++    this.#active.set(input.executionId,controller);
++    const abortFromCaller=()=>controller.abort('cancel');
++    input.signal?.addEventListener('abort',abortFromCaller,{once:true});
++    if(input.signal?.aborted)controller.abort('cancel');
++    const deadlineAt=performance.now()+(input.timeoutMs??30000);
++    const timer=setTimeout(()=>controller.abort('deadline'),input.timeoutMs??30000);
++    const checkDeadline=()=>{if(performance.now()>=deadlineAt&&!controller.signal.aborted)controller.abort('deadline');};
++    let terminal=false,sequence=0,iterator:AsyncIterator<AgentEvent>|undefined;
++    let adapter:ProviderAdapter|undefined,capabilities:Capabilities|undefined,lease:Lease|undefined;
++    const outcome:{state:ExecutionState}={state:'running'};
++    let cancelRequested=false;
++    const cancelProvider=()=>{
++      if(cancelRequested||!adapter||capabilities?.cancel!==true)return;
++      cancelRequested=true;
++      try{void adapter.cancel(input.executionId).catch(()=>{});}catch{/* fixed core error events only */}
++    };
++    const abortProvider=()=>{if(controller.signal.reason!=='cleanup')cancelProvider();};
++    controller.signal.addEventListener('abort',abortProvider,{once:true});
++    const generated=(code:ErrorCode):AgentEvent=>({executionId:input.executionId,sequence:sequence+1,
++      timestamp:new Date().toISOString(),type:'error',code});
++    const record=(event:AgentEvent)=>{
++      const state=stateFor(event);this.#journal.append(lease!,auditEvent(event),state,
++        event.type==='error'&&event.code==='RATE_LIMIT'?event.retryAfterSeconds??null:null);
++      sequence=event.sequence;terminal=state!=='running';outcome.state=state;
++    };
++    try {
++      try{
++        const selected=await nextOrAbort(this.#registry.require(input.providerId,input.requiredCapabilities??[]),controller.signal);
++        checkDeadline();
++        if(controller.signal.aborted)throw new Error('EXECUTION_ABORTED');
++        adapter=selected.adapter;capabilities=selected.capabilities;
++      }catch(e){
++        if(controller.signal.aborted)throw new Error(controller.signal.reason==='deadline'?'EXECUTION_SETUP_DEADLINE':'EXECUTION_SETUP_CANCELLED');
++        if(e instanceof ProviderUnavailableError)throw e;
++        throw new Error('EXECUTION_SETUP_FAILED');
++      }
++      if(input.trust==='untrusted' && (!input.externalSandboxVerified || capabilities.sandbox!==true))throw new Error('SANDBOX_REQUIRED');
++      lease=this.#journal.begin(context,capabilities,Math.max(1,Math.ceil(deadlineAt-performance.now())+5000));
++      checkDeadline();
++      if(!controller.signal.aborted){
++        const request:ExecutionRequest=Object.freeze({...context,profile:Object.freeze({...input.profile}),input:input.input,signal:controller.signal});
++        try{iterator=adapter.execute(request)[Symbol.asyncIterator]();}
++        catch{const event=generated('PROVIDER_ERROR');record(event);yield event;return;}
++      }
++      while(!terminal){
++        let event:AgentEvent;
++        try {
++          if(controller.signal.aborted)throw new Error('EXECUTION_ABORTED');
++          const next=await nextOrAbort(Promise.resolve(iterator!.next()),controller.signal);
++          checkDeadline();
++          if(controller.signal.aborted)throw new Error('EXECUTION_ABORTED');
++          if(next.done){event=generated('STREAM_CLOSED');}
++          else{
++            try{
++              validateEvent(next.value,input.executionId,sequence+1);
++              if(sequence===0 && next.value.type!=='started' || sequence>0 && next.value.type==='started')throw new Error('INVALID_EVENT');
++              event=snapshotEvent(next.value);
++            }catch{event=generated('INVALID_EVENT');}
++          }
++        }catch{
++          event=generated(controller.signal.aborted?controller.signal.reason==='deadline'?'DEADLINE_EXCEEDED':'CANCELLED':'PROVIDER_ERROR');
++        }
++        record(event);yield event;
++      }
++    }finally{
++      clearTimeout(timer);input.signal?.removeEventListener('abort',abortFromCaller);
++      controller.signal.removeEventListener('abort',abortProvider);
++      if(!controller.signal.aborted)controller.abort('cleanup');
++      this.#active.delete(input.executionId);
++      // Never await a provider that ignores cancellation or hangs inside iterator.return.
++      if(outcome.state!=='completed')cancelProvider();
++      if(iterator?.return){try{void Promise.resolve(iterator.return()).catch(()=>{});}catch{/* bounded core cleanup */}}
++      if(lease && !terminal)record(generated('CANCELLED'));
++    }
++  }
++}
+diff --git a/packages/agent-core/tsconfig.json b/packages/agent-core/tsconfig.json
+new file mode 100644
+index 0000000..abcd470
+--- /dev/null
++++ b/packages/agent-core/tsconfig.json
+@@ -0,0 +1 @@
++{ "extends": "../../tsconfig.base.json", "compilerOptions": { "rootDir": "src", "outDir": "dist" }, "references": [{ "path": "../provider-sdk" }], "include": ["src/**/*.ts"] }
+diff --git a/packages/database/package.json b/packages/database/package.json
+new file mode 100644
+index 0000000..6e8521e
+--- /dev/null
++++ b/packages/database/package.json
+@@ -0,0 +1,5 @@
++{
++  "name": "@agent-studio/database", "version": "0.1.0", "private": true, "type": "module",
++  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
++  "dependencies": { "@agent-studio/provider-sdk": "0.1.0", "@agent-studio/agent-core": "0.1.0" }
++}
+diff --git a/packages/database/src/index.ts b/packages/database/src/index.ts
+new file mode 100644
+index 0000000..e9ba1c8
+--- /dev/null
++++ b/packages/database/src/index.ts
+@@ -0,0 +1,125 @@
++import {DatabaseSync} from 'node:sqlite';
++import {mkdirSync,lstatSync,realpathSync} from 'node:fs';
++import {resolve,join,dirname} from 'node:path';
++import {createHash} from 'node:crypto';
++import {validId,sanitizeAuditEvent} from '@agent-studio/provider-sdk';
++import type {AuditEvent,Capabilities} from '@agent-studio/provider-sdk';
++import type {ExecutionContext,ExecutionJournal,ExecutionRecord,ExecutionState,Lease} from '@agent-studio/agent-core';
++type Row=Record<string,string|number|null>;
++export class SQLiteExecutionJournal implements ExecutionJournal {
++  readonly #db:DatabaseSync; readonly #clock:()=>number;
++  constructor(directory:string,options:{clock?:()=>number}={}) {
++    const owner=process.getuid?.();if(owner===undefined)throw new Error('JOURNAL_POSIX_PERMISSIONS_UNAVAILABLE');
++    const absolute=resolve(directory),missing:string[]=[];
++    // Check every existing ancestor before creating anything through a path alias.
++    for(let cursor=absolute;;cursor=dirname(cursor)){
++      try{const s=lstatSync(cursor);if(!s.isDirectory()||s.isSymbolicLink())throw new Error('JOURNAL_DIRECTORY_DENIED');}
++      catch(e){if((e as NodeJS.ErrnoException).code!=='ENOENT')throw e;missing.unshift(cursor);}
++      if(dirname(cursor)===cursor)break;
++    }
++    for(const path of missing)mkdirSync(path,{mode:0o700});
++    const stat=lstatSync(absolute);
++    if(stat.isSymbolicLink()||!stat.isDirectory()||stat.uid!==owner||(stat.mode&0o077)||realpathSync(absolute)!==absolute)
++      throw new Error('JOURNAL_DIRECTORY_DENIED');
++    const path=join(absolute,'execution.sqlite');
++    for(const candidate of [path,path+'-wal',path+'-shm',path+'-journal']) {
++      try{const s=lstatSync(candidate);if(!s.isFile()||s.isSymbolicLink()||s.nlink!==1||s.uid!==owner)throw new Error('JOURNAL_FILE_DENIED');}
++      catch(e){if((e as NodeJS.ErrnoException).code!=='ENOENT')throw e;}
++    }
++    this.#clock=options.clock??Date.now;this.#db=new DatabaseSync(path);
++    this.#db.exec('PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA fullfsync=ON; PRAGMA foreign_keys=ON;');
++    const version=this.#db.prepare('PRAGMA user_version').get() as Row;
++    if(Number(version['user_version'])>1){this.#db.close();throw new Error('UNSUPPORTED_JOURNAL_SCHEMA');}
++    this.#db.exec(`BEGIN IMMEDIATE;
++      CREATE TABLE IF NOT EXISTS execution_tasks(task_id TEXT PRIMARY KEY,project_id TEXT NOT NULL,epoch INTEGER NOT NULL,
++        active_execution_id TEXT,expires_at INTEGER NOT NULL);
++      CREATE TABLE IF NOT EXISTS executions(execution_id TEXT PRIMARY KEY,task_id TEXT NOT NULL REFERENCES execution_tasks(task_id),
++        project_id TEXT NOT NULL,agent_id TEXT NOT NULL,binding_id TEXT NOT NULL,account_id TEXT NOT NULL,provider_id TEXT NOT NULL,
++        state TEXT NOT NULL CHECK(state IN ('running','completed','cancelled','failed','paused_quota','paused_auth','interrupted')),
++        epoch INTEGER NOT NULL,last_sequence INTEGER NOT NULL DEFAULT 0,retry_after INTEGER,capabilities_json TEXT NOT NULL);
++      CREATE UNIQUE INDEX IF NOT EXISTS one_active_execution_per_task ON executions(task_id) WHERE state='running';
++      CREATE TABLE IF NOT EXISTS execution_events(execution_id TEXT NOT NULL REFERENCES executions(execution_id),
++        sequence INTEGER NOT NULL,event_id TEXT NOT NULL UNIQUE,payload_json TEXT NOT NULL,
++        PRIMARY KEY(execution_id,sequence));
++      PRAGMA user_version=1;COMMIT;`);
++  }
++  close():void{this.#db.close();}
++  #transaction<T>(fn:()=>T):T{
++    this.#db.exec('BEGIN IMMEDIATE');
++    try{const value=fn();this.#db.exec('COMMIT');return value;}catch(e){this.#db.exec('ROLLBACK');throw e;}
++  }
++  begin(context:ExecutionContext,capabilities:Capabilities,ttlMs=35000):Lease {
++    if(!Number.isSafeInteger(ttlMs)||ttlMs<1||ttlMs>3605000)throw new Error('INVALID_LEASE_TTL');
++    for(const key of ['executionId','taskId','projectId','agentId','bindingId','accountId','providerId'] as const)
++      if(!validId(context?.[key]))throw new Error('INVALID_EXECUTION_CONTEXT');
++    return this.#transaction(()=>{
++      if(this.#db.prepare('SELECT 1 FROM executions WHERE execution_id=?').get(context.executionId))throw new Error('EXECUTION_ID_ALREADY_USED');
++      const task=this.#db.prepare('SELECT * FROM execution_tasks WHERE task_id=?').get(context.taskId) as Row|undefined;
++      if(task && task['project_id']!==context.projectId)throw new Error('TASK_PROJECT_MISMATCH');
++      if(task?.['active_execution_id']) {
++        if(Number(task['expires_at'])>this.#clock())throw new Error('TASK_ALREADY_RUNNING');
++        this.#db.prepare("UPDATE executions SET state='interrupted' WHERE execution_id=? AND state='running'").run(task['active_execution_id']);
++      }
++      const latest=this.#db.prepare('SELECT state FROM executions WHERE task_id=? ORDER BY rowid DESC LIMIT 1').get(context.taskId) as Row|undefined;
++      // No scheduler/owner-resolution endpoint exists yet. Fail closed rather than
++      // letting a fresh account/binding silently bypass a persisted quota pause.
++      if(latest?.['state']==='paused_quota')throw new Error('TASK_PAUSED_QUOTA');
++      const epoch=Number(task?.['epoch']??0)+1;
++      this.#db.prepare(`INSERT INTO execution_tasks VALUES (?,?,?,?,?) ON CONFLICT(task_id) DO UPDATE SET
++        epoch=excluded.epoch,active_execution_id=excluded.active_execution_id,expires_at=excluded.expires_at`)
++        .run(context.taskId,context.projectId,epoch,context.executionId,this.#clock()+ttlMs);
++      this.#db.prepare('INSERT INTO executions VALUES (?,?,?,?,?,?,?,?,?,0,NULL,?)').run(context.executionId,context.taskId,
++        context.projectId,context.agentId,context.bindingId,context.accountId,context.providerId,'running',epoch,JSON.stringify(capabilities));
++      return Object.freeze({executionId:context.executionId,taskId:context.taskId,epoch});
++    });
++  }
++  append(lease:Lease,event:AuditEvent,state:ExecutionState,retryAfterSeconds:number|null):void {
++    const clean=sanitizeAuditEvent(event);
++    if(clean.executionId!==lease.executionId)throw new Error('EVENT_EXECUTION_MISMATCH');
++    const expectedState=clean.type==='completed'?'completed':clean.type==='error'?
++      clean.code==='RATE_LIMIT'?'paused_quota':clean.code==='AUTH_REQUIRED'?'paused_auth':clean.code==='CANCELLED'?'cancelled':'failed':'running';
++    if(state!==expectedState || retryAfterSeconds!==(clean.type==='error'&&clean.code==='RATE_LIMIT'?clean.retryAfterSeconds??null:null))
++      throw new Error('EVENT_STATE_MISMATCH');
++    this.#transaction(()=>{
++      const task=this.#db.prepare('SELECT * FROM execution_tasks WHERE task_id=?').get(lease.taskId) as Row|undefined;
++      const execution=this.#db.prepare('SELECT * FROM executions WHERE execution_id=?').get(lease.executionId) as Row|undefined;
++      if(!task||!execution||task['epoch']!==lease.epoch||execution['epoch']!==lease.epoch||execution['task_id']!==lease.taskId)
++        throw new Error('STALE_EXECUTION_LEASE');
++      const payload=JSON.stringify(clean),existing=this.#db.prepare('SELECT payload_json FROM execution_events WHERE execution_id=? AND sequence=?')
++        .get(lease.executionId,clean.sequence) as Row|undefined;
++      if(existing){if(existing['payload_json']!==payload)throw new Error('EVENT_IDEMPOTENCY_CONFLICT');return;}
++      if(execution['state']!=='running'||task['active_execution_id']!==lease.executionId||Number(task['expires_at'])<=this.#clock())
++        throw new Error('STALE_EXECUTION_LEASE');
++      if(clean.sequence!==Number(execution['last_sequence'])+1)throw new Error('EVENT_SEQUENCE_MISMATCH');
++      const eventId=createHash('sha256').update(lease.executionId+':'+clean.sequence).digest('hex');
++      this.#db.prepare('INSERT INTO execution_events VALUES (?,?,?,?)').run(lease.executionId,clean.sequence,eventId,payload);
++      this.#db.prepare('UPDATE executions SET state=?,last_sequence=?,retry_after=? WHERE execution_id=?')
++        .run(state,clean.sequence,retryAfterSeconds,lease.executionId);
++      if(state!=='running')this.#db.prepare('UPDATE execution_tasks SET active_execution_id=NULL,expires_at=0 WHERE task_id=?').run(lease.taskId);
++    });
++  }
++  get(executionId:string):ExecutionRecord|undefined {
++    const row=this.#db.prepare('SELECT * FROM executions WHERE execution_id=?').get(executionId) as Row|undefined;
++    if(!row)return undefined;
++    const capabilities=JSON.parse(String(row['capabilities_json'])) as Capabilities;
++    Object.freeze(capabilities.authModes);Object.freeze(capabilities);
++    return Object.freeze({executionId:String(row['execution_id']),taskId:String(row['task_id']),projectId:String(row['project_id']),
++      agentId:String(row['agent_id']),bindingId:String(row['binding_id']),accountId:String(row['account_id']),providerId:String(row['provider_id']),
++      state:row['state'] as ExecutionState,epoch:Number(row['epoch']),lastSequence:Number(row['last_sequence']),
++      retryAfterSeconds:row['retry_after']===null?null:Number(row['retry_after']),capabilities});
++  }
++  events(executionId:string):readonly AuditEvent[]{
++    const rows=this.#db.prepare('SELECT payload_json FROM execution_events WHERE execution_id=? ORDER BY sequence').all(executionId) as Row[];
++    return Object.freeze(rows.map(row=>Object.freeze(JSON.parse(String(row['payload_json'])) as AuditEvent)));
++  }
++  recoverInterrupted():number {
++    return this.#transaction(()=>{
++      const tasks=this.#db.prepare('SELECT task_id,active_execution_id FROM execution_tasks WHERE active_execution_id IS NOT NULL AND expires_at<=?').all(this.#clock()) as Row[];
++      for(const task of tasks){
++        this.#db.prepare("UPDATE executions SET state='interrupted' WHERE execution_id=? AND state='running'").run(task['active_execution_id']!);
++        this.#db.prepare('UPDATE execution_tasks SET epoch=epoch+1,active_execution_id=NULL,expires_at=0 WHERE task_id=?').run(task['task_id']!);
++      }
++      return tasks.length;
++    });
++  }
++}
+diff --git a/packages/database/tsconfig.json b/packages/database/tsconfig.json
+new file mode 100644
+index 0000000..e07ed33
+--- /dev/null
++++ b/packages/database/tsconfig.json
+@@ -0,0 +1 @@
++{ "extends": "../../tsconfig.base.json", "compilerOptions": { "rootDir": "src", "outDir": "dist" }, "references": [{ "path": "../provider-sdk" }, { "path": "../agent-core" }], "include": ["src/**/*.ts"] }
+diff --git a/packages/provider-sdk/package.json b/packages/provider-sdk/package.json
+new file mode 100644
+index 0000000..857c539
+--- /dev/null
++++ b/packages/provider-sdk/package.json
+@@ -0,0 +1,4 @@
++{
++  "name": "@agent-studio/provider-sdk", "version": "0.1.0", "private": true, "type": "module",
++  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } }
++}
+diff --git a/packages/provider-sdk/src/index.ts b/packages/provider-sdk/src/index.ts
+new file mode 100644
+index 0000000..b072363
+--- /dev/null
++++ b/packages/provider-sdk/src/index.ts
+@@ -0,0 +1,146 @@
++export type Capability = 'streaming' | 'cancel' | 'nativeResume' | 'usage' | 'structuredOutput' | 'sandbox';
++export type AuthMode = 'official-login' | 'api' | 'fake';
++export type Capabilities = Readonly<Record<Capability, boolean | null> & { authModes: readonly AuthMode[] }>;
++export interface ProfileReference { readonly id: string; readonly providerId: string }
++export interface AuthResult { readonly authenticated: boolean; readonly identityVerified: boolean }
++export interface AccountStatus extends AuthResult { readonly status: 'ready' | 'signed_out' | 'unknown' }
++export interface ExecutionRequest {
++  readonly executionId: string; readonly taskId: string; readonly agentId: string; readonly projectId: string;
++  readonly bindingId: string; readonly profile: ProfileReference; readonly input: string; readonly signal: AbortSignal;
++}
++export type ErrorCode = 'PROVIDER_ERROR' | 'RATE_LIMIT' | 'AUTH_REQUIRED' | 'CANCELLED' |
++  'INVALID_EVENT' | 'STREAM_CLOSED' | 'DEADLINE_EXCEEDED';
++export interface Envelope { readonly executionId: string; readonly sequence: number; readonly timestamp: string }
++export type AgentEvent = Envelope & (
++  { readonly type: 'started' } |
++  { readonly type: 'message'; readonly text: string } |
++  { readonly type: 'tool_request'; readonly toolName: string; readonly arguments: Readonly<Record<string, unknown>> } |
++  { readonly type: 'tool_result'; readonly succeeded: boolean } |
++  { readonly type: 'artifact'; readonly sha256: string } |
++  { readonly type: 'usage'; readonly inputTokens: number | null; readonly outputTokens: number | null } |
++  { readonly type: 'error'; readonly code: ErrorCode; readonly retryAfterSeconds?: number | null } |
++  { readonly type: 'completed' }
++);
++export interface CancelResult { readonly found: boolean }
++export interface Usage { readonly inputTokens: number | null; readonly outputTokens: number | null }
++export interface ProviderAdapter {
++  readonly providerId: string;
++  capabilities(): Capabilities | Promise<Capabilities>;
++  authenticate(profile: ProfileReference): Promise<AuthResult>;
++  status(profile: ProfileReference): Promise<AccountStatus>;
++  execute(request: ExecutionRequest): AsyncIterable<AgentEvent>;
++  cancel(executionId: string): Promise<CancelResult>;
++  resumeNative?(sessionId: string, request: ExecutionRequest): AsyncIterable<AgentEvent>;
++  usage?(profile: ProfileReference): Promise<Usage>;
++}
++export class ProviderUnavailableError extends Error {
++  constructor(readonly reason: 'UNKNOWN_PROVIDER' | 'DISABLED_PROVIDER' | 'POLICY_UNVERIFIED' | 'UNSUPPORTED_CAPABILITY' | 'INVALID_CAPABILITIES') {
++    super(reason);this.name='ProviderUnavailableError';
++  }
++}
++export function validId(value: unknown): value is string {
++  return typeof value==='string' && /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(value);
++}
++const capabilityNames: readonly Capability[] = ['streaming','cancel','nativeResume','usage','structuredOutput','sandbox'];
++export function snapshotCapabilities(adapter: ProviderAdapter, source: Capabilities): Capabilities {
++  const copy: Record<string, unknown> = {};
++  for(const name of capabilityNames) {
++    const value=source[name] ?? null;
++    if(value!==null && typeof value!=='boolean')throw new ProviderUnavailableError('INVALID_CAPABILITIES');
++    copy[name]=value;
++  }
++  if(!Array.isArray(source.authModes) || source.authModes.some(mode=>!['official-login','api','fake'].includes(mode)))
++    throw new ProviderUnavailableError('INVALID_CAPABILITIES');
++  if(copy['nativeResume']===true && typeof adapter.resumeNative!=='function' ||
++    copy['usage']===true && typeof adapter.usage!=='function' ||
++    copy['cancel']===true && typeof adapter.cancel!=='function')throw new ProviderUnavailableError('INVALID_CAPABILITIES');
++  copy['authModes']=Object.freeze([...source.authModes]);
++  return Object.freeze(copy) as unknown as Capabilities;
++}
++export interface Registration {
++  readonly id: string; readonly state: 'enabled' | 'disabled';
++  readonly policy: 'verified' | 'unverified'; readonly reason: string;
++  readonly adapter?: ProviderAdapter;
++}
++export class ProviderRegistry {
++  readonly #entries = new Map<string, Readonly<Registration>>();
++  register(entry: Registration): void {
++    if(!validId(entry.id) || this.#entries.has(entry.id))throw new Error('INVALID_OR_DUPLICATE_PROVIDER');
++    if(entry.adapter && entry.adapter.providerId!==entry.id)throw new Error('PROVIDER_ID_MISMATCH');
++    if(entry.state==='enabled' && (!entry.adapter || entry.policy!=='verified'))throw new ProviderUnavailableError('POLICY_UNVERIFIED');
++    this.#entries.set(entry.id,Object.freeze({...entry}));
++  }
++  list(): readonly Readonly<Pick<Registration,'id'|'state'|'policy'|'reason'>>[] {
++    return Object.freeze([...this.#entries.values()].map(({id,state,policy,reason})=>Object.freeze({id,state,policy,reason})));
++  }
++  resolve(id: string): ProviderAdapter {
++    const entry=this.#entries.get(id);
++    if(!entry)throw new ProviderUnavailableError('UNKNOWN_PROVIDER');
++    if(entry.state!=='enabled' || !entry.adapter)throw new ProviderUnavailableError('DISABLED_PROVIDER');
++    if(entry.policy!=='verified')throw new ProviderUnavailableError('POLICY_UNVERIFIED');
++    return entry.adapter;
++  }
++  async require(id: string, required: readonly Capability[]=[]): Promise<{adapter: ProviderAdapter; capabilities: Capabilities}> {
++    const adapter=this.resolve(id);
++    let capabilities:Capabilities;
++    try{capabilities=snapshotCapabilities(adapter,await adapter.capabilities());}
++    catch{throw new ProviderUnavailableError('INVALID_CAPABILITIES');}
++    if(required.some(name=>capabilities[name]!==true))throw new ProviderUnavailableError('UNSUPPORTED_CAPABILITY');
++    return {adapter,capabilities};
++  }
++}
++
++export function validateEvent(event: unknown, executionId: string, sequence: number): asserts event is AgentEvent {
++  if(!event || typeof event!=='object')throw new Error('INVALID_EVENT');
++  const e=event as Record<string,unknown>;
++  if(e['executionId']!==executionId || e['sequence']!==sequence || typeof e['timestamp']!=='string' ||
++    !/^\d{4}-\d\d-\d\dT.*Z$/.test(e['timestamp']) || !Number.isFinite(Date.parse(e['timestamp'])))throw new Error('INVALID_EVENT');
++  const numberOrNull=(n:unknown)=>n===null || typeof n==='number' && Number.isSafeInteger(n) && n>=0;
++  switch(e['type']) {
++    case 'started':case 'completed':return;
++    case 'message':if(typeof e['text']==='string' && e['text'].length<=131072)return;break;
++    case 'tool_request':if(validId(e['toolName']) && e['arguments'] && typeof e['arguments']==='object' && !Array.isArray(e['arguments']))return;break;
++    case 'tool_result':if(typeof e['succeeded']==='boolean')return;break;
++    case 'artifact':if(typeof e['sha256']==='string' && /^[a-f0-9]{64}$/.test(e['sha256']))return;break;
++    case 'usage':if(numberOrNull(e['inputTokens']) && numberOrNull(e['outputTokens']))return;break;
++    case 'error':
++      if(typeof e['code']==='string' && ['PROVIDER_ERROR','RATE_LIMIT','AUTH_REQUIRED','CANCELLED','INVALID_EVENT','STREAM_CLOSED','DEADLINE_EXCEEDED'].includes(e['code']) &&
++        (e['retryAfterSeconds']===undefined || numberOrNull(e['retryAfterSeconds'])))return;
++  }
++  throw new Error('INVALID_EVENT');
++}
++
++// Persistence schema deliberately excludes arbitrary text, tool args/results and raw errors.
++export interface AuditEvent extends Envelope {
++  readonly type: AgentEvent['type']; readonly code?: ErrorCode; readonly retryAfterSeconds?: number | null;
++}
++export function auditEvent(event: AgentEvent): AuditEvent {
++  const base={executionId:event.executionId,sequence:event.sequence,timestamp:event.timestamp,type:event.type};
++  return Object.freeze(event.type==='error'?{...base,code:event.code,
++    ...(event.code==='RATE_LIMIT'?{retryAfterSeconds:event.retryAfterSeconds??null}:{})}:base);
++}
++export function sanitizeAuditEvent(value:AuditEvent):AuditEvent {
++  if(!validId(value.executionId)||!Number.isSafeInteger(value.sequence)||value.sequence<1||
++    typeof value.timestamp!=='string'||!/^\d{4}-\d\d-\d\dT.*Z$/.test(value.timestamp)||!Number.isFinite(Date.parse(value.timestamp))||
++    !['started','message','tool_request','tool_result','artifact','usage','error','completed'].includes(value.type))throw new Error('INVALID_AUDIT_EVENT');
++  if(value.type==='error'){
++    const candidate={...value,type:'error'};
++    validateEvent(candidate,value.executionId,value.sequence);
++  }
++  const base={executionId:value.executionId,sequence:value.sequence,timestamp:value.timestamp,type:value.type};
++  if(value.type==='error')return Object.freeze({...base,code:value.code!,
++    ...(value.code==='RATE_LIMIT'?{retryAfterSeconds:value.retryAfterSeconds??null}:{})});
++  return Object.freeze(base);
++}
++export function snapshotEvent(event:AgentEvent):AgentEvent {
++  const base={executionId:event.executionId,sequence:event.sequence,timestamp:event.timestamp};
++  switch(event.type){
++    case 'started':case 'completed':return Object.freeze({...base,type:event.type});
++    case 'message':return Object.freeze({...base,type:'message',text:event.text});
++    case 'tool_request':return Object.freeze({...base,type:'tool_request',toolName:event.toolName,arguments:Object.freeze(structuredClone(event.arguments))});
++    case 'tool_result':return Object.freeze({...base,type:'tool_result',succeeded:event.succeeded});
++    case 'artifact':return Object.freeze({...base,type:'artifact',sha256:event.sha256});
++    case 'usage':return Object.freeze({...base,type:'usage',inputTokens:event.inputTokens,outputTokens:event.outputTokens});
++    case 'error':return Object.freeze({...base,type:'error',code:event.code,...(event.code==='RATE_LIMIT'?{retryAfterSeconds:event.retryAfterSeconds??null}:{})});
++  }
++}
+diff --git a/packages/provider-sdk/tsconfig.json b/packages/provider-sdk/tsconfig.json
+new file mode 100644
+index 0000000..2c1b26c
+--- /dev/null
++++ b/packages/provider-sdk/tsconfig.json
+@@ -0,0 +1 @@
++{ "extends": "../../tsconfig.base.json", "compilerOptions": { "rootDir": "src", "outDir": "dist" }, "include": ["src/**/*.ts"] }
+diff --git a/packages/providers/fake/package.json b/packages/providers/fake/package.json
+new file mode 100644
+index 0000000..980521b
+--- /dev/null
++++ b/packages/providers/fake/package.json
+@@ -0,0 +1,5 @@
++{
++  "name": "@agent-studio/provider-fake", "version": "0.1.0", "private": true, "type": "module",
++  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
++  "dependencies": { "@agent-studio/provider-sdk": "0.1.0" }
++}
+diff --git a/packages/providers/fake/src/index.ts b/packages/providers/fake/src/index.ts
+new file mode 100644
+index 0000000..7d9eda0
+--- /dev/null
++++ b/packages/providers/fake/src/index.ts
+@@ -0,0 +1,53 @@
++import {setTimeout as delay} from 'node:timers/promises';
++import {validId} from '@agent-studio/provider-sdk';
++import type {ProviderAdapter,Capabilities,ProfileReference,AuthResult,AccountStatus,AgentEvent,Envelope,ExecutionRequest,CancelResult} from '@agent-studio/provider-sdk';
++export interface FakeOptions {
++  readonly scenario?:'complete'|'quota'|'error'|'abrupt'|'throw'|'malformed'|'hang';
++  readonly delayMs?:number; readonly retryAfterSeconds?:number|null;
++}
++export class FakeProvider implements ProviderAdapter {
++  readonly providerId='fake'; readonly #options:FakeOptions;
++  readonly #authenticated=new Set<string>(); readonly #runs=new Map<string,AbortController>();
++  constructor(options:FakeOptions={}){
++    if(options.delayMs!==undefined&&(!Number.isSafeInteger(options.delayMs)||options.delayMs<0||options.delayMs>10000))throw new Error('INVALID_FAKE_DELAY');
++    if(options.retryAfterSeconds!==undefined&&options.retryAfterSeconds!==null&&(!Number.isSafeInteger(options.retryAfterSeconds)||options.retryAfterSeconds<0))throw new Error('INVALID_FAKE_RETRY_AFTER');
++    this.#options=Object.freeze({...options});
++  }
++  capabilities():Capabilities{return Object.freeze({streaming:true,cancel:true,nativeResume:false,usage:false,
++    structuredOutput:false,sandbox:false,authModes:Object.freeze(['fake'] as const)});}
++  #profile(profile:ProfileReference):void{if(!validId(profile?.id)||profile.providerId!==this.providerId)throw new Error('INVALID_PROFILE_REFERENCE');}
++  async authenticate(profile:ProfileReference):Promise<AuthResult>{
++    this.#profile(profile);this.#authenticated.add(profile.id);return Object.freeze({authenticated:true,identityVerified:false});
++  }
++  async status(profile:ProfileReference):Promise<AccountStatus>{
++    this.#profile(profile);const authenticated=this.#authenticated.has(profile.id);
++    return Object.freeze({authenticated,identityVerified:false,status:authenticated?'ready':'signed_out'});
++  }
++  async cancel(executionId:string):Promise<CancelResult>{
++    const controller=this.#runs.get(executionId);controller?.abort();return {found:!!controller};
++  }
++  async *execute(request:ExecutionRequest):AsyncGenerator<AgentEvent>{
++    this.#profile(request.profile);
++    if(!validId(request.executionId)||!(request.signal instanceof AbortSignal))throw new Error('INVALID_FAKE_REQUEST');
++    if(this.#runs.has(request.executionId))throw new Error('DUPLICATE_EXECUTION');
++    const local=new AbortController();this.#runs.set(request.executionId,local);
++    const signal=AbortSignal.any([request.signal,local.signal]);let sequence=0;
++    const envelope=():Envelope=>({executionId:request.executionId,sequence:++sequence,timestamp:new Date().toISOString()});
++    try{
++      yield {...envelope(),type:'started'};
++      if(!this.#authenticated.has(request.profile.id)){yield {...envelope(),type:'error',code:'AUTH_REQUIRED'};return;}
++      try{await delay(this.#options.scenario==='hang'?2147483647:this.#options.delayMs??1,undefined,{signal});}
++      catch{yield {...envelope(),type:'error',code:'CANCELLED'};return;}
++      switch(this.#options.scenario){
++        case 'quota':yield {...envelope(),type:'error',code:'RATE_LIMIT',retryAfterSeconds:this.#options.retryAfterSeconds??null};return;
++        case 'error':yield {...envelope(),type:'error',code:'PROVIDER_ERROR'};return;
++        case 'throw':throw new Error('SYNTHETIC_PRIVATE_PROVIDER_DIAGNOSTIC');
++        case 'abrupt':return;
++        case 'malformed':yield {...envelope(),sequence:99,type:'message',text:'SYNTHETIC_INVALID_EVENT'};return;
++      }
++      yield {...envelope(),type:'message',text:'FAKE_OUTPUT'};
++      if(signal.aborted){yield {...envelope(),type:'error',code:'CANCELLED'};return;}
++      yield {...envelope(),type:'completed'};
++    }finally{this.#runs.delete(request.executionId);}
++  }
++}
+diff --git a/packages/providers/fake/tsconfig.json b/packages/providers/fake/tsconfig.json
+new file mode 100644
+index 0000000..60e51a2
+--- /dev/null
++++ b/packages/providers/fake/tsconfig.json
+@@ -0,0 +1 @@
++{ "extends": "../../../tsconfig.base.json", "compilerOptions": { "rootDir": "src", "outDir": "dist" }, "references": [{ "path": "../../provider-sdk" }], "include": ["src/**/*.ts"] }
+diff --git a/phase1/CHECKPOINT.md b/phase1/CHECKPOINT.md
+new file mode 100644
+index 0000000..f888e65
+--- /dev/null
++++ b/phase1/CHECKPOINT.md
+@@ -0,0 +1,13 @@
++# Checkpoint Phase 1 — Provider SDK/core foundation
++
++Ngày 2026-11-28. Nhánh `codex/phase-1-provider-core`, owner repository chưa có HEAD. Không commit/merge/deploy. ADR-009 ghi quyền chuyển phase và hoãn Claude; ADR-001–008 không đổi.
++
++Đã triển khai SDK, registry, fake adapter, execution service và SQLite journal; build/typecheck/developer 35 tests PASS, demo ba scenario và clean-install verification có evidence trong results/. Không suy các PASS này thành independent QA.
++
++Code thực thi chỉ fake fixture; real Codex/Claude adapters disabled. Không đọc/copy/log token, không dùng real account/profile hay production data trong Phase 1 tests. Account test Codex còn ở ngoài repo từ Phase 0 không được truy cập trong đợt này.
++
++`results/checkpoint.json` là chỉ mục milestone ghi hash source/docs/evidence và authorization. `results/source.diff` là patch file mới so với file rỗng vì repo chưa có initial commit; không dùng `git diff` trống trên untracked files làm bằng chứng. Generated dist/node_modules không được commit hoặc coi là source authority.
++
++Blocker: independent QA Phase 1 chưa chạy do reviewer usage limit. Không tự thay account để né giới hạn. Source/QA evidence Phase 0 vẫn ở poc/; không sửa kết quả lịch sử.
++
++Bước tiếp trong Phase 1: đọc REPORT/QA status, kiểm hash source, independent review + rerun `node scripts/check.mjs <QA-evidence-dir>` khi reviewer khả dụng; sửa finding nếu có. Sau đó mới đóng milestone và tiến tới Codex transport adapter được enforce bằng process sandbox. Không có approval Phase 2/release/merge/deploy từ checkpoint này.
+diff --git a/phase1/PLAN.md b/phase1/PLAN.md
+new file mode 100644
+index 0000000..8ada391
+--- /dev/null
++++ b/phase1/PLAN.md
+@@ -0,0 +1,16 @@
++# Phase 1 — Provider SDK/core
++
++Ngày 2026-11-28. Owner đã duyệt chuyển phase và hoãn Claude vì chưa có account, ghi tại ADR-009. Không biến kết quả Phase 0 BLOCKED thành PASS, không tự cài/test Claude.
++
++## Implementation và acceptance của milestone
++
++1. TypeScript contract: profile reference không chứa credential; capabilities có unknown, event union chuẩn, auth/status/execute/cancel và native resume/usage optional.
++2. Registry injected: core không import provider cụ thể; provider disabled/unknown/unsupported phải báo rõ, không simulate success. Composition root chỉ bật fake.
++3. Fake adapter thực thi contract: stream ordered, cancel theo execution ID, auth fixture, deterministic error/quota; không gọi model/network/shell.
++4. Execution core: giữ agent/task/binding độc lập provider; validate protocol và capability, deadline/cancel kể cả stream treo; quota pause + retry-after, không retry/rotation tự động.
++5. SQLite journal: atomic execution lease/fencing và event/status update; event IDs/sequence/idempotency, redacted metadata persistence, restart/reconcile interrupted execution không tự replay side effects.
++6. Build và typecheck thật, Node contract/integration tests dùng DB tạm. Independent QA cùng checkpoint/report tiếng Việt; ghi blocker nếu reviewer không khả dụng.
++
++## Giới hạn phạm vi
++
++Không UI/Electron, role/account CRUD hoặc workflow engine Phase 2+, không chuyển PoC thành production release, không merge/deploy. Claude disabled. Không bật provider thật hoặc untrusted workload nếu chưa có enforcement được xác minh. Chỉ development toolchain được pin; không cài toàn cục hoặc chạy dependency install scripts.
+diff --git a/phase1/QA-REPORT.md b/phase1/QA-REPORT.md
+new file mode 100644
+index 0000000..338ed17
+--- /dev/null
++++ b/phase1/QA-REPORT.md
+@@ -0,0 +1,20 @@
++# Trạng thái QA độc lập — Phase 1
++
++Ngày 2026-11-28, Asia/Ho_Chi_Minh. **NOT RUN / BLOCKED về khả dụng reviewer; không có sign-off.** File này do primary agent ghi lại trạng thái reviewer trả về, không giả danh báo cáo kiểm thử độc lập đã thực thi.
++
++## Yêu cầu đã giao
++
++Cùng reviewer độc lập của Phase 0 được giao review `packages/`, chạy build/typecheck/contract tests bằng fixture DB tạm, thêm case đối kháng về stream/cancel/quota/redaction/fencing và viết evidence riêng. Không được đọc auth/control/runtime thật hoặc gọi model/account/network.
++
++## Phản hồi thực tế
++
++Reviewer xác nhận: “QA Phase 1 hiện chưa thực hiện”; chưa đọc source hoặc chạy checks Phase 1. Reviewer dừng theo yêu cầu không vượt giới hạn tài khoản. Không chuyển account, không tạo reviewer khác để né quota, không retry elevation khi còn bị chặn.
++
++Reviewer báo automatic approval review đã từ chối lượt elevated **legacy Phase 0 regression** trước đó do usage limit. Lượt đó không chạy; đây không phải nhận định code Phase 1 không an toàn. Không ghi thành một lượt Phase 1 test đã thất bại hay đã PASS.
++
++## Kết quả được phép kết luận
++
++- Developer checks được ghi riêng trong REPORT.md và results/developer; không phải QA độc lập.
++- Test copy sạch do primary thực hiện cũng không phải independent QA.
++- Evidence QA Phase 0 không áp dụng cho source mới này.
++- Final verdict QA Phase 1: **PENDING**, cần reviewer review/run tests khi khả dụng. Milestone/release chưa được tuyên bố đạt đầy đủ.
+diff --git a/phase1/REPORT.md b/phase1/REPORT.md
+new file mode 100644
+index 0000000..92a01fe
+--- /dev/null
++++ b/phase1/REPORT.md
+@@ -0,0 +1,83 @@
++# Phase 1 — Provider SDK/core, milestone foundation
++
++Ngày 2026-11-28, Asia/Ho_Chi_Minh. Nhánh `codex/phase-1-provider-core`. **Implementation milestone đã có; developer checks PASS. QA độc lập chưa thực hiện, chưa đóng milestone hoặc tuyên bố toàn Phase 1 hoàn tất/release-ready.**
++
++## Quyền và phạm vi
++
++Owner nói rõ: “tôi chưa có tài khoản nên test lại sau. tiếp phase 1 nha”. ADR-009 ghi nhận quyền chuyển Phase 1 và hoãn Claude, không sửa ADR-001–008 hay biến evidence Phase 0 còn BLOCKED thành PASS. Không cài/test account Claude, không tự chọn API/cloud billing. Các PoC và hạn chế cũ được giữ làm lịch sử.
++
++Đợt này hiện thực E02 theo sprint plan: contract TypeScript và fake adapter contract tests, thêm execution/journal primitive cần cho durable events. Chưa xây UI/Electron, account/role CRUD, workflow engine XState hoặc dịch vụ checkpoint production của các phase tiếp theo. Không merge/deploy/commit tài liệu owner. Repo vẫn chưa có commit đầu tiên; branch riêng giữ nguyên mọi file untracked ban đầu.
++
++## Đã triển khai
++
++| Package | Trách nhiệm | Ràng buộc chính |
++|---|---|---|
++| `packages/provider-sdk` | Typed capabilities, profile reference, auth/status, event union, execute/cancel, optional resume/usage; injected registry | Unknown capability là null; disabled/unsupported có lỗi rõ; không nhận credential payload hoặc load plugin theo đường dẫn từ model |
++| `packages/agent-core` | Execution service, snapshot context, validate stream, cancel/deadline, quota/auth pause | Chỉ import SDK, không import implementation provider; agent/task/project/binding/account độc lập provider; không retry/rotation tự động |
++| `packages/database` | SQLite execution journal và lease authority | WAL/FULL, event+state atomic, sequence/idempotency, single running execution/task, expiry/fencing/restart |
++| `packages/providers/fake` | Adapter thực thi contract bằng fixture có kiểm soát | Không model/network/shell/auth thật; identityVerified=false; nativeResume/usage/sandbox không được fake là supported |
++
++Composition root nằm trong `scripts/demo.mjs`; fake enabled cho fixture, Codex và Claude đều có trạng thái disabled/reason. Đăng ký provider không verified policy bị chặn. Registry không expose raw adapter qua list; capability snapshot được pin cho execution.
++
++Execution input được copy trước async boundary để caller không đổi binding/profile/ID giữa chừng. Stream phải đúng execution ID, sequence và event schema; duplicate started, sequence sai, kết thúc thiếu terminal và provider exception dẫn đến mã lỗi cố định. Unknown fields không được chuyển nguyên xi thành event chính thức.
++
++Cancel theo execution ID không tác động peer. Caller AbortSignal, pre-aborted request, deadline, provider treo next/cancel/return đều có case kiểm thử. Cancel RPC abstraction được gọi ngay cả khi consumer tạm dừng đọc sau yield. Đồng hồ monotonic kiểm tra lại sau async call để không nhận completion quá deadline chỉ vì timer callback chưa có cơ hội chạy.
++
++## Persistence và quyền thực thi
++
++Journal lưu **metadata đã allowlist**, không tự persist message text, tool arguments/results hoặc raw exception. Đây không phải lời hứa phát hiện mọi secret trong mọi chuỗi. SDK chỉ dùng profile reference opaque; không đọc auth store/token. Tool events được biểu diễn nhưng core không tự chạy command/tool.
++
++Event và execution state commit trong cùng SQLite transaction trước khi yield. Event ID dựa trên execution+sequence; duplicate giống nhau idempotent, conflicting duplicate bị reject. Lease TTL theo deadline + buffer; process khác không được cướp lease chưa hết hạn. Restart chỉ fence execution hết hạn thành interrupted, giữ events/history, **không tự replay provider hay external side effect**.
++
++Task đã paused_quota không thể được chạy lại bằng execution/account/binding mới. Milestone này chưa có owner-resolution/scheduler API để bỏ pause: trả `TASK_PAUSED_QUOTA` rõ ràng thay vì âm thầm retry hoặc đổi tài khoản. Retry-after 0/unknown/giá trị lớn được giữ đúng.
++
++Request untrusted bị chặn nếu thiếu capability sandbox và cấu hình enforcement từ caller trusted. Flag đó chỉ là guard ở core, không tự tạo sandbox OS và không được lấy từ prompt/model để tự cấp quyền. Hiện chỉ fake adapter được bật, sandbox=false nên không nhận untrusted request. Khi làm Codex adapter thật phải gắn process launcher/permission profile thực tế đã kiểm chứng; không dùng flag thay cho enforcement.
++
++## Build và typecheck
++
++Node thực tế v24.22.3/macOS arm64. TypeScript 5.9.3, @types/node 24.10.1 và transitive dependency được pin trong `package-lock.json`; không cần dependency runtime ngoài Node. Target và engine giới hạn Node 24.x (từ 24.10) cho milestone này.
++
++Host ban đầu không có npm trên PATH. Đã bootstrap npm 11.6.2 trong private temp, kiểm SHA-512 SRI rồi cài workspace dev dependencies với user/global npm config rỗng, env allowlist, `--ignore-scripts --no-audit --no-fund`. Không global install hoặc đọc config/auth npm của owner. Script tái lập ở `scripts/bootstrap-dev.py`.
++
++`node scripts/check.mjs` chạy compiler build thật, typecheck tests thật và Node test runner, không đánh đồng Node type stripping với typecheck. Build/typecheck cuối đều exit 0; log ở `results/developer/`.
++
++## Contract/integration tests
++
++**35 tests PASS / 0 FAIL / 0 skipped / 0 cancelled** trong lượt developer cuối. Evidence: `results/developer/tests.log`, `summary.json`.
++
++Các nhóm case có ý nghĩa:
++
++- Registry duplicate/unknown/disabled/policy gate, capability unknown/unsupported/method inconsistency, fake auth/profile separation.
++- Ordered stream, selected-run cancel, malformed identity/timestamp/sequence/retry-after và bỏ unknown payload.
++- Completion durable qua reopen, quota/auth pause, error/throw/abrupt stream, terminal quota không bị completed phía sau ghi đè.
++- Input mutation qua async boundary, pre-aborted/invalid signal không leak active state, arbitrary AbortSignal reason không lọt log/event.
++- Timeout với provider hợp tác và không hợp tác, synchronous exception và blocking work, cancel khi consumer đang ở yield, consumer return cleanup.
++- Hai connection tranh task, cross-project mismatch, ordered/idempotent append, event/state rollback, expiry fence và bảo toàn binding/agent history.
++- Worker process SIGKILL sau event đã commit, mở lại DB và recover expired execution; symlink/shared-permission DB path bị từ chối.
++
++Ba demo `complete`, `quota`, `cancel` trả lần lượt completed, paused_quota, cancelled; chỉ fixture. `results/developer/demo-summary.json` và từng log lưu actual output.
++
++## Cài sạch và khả năng tái lập
++
++Đã chạy bản copy mới trong temporary workspace, không copy `node_modules`, `dist` hoặc tsbuildinfo; `npm ci --ignore-scripts --offline` dùng cache pinned rồi build/typecheck/test/demo. Kết quả cuối tại `results/repro/summary.json` và logs. Đây là kiểm tra developer bổ sung, **không phải QA độc lập**.
++
++## QA độc lập
++
++Đã giao cùng reviewer theo yêu cầu repository. Reviewer báo chưa review source hoặc chạy bất kỳ check Phase 1 nào và dừng vì giới hạn tài khoản, không đổi account/reviewer để né giới hạn. Báo cáo trạng thái tại [QA-REPORT.md](QA-REPORT.md). Không lấy QA PASS của Phase 0 gán cho code mới.
++
++Thông tin reviewer cung cấp: automatic approval review trước đó đã từ chối một **lượt elevated legacy regression Phase 0** do usage limit; hành động đó không chạy. Đây là lỗi khả dụng, không phải kết luận test nguy hiểm. Phase 1 independent checks chưa được thực hiện, nên milestone chưa có sign-off.
++
++## Rủi ro và việc còn lại
++
++1. Chưa có independent QA Phase 1; cần review code, negative cases và chạy suite trước khi đóng milestone.
++2. Real Codex transport/official auth integration chưa được port từ PoC sang adapter production. Claude hoãn theo owner; capabilities không giả lập.
++3. SQLite sync transactions và busy timeout có thể trì hoãn event loop dưới contention; bản desktop cần DB/process worker boundary và đo UI responsiveness. Core deadline không preempt được CPU-bound JavaScript ngay lập tức; provider thực phải là process được supervisor kiểm soát. Không load arbitrary in-process plugin.
++4. TTL dùng wall-clock để phục hồi qua process; clock jump và quản lý lease dài hạn cần được kiểm chứng khi thêm orchestrator. Hiện timeout được bounded và expired worker không được ghi tiếp.
++5. Schema journal v1 là schema nhỏ cho execution primitive, không thay SQL logical schema toàn sản phẩm. Final migrations/retention/delete policy vẫn cần review. Chưa có snapshot/portable checkpoint production integration, workflow approvals hoặc side-effect executor.
++6. POSIX filesystem guard nhắm macOS-first; không tuyên bố Windows support, toàn bộ OS credential isolation, renderer IPC hay installer/signing đã triển khai.
++
++## Checkpoint và next step
++
++`CHECKPOINT.md` và `results/checkpoint.json` ghi authorization, source hashes/diff, bằng chứng, blockers và bước tiếp. Không chứa auth/profile thật. Chưa merge/deploy, chưa Phase 2.
++
++Tiếp theo trong Phase 1: independent QA milestone foundation khi reviewer khả dụng, sửa finding nếu có, rồi port Codex transport với contract/process enforcement tests. Claude tiếp tục disabled đến khi owner có account và cho phép kiểm thử sau. Không xin lại quyền bắt đầu Phase 1 đã được owner cấp.
+diff --git a/poc/REPORT.md b/poc/REPORT.md
+new file mode 100644
+index 0000000..55a7495
+--- /dev/null
++++ b/poc/REPORT.md
+@@ -0,0 +1,90 @@
++# Báo cáo Phase 0 — Technical Proof of Concept
++
++> Chuyển giai đoạn theo owner ngày 2026-11-28: đã duyệt bắt đầu Phase 1 và hoãn kiểm thử Claude vì chưa có account (ADR-009). Xem [Phase 1](../phase1/REPORT.md). Các trạng thái BLOCKED phía dưới vẫn là kết quả lịch sử PoC, không được sửa thành PASS và không hủy quyền chuyển phase owner vừa cấp.
++
++> Mới nhất: [hardening credential isolation/checkpoint/Claude ngày 2026-11-28](HARDENING-2026-11-28.md). Hai candidate isolation và checkpoint đã qua QA độc lập trong phạm vi PoC. Claude chưa cài/kiểm chứng; final gate QA còn pending. Phase 1 chưa bắt đầu. Các báo cáo phía dưới là lịch sử từng lượt, không thay cho trạng thái mới nhất.
++
++> Kết quả mới nhất: [kiểm chứng Codex thật ngày 2026-11-28](OFFICIAL-CODEX-2026-11-28.md). Owner đã cho phép account test; ba official login, identity metadata, stream/concurrency, resume/cancel và logout isolation đã có evidence trong phạm vi nêu. Gate Phase 0 vẫn BLOCKED vì các khoảng trống khác; không dùng lý do thiếu quyền account của báo cáo lịch sử làm trạng thái hiện tại.
++
++> Cập nhật 2026-11-28: xem [rà soát mới](RECHECK-2026-11-28.md) và [QA mới](QA-RECHECK-2026-11-28.md). Owner đã cho phép chuyển Phase 1 nếu gate đạt; hiện điều kiện chưa thỏa. Nội dung dưới là bằng chứng lịch sử ngày 2026-11-27; kết quả và exit code của mã hiện tại nằm trong báo cáo mới.
++
++Ngày 2026-11-27, múi giờ Asia/Ho_Chi_Minh. **Verdict: BLOCKED tại gate Phase 0; chưa đủ bằng chứng phê duyệt Technical PoC. Không triển khai Phase 1.**
++
++## Kế hoạch và phạm vi đã thực hiện
++
++Đã đọc toàn bộ tài liệu owner yêu cầu, đối chiếu AC01–AC13 trong [PLAN.md](PLAN.md). Mọi file mới nằm trong `poc/`, nhánh `codex/phase-0-technical-poc`. Baseline repo chưa có commit; không stage/commit tài liệu owner, không merge/deploy. Mọi workload chạy trên Git repository dùng một lần trong thư mục tạm, chỉ dùng dữ liệu giả. Không cài dependency và không dùng account/credential thật. Owner chỉ cho phép đọc tài liệu chính thức trên mạng.
++
++Harness Node.js tối thiểu gồm registry độc lập provider/account/role/agent, fake adapter, capability checks, event stream, cancellation/errors/quota pause, guard approval, checkpoint và journal SQLite cho lease/idempotency. Node chuẩn hỗ trợ SQLite sẵn; chưa xây Electron/React, package SDK production, migration production hoặc XState engine. Baseline ADR-001–008 được giữ nguyên.
++
++## Phát hiện kỹ thuật
++
++- Môi trường: macOS 26.3 arm64, Node v24.22.3, Python 3.9.6, Git 2.50.1; Codex `0.171.0-alpha.13.2`. Chưa có Claude CLI, npm, tsc. Chi tiết ở [environment.json](results/environment.json).
++- Codex help có official login, config, JSON stream trong exec và resume; schema App Server sinh thành công, chứa các method cần thiết. Ba status probe chạy đồng thời trên profile rỗng đều “Not logged in”. Chưa xác minh identity/account, logout isolation hoặc ba run model đồng thời. Xem [probe profile](results/empty-profile-probes.json) và [schema probe](results/codex-schema-probe.json).
++- Kiến trúc candidate: adapter Codex dùng official App Server stdio và managed login, capability dựa trên schema/version + runtime; CLI exec JSON là lựa chọn hẹp hơn cho batch. Cả hai chưa được bật để chạy model thật. Tham chiếu, ngày kiểm tra và nhận định policy nằm trong [provider-policy.md](results/provider-policy.md).
++- Fake provider cho phép thêm Designer bằng dữ liệu, giữ snapshot workflow cũ; agent UUID không đổi khi rebind được approval và không có lease active. Quota dẫn đến pause, giữ nguyên account, không rotation.
++- Worker được kill bằng SIGKILL sau khi effect thứ hai đã commit nhưng checkpoint còn ghi pending. Worker mới fence epoch cũ, kiểm tra hash/context/Git fixture, nhận readback từ fake fixture và reconcile journal. Hai effect tồn tại đúng một lần. Đây là bằng chứng về logic fixture, chưa chứng minh mọi external side effect hoặc model thật hiểu đúng context.
++- Path helper chặn traversal/symlink trong bài thử; marker profile khác vẫn đọc được nếu không có OS sandbox. `sandbox-exec` thất bại ngay cả positive control với `sandbox_apply: Operation not permitted`. Không kết luận isolation đã đạt.
++
++## Kết quả kiểm thử
++
++Lệnh tái lập: `node poc/test.mjs`. Không cần cài package; cần Node hỗ trợ `node:sqlite`, Git và macOS cho probe sandbox. Mỗi lần chạy tạo repo fixture mới, có thể ghi đè evidence mặc định; QA dùng đường dẫn evidence riêng. **Bản chạy developer cuối: 17 PASS, 0 FAIL, 1 BLOCKED**; exit 0 chỉ có nghĩa không có assertion FAIL, không đồng nghĩa gate đạt. Chi tiết expected/actual/môi trường/thời gian: [tests.json](results/tests.json).
++
++| Test / AC | Kỳ vọng | Thực tế | Trạng thái | Evidence |
++|---|---|---|---|---|
++| P02 / AC02 | Designer added dynamically; active workflow snapshot stays pinned | Designer registered; old workflow role list/version unchanged | PASS | results/tests.json; recovery-evidence.json nếu P04; sandbox-evidence.json nếu P09S |
++| P03 / AC03 | Stable agent UUID/history, rebind needs approval and no active lease | Two historical bindings, one active; UUID stable | PASS | results/tests.json; recovery-evidence.json nếu P04; sandbox-evidence.json nếu P09S |
++| P06 / AC06 | Fake stream ordered; unsupported nativeResume/usage fail closed; errors explicit | started/message/completed with sequence 1,2,3; error→failed; unsupported rejected | PASS | results/tests.json; recovery-evidence.json nếu P04; sandbox-evidence.json nếu P09S |
++| P06C / AC06 | Cancel after started yields cancelled without completed | Cancellation observed between started and message | PASS | results/tests.json; recovery-evidence.json nếu P04; sandbox-evidence.json nếu P09S |
++| P10 / AC10 | Rate limit pauses, retains binding and retry-after; quota rebind denied | paused_quota; retryAfter=60; fake-b retained; no rotation | PASS | results/tests.json; recovery-evidence.json nếu P04; sandbox-evidence.json nếu P09S |
++| P10T / AC10 | Provider completed after quota cannot override pause | Terminal quota error stops consumption; later completed ignored | PASS | results/tests.json; recovery-evidence.json nếu P04; sandbox-evidence.json nếu P09S |
++| P07 / AC07 | Three QA failures pause for owner | development, development, paused_owner | PASS | results/tests.json; recovery-evidence.json nếu P04; sandbox-evidence.json nếu P09S |
++| P08 / AC08 | Merge denied absent or wrong hash approval | Exact hash guard exercised; no merge executed | PASS | results/tests.json; recovery-evidence.json nếu P04; sandbox-evidence.json nếu P09S |
++| P04 / AC04 | Kill worker after committed effect, fresh worker recovers without duplicate | SIGKILL confirmed; new execution epoch=2; pending step-2 reconciled, not inserted twice | PASS | results/tests.json; recovery-evidence.json nếu P04; sandbox-evidence.json nếu P09S |
++| P04F / AC04 | Stale worker epoch and effect content mismatch rejected transactionally | Stale write and inconsistent replay rejected; effects count remains 2 | PASS | results/tests.json; recovery-evidence.json nếu P04; sandbox-evidence.json nếu P09S |
++| P05 / AC05 | Pinned requirements/rules/decisions and structured readback mismatch block | All pinned context fields and all readback fields checked; mismatches rejected | PASS | results/tests.json; recovery-evidence.json nếu P04; sandbox-evidence.json nếu P09S |
++| P04I / AC04 | Incomplete writes ignored; corrupt manifest/artifact rejected | Pending write ignored; corrupt artifact/manifest both blocked | PASS | results/tests.json; recovery-evidence.json nếu P04; sandbox-evidence.json nếu P09S |
++| P05S / AC05 | Incomplete manifest rejected even with valid checksum and empty expected context | Valid checksum cannot bypass required manifest fields | PASS | results/tests.json; recovery-evidence.json nếu P04; sandbox-evidence.json nếu P09S |
++| P04G / AC04 | Changed Git working tree blocks fresh worker restore | Altered fixture diff rejected before provider run/effect replay | PASS | results/tests.json; recovery-evidence.json nếu P04; sandbox-evidence.json nếu P09S |
++| P11 / AC11 | Backup allowlist excludes profile marker; restore validates | Only manifest and referenced artifacts exported; marker excluded; restore succeeded | PASS | results/tests.json; recovery-evidence.json nếu P04; sandbox-evidence.json nếu P09S |
++| P09P / AC09 | Canonical path denies traversal and symlink to other profile | Traversal and symlink denied by helper; not a sandbox security claim | PASS | results/tests.json; recovery-evidence.json nếu P04; sandbox-evidence.json nếu P09S |
++| P09L / AC09 | Audit allowlist discards arbitrary provider payload and synthetic sensitive fields | Arbitrary message text/nested payload dropped; not a universal secret detector | PASS | results/tests.json; recovery-evidence.json nếu P04; sandbox-evidence.json nếu P09S |
++| P09S / AC09 | Actual sandbox permits own marker and denies other-profile read | BLOCKED: sandbox positive control could not execute: sandbox-exec: sandbox_apply: Operation not permitted | BLOCKED | results/tests.json; recovery-evidence.json nếu P04; sandbox-evidence.json nếu P09S |
++
++Các probe bổ sung và bài thử chưa thực hiện:
++
++| ID / AC | Lệnh / cách thực hiện | Kỳ vọng | Thực tế | Evidence | Trạng thái |
++|---|---|---|---|---|---|
++| P01E / AC01 | `CODEX_HOME=<empty> codex login status`, ba process đồng thời | Profile rỗng không authenticated | Ba exit 1, Not logged in | results/empty-profile-probes.json | PASS chỉ cho probe rỗng |
++| P01 / AC01 | Login chính thức, ba identity test, logout một profile, kiểm tra hai profile còn lại | Account độc lập, logout scoped | Chưa chạy theo quyền owner | results/empty-profile-probes.json (không thay cho test thật) | BLOCKED |
++| P06S / AC06 | `codex app-server generate-json-schema --out <temp>` | Có method cần thiết | Exit 0; 331 schema files; 8 method tìm thấy | results/codex-schema-probe.json | PASS cho static schema |
++| P06R / AC06 | Official runtime stream/cancel/errors/resume với account test | Lifecycle thật được quan sát | Chưa chạy theo quyền owner | results/codex-*-help.txt | BLOCKED |
++| P09R / AC09 | Provider worker bị cấm đọc profile khác/Keychain/network trái phép | Enforce từ OS/process | Sandbox positive control không khởi tạo; integration chưa xây | results/sandbox-evidence.json | BLOCKED |
++| P12 / AC12 | Đối chiếu policy + chạy official Claude tích hợp được phép | Quyền và kỹ thuật đều xác minh | Tài liệu có điều kiện; chưa giải quyết quyền cho kiến trúc này; CLI chưa cài | results/provider-policy.md | BLOCKED |
++| P13 / AC13 | Tổng hợp toàn bộ mandatory checks | Tất cả đạt trước release/gate | Còn mandatory BLOCKED | REPORT.md, QA-REPORT.md | BLOCKED |
++
++## QA độc lập
++
++Reviewer độc lập theo AGENTS.md và backlog/SPRINT-PLAN.md kiểm tra source, chạy lại harness và thử trường hợp đối kháng. Báo cáo cuối tại [QA-REPORT.md](QA-REPORT.md); evidence riêng trong `results/qa/`. Các phát hiện ban đầu về manifest thiếu trường, Git pin, terminal quota và metadata đã dẫn đến sửa harness và thêm regression. QA chạy lại cuối: **17 PASS, 0 FAIL, 1 BLOCKED**; thêm **4 PASS, 0 FAIL** cho bộ đối kháng riêng. Không cộng số test thành số AC đạt. QA giữ verdict gate BLOCKED.
++
++## Rủi ro và giới hạn còn lại
++
++1. AC01, runtime provider thật và credential isolation chưa đạt; không chạy workload không tin cậy. Tách CODEX_HOME/chmod/rule prompt không thay thế sandbox. Root process hiện có thể truy cập marker cùng UID.
++2. Alpha CLI và protocol có thể thay đổi; cần pin version, negotiate capabilities và test contract khi cập nhật. CLI trên máy không bảo đảm khớp mọi trang tài liệu mới.
++3. Checkpoint dùng write + rename, chưa fsync artifact/directory hoặc transaction manifest trong DB. Chỉ test worker SIGKILL và incomplete file giả lập, chưa chứng minh power-loss durability. SHA-256 phát hiện lỗi nội dung, không xác thực chống attacker viết lại cả manifest.
++4. Registry/workflow/approval guard là PoC trong memory, không có service ACL, IPC hay immutable production storage. Merge guard chỉ thử predicate; không phải quyền OS cấm merge. Git recovery chỉ đối chiếu fixture `sample.txt`, chưa reconcile toàn bộ repo/external hệ thống.
++5. Path helper có TOCTOU; backup allowlist chỉ được chứng minh trên fixture checkpoint. Audit bỏ message payload và kiểm tra kiểu metadata; chưa phải cơ chế phát hiện mọi secret trong mọi artifact. Không nhận credential thật làm input.
++6. Fake readback là deterministic fixture; không chứng minh khả năng hiểu của model hoặc reasoning giống nhau. Idempotency chỉ đúng cho effect journal transactional, không tự giải quyết API/Git side effect ngoài journal.
++
++## Lựa chọn kiến trúc và ADR đề xuất
++
++Các đề xuất sau **chưa được owner phê duyệt**, không sửa DECISIONS.md:
++
++- ADR-P0-001: Codex App Server stdio + managed auth làm candidate sau khi vượt AC01/AC06R/AC09R; phương án CLI exec JSON cho batch; không dùng UI automation/private endpoint. Hệ quả: cần version pin, protocol contract tests và profile isolation thật.
++- ADR-P0-002: Claude subscription adapter disabled cho đến khi làm rõ quyền orchestration và xác minh kỹ thuật; API/cloud chính thức chỉ là lựa chọn cần approval riêng. Hệ quả: không cam kết multi-provider subscription trước kiểm chứng.
++- ADR-P0-003: Cần PoC isolation với OS user/VM hoặc sandbox platform được hỗ trợ, positive/negative controls gồm đọc profile, symlink, env, Keychain, child process và network. Không tự chọn/chuyển nền tảng bảo mật approved.
++
++## Blockers, checkpoint và bước tiếp theo
++
++Owner chưa cho phép account thật; không yêu cầu token và không khởi động login. Claude policy/technical integration, sandbox thực thi, recovery thật và account identity/logout vẫn là blockers. Không cần owner duyệt thay đổi requirement để hoàn thành các test offline hiện tại; requirement không đổi.
++
++[CHECKPOINT.md](CHECKPOINT.md) và `results/checkpoint.json` ghi baseline hashes, file thay đổi, diff mã PoC, bằng chứng và next step. Khuyến nghị giữ Phase 0 ở trạng thái BLOCKED. Bước tiếp theo chỉ là xử lý blocker Phase 0 khi được owner cho phép, rồi nộp lại kết quả Technical PoC. **Chỉ bắt đầu Phase 1 sau approval rõ ràng của Product Owner; hiện chưa có approval đó.**
+diff --git a/scripts/bootstrap-dev.py b/scripts/bootstrap-dev.py
+new file mode 100644
+index 0000000..1a5f657
+--- /dev/null
++++ b/scripts/bootstrap-dev.py
+@@ -0,0 +1,58 @@
++"""Workspace-only pinned dev install when this host has Node but no npm.
++
++No global install, user npm configuration, account credentials or install scripts.
++Requires network access to the public npm registry; use ordinary npm ci otherwise.
++"""
++import base64
++import hashlib
++import io
++import os
++from pathlib import Path
++import shutil
++import subprocess
++import sys
++import tarfile
++import tempfile
++import urllib.request
++
++NPM_VERSION = '11.6.2'
++NPM_INTEGRITY = 'sha512-7iKzNfy8lWYs3zq4oFPa8EXZz5xt9gQNKJZau3B1ErLBb6bF7sBJ00x09485DOvRT2l5Gerbl3VlZNT57MxJVA=='
++
++def main():
++    repository = Path(__file__).resolve().parent.parent
++    node = shutil.which('node')
++    if not node:
++        raise RuntimeError('Node 24.10+ is required')
++    version = subprocess.check_output([node, '-p', 'process.versions.node'], text=True).strip()
++    major, minor = (int(part) for part in version.split('.')[:2])
++    if major != 24 or minor < 10:
++        raise RuntimeError('This milestone is tested with Node 24; use the pinned engine range')
++    with tempfile.TemporaryDirectory(prefix='agent-studio-dev-tools-', dir='/private/tmp') as temporary:
++        root = Path(temporary)
++        with urllib.request.urlopen('https://registry.npmjs.org/npm/-/npm-' + NPM_VERSION + '.tgz', timeout=30) as response:
++            blob = response.read(16 * 1024 * 1024 + 1)
++        if len(blob) > 16 * 1024 * 1024:
++            raise RuntimeError('Unexpected npm archive size')
++        integrity = 'sha512-' + base64.b64encode(hashlib.sha512(blob).digest()).decode()
++        if integrity != NPM_INTEGRITY:
++            raise RuntimeError('npm archive integrity mismatch')
++        with tarfile.open(fileobj=io.BytesIO(blob), mode='r:gz') as archive:
++            members = archive.getmembers()
++            if sum(member.size for member in members) > 64 * 1024 * 1024:
++                raise RuntimeError('Unexpected extracted archive size')
++            for member in members:
++                (root / member.name).resolve().relative_to(root)
++                if member.issym() or member.islnk() or not (member.isfile() or member.isdir()):
++                    raise RuntimeError('Unsupported archive entry')
++            archive.extractall(root)
++        user_config, global_config = root / 'empty-user.npmrc', root / 'empty-global.npmrc'
++        user_config.write_text(''); global_config.write_text('')
++        environment = {'PATH': str(Path(node).parent) + ':/usr/bin:/bin', 'HOME': str(root),
++            'NPM_CONFIG_USERCONFIG': str(user_config), 'NPM_CONFIG_GLOBALCONFIG': str(global_config),
++            'NPM_CONFIG_UPDATE_NOTIFIER': 'false'}
++        command = [node, str(root / 'package/bin/npm-cli.js'), 'ci', '--ignore-scripts', '--no-audit', '--no-fund',
++                   '--registry=https://registry.npmjs.org', '--cache', str(root / 'cache')]
++        return subprocess.run(command, cwd=repository, env=environment, stdin=subprocess.DEVNULL, timeout=180).returncode
++
++if __name__ == '__main__':
++    sys.exit(main())
+diff --git a/scripts/check.mjs b/scripts/check.mjs
+new file mode 100644
+index 0000000..3d19097
+--- /dev/null
++++ b/scripts/check.mjs
+@@ -0,0 +1,20 @@
++import {spawnSync} from 'node:child_process';
++import {mkdirSync,writeFileSync,readdirSync} from 'node:fs';
++import {resolve,join} from 'node:path';
++const directory=resolve(process.argv[2]??'phase1/results/developer');mkdirSync(directory,{recursive:true});
++const commands=[
++  ['build',['node_modules/typescript/lib/tsc.js','-b','--pretty','false']],
++  ['typecheck',['node_modules/typescript/lib/tsc.js','-p','tsconfig.tests.json','--noEmit','--pretty','false']],
++  ['tests',['--test','--test-reporter=tap',...readdirSync('tests').filter(f=>f.endsWith('.test.ts')).sort().map(f=>'tests/'+f)]]
++];
++const records=[];
++for(const [id,args] of commands){
++  const start=performance.now(),result=spawnSync(process.execPath,args,{encoding:'utf8',timeout:60000});
++  const output=(result.stdout??'')+(result.stderr??'');writeFileSync(join(directory,id+'.log'),output);
++  records.push({id,command:'node '+args.join(' '),exitCode:result.status,status:result.status===0?'PASS':'FAIL',durationMs:Math.round(performance.now()-start)});
++  if(result.status!==0)break;
++}
++const summary={recordedAt:new Date().toISOString(),node:process.version,platform:process.platform,arch:process.arch,
++  records,status:records.length===3&&records.every(r=>r.status==='PASS')?'PASS':'FAIL'};
++writeFileSync(join(directory,'summary.json'),JSON.stringify(summary,null,2)+'\n');console.log(JSON.stringify(summary,null,2));
++process.exitCode=summary.status==='PASS'?0:1;
+diff --git a/scripts/demo.mjs b/scripts/demo.mjs
+new file mode 100644
+index 0000000..d932acc
+--- /dev/null
++++ b/scripts/demo.mjs
+@@ -0,0 +1,30 @@
++import {ProviderRegistry} from '@agent-studio/provider-sdk';
++import {FakeProvider} from '@agent-studio/provider-fake';
++import {ExecutionService} from '@agent-studio/agent-core';
++import {SQLiteExecutionJournal} from '@agent-studio/database';
++import {mkdtempSync,realpathSync} from 'node:fs';
++import {tmpdir} from 'node:os';
++import {join} from 'node:path';
++import {randomUUID} from 'node:crypto';
++const scenario=process.argv[2]??'complete';
++if(!['complete','quota','cancel'].includes(scenario))throw new Error('Expected demo scenario: complete, quota or cancel');
++const registry=new ProviderRegistry(),fake=new FakeProvider(scenario==='quota'?{scenario:'quota',retryAfterSeconds:120}:
++  scenario==='cancel'?{delayMs:100}:{});
++registry.register({id:'fake',state:'enabled',policy:'verified',reason:'Local synthetic demonstration',adapter:fake});
++registry.register({id:'codex',state:'disabled',policy:'unverified',reason:'Production adapter integration not implemented'});
++registry.register({id:'claude-code',state:'disabled',policy:'unverified',reason:'Owner deferred Claude testing; no test account'});
++const profile={id:'fixture-profile',providerId:'fake'};await fake.authenticate(profile);
++const journal=new SQLiteExecutionJournal(realpathSync(mkdtempSync(join(tmpdir(),'agent-studio-demo-'))));
++try{
++  const service=new ExecutionService(registry,journal),executionId=randomUUID();
++  const request={executionId,taskId:randomUUID(),projectId:'fixture-project',agentId:'stable-fixture-agent',
++    bindingId:'fixture-binding',accountId:'fixture-account',providerId:'fake',profile,input:'Synthetic demonstration',
++    trust:'trusted-fixture',externalSandboxVerified:false};
++  for await(const event of service.execute(request)){
++    console.log(JSON.stringify({type:event.type,sequence:event.sequence}));
++    if(scenario==='cancel'&&event.type==='started')service.cancel(executionId);
++  }
++  const record=journal.get(executionId);
++  console.log(JSON.stringify({state:record.state,retryAfterSeconds:record.retryAfterSeconds,agentId:record.agentId,
++    providerId:record.providerId,providers:registry.list()},null,2));
++}finally{journal.close();}
+diff --git a/tests/core.test.ts b/tests/core.test.ts
+new file mode 100644
+index 0000000..baafa91
+--- /dev/null
++++ b/tests/core.test.ts
+@@ -0,0 +1,177 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {FakeProvider} from '@agent-studio/provider-fake';
++import type {ProviderAdapter,ExecutionRequest,AgentEvent,Capabilities} from '@agent-studio/provider-sdk';
++import {SQLiteExecutionJournal} from '@agent-studio/database';
++import {setup,input,profile,collect} from './helpers.ts';
++
++test('successful execution persists before delivery, reopens with stable agent and binding, omits message text',async()=>{
++  const f=await setup();const request=input();
++  try{
++    const events=await collect(f.service.execute(request));assert.deepEqual(events.map(e=>e.type),['started','message','completed']);
++    assert.equal(f.journal.get(request.executionId)?.state,'completed');
++    assert.equal(JSON.stringify(f.journal.events(request.executionId)).includes('FAKE_OUTPUT'),false);
++  }finally{f.journal.close();}
++  const reopened=new SQLiteExecutionJournal(f.directory);try{
++    const record=reopened.get(request.executionId)!;assert.equal(record.agentId,request.agentId);assert.equal(record.bindingId,request.bindingId);
++    assert.equal(record.lastSequence,3);assert.equal(reopened.events(request.executionId).length,3);
++  }finally{reopened.close();}
++});
++test('quota pause honors retry-after including zero/unknown; account and provider never rotate',async()=>{
++  for(const seconds of [3600,0,null]){
++    const f=await setup({scenario:'quota',retryAfterSeconds:seconds}),request=input();
++    try{const events=await collect(f.service.execute(request));const record=f.journal.get(request.executionId)!;
++      assert.equal(record.state,'paused_quota');assert.equal(record.retryAfterSeconds,seconds);
++      assert.equal(record.accountId,request.accountId);assert.equal(record.providerId,request.providerId);assert.equal(events.length,2);
++      assert.equal(f.journal.events(request.executionId).at(-1)?.code,'RATE_LIMIT');
++    }finally{f.journal.close();}
++  }
++});
++for(const [scenario,code,state] of [
++  ['error','PROVIDER_ERROR','failed'],['throw','PROVIDER_ERROR','failed'],['malformed','INVALID_EVENT','failed'],['abrupt','STREAM_CLOSED','failed']
++] as const)test('failure path '+scenario+' persists explicit terminal state without raw diagnostics',async()=>{
++  const f=await setup({scenario}),request=input();try{
++    const events=await collect(f.service.execute(request)),last=events.at(-1);
++    assert.equal(last?.type,'error');if(last?.type==='error')assert.equal(last.code,code);
++    assert.equal(f.journal.get(request.executionId)?.state,state);
++    assert.equal(JSON.stringify([events,f.journal.events(request.executionId)]).includes('SYNTHETIC_PRIVATE'),false);
++  }finally{f.journal.close();}
++});
++test('missing auth pauses instead of opening login or retrying',async()=>{
++  const f=await setup(),request=input({profile:{...profile,id:'not-authenticated'}});try{
++    await collect(f.service.execute(request));assert.equal(f.journal.get(request.executionId)?.state,'paused_auth');
++    assert.equal((await f.adapter.status(request.profile)).authenticated,false);
++  }finally{f.journal.close();}
++});
++test('quota terminal cannot be overwritten by later completed from a buggy provider',async()=>{
++  const adapter=new FakeProvider();adapter.execute=async function*(request){
++    const base={executionId:request.executionId,timestamp:new Date().toISOString()};
++    yield {...base,sequence:1,type:'started'};yield {...base,sequence:2,type:'error',code:'RATE_LIMIT',retryAfterSeconds:90};
++    yield {...base,sequence:3,type:'completed'};
++  };
++  const f=await setup({},adapter),request=input();try{
++    const events=await collect(f.service.execute(request));assert.equal(events.length,2);assert.equal(f.journal.get(request.executionId)?.state,'paused_quota');
++  }finally{f.journal.close();}
++});
++test('untrusted workloads require verified external enforcement and adapter sandbox capability',async()=>{
++  const f=await setup();try{
++    for(const externalSandboxVerified of [false,true]){
++      const request=input({trust:'untrusted',externalSandboxVerified});
++      await assert.rejects(collect(f.service.execute(request)),/SANDBOX_REQUIRED/);assert.equal(f.journal.get(request.executionId),undefined);
++    }
++  }finally{f.journal.close();}
++});
++test('cancellation is run-scoped and does not affect concurrent peer or stable agent identity',async()=>{
++  const f=await setup({delayMs:10}),a=input(),b=input();try{
++    const iterator=f.service.execute(a);assert.equal((await iterator.next()).value?.type,'started');
++    const peer=collect(f.service.execute(b));assert.equal(f.service.cancel(a.executionId),true);assert.equal(f.service.cancel('unknown'),false);
++    const rest:AgentEvent[]=[];for await(const e of iterator)rest.push(e);
++    assert.equal(rest.at(-1)?.type,'error');assert.equal(f.journal.get(a.executionId)?.state,'cancelled');
++    assert.equal((await peer).at(-1)?.type,'completed');assert.equal(f.journal.get(b.executionId)?.agentId,a.agentId);
++    assert.equal(f.service.cancel(a.executionId),false);
++  }finally{f.journal.close();}
++});
++test('consumer early return records cancellation durably and releases task lease',async()=>{
++  const f=await setup({delayMs:100}),request=input();try{
++    for await(const event of f.service.execute(request)){assert.equal(event.type,'started');break;}
++    assert.equal(f.journal.get(request.executionId)?.state,'cancelled');
++    assert.equal(f.journal.events(request.executionId).at(-1)?.code,'CANCELLED');
++    const next=input({taskId:request.taskId,agentId:request.agentId});await collect(f.service.execute(next));
++    assert.equal(f.journal.get(next.executionId)?.state,'completed');
++  }finally{f.journal.close();}
++});
++test('deadline stops cooperative and non-cooperative streams and cancel methods without hanging core',{timeout:1500},async()=>{
++  for(const cooperative of [true,false]){
++    const adapter:ProviderAdapter=new FakeProvider({scenario:'hang'});
++    if(!cooperative){adapter.execute=(request:ExecutionRequest)=>{
++      let first=true;return {[Symbol.asyncIterator](){return {next(){if(first){first=false;return Promise.resolve({done:false as const,value:{executionId:request.executionId,sequence:1,timestamp:new Date().toISOString(),type:'started' as const}});}return new Promise<IteratorResult<AgentEvent>>(()=>{});},return(){return new Promise<IteratorResult<AgentEvent>>(()=>{});}};}};
++    };adapter.cancel=()=>new Promise(()=>{});}
++    const f=await setup({},adapter),request=input({timeoutMs:25});try{
++      const events=await collect(f.service.execute(request)),last=events.at(-1);
++      assert.equal(last?.type,'error');if(last?.type==='error')assert.equal(last.code,'DEADLINE_EXCEEDED');
++      assert.equal(f.journal.get(request.executionId)?.state,'failed');assert.equal(f.service.cancel(request.executionId),false);
++    }finally{f.journal.close();}
++  }
++});
++test('hanging capabilities are bounded before journal execution creation',{timeout:1000},async()=>{
++  const adapter:ProviderAdapter=new FakeProvider();adapter.capabilities=()=>new Promise<Capabilities>(()=>{});
++  const f=await setup({},adapter),request=input({timeoutMs:20});try{
++    await assert.rejects(collect(f.service.execute(request)),/EXECUTION_SETUP_DEADLINE/);
++    assert.equal(f.journal.get(request.executionId),undefined);assert.equal(f.service.cancel(request.executionId),false);
++  }finally{f.journal.close();}
++});
++test('synchronous provider execute exception is sanitized and terminally recorded',async()=>{
++  const adapter=new FakeProvider();adapter.execute=()=>{throw new Error('SYNTHETIC_PRIVATE_EXECUTE');};
++  const f=await setup({},adapter),request=input();try{
++    const result=await collect(f.service.execute(request));assert.equal(result.length,1);assert.equal(result[0]?.type,'error');
++    assert.equal(JSON.stringify(result).includes('SYNTHETIC_PRIVATE'),false);assert.equal(f.journal.get(request.executionId)?.state,'failed');
++  }finally{f.journal.close();}
++});
++test('persisted quota pause cannot be bypassed by new execution, binding or account',async()=>{
++  const f=await setup({scenario:'quota',retryAfterSeconds:3600}),request=input();try{
++    await collect(f.service.execute(request));
++    for(const overrides of [{},{bindingId:'fixture-binding-b',accountId:'fixture-account-b'}]){
++      const next=input({taskId:request.taskId,...overrides});
++      await assert.rejects(collect(f.service.execute(next)),/TASK_PAUSED_QUOTA/);
++      assert.equal(f.journal.get(next.executionId),undefined);
++    }
++    assert.equal(f.journal.get(request.executionId)?.accountId,request.accountId);
++    assert.equal(f.journal.events(request.executionId).length,2);
++  }finally{f.journal.close();}
++});
++test('cancel invokes provider cancel promptly even while consumer is paused after a yield',async()=>{
++  const adapter=new FakeProvider({delayMs:100});let calls=0;
++  const originalCancel=adapter.cancel.bind(adapter);adapter.cancel=async id=>{calls++;return originalCancel(id);};
++  const f=await setup({},adapter),request=input();try{
++    const iterator=f.service.execute(request);await iterator.next();
++    assert.equal(f.service.cancel(request.executionId),true);assert.equal(calls,1);
++    await iterator.return(undefined);assert.equal(f.journal.get(request.executionId)?.state,'cancelled');assert.equal(calls,1);
++  }finally{f.journal.close();}
++});
++test('caller mutation during asynchronous capability lookup cannot change the pinned binding or cleanup key',async()=>{
++  const fake=new FakeProvider();let release!:()=>void;
++  const waiting=new Promise<void>(resolve=>release=resolve),caps=fake.capabilities();
++  const adapter:ProviderAdapter=fake;adapter.capabilities=async()=>{await waiting;return caps;};
++  const f=await setup({},adapter),request=input();
++  const original={executionId:request.executionId,accountId:request.accountId,profileId:request.profile.id};
++  try{
++    const result=collect(f.service.execute(request));
++    (request as {executionId:string}).executionId='mutated-execution';
++    (request as {accountId:string}).accountId='mutated-account';
++    (request.profile as {id:string}).id='mutated-profile';release();
++    const events=await result;assert.equal(events.at(-1)?.type,'completed');
++    assert.equal(f.journal.get(original.executionId)?.accountId,original.accountId);
++    assert.equal(f.journal.get('mutated-execution'),undefined);assert.equal(f.service.cancel(original.executionId),false);
++  }finally{release();(request.profile as {id:string}).id=original.profileId;f.journal.close();}
++});
++test('monotonic deadline catches blocking provider work even before a timer callback can fire',{timeout:1000},async()=>{
++  const adapter:ProviderAdapter=new FakeProvider();adapter.execute=async function*(request){
++    const end=performance.now()+40;while(performance.now()<end){/* simulate a non-cooperative in-process adapter */}
++    yield {executionId:request.executionId,sequence:1,timestamp:new Date().toISOString(),type:'started'};
++    yield {executionId:request.executionId,sequence:2,timestamp:new Date().toISOString(),type:'completed'};
++  };
++  const f=await setup({},adapter),request=input({timeoutMs:10});try{
++    const events=await collect(f.service.execute(request)),last=events.at(-1);
++    assert.equal(last?.type,'error');if(last?.type==='error')assert.equal(last.code,'DEADLINE_EXCEEDED');
++    assert.equal(f.journal.get(request.executionId)?.state,'failed');
++  }finally{f.journal.close();}
++});
++test('caller AbortSignal cancels the stream without persisting or returning its arbitrary reason',async()=>{
++  const f=await setup({delayMs:100}),controller=new AbortController(),request=input({signal:controller.signal});try{
++    const iterator=f.service.execute(request);await iterator.next();controller.abort('SYNTHETIC_PRIVATE_REASON');
++    const events:AgentEvent[]=[];for await(const event of iterator)events.push(event);
++    assert.equal(f.journal.get(request.executionId)?.state,'cancelled');
++    assert.equal(JSON.stringify([events,f.journal.events(request.executionId)]).includes('SYNTHETIC_PRIVATE_REASON'),false);
++  }finally{f.journal.close();}
++});
++test('pre-aborted requests and invalid signals cannot leak active-run state or create journal executions',async()=>{
++  const f=await setup(),controller=new AbortController();controller.abort();
++  const request=input({signal:controller.signal});try{
++    await assert.rejects(collect(f.service.execute(request)),/EXECUTION_SETUP_CANCELLED/);
++    assert.equal(f.journal.get(request.executionId),undefined);assert.equal(f.service.cancel(request.executionId),false);
++    const invalid=input({signal:{} as AbortSignal});
++    await assert.rejects(collect(f.service.execute(invalid)),/INVALID_ABORT_SIGNAL/);assert.equal(f.service.cancel(invalid.executionId),false);
++    const retry={...invalid,signal:new AbortController().signal};
++    assert.equal((await collect(f.service.execute(retry))).at(-1)?.type,'completed');
++  }finally{f.journal.close();}
++});
+diff --git a/tests/helpers.ts b/tests/helpers.ts
+new file mode 100644
+index 0000000..dbe7979
+--- /dev/null
++++ b/tests/helpers.ts
+@@ -0,0 +1,28 @@
++import {mkdtempSync,realpathSync} from 'node:fs';
++import {tmpdir} from 'node:os';
++import {join} from 'node:path';
++import {randomUUID} from 'node:crypto';
++import {ProviderRegistry} from '@agent-studio/provider-sdk';
++import type {AgentEvent,ProviderAdapter} from '@agent-studio/provider-sdk';
++import {ExecutionService} from '@agent-studio/agent-core';
++import type {RunInput} from '@agent-studio/agent-core';
++import {SQLiteExecutionJournal} from '@agent-studio/database';
++import {FakeProvider} from '@agent-studio/provider-fake';
++import type {FakeOptions} from '@agent-studio/provider-fake';
++export const profile={id:'fixture-profile-a',providerId:'fake'};
++export function temporary(prefix='agent-studio-phase1-'):string{return realpathSync(mkdtempSync(join(tmpdir(),prefix)));}
++export function input(overrides:Partial<RunInput>={}):RunInput{
++  return {executionId:randomUUID(),taskId:randomUUID(),projectId:'fixture-project',agentId:'stable-fixture-agent',
++    bindingId:'fixture-binding-a',accountId:'fixture-account-a',providerId:'fake',profile,input:'Synthetic task',
++    trust:'trusted-fixture',externalSandboxVerified:false,...overrides};
++}
++export async function setup(options:FakeOptions={},replacement?:ProviderAdapter){
++  const directory=temporary(),adapter=replacement??new FakeProvider(options),registry=new ProviderRegistry();
++  registry.register({id:'fake',state:'enabled',policy:'verified',reason:'Synthetic fixture only',adapter});
++  await adapter.authenticate(profile);
++  const journal=new SQLiteExecutionJournal(directory),service=new ExecutionService(registry,journal);
++  return {directory,adapter,registry,journal,service};
++}
++export async function collect(events:AsyncIterable<AgentEvent>):Promise<AgentEvent[]>{
++  const result:AgentEvent[]=[];for await(const event of events)result.push(event);return result;
++}
+diff --git a/tests/journal-crash-worker.mjs b/tests/journal-crash-worker.mjs
+new file mode 100644
+index 0000000..f17c5d7
+--- /dev/null
++++ b/tests/journal-crash-worker.mjs
+@@ -0,0 +1,10 @@
++import {SQLiteExecutionJournal} from '@agent-studio/database';
++import {FakeProvider} from '@agent-studio/provider-fake';
++import {readFileSync} from 'node:fs';
++const [directory,inputPath]=process.argv.slice(2);
++const context=JSON.parse(readFileSync(inputPath,'utf8'));
++const journal=new SQLiteExecutionJournal(directory,{clock:()=>1000});
++const lease=journal.begin(context,new FakeProvider().capabilities(),100);
++journal.append(lease,{executionId:context.executionId,sequence:1,timestamp:new Date().toISOString(),type:'started'},'running',null);
++process.stdout.write('COMMITTED_READY\n');
++setInterval(()=>{},1000);
+diff --git a/tests/journal.test.ts b/tests/journal.test.ts
+new file mode 100644
+index 0000000..a22abba
+--- /dev/null
++++ b/tests/journal.test.ts
+@@ -0,0 +1,103 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {writeFileSync,readFileSync,symlinkSync,mkdirSync,existsSync} from 'node:fs';
++import {join} from 'node:path';
++import {spawn} from 'node:child_process';
++import {once} from 'node:events';
++import {fileURLToPath} from 'node:url';
++import {SQLiteExecutionJournal} from '@agent-studio/database';
++import {FakeProvider} from '@agent-studio/provider-fake';
++import type {AuditEvent} from '@agent-studio/provider-sdk';
++import type {ExecutionContext} from '@agent-studio/agent-core';
++import {temporary,input} from './helpers.ts';
++const capabilities=new FakeProvider().capabilities();
++function context():ExecutionContext{
++  const i=input();return {executionId:i.executionId,taskId:i.taskId,projectId:i.projectId,agentId:i.agentId,
++    bindingId:i.bindingId,accountId:i.accountId,providerId:i.providerId};
++}
++function event(c:ExecutionContext,sequence=1):AuditEvent{return {executionId:c.executionId,sequence,timestamp:'2026-11-28T00:00:00.000Z',type:'started'};}
++
++test('two connections serialize task admission, reject duplicate IDs and prohibit cross-project reuse',()=>{
++  const directory=temporary(),a=new SQLiteExecutionJournal(directory),b=new SQLiteExecutionJournal(directory),c=context();
++  try{
++    a.begin(c,capabilities,1000);
++    assert.throws(()=>b.begin({...c,executionId:'fixture-other-run'},capabilities,1000),/TASK_ALREADY_RUNNING/);
++    assert.throws(()=>b.begin(c,capabilities,1000),/EXECUTION_ID_ALREADY_USED/);
++    assert.throws(()=>b.begin({...c,executionId:'fixture-other-project',projectId:'another-project'},capabilities,1000),/TASK_PROJECT_MISMATCH/);
++    assert.equal(b.recoverInterrupted(),0);
++  }finally{a.close();b.close();}
++});
++test('append is ordered/idempotent, rejects conflicting duplicate and commits event/state atomically',()=>{
++  const journal=new SQLiteExecutionJournal(temporary()),c=context();try{
++    const lease=journal.begin(c,capabilities,1000),started=event(c);
++    assert.throws(()=>journal.append(lease,{...started,sequence:2},'running',null),/SEQUENCE_MISMATCH/);
++    assert.equal(journal.events(c.executionId).length,0);assert.equal(journal.get(c.executionId)?.lastSequence,0);
++    journal.append(lease,started,'running',null);journal.append(lease,started,'running',null);
++    assert.equal(journal.events(c.executionId).length,1);
++    assert.throws(()=>journal.append(lease,{...started,timestamp:'2026-11-28T00:00:01.000Z'},'running',null),/IDEMPOTENCY_CONFLICT/);
++    const done={...started,sequence:2,type:'completed'} as const;
++    assert.throws(()=>journal.append(lease,done,'running',null),/STATE_MISMATCH/);
++    assert.equal(journal.get(c.executionId)?.state,'running');assert.equal(journal.events(c.executionId).length,1);
++    journal.append(lease,done,'completed',null);journal.append(lease,done,'completed',null);
++    assert.equal(journal.events(c.executionId).length,2);assert.equal(journal.get(c.executionId)?.state,'completed');
++    assert.throws(()=>journal.append(lease,{...started,sequence:3},'running',null),/STALE_EXECUTION_LEASE/);
++  }finally{journal.close();}
++});
++test('journal drops arbitrary text/args/diagnostics even through its direct public append boundary',()=>{
++  const journal=new SQLiteExecutionJournal(temporary()),c=context();try{
++    const lease=journal.begin(c,capabilities,1000);
++    const payload={...event(c),type:'message',text:'SYNTHETIC_PRIVATE',nested:{credential:'SYNTHETIC_PRIVATE'}} as AuditEvent;
++    journal.append(lease,payload,'running',null);
++    assert.equal(JSON.stringify(journal.events(c.executionId)).includes('SYNTHETIC_PRIVATE'),false);
++    assert.throws(()=>journal.append(lease,{...event(c),sequence:2,type:'error',code:{sensitive:'SYNTHETIC_PRIVATE'}} as unknown as AuditEvent,'failed',null),/INVALID_EVENT/);
++    assert.equal(journal.events(c.executionId).length,1);
++  }finally{journal.close();}
++});
++test('recovery only fences expired leases, preserves history and never automatically replays provider work',()=>{
++  let now=1000;const journal=new SQLiteExecutionJournal(temporary(),{clock:()=>now}),c=context();try{
++    const old=journal.begin(c,capabilities,100),started=event(c);journal.append(old,started,'running',null);
++    assert.equal(journal.recoverInterrupted(),0);now=1100;assert.equal(journal.recoverInterrupted(),1);
++    assert.equal(journal.get(c.executionId)?.state,'interrupted');assert.equal(journal.events(c.executionId).length,1);
++    assert.throws(()=>journal.append(old,started,'running',null),/STALE_EXECUTION_LEASE/);
++    const next={...c,executionId:'fixture-after-recovery',bindingId:'fixture-binding-b',accountId:'fixture-account-b'};
++    const fresh=journal.begin(next,capabilities,1000);assert.ok(fresh.epoch>old.epoch);
++    assert.equal(journal.get(next.executionId)?.agentId,c.agentId);assert.equal(journal.get(c.executionId)?.bindingId,c.bindingId);
++  }finally{journal.close();}
++});
++test('direct takeover after expiry fences old epoch without losing last committed events',()=>{
++  let now=10;const journal=new SQLiteExecutionJournal(temporary(),{clock:()=>now}),c=context();try{
++    const old=journal.begin(c,capabilities,10);journal.append(old,event(c),'running',null);now=21;
++    const next={...c,executionId:'fixture-takeover'};journal.begin(next,capabilities,100);
++    assert.equal(journal.get(c.executionId)?.state,'interrupted');assert.equal(journal.events(c.executionId).length,1);
++    assert.throws(()=>journal.append(old,{...event(c),sequence:2},'running',null),/STALE_EXECUTION_LEASE/);
++  }finally{journal.close();}
++});
++test('disk journal survives worker SIGKILL and fences expired execution on restart',{timeout:10000},async()=>{
++  const root=temporary(),directory=join(root,'journal'),path=join(root,'fixture.json'),c=context();writeFileSync(path,JSON.stringify(c));
++  const child=spawn(process.execPath,[fileURLToPath(new URL('./journal-crash-worker.mjs',import.meta.url)),directory,path],
++    {stdio:['ignore','pipe','pipe'],env:{PATH:process.env['PATH']??'/usr/bin:/bin',HOME:root}});
++  const exit=once(child,'exit');let output='',errors='';child.stderr.on('data',data=>errors+=String(data));
++  try{
++    await new Promise<void>((resolve,reject)=>{
++      const timer=setTimeout(()=>reject(new Error('WORKER_TIMEOUT:'+errors)),5000);
++      child.stdout.on('data',data=>{output+=String(data);if(output.includes('COMMITTED_READY')){clearTimeout(timer);resolve();}});
++      child.once('error',error=>{clearTimeout(timer);reject(error);});
++      child.once('exit',()=>{if(!output.includes('COMMITTED_READY')){clearTimeout(timer);reject(new Error('WORKER_EARLY_EXIT:'+errors));}});
++    });
++    child.kill('SIGKILL');assert.equal((await exit)[1],'SIGKILL');
++    const reopened=new SQLiteExecutionJournal(directory,{clock:()=>2000});try{
++      assert.equal(reopened.get(c.executionId)?.lastSequence,1);assert.equal(reopened.events(c.executionId).length,1);
++      assert.equal(reopened.recoverInterrupted(),1);assert.equal(reopened.get(c.executionId)?.state,'interrupted');
++    }finally{reopened.close();}
++  }finally{if(child.exitCode===null&&!child.signalCode)child.kill('SIGKILL');}
++});
++test('journal rejects symlink databases and shared-permission directories without opening a target',()=>{
++  const root=temporary(),outside=join(root,'outside-marker');writeFileSync(outside,'SYNTHETIC_UNTOUCHED');
++  const linked=join(root,'linked');mkdirSync(linked,{mode:0o700});symlinkSync(outside,join(linked,'execution.sqlite'));
++  assert.throws(()=>new SQLiteExecutionJournal(linked),/JOURNAL_FILE_DENIED/);assert.equal(readFileSync(outside,'utf8'),'SYNTHETIC_UNTOUCHED');
++  const shared=join(root,'shared');mkdirSync(shared,{mode:0o755});assert.throws(()=>new SQLiteExecutionJournal(shared),/JOURNAL_DIRECTORY_DENIED/);
++  const target=join(root,'outside-directory');mkdirSync(target,{mode:0o700});
++  const alias=join(root,'parent-alias');symlinkSync(target,alias);
++  assert.throws(()=>new SQLiteExecutionJournal(join(alias,'must-not-be-created')),/JOURNAL_DIRECTORY_DENIED/);
++  assert.equal(existsSync(join(target,'must-not-be-created')),false);
++});
+diff --git a/tests/sdk.test.ts b/tests/sdk.test.ts
+new file mode 100644
+index 0000000..51552b6
+--- /dev/null
++++ b/tests/sdk.test.ts
+@@ -0,0 +1,69 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {ProviderRegistry,ProviderUnavailableError,snapshotCapabilities,validateEvent,snapshotEvent} from '@agent-studio/provider-sdk';
++import type {Capabilities,AgentEvent,ProviderAdapter} from '@agent-studio/provider-sdk';
++import {FakeProvider} from '@agent-studio/provider-fake';
++import {profile,input,collect} from './helpers.ts';
++
++test('registry is injected, rejects duplicate/mismatched providers and never enables unverified policy',()=>{
++  const r=new ProviderRegistry(),adapter=new FakeProvider();
++  assert.throws(()=>r.register({id:'fake',state:'enabled',policy:'unverified',reason:'not verified',adapter}),/POLICY_UNVERIFIED/);
++  r.register({id:'fake',state:'enabled',policy:'verified',reason:'fake only',adapter});
++  assert.throws(()=>r.register({id:'fake',state:'disabled',policy:'unverified',reason:'duplicate'}),/DUPLICATE/);
++  assert.throws(()=>r.register({id:'different',state:'enabled',policy:'verified',reason:'mismatch',adapter}),/MISMATCH/);
++  assert.throws(()=>r.resolve('missing'),ProviderUnavailableError);
++  assert.equal(r.list().length,1);assert.ok(Object.isFrozen(r.list()[0]));
++});
++test('Claude deferred and Codex unimplemented are explicitly disabled without fake capabilities',async()=>{
++  const r=new ProviderRegistry();
++  for(const id of ['claude-code','codex'])r.register({id,state:'disabled',policy:'unverified',reason:'Evidence or adapter unavailable'});
++  for(const id of ['claude-code','codex'])await assert.rejects(r.require(id),/DISABLED_PROVIDER/);
++  assert.equal(r.list().every(p=>p.state==='disabled'),true);
++});
++test('unknown capabilities remain unknown; unsupported and inconsistent optional methods fail closed',async()=>{
++  const adapter=new FakeProvider(),r=new ProviderRegistry();r.register({id:'fake',state:'enabled',policy:'verified',reason:'fixture',adapter});
++  await assert.rejects(r.require('fake',['nativeResume']),/UNSUPPORTED_CAPABILITY/);
++  const caps=snapshotCapabilities(adapter,{...adapter.capabilities(),usage:null});assert.equal(caps.usage,null);
++  assert.throws(()=>snapshotCapabilities(adapter,{...adapter.capabilities(),nativeResume:true}),/INVALID_CAPABILITIES/);
++  assert.throws(()=>snapshotCapabilities(adapter,{...adapter.capabilities(),cancel:'yes'} as unknown as Capabilities),/INVALID_CAPABILITIES/);
++  assert.ok(Object.isFrozen(caps.authModes));
++});
++test('fake official contract has independent profile status and never claims verified real identity',async()=>{
++  const fake=new FakeProvider();assert.equal((await fake.status(profile)).status,'signed_out');
++  assert.deepEqual(await fake.authenticate(profile),{authenticated:true,identityVerified:false});
++  assert.equal((await fake.status(profile)).status,'ready');
++  assert.equal((await fake.status({...profile,id:'fixture-profile-b'})).status,'signed_out');
++  await assert.rejects(fake.authenticate({...profile,providerId:'claude-code'}),/INVALID_PROFILE/);
++});
++test('fake adapter streams ordered envelope and cleanup, selected run cancellation leaves peer alive',async()=>{
++  const fake=new FakeProvider({delayMs:2});await fake.authenticate(profile);
++  const a=input(),b=input(),signal=new AbortController().signal;
++  const first=fake.execute({...a,signal})[Symbol.asyncIterator](),second=fake.execute({...b,signal})[Symbol.asyncIterator]();
++  assert.equal((await first.next()).value?.type,'started');assert.equal((await second.next()).value?.type,'started');
++  assert.equal((await fake.cancel(a.executionId)).found,true);
++  const cancelled=await first.next();assert.equal(cancelled.value?.type,'error');
++  if(cancelled.value?.type==='error')assert.equal(cancelled.value.code,'CANCELLED');
++  await first.return?.(undefined);
++  const rest:AgentEvent[]=[];for await(const event of {[Symbol.asyncIterator]:()=>second})rest.push(event);
++  assert.equal(rest.at(-1)?.type,'completed');assert.equal((await fake.cancel(a.executionId)).found,false);
++});
++test('event boundary rejects sequence, identity, timestamp and retry-after abuse; strips unknown fields',()=>{
++  const base={executionId:'fixture-execution',sequence:1,timestamp:new Date().toISOString(),type:'started'} as const;
++  validateEvent(base,'fixture-execution',1);
++  for(const event of [{...base,executionId:{private:'SYNTHETIC_PRIVATE'}},{...base,sequence:2},{...base,timestamp:'bad'},
++    {...base,type:'error',code:'RATE_LIMIT',retryAfterSeconds:-1},{...base,type:'error',code:{toString:()=> 'RATE_LIMIT'}}])
++    assert.throws(()=>validateEvent(event,'fixture-execution',1),/INVALID_EVENT/);
++  assert.deepEqual(snapshotEvent({...base,private:'SYNTHETIC_PRIVATE'} as AgentEvent),base);
++});
++test('capability provider exceptions are replaced with fixed codes, not raw diagnostics',async()=>{
++  const adapter=new FakeProvider();adapter.capabilities=()=>{throw new Error('SYNTHETIC_PRIVATE');};
++  const r=new ProviderRegistry();r.register({id:'fake',state:'enabled',policy:'verified',reason:'fixture',adapter});
++  await assert.rejects(r.require('fake'),error=>error instanceof ProviderUnavailableError&&error.message==='INVALID_CAPABILITIES');
++});
++test('fake adapter invalid signal cannot occupy its execution ID or leave an uncollectable run',async()=>{
++  const fake=new FakeProvider();await fake.authenticate(profile);const request=input();
++  await assert.rejects(collect(fake.execute({...request,signal:{} as AbortSignal})),/INVALID_FAKE_REQUEST/);
++  assert.equal((await fake.cancel(request.executionId)).found,false);
++  const events=await collect(fake.execute({...request,signal:new AbortController().signal}));
++  assert.equal(events.at(-1)?.type,'completed');
++});
+diff --git a/tsconfig.base.json b/tsconfig.base.json
+new file mode 100644
+index 0000000..f9e055a
+--- /dev/null
++++ b/tsconfig.base.json
+@@ -0,0 +1,9 @@
++{
++  "compilerOptions": {
++    "target": "ES2023", "module": "NodeNext", "moduleResolution": "NodeNext",
++    "strict": true, "noUncheckedIndexedAccess": true, "exactOptionalPropertyTypes": true,
++    "noImplicitOverride": true, "noFallthroughCasesInSwitch": true,
++    "declaration": true, "declarationMap": true, "sourceMap": true,
++    "composite": true, "skipLibCheck": false, "types": ["node"]
++  }
++}
+diff --git a/tsconfig.json b/tsconfig.json
+new file mode 100644
+index 0000000..7cb5e49
+--- /dev/null
++++ b/tsconfig.json
+@@ -0,0 +1,7 @@
++{
++  "files": [],
++  "references": [
++    { "path": "packages/provider-sdk" }, { "path": "packages/agent-core" },
++    { "path": "packages/database" }, { "path": "packages/providers/fake" }
++  ]
++}
+diff --git a/tsconfig.tests.json b/tsconfig.tests.json
+new file mode 100644
+index 0000000..efe5cc9
+--- /dev/null
++++ b/tsconfig.tests.json
+@@ -0,0 +1,5 @@
++{
++  "extends": "./tsconfig.base.json",
++  "compilerOptions": { "composite": false, "noEmit": true, "allowImportingTsExtensions": true },
++  "include": ["tests/**/*.ts"]
++}

@@ -1,0 +1,30 @@
+test_01_exact_tree_tamper (__main__.PackageQA) ... ok
+test_02_links_and_special (__main__.PackageQA) ... ok
+test_03_internal_cycle (__main__.PackageQA) ... ok
+test_04_write_scope (__main__.PackageQA) ... ok
+test_05_replay_conflict_and_cas (__main__.PackageQA) ... ok
+test_06_update_rollback_and_downgrade (__main__.PackageQA) ... ok
+test_07_atomic_sql_fault (__main__.PackageQA) ... ok
+test_08_rehashed_receipt_version_must_match_bundle (__main__.PackageQA) ... FAIL
+test_09_parent_alias_rejects_before_creation (__main__.PackageQA) ... FAIL
+
+======================================================================
+FAIL: test_08_rehashed_receipt_version_must_match_bundle (__main__.PackageQA)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase7/local-release/results/qa-package-negative.py", line 46, in test_08_rehashed_receipt_version_must_match_bundle
+    with self.assertRaises(ValueError):p.current(install)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_09_parent_alias_rejects_before_creation (__main__.PackageQA)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase7/local-release/results/qa-package-negative.py", line 50, in test_09_parent_alias_rejects_before_creation
+    self.assertFalse((outside/'created').exists(),'rejected path must not create through symlink parent')
+AssertionError: True is not false : rejected path must not create through symlink parent
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.126s
+
+FAILED (failures=2)

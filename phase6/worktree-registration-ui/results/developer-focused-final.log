@@ -1,0 +1,100 @@
+TAP version 13
+# Subtest: QA-WT01 prepared worktree append fences registered-list changes without losing concurrent metadata
+ok 1 - QA-WT01 prepared worktree append fences registered-list changes without losing concurrent metadata
+  ---
+  duration_ms: 133.790291
+  type: 'test'
+  ...
+# Subtest: QA-WT02 selected inode replacement and invalid unrelated registered worktree block commit
+ok 2 - QA-WT02 selected inode replacement and invalid unrelated registered worktree block commit
+  ---
+  duration_ms: 255.7805
+  type: 'test'
+  ...
+# Subtest: QA-WT03 project equality, sibling prefix, symlink ancestor and sensitive components never become worktree metadata
+ok 3 - QA-WT03 project equality, sibling prefix, symlink ancestor and sensitive components never become worktree metadata
+  ---
+  duration_ms: 130.790584
+  type: 'test'
+  ...
+# Subtest: QA-WT04 insert fault rolls back append; durable replay survives journal reopen and name conflicts
+ok 4 - QA-WT04 insert fault rolls back append; durable replay survives journal reopen and name conflicts
+  ---
+  duration_ms: 159.888917
+  type: 'test'
+  ...
+# Subtest: QA-WT05 same-URL reload in either dialog and confirmation expiry prevent registration
+ok 5 - QA-WT05 same-URL reload in either dialog and confirmation expiry prevent registration
+  ---
+  duration_ms: 389.451875
+  type: 'test'
+  ...
+# Subtest: QA-WT06 exact handler replay with reversed keys does not reopen dialogs and postcommit navigation stays committed
+ok 6 - QA-WT06 exact handler replay with reversed keys does not reopen dialogs and postcommit navigation stays committed
+  ---
+  duration_ms: 136.827791
+  type: 'test'
+  ...
+# Subtest: QA-WT07 exact DTO bridge rejects forged project/worktree/path and strips private errors
+ok 7 - QA-WT07 exact DTO bridge rejects forged project/worktree/path and strips private errors
+  ---
+  duration_ms: 134.456375
+  type: 'test'
+  ...
+# Subtest: QA-WT08 registration limit checked before native picker and foreign frame rejected before any dialog
+ok 8 - QA-WT08 registration limit checked before native picker and foreign frame rejected before any dialog
+  ---
+  duration_ms: 107.364959
+  type: 'test'
+  ...
+# Subtest: QA-WT09 registered-list CAS occurs inside append transaction and preserves only concurrent winner
+ok 9 - QA-WT09 registered-list CAS occurs inside append transaction and preserves only concurrent winner
+  ---
+  duration_ms: 73.050917
+  type: 'test'
+  ...
+# Subtest: worktree main native selection persists metadata, deterministic exact retry after new connection opens no dialog
+ok 10 - worktree main native selection persists metadata, deterministic exact retry after new connection opens no dialog
+  ---
+  duration_ms: 139.203333
+  type: 'test'
+  ...
+# Subtest: strict descendant, sibling, symlink and sensitive directory denied without metadata writes
+ok 11 - strict descendant, sibling, symlink and sensitive directory denied without metadata writes
+  ---
+  duration_ms: 121.986541
+  type: 'test'
+  ...
+# Subtest: selected inode and existing worktree replacement or registry append invalidate prepared commit
+ok 12 - selected inode and existing worktree replacement or registry append invalidate prepared commit
+  ---
+  duration_ms: 386.4715
+  type: 'test'
+  ...
+# Subtest: cancel, foreign frame, injected paths and stale navigation/expiry never commit
+ok 13 - cancel, foreign frame, injected paths and stale navigation/expiry never commit
+  ---
+  duration_ms: 398.311333
+  type: 'test'
+  ...
+# Subtest: revoked unrelated worktree or root denies picker and durable lookup; restored grant permits fresh request
+ok 14 - revoked unrelated worktree or root denies picker and durable lookup; restored grant permits fresh request
+  ---
+  duration_ms: 156.6085
+  type: 'test'
+  ...
+# Subtest: worktree bridge binds minimal project receipt and name/id while rejecting authority injection
+ok 15 - worktree bridge binds minimal project receipt and name/id while rejecting authority injection
+  ---
+  duration_ms: 138.751959
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1621.130833

@@ -1,0 +1,414 @@
+{
+  "status": "PASS",
+  "records": [
+    {
+      "mode": "office",
+      "exitCode": 0,
+      "summary": {
+        "status": "PASS",
+        "electron": "45.6.1",
+        "node": "24.23.0",
+        "checks": [
+          "pixel room uses stable Agent IDs and actual scoped facts, keeping team owner separate from workers and avoiding fake liveness",
+          "expired recorded lease is labelled stale without recovering, launching or dropping quota facts",
+          "keyboard and list view select the exact same-role peer and lock form identity without fallback",
+          "native cancel keeps assignment form without new task or provider activity",
+          "Agent revision changed after review is rejected before assignment and no substitute Agent is used",
+          "read failure keeps stale snapshot visible and disables assignment until verified refresh",
+          "snapshot age uses monotonic receipt time, disabling new assignment without fake work state",
+          "late response after leaving office cannot overwrite current snapshot or selected identity",
+          "confirmed office assignment persists exactly the chosen Agent, with no launch or quota/account rotation",
+          "rename/role change and reopen retain character identity, while compact English room/list remain readable without animation"
+        ],
+        "scope": "Actual pixel office dev25 recorded-status/read-only poll and native-confirmed metadata assignment; no worker-liveness/provider/managed/release proof"
+      }
+    },
+    {
+      "mode": "solo-ui",
+      "exitCode": 0,
+      "summary": {
+        "status": "PASS",
+        "electron": "45.6.1",
+        "node": "24.23.0",
+        "checks": [
+          "sandboxed preload exposes only project-scoped solo read/create; catalog contains roles/Agents and skills without account/private authority",
+          "role selection clears Agent, requires explicit identity and keyboard accessible controls",
+          "malformed and foreign window IPC cannot open confirmation or write metadata",
+          "native cancellation retains form and creates no solo assignment",
+          "Agent revision changes after review fence native confirmation before durable create",
+          "same URL reload while dialog awaits discards stale creation",
+          "project directory inode replacement after review blocks create with no partial metadata",
+          "confirmed role/Agent UI creates exact durable solo task and literal detail without launching provider or team",
+          "lost response retry with same request reconciles durable task without another native confirmation, including reopen",
+          "compact and English views retain labelled solo controls without horizontal overflow"
+        ],
+        "scope": "Actual dev opt-in solo25 UI/native-dialog/IPC/React/journal create only; no launch/managed rollout/native/merge/release"
+      }
+    },
+    {
+      "mode": "desktop",
+      "exitCode": 0,
+      "summary": {
+        "status": "PASS",
+        "electron": "45.6.1",
+        "node": "24.23.0",
+        "checks": [
+          "actual sandbox preferences and main-world absence of Node",
+          "real journal -> IPC -> frozen bridge -> React list/detail",
+          "malformed, mutation and foreign run denied",
+          "CSP blocks external fetch/frame and popup",
+          "session network filter blocks host initiated external request",
+          "foreign webContents actual preload IPC denied",
+          "renderer navigation blocked before commit",
+          "actual loading state under controlled main-process IPC latency",
+          "actual screenshot and safe error state after journal closes",
+          "actual empty journal renders no synthetic progress"
+        ]
+      }
+    },
+    {
+      "mode": "projects",
+      "exitCode": 0,
+      "summary": {
+        "status": "PASS",
+        "electron": "45.6.1",
+        "node": "24.23.0",
+        "checks": [
+          "main config idempotent persistent registration -> actual project IPC and React",
+          "read channel still rejects project selection, roots and registration mutations",
+          "replaced worktree inode blocks workflow read and clears stale UI rows",
+          "original identity restored and persistent registry survives app service restart",
+          "current main root grant revoked after restart stays unavailable, no legacy fallback"
+        ]
+      }
+    },
+    {
+      "mode": "tasks",
+      "exitCode": 0,
+      "summary": {
+        "status": "PASS",
+        "electron": "45.6.1",
+        "node": "24.23.0",
+        "checks": [
+          "real journal core/handoff fixtures -> task IPC -> selected task UI",
+          "exact pending review displayed while repository and merge remain unverified/disabled",
+          "refresh preserves selection and shows exact main-fixture approval, never launches merge",
+          "invalid task scope and commands remain rejected through actual bridge",
+          "unsafe worktree permissions fence task read and remove selected stale review",
+          "restoring grant reopens same selected task and compact viewport remains usable"
+        ]
+      }
+    },
+    {
+      "mode": "git",
+      "exitCode": 0,
+      "summary": {
+        "status": "PASS",
+        "electron": "45.6.1",
+        "node": "24.23.0",
+        "gitVersion": "git version 2.50.1 (Apple Git-155)",
+        "checks": [
+          "production-default composition shows sandbox blocked and never reads repository",
+          "explicit main-fixture in-memory real Git snapshot -> typed IPC -> UI changed paths",
+          "snapshot never upgrades blob, artifact, working tree or merge verification",
+          "renderer cannot supply object store, base hash, filesystem path or command",
+          "current project root permissions still fence snapshot read and hide stale UI"
+        ],
+        "filesystemReader": "BLOCKED",
+        "snapshotSource": "Explicit main-process synthetic fixture buffers only"
+      }
+    },
+    {
+      "mode": "git-reader",
+      "exitCode": 0,
+      "summary": {
+        "status": "PASS",
+        "electron": "45.6.1",
+        "node": "24.23.0",
+        "gitVersion": "git version 2.50.1 (Apple Git-155)",
+        "checks": [
+          "real repository descriptor acquisition -> configured main -> actual IPC and UI, no memory snapshot injection",
+          "symlink object directory blocks acquired snapshot and refreshing never displays stale changes",
+          "restored original object path returns exact same checksummed comparison",
+          "filesystem-backed source never upgrades blob, artifact, workingtree or merge authority",
+          "root permissions still fence reader and remove task/git UI before recovery",
+          "restart reconstructs explicit base grant and persisted project without hidden reader state"
+        ],
+        "scope": "Trusted descriptor object transport only; no general OS process sandbox, blob contents or content patch qualification"
+      }
+    },
+    {
+      "mode": "git-packed",
+      "exitCode": 0,
+      "summary": {
+        "status": "PASS",
+        "electron": "45.6.1",
+        "node": "24.23.0",
+        "gitVersion": "git version 2.50.1 (Apple Git-155)",
+        "checks": [
+          "real packed-only repository and registered linked worktree reach actual main IPC UI without memory injection",
+          "corrupt packed bytes are blocked and no old changed paths survive refresh",
+          "linked gitfile outside root never falls back to otherwise valid main packed object store",
+          "symlink index path is denied by descriptor acquisition then restores correctly",
+          "packed and linked support never upgrade content, HEAD, artifact or merge permissions",
+          "registered worktree permission revoke clears task and Git details until restored",
+          "restart reconstructs packed acquisition and selected registered worktree from explicit current config"
+        ],
+        "scope": "Bounded pack-v2/index-v2 and nested registered linked-worktree metadata; no content patch, HEAD or merge verification"
+      }
+    },
+    {
+      "mode": "git-diff",
+      "exitCode": 0,
+      "summary": {
+        "status": "PASS",
+        "electron": "45.6.1",
+        "node": "24.23.0",
+        "gitVersion": "git version 2.50.1 (Apple Git-155)",
+        "checks": [
+          "real packed linked blob acquisition -> exact proposal-bound diff IPC and UI with per-file checksums",
+          "untrusted HTML remains plaintext and newline labels do not execute repository source",
+          "added and deleted file paths distinguish absent sides and never upgrade merge permission",
+          "whole-file sensitive-content gate removes all text from actual renderer and response",
+          "renderer path/OID/command authority is rejected before any blob output",
+          "refresh generation discards in-flight old diff instead of resurrecting source text",
+          "root grant revoke clears content view and restored grant requires a fresh file selection"
+        ],
+        "scope": "Bounded plaintext diff with known-sensitive-content heuristic; no universal secret detection, artifact/workingtree/owner/merge approval"
+      }
+    },
+    {
+      "mode": "project-registration",
+      "exitCode": 0,
+      "summary": {
+        "status": "PASS",
+        "electron": "45.6.1",
+        "node": "24.23.0",
+        "dialogAnswers": "main-only synthetic callbacks; native human dialog interaction not qualified",
+        "checks": [
+          "actual unregistered UI, bounded bridge and picker cancellation leave journal empty",
+          "outside approved root rejected before confirmation without path disclosure",
+          "native confirmation cancel records nothing",
+          "foreign webContents cannot open registration dialog through real preload IPC",
+          "same URL document reload during confirmation discards old registration",
+          "directory replaced during confirmation cannot register new inode",
+          "confirmed exact directory registration refreshes UI and persists across service restart",
+          "persisted metadata cannot restore revoked root grant after restart"
+        ]
+      }
+    },
+    {
+      "mode": "task-creation",
+      "exitCode": 0,
+      "summary": {
+        "status": "PASS",
+        "electron": "45.6.1",
+        "node": "24.23.0",
+        "dialogAnswers": "main-only synthetic answers; native human long-content rendering and owner authentication not qualified",
+        "checks": [
+          "actual registered UI exposes minimal agent/workflow catalog without accounts or launch",
+          "malformed authority and foreign actual preload never open native confirmation",
+          "cancelled native confirmation keeps form and creates no metadata",
+          "agent revision changes during confirmation invalidate plan with no partial rows",
+          "same URL reload during native await discards old task create",
+          "registered directory inode change before commit blocks task creation",
+          "confirmed creation flows through journal to selected task criteria with literal text and no worker launch",
+          "committed request retries after restart return same IDs without native dialog; payload conflicts cannot duplicate"
+        ]
+      }
+    },
+    {
+      "mode": "evidence",
+      "exitCode": 0,
+      "summary": {
+        "status": "PASS",
+        "electron": "45.6.1",
+        "node": "24.23.0",
+        "checks": [
+          "real fake-core handoffs project-scoped main IPC reaches evidence DTO and readonly React refs",
+          "renderer cannot choose filesystem refs/commands/project or turn digest into artifact/test proof",
+          "current grant revocation clears evidence and restoration requires fresh source read",
+          "late evidence response after document reload cannot restore stale refs",
+          "persisted evidence survives desktop restart without new provider execution",
+          "quota requested-completed stays quota transition and never displays test PASS",
+          "recovery control finish is counted separately and produces no fake handoff refs"
+        ]
+      }
+    },
+    {
+      "mode": "operator",
+      "exitCode": 0,
+      "summary": {
+        "status": "PASS",
+        "electron": "45.6.1",
+        "node": "24.23.0",
+        "hostQualification": "Main-only synthetic supervisor/dialog assertions with real coordinator/account-manager/SQLite. Not OS-stop or human owner identity proof; production host defaults unavailable.",
+        "checks": [
+          "production default missing supervisor previews exact plan but denies action before native confirmation",
+          "configured main host cancellation leaves reservation unchanged without supervisor",
+          "foreign actual preload and renderer-injected authority rejected before dialog or supervisor",
+          "changed context after native confirmation invalidates exact plan before supervisor",
+          "supervisor not-stopped is never synthesized from user confirmation",
+          "reload aborts pending supervision; ignored abort keeps operation blocked until actual settlement",
+          "actual UI native-confirm supervisor path commits audit/tombstone without launching or advancing work node",
+          "exact request survives journal restart without another confirmation/supervisor; different request conflicts"
+        ]
+      }
+    },
+    {
+      "mode": "review-control",
+      "exitCode": 0,
+      "summary": {
+        "status": "PASS",
+        "electron": "45.6.1",
+        "node": "24.23.0",
+        "checks": [
+          "production missing review authority disables UI and denies actual IPC before dialog",
+          "foreign actual preload and renderer authority injection rejected before dialog or hook",
+          "actual UI cancellation records no decision or new execution",
+          "reload during held native confirmation invalidates exact document before commit",
+          "current root permission revoked during confirmation blocks mutation and removes stale task",
+          "actual approve button persists exact analysis event without launching or enabling merge",
+          "lost response retry after restart resolves durable exact receipt without authority hook",
+          "actual recovery preview uses validated source plan, remains readonly and clears invalid source"
+        ],
+        "hostQualification": "Synthetic main-only synchronous authorization and native dialog answers; not human owner/artifact/worker-stop proof. Production authorization defaults unavailable; recovery readonly; native and merge disabled."
+      }
+    },
+    {
+      "mode": "worktree-registration",
+      "exitCode": 0,
+      "summary": {
+        "status": "PASS",
+        "electron": "45.6.1",
+        "node": "24.23.0",
+        "checks": [
+          "actual registered project exposes name-only worktree form; picker cancellation records nothing",
+          "project root and outside directory rejected before native confirmation",
+          "foreign actual preload and renderer-selected paths/IDs/authority denied before picker",
+          "reload during held picker invalidates old document without confirmation",
+          "selected directory inode replacement during confirmation blocks prepared metadata",
+          "actual form confirms and persists nested directory without creating Git or launching work",
+          "restart and reordered exact request resolve persisted ID without picker; conflict name denied",
+          "registered directory permission revoke blocks project, restoration requires fresh read"
+        ],
+        "scope": "Metadata registration only; synthetic main native-dialog answers; no Git creation/verification, owner identity, execution permission, native provider or merge."
+      }
+    },
+    {
+      "mode": "agent-role",
+      "exitCode": 0,
+      "summary": {
+        "status": "PASS",
+        "electron": "45.6.1",
+        "node": "24.23.0",
+        "checks": [
+          "production project grant exposes global readonly roles but never grants global mutation",
+          "foreign actual preload and renderer authority/secret extras denied before confirmation",
+          "cancel from actual role form records nothing",
+          "same URL reload during held confirmation discards old global mutation",
+          "root revoke during confirmation denies commit and clears stale registry after refresh",
+          "actual role create renders literal name and durable UUID without touching workflows",
+          "actual role edit preserves UUID and increments revision",
+          "actual agent creation binds role metadata without account binding or provider launch",
+          "role in use is rejected before native confirmation",
+          "agent edit/archive and subsequent role archive persist soft deletion and UUID history",
+          "restart resolves exact historical receipt with reordered fields and no global hook",
+          "agent detail displays scoped metadata refs and redacted binding history only",
+          "compact registry keeps native keyboard focus and readable metadata controls"
+        ],
+        "scope": "Global registry metadata CRUD with synthetic main-only authorization/native answers; project-scoped memory/checkpoint/rule refs, redacted binding refs. No human owner proof, account/provider/binding/permission or native/merge enablement."
+      }
+    },
+    {
+      "mode": "accounts",
+      "exitCode": 0,
+      "summary": {
+        "status": "PASS",
+        "electron": "45.6.1",
+        "node": "24.23.0",
+        "checks": [
+          "real global Accounts catalog shows provider and recorded auth flags without freshness or native authority",
+          "account detail renders assignment/history and excludes profile, operation IDs and auth refs",
+          "reconnect disconnect auth-refresh binding controls disabled with no mutation bridge",
+          "foreign actual preload and renderer auth/path/project authority injection rejected",
+          "unknown signed-out archived and quota/pending state labels remain recorded, literal text never HTML",
+          "current project revoke clears catalog/detail and late old detail cannot resurrect after refresh",
+          "reopen preserves recorded state and pending row without provider refresh or auth mutation",
+          "compact Accounts layout keeps native keyboard focus and clear unavailable controls"
+        ],
+        "scope": "Recorded global account metadata only; no profile materialization, provider/auth/account/binding mutation, live quota/worker/identity proof; native and merge disabled."
+      }
+    },
+    {
+      "mode": "rules",
+      "exitCode": 0,
+      "summary": {
+        "status": "PASS",
+        "electron": "45.6.1",
+        "node": "24.23.0",
+        "checks": [
+          "actual rule catalog scopes shared/current-project metadata and redacts approval/foreign content",
+          "actual detail/history preserves old version literal text and verified hashes without HTML execution",
+          "parent current-catalog preview is distinct from actual child historical pin",
+          "current catalog conflict blocks whole parent preview while old worker pin remains immutable",
+          "foreign preload and injected lifecycle/permission/task selectors rejected before rule source access",
+          "root revocation clears details/pins and delayed preview cannot resurrect after refresh",
+          "reopen retains same execution pin and archived/current versions without migration",
+          "compact Rules navigation has keyboard focus and lifecycle unavailable explanation"
+        ],
+        "scope": "Readonly scoped rule versions/parent current-catalog preview/historical child pins, no lifecycle/context/provider/file mutation or admission/OS grant/native/merge enablement."
+      }
+    },
+    {
+      "mode": "rule-lifecycle",
+      "exitCode": 0,
+      "summary": {
+        "status": "PASS",
+        "electron": "45.6.1",
+        "node": "24.23.0",
+        "checks": [
+          "production missing authorizer keeps editor readonly and mutation unavailable",
+          "foreign preload and renderer authority fields rejected before confirmation",
+          "actual form cancellation writes nothing or invokes authorizer",
+          "actual editor saves plaintext draft without publishing",
+          "actual approve publishes exactly once and preserves historical child pin",
+          "actual verified version load and discard never publish version two",
+          "actual exact hash archive preserves old approval receipt and pin",
+          "dialog race rejects stale plan and root revocation clears details",
+          "reopen replays historical receipts without new confirmation or pin migration",
+          "lost commit response locks new writes and exact UI retry reconciles without duplicate draft",
+          "compact editor keyboard focus, native and merge gates and unavailable migration"
+        ],
+        "scope": "Controlled local metadata lifecycle with synthetic host, no migration/provider/file execution or native/merge"
+      }
+    },
+    {
+      "mode": "completion",
+      "exitCode": 0,
+      "summary": {
+        "status": "PASS",
+        "electron": "45.6.1",
+        "node": "24.23.0",
+        "checks": [
+          "required ten sidebar destinations are keyboard reachable with current-page state",
+          "Dashboard derives actual recorded states with read time and no fabricated progress",
+          "Projects destination reuses registered main-granted worktree view",
+          "Logs are selected-run bounded metadata and never expose approval/profile/content",
+          "Tasks retains literal requirements/criteria and opens recovery details with disabled confirmation",
+          "Workflow editor validates core graph even when publish authority is unavailable",
+          "Settings reports actual disabled capabilities and VI/EN labels and system states switch",
+          "English loading and safe error clear stale Dashboard content; refresh restores data",
+          "New bridge rejects foreign preload and renderer-selected scope or owner authority",
+          "Visual node insertion fails validation while required routes are missing",
+          "Visual edge editing inserts Designer between analysis review and development and validates",
+          "Native cancel publishes nothing then confirmed version preserves current run pin",
+          "Published workflow is available to real task creation with pinned criteria and no launch",
+          "Workflow publish replay survives reopen without another dialog and preserves old runs",
+          "Compact all-screen navigation preserves focus, labels and no document overflow"
+        ],
+        "scope": "E07 closing desktop navigation/recorded dashboard/project/task/graph editor/log/settings/VI-EN/recovery unavailable gates; no native/merge/real supervisor or release qualification"
+      }
+    }
+  ]
+}

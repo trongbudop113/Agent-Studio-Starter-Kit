@@ -1,0 +1,23 @@
+{
+  "recordedAt": "2026-11-29T09:13:10.454Z",
+  "node": "v24.22.3",
+  "platform": "darwin",
+  "arch": "arm64",
+  "records": [
+    {
+      "id": "build",
+      "command": "node node_modules/typescript/lib/tsc.js -b --pretty false",
+      "exitCode": 0,
+      "status": "PASS",
+      "durationMs": 63
+    },
+    {
+      "id": "typecheck",
+      "command": "node node_modules/typescript/lib/tsc.js -p tsconfig.tests.json --noEmit --pretty false",
+      "exitCode": 2,
+      "status": "FAIL",
+      "durationMs": 630
+    }
+  ],
+  "status": "FAIL"
+}

@@ -1,0 +1,798 @@
+--- /dev/null
++++ b/CHANGELOG.md
+@@ -0,0 +1,24 @@
++# Changelog
++- v1.0-spec: initial agreed baseline; no implementation or PoC executed.
++- 2026-11-28 Phase 0: Codex test-profile evidence, fixture sandbox isolation and durable checkpoint candidate recorded under poc/; historical blocker reports retained.
++- 2026-11-28 Phase 1 foundation: owner-authorized Provider SDK/core, injected registry, fake adapter, SQLite execution journal, contract/integration tests and reproducible TypeScript toolchain. Claude tests deferred by owner; real adapters disabled. Independent Phase 1 QA not yet executed.
++- 2026-11-28 Phase 1 Codex candidate: official App Server stdio adapter, pinned managed launcher, native auth/status/stream/cancel/resume, bounded protocol/process cleanup and fail-closed profile locks. Independent foundation/Codex QA now PASS after fixes; authorized test-b live smoke and clean offline reproduction PASS. Default real-provider registry disabled, sandbox unknown; Claude remains deferred. Historical initial QA-unavailable status retained in its evidence.
++- 2026-11-28 Phase 1 integration: explicit runtime composition connects CodexAdapter to ExecutionService/injected SQLite journal; real stdio-process fixtures verify persist-before-delivery, reopen metadata, quota pause across restart without launch/fallback, scoped cancel/peer and cleanup, abort/early return/deadline and auth/provenance errors. No real-provider enablement or Phase 2.
++- 2026-11-28 Phase 2: owner-approved E03 headless UUID role/agent/account metadata registries, optimistic revisions/archive, transactional binding history/approval references, persisted managed-mode admission, role snapshots, explicit injected auth/status and account-operation locks, quota/reassignment guards. SQLite v1→v2 migration and multi-process/Codex-process-fixture tests; real providers remain default-disabled, Claude deferred.
++- 2026-11-28 Phase 2 extension: owner-requested Claude/Gemini headless JSONL adapter candidates with verified-host injection and default-disabled status, explicit local cleanup contract, DB v3 stale-account-operation reconciliation receipts/revision fencing and managed shutdown. No real CLI install/auth/account/model run, API billing or Phase 3.
++- 2026-11-28 Phase 2 managed CLI host candidate: exact version/help/entrypoint SHA verification in empty profiles, canonical private profile/workspace/config guards, explicit env/stdin, cross-instance file locks and scoped Claude native auth-status metadata. Gemini identity remains unknown; fixture-only validation, real provider enablement still gated.
++- 2026-11-28 Phase 2 gate closed in the approved headless/candidate/lifecycle scope: same-reviewer final auth-fencing QA, developer and clean-copy build/typecheck/173 tests PASS. Five independent auth negatives added; no implementation changes in closing run. Real-provider/release gates retained; no Phase 3, merge or deployment.
++- 2026-11-28 Phase 3 started with owner approval (ADR012): immutable scoped context versions/hash/budget, SQLite schema4 checkpoint index/recovery claims, fsynced content-addressed artifacts/manifests and pending-hardlink crash reconciliation, portable recovery readback/receipt and atomic context/source-execution fences. Real providers remain disabled; no Phase4/release.
++- 2026-11-28 Phase 3 backup/retention: allowlisted checkpoint JSON export with external digest/scope/schema/hash verification, exclusive private backup files, clean inspection-only restore without DB/admission/claims, approved plan-hash retention metadata keeping latest/claimed checkpoints. No physical purge or credential/profile/database recursive copy.
++- 2026-11-28 Phase 3 readback/token budget: injected trusted counter/readback orchestration, immutable budget/output reserve, lifecycle cancellation/cleanup and schema6 durable prompt/binding admission proof. Synthetic fixtures only; native tokenizer/model/output enforcement and live adoption remain gated.
++- 2026-11-28 Phase 3 execution controls: optional strict model/config/output/tool support contract, prelease core and journal proof fences, schema7 persistent controls, forbidden event/usage violation detection and cancel-after-launch guard. Fake opt-in fixture byte cap; native candidates explicitly reject unsupported controls before host open. No real-provider enablement/Phase4.
++- 2026-11-28 Phase 3 native qualification: official-doc matrix and empty-profile Codex version/schema evidence; strict native tokenizer/model/output/tool qualification remains BLOCKED. Claude managed host/preset add required deny-all tool argument with existing empty built-ins/strict MCP guards; process-fixture QA only, no account/model/API enablement or Phase4.
++- 2026-11-28 Phase 3 recovery policy: fixed hardcoded trusted-fixture upgrade; schema8 immutable source policy, legacy untrusted defaults, fresh sandbox assertion/current capability checks and source-ID fencing before readback/claim/admission. Historical pre-fix QA FAIL preserved; no native enablement/Phase4.
++- 2026-11-28 Phase 3 headless closed under ADR013: cross-provider process portability, bounded live memory adoption with planCAS/audit/publicationbarrier/semanticreplay guard,293tests + isolated QA PASS. Native gates remain disabled; no full DB/account restore. Phase4 activated under ADR014 with pure immutable rules/effective preview/conflict/pinning foundation; persistence/admission integration pending.
++- 2026-11-28 Phase4 persistence/admission: schema10 immutable rule catalog/taskworkflow/execution snapshots, publishCAS/mandatoryfloor/stickyrequired, authoritative pin check aftercaps in beginTX and checkpoint/recovery fences. Real native rules unsupported/disabled; noPhase5.
++- 2026-11-29 Phase4 lifecycle/migration: schema11 immutable drafts/one-shot approve-or-discard, optional archive CAS/mandatory floor, approved exact-plan memory rule-hash migration with immutable audit and fresh-execution barrier. Native disabled; no Phase5. QA dependency-copy provenance is separate from cold installation.
++- 2026-11-29 Phase4 host gateway: immutable instruction envelope, execution-bound default-deny tools, rule/host policy and allowlist enforcement, private bounded file IO, per-instance effect reservations and unknown-outcome/cleanup fencing. Core/journal synthetic process integration and independent isolated QA; native/merge remain disabled, durable reconciliation pending.
++- 2026-11-29 Phase4 durable actions: schema12 immutable intent/outcome/reconciliation receipts, execution lease/pin/tools checks before committed reservation, permanent per-task effect hashes and unresolved task/recovery gates. SIGKILL, managed core/quota and independent negative QA cover restart/replay/ack failure. No automatic replay or signed supervisor authority; native/merge remain off.
++- 2026-11-29 Phase4 acceptance audit: consolidated E05/AC evidence matrix and remaining native/OS/approval gates; G05 tracks missing general fresh-run memory/decision input binding separately from recovery proof. Verified existing checkpoint/source/evidence hashes and historical383-test results; docs-only review, no new runtime test run or phase-transition approval.
++- 2026-11-29 Phase4 G05: schema13 execution-bound mandatory context framing/preparation metadata and atomic latest-memory/input-hash admission proof; no-memory legacy preserved, full recovery proof keeps exact counted bytes. Developer/isolatedQA400PASS, late admission SQL rollback coverage completed; headless closure satisfies owner conditional Phase5 request, native/product gates remain separate.
++- 2026-11-29 Phase5 foundation candidate: immutable canonical graph/version validation, stable role/agent selectors, explicit failure/approval routes and bounded retry metadata. Three independent negative routing failures fixed; independent candidate418PASS. Final isolated independent sign-off pending reviewer credits; no workflow execution/persistence/XState yet.
+--- /dev/null
++++ b/DECISIONS.md
+@@ -0,0 +1,71 @@
++# Decision register
++| ID | Decision | Status |
++|---|---|---|
++| ADR-001 | Agent Studio; macOS-first Electron, React, TypeScript, Node, SQLite | Approved baseline |
++| ADR-002 | Provider adapters; Codex first, Claude next, Gemini future | Approved baseline; feasibility pending |
++| ADR-003 | Agent identity and memory independent of account/provider | Approved |
++| ADR-004 | Dynamic roles and versioned workflows | Approved |
++| ADR-005 | XState orchestration; Git worktrees | Approved baseline |
++| ADR-006 | No mandatory API key where authorized subscription integration exists | Conditional on provider policy |
++| ADR-007 | Human approval before merge and material decision changes | Approved |
++| ADR-008 | Recovery uses portable context, not hidden reasoning | Approved |
++New ADR: ID, date, context, options, decision, consequences, owner approval. Never silently overwrite approved decisions.
++
++## ADR-009 — Phase 1 authorization and Claude deferral
++
++- Date: 2026-11-28 (Asia/Ho_Chi_Minh).
++- Context: Phase 0 has qualified Codex runtime evidence and independently tested isolation/durable-checkpoint candidates. Claude technical verification and final combined QA remain incomplete.
++- Owner instruction: “tôi chưa có tài khoản nên test lại sau. tiếp phase 1 nha”.
++- Decision: Owner approves starting Phase 1 Provider SDK/core and explicitly defers Claude account testing. Preserve historical Phase 0 BLOCKED findings; this is permission to proceed with recorded exceptions, not a retroactive test PASS.
++- Scope: typed provider contract, injected registry, fake adapter contract tests and durable execution core. Claude remains disabled; no Claude installation/account test/API billing is authorized or inferred. Codex production adapter enablement still requires verified policy and enforcement capabilities.
++- Consequences: Phase 0 limitations stay tracked; no release, merge, deployment or Phase 2 permission follows from this approval. Independent QA is still required at milestones.
++- Status: Owner-approved transition/scope; ADR-001–008 remain unchanged.
++
++## ADR-010 — Phase 2 authorization
++
++- Date: 2026-11-28 (Asia/Ho_Chi_Minh).
++- Owner instruction: “tiếp phase 2”, sau đề xuất account/role/agent registry, UUID ổn định, binding transactional/history và quota guard.
++- Decision: bắt đầu E03 theo phase2/PLAN.md; owner chấp nhận chuyển gate từ kết quả Phase 1 đã báo cáo (91 tests và scoped independent QA PASS), không suy thành release approval.
++- Scope: headless registry và managed execution integration; giữ Codex disabled mặc định, untrusted blocked và Claude deferred. Không sửa ADR-001–009 hoặc tự cấp Phase 3/merge/deploy.
++- Status: Owner-approved transition; mọi hạn chế/evidence lịch sử giữ nguyên.
++
++## ADR-011 — Claude/Gemini candidate và tiếp tục Phase 2 lifecycle
++
++- Date: 2026-11-28 (Asia/Ho_Chi_Minh).
++- Owner yêu cầu bổ sung Claude/Gemini; sau clarification chọn “Hoàn thiện Phase 2: phục hồi stale auth operation và lifecycle”.
++- Scope: adapter candidates qua CLI JSONL/documented protocol, tests fixture và stale-operation/lifecycle reconciliation; không Phase 3. Policy, binary/config/auth và identity thật vẫn là gate trước enablement.
++- Không suy yêu cầu thành API billing, token collection, OAuth routing hoặc real-account tests/install chưa được cho phép; Claude account test vẫn chưa có. Provider thật default disabled và untrusted blocked.
++- Giữ nguyên ADR-001–010 và evidence cũ; gate release/merge/deploy không đổi.
++
++## ADR-012 — Phase 3 authorization
++
++- Date: 2026-11-28 (Asia/Ho_Chi_Minh).
++- Owner instruction: “bắt đầu Phase 3”, sau Phase2 scoped closure173tests + independent QA.
++- Decision: bắt đầu E04 memory/checkpoint/recovery headless, giữ context/agent/task độc lập account/provider; immutable version/hash, scope checks, durable checkpoint publication và recovery readback/reconciliation gates. Không automatic side-effect replay hoặc quota bypass.
++- Không mở gate real provider/Claude/Gemini auth/isolation, không Phase4/rule engine/workflow/UI/release/merge/deploy. Những hạn chế/evidence Phase0–2 giữ nguyên.
++- Status: Owner-approved phase transition; approved baseline ADR001–011 không đổi.
++
++## ADR-013 — Conditional Phase 4 transition after headless Phase 3 QA
++
++- Date: 2026-11-28 (Asia/Ho_Chi_Minh).
++- Owner yêu cầu giải quyết Phase3 rồi Phase4; sau giải thích native tokenizer/enforcement/account blockers, owner chọn “Đồng ý: giữ native tắt, chuyển sau khi QA headless đạt”.
++- Decision: hoàn tất cross-provider portability và bounded backup memory adoption vào existing live journal, chốt independent headless QA rồi bắt đầu E05/rule engine Phase4. Native qualification là gate riêng trước enablement, không bị đổi thành PASS.
++- Backup adoption giữ target ledger/claims/policy, chỉ approved memory trong scope hiện có; không full DB/account disaster restore, không credential import hay automatic execution. Physical purge không được cấp quyền từ transition này.
++- Không approval real-provider/API/billing/auth mới, release/merge/deploy, Phase5/workflow/UI hoặc bỏ mandatory permission enforcement ngoài model. ADR001–012 và evidence cũ giữ nguyên.
++- Status: owner-approved scope exception/conditional transition; phase switch chỉ sau headless QA PASS.
++
++## ADR-014 — Phase 4 activation
++
++- Date: 2026-11-28 (Asia/Ho_Chi_Minh).
++- ADR013 condition satisfied: Phase3 developer và independent isolated clean-copy build/typecheck293testsPASS, checkpoint phase3/completion/results/checkpoint.json, QA headless scoped signoff.
++- Decision: activate owner-authorized Phase4 E05 on codex/phase-4-rule-engine. First milestone pure immutable rule versions/effective preview/conflict/pinning, then persistence and execution integration; not whole Phase4 completion.
++- Native remains disabled/qualification BLOCKED; no Phase5/workflow/UI/release/merge/deploy or new auth/API/billing scope. This records execution of existing owner approval, not independent approval by agent.
++
++## ADR-015 — Conditional Phase 5 headless activation
++
++- Date: 2026-11-29 (Asia/Ho_Chi_Minh).
++- Owner instruction: “nếu done thì tiếp tục phase 5”, sau acceptance review Phase4 và G05 còn mở.
++- Condition satisfied: G05 authoritative fresh-run memory/input binding đã implemented; developer và independent isolated build/typecheck400testsPASS, checkpoint phase4/context/results/checkpoint.json. E05 headless được chốt trong phạm vi đã kiểm chứng, không tuyên bố native/product qualification.
++- Decision: thực hiện conditional owner instruction bằng E06 headless trên codex/phase-5-workflow. Mốc đầu pure immutable workflow graph/version validation; durable run orchestration sử dụng XState theo ADR005 ở mốc sau, không thay bằng custom executor.
++- Scope carries forward native-disabled restrictions: G01 native mapping, G02 OS/process/credential isolation và G03 real approval authority còn gate trước enablement/feature tương ứng. Không native account/model/network test, API/billing, UI, positive Git merge, release/deploy hoặc Phase6 approval mới.
++- Consequences: không đổi approved requirements/ADR001–014 hoặc rewrite evidence cũ; Phase5 foundation không được gọi workflow runtime/E2E/wholePhase5 PASS. Independent QA/checkpoint tiếp tục bắt buộc.
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,90 @@
++# Agent Studio — Starter Kit v1.0
++Desktop macOS-first, local-first, multi-provider. Specification with headless provider/core and Phase 2 registry implementation; desktop UI is not implemented.
++
++## Current implementation — Phase 5 workflow foundation candidate
++
++Phase 4 headless now includes G05 fresh-run mandatory memory/decision framing and atomic input admission proof, with400 tests and independent isolated QA. See [status and remaining gates](phase4/STATUS.md), [G05 report](phase4/context/REPORT.md), [QA](phase4/context/QA-REPORT.md) and [checkpoint](phase4/context/results/checkpoint.json). Owner conditionally requested Phase5 after completion; native mapping/OS isolation/real approval authority remain gated and are not reclassified as PASS.
++
++Phase 2 headless/candidate/lifecycle gate is closed after independent auth-fencing QA;
++build, typecheck and 173 tests passed. See [final report](phase2/FINAL-REPORT.md),
++[final QA](phase2/hosts/AUTH-FENCING-QA.md) and [checkpoint](phase2/results/final-checkpoint.json).
++Real-provider enablement remains gated. Owner approved Phase 3 memory/checkpoint/recovery (ADR-012).
++The first headless milestone adds immutable scoped context versions, byte-budget admission, durable checkpoints
++and one-shot portable recovery with readback/reconciliation fences. See [Phase 3 report](phase3/REPORT.md)
++and [independent QA](phase3/QA-REPORT.md).
++The next milestone adds allowlisted portable backup/inspection restore and retention archive plans;
++see [backup/retention report](phase3/backup/REPORT.md).
++
++Owner approved Phase 2 on 2026-11-28 (ADR-010); Claude live-account testing remains deferred; candidate Claude/Gemini adapters and Phase 2 lifecycle follow ADR-011.
++The repository now includes a TypeScript Provider SDK, injected registry, fake provider,
++execution service and SQLite execution journal. This is a headless foundation, not the desktop application.
++An opt-in Codex App Server adapter now has fixture QA and authorized real-account streaming/resume/cancel evidence.
++The default registry keeps real providers disabled. Claude/Gemini JSONL candidates require a verified injected host;
++Managed CLI host candidates now pin executable/version/flags, private profiles and settings with cross-instance locks;
++Claude native-shape status and Gemini unknown identity are covered by fixtures.
++No real CLI installation/auth or account identity is claimed. See the [managed-host report](phase2/hosts/REPORT.md)
++and [provider/lifecycle report](phase2/providers/REPORT.md).
++Explicit composition via `@agent-studio/runtime` connects the Codex adapter to an injected execution journal.
++Process-fixture integration covers durable audit metadata, quota pause across restart and scoped cancellation.
++See [integration report](phase1/INTEGRATION-REPORT.md), [Codex milestone report](phase1/CODEX-REPORT.md)
++and the separate [integration QA](phase1/INTEGRATION-QA.md).
++Phase 2 adds UUID-based account/role/agent registries and transactional binding history in the journal DB,
++with managed execution admission, pinned role snapshots and quota guards.
++See [Phase 2 report](phase2/REPORT.md), [plan](phase2/PLAN.md) and [independent QA](phase2/QA-REPORT.md).
++Phase 0/1 evidence remains in its original locations.
++
++Use Node 24.10+ within the 24.x line. With npm installed:
++
++```sh
++npm ci --ignore-scripts
++npm run check
++npm run demo
++node scripts/demo.mjs quota
++node scripts/demo.mjs cancel
++node scripts/phase2-demo.mjs
++node scripts/phase2-demo.mjs quota
++node scripts/phase2-demo.mjs cancel
++node scripts/phase3-demo.mjs
++node scripts/phase3-backup-demo.mjs
++node scripts/phase3-readback-demo.mjs
++```
++
++If this host has Node but no npm, `python3 scripts/bootstrap-dev.py` installs the pinned
++workspace dev dependencies using integrity-checked npm in a private temporary directory.
++It needs public registry access, reads no user npm configuration and runs no install scripts.
++Then use `node scripts/check.mjs` and `node scripts/demo.mjs` directly.
++
++`check` performs a real compiler build, typechecks tests and runs contract/integration tests.
++The demos use only synthetic profiles/tasks and temporary local databases; no model or account login occurs.
++Plans, results, limitations and the independent-QA status are recorded in [phase1/REPORT.md](phase1/REPORT.md).
++
++## Start
++1. Extract into a new Git repository. Open it in Codex.
++2. Read AGENTS.md, DECISIONS.md and all docs. Paste prompts/MASTER-PROMPT.md.
++3. Execute only Phase 0 in TECHNICAL-POC.md; report evidence and wait for explicit approval.
++4. Never commit credentials or real account identifiers. Use authorized test accounts and a disposable repository.
++Documentation is in Vietnamese with English technical identifiers. Roadmap is indicative, not a delivery commitment.
++
++Phase 3 trusted readback/token-budget orchestration adds frozen budgets, readback cleanup and durable prompt/binding admission proofs. See [report](phase3/readback/REPORT.md), [plan](phase3/readback/PLAN.md) and [independent QA](phase3/readback/QA-REPORT.md). Native tokenizer/model/output enforcement is not enabled; demo counters use synthetic byte units. Legacy byte-budget recovery remains available to trusted callers. This milestone does not close all Phase 3.
++
++Phase 3 execution-controls contracts now pin model/configuration/output/tool mode before admission and persist them in SQLite schema7. Readback recovery requires advertised support; unsupported native candidates reject controls before launch. See [controls report](phase3/controls/REPORT.md), [plan](phase3/controls/PLAN.md) and [independent QA](phase3/controls/QA-REPORT.md). These trusted contracts do not verify a native tokenizer or provide an OS tool sandbox.
++
++Phase 3 native qualification now records an empty-profile Codex schema probe and an [official-documentation matrix](phase3/native/MATRIX.md). Native tokenizer/control enablement remains blocked. Claude managed-host composition adds a required deny-all tool flag alongside empty built-ins/strict MCP configuration; see [report](phase3/native/REPORT.md) and [independent QA](phase3/native/QA-REPORT.md). Fixture sign-off does not certify official CLI enforcement.
++
++Phase 3 recovery now preserves immutable source trust in SQLite schema8 and resets sandbox attestation for each recovery. Unknown legacy policy defaults to untrusted; coordinator preflight and journal admission block trust upgrades or missing current sandbox verification. See [policy report](phase3/policy/REPORT.md), [plan](phase3/policy/PLAN.md) and [independent QA](phase3/policy/QA-REPORT.md). Application assertions still require real external permission enforcement.
++
++See the consolidated [Phase 3 status and remaining gates](phase3/STATUS.md) before planning further work or requesting a phase transition.
++
++Phase 3 headless gate is closed under owner-approved ADR013 with 293 tests and independent isolated QA: [completion report](phase3/completion/REPORT.md), [QA](phase3/completion/QA-REPORT.md), [checkpoint](phase3/completion/results/checkpoint.json). Native qualification remains disabled/blocked; backup adoption is existing-scope memory restore, not full DB/account disaster recovery.
++
++Phase 4 starts with `@agent-studio/rule-engine`: immutable hashed versions, scope selection, deterministic effective preview/pin and fail-closed conflicts/typed permission declarations. That first milestone was a pure foundation; persistence and execution admission are implemented in the next milestone described below. See [plan](phase4/PLAN.md), [report](phase4/REPORT.md) and [QA](phase4/QA-REPORT.md). Demo: `node scripts/phase4-demo.mjs`.
++
++Phase 4 persistence/admission now adds SQLite schema10 immutable rule versions, sticky managed rule admission, agent-derived scope preview and atomic execution pins after capability checks. Checkpoint/recovery enforce source/context rule pins; native adapters reject unsupported rules. See [persistence report](phase4/persistence/REPORT.md), [plan](phase4/persistence/PLAN.md) and [independent QA](phase4/persistence/QA-REPORT.md). Demo: `node scripts/phase4-persistence-demo.mjs`. Host/OS enforcement and signed approval authority remain separate gates.
++
++Phase 4 lifecycle now provides append-only drafts, hash-bound approve/discard decisions, optional rule archival and approved memory rule-hash migration with a fresh-execution publication barrier. Existing pins/claims remain unchanged. See [lifecycle report](phase4/lifecycle/REPORT.md), [plan](phase4/lifecycle/PLAN.md) and [independent QA](phase4/lifecycle/QA-REPORT.md). Demo: `node scripts/phase4-lifecycle-demo.mjs`. Approval references remain trusted application contracts, not signed authority.
++
++Phase 4 host mapping adds an immutable instruction envelope and execution-bound action gateway with default-disabled tools, typed permission/host policy checks, exact allowlists, bounded private file actions and unknown-outcome/cleanup fencing. Core/journal integration uses synthetic JSONL fixtures. See [report](phase4/host/REPORT.md), [independent QA](phase4/host/QA-REPORT.md) and [checkpoint](phase4/host/results/checkpoint.json). Reservations remain per-instance; durable effect reconciliation, OS enforcement and native qualification remain separate gates.
++
++Phase 4 durable actions now adds schema12 append-only intents/outcomes/reconciliation, commit-before-effect dispatch, current lease/pin/tools validation and pending/unknown gates across task admission and recovery. Injected ledger callers can require durability explicitly; legacy gateways remain memory-only. Effect fingerprints stay consumed after reconciliation, including not-applied, so no automatic replay is permitted. See [report](phase4/actions/REPORT.md), [independent QA](phase4/actions/QA-REPORT.md) and [checkpoint](phase4/actions/results/checkpoint.json). Trusted supervisor receipts still require actual worker termination and effect inspection outside the model; native and merge remain disabled.
++
++Phase 5 now has a pure immutable workflow graph/version validator and default role-ID flow, under ADR015. See [plan](phase5/PLAN.md), [report](phase5/REPORT.md), [QA status](phase5/QA-REPORT.md) and [checkpoint](phase5/results/checkpoint.json). Independent candidate418 tests passed; final independent sign-off remains pending because the reviewer workspace ran out of credits. Persistence/run pinning and XState execution have not started; native/merge remain disabled.
+--- /dev/null
++++ b/package-lock.json
+@@ -0,0 +1,229 @@
++{
++  "name": "agent-studio",
++  "version": "0.1.0",
++  "lockfileVersion": 3,
++  "requires": true,
++  "packages": {
++    "": {
++      "name": "agent-studio",
++      "version": "0.1.0",
++      "workspaces": [
++        "packages/provider-sdk",
++        "packages/agent-core",
++        "packages/database",
++        "packages/providers/fake",
++        "packages/providers/codex",
++        "packages/runtime",
++        "packages/account-manager",
++        "packages/providers/headless",
++        "packages/providers/claude-code",
++        "packages/providers/gemini",
++        "packages/memory-engine",
++        "packages/checkpoint-engine",
++        "packages/rule-engine",
++        "packages/workflow-engine"
++      ],
++      "devDependencies": {
++        "@types/node": "24.10.1",
++        "typescript": "5.9.3"
++      },
++      "engines": {
++        "node": ">=24.10.0 <25"
++      }
++    },
++    "node_modules/@agent-studio/account-manager": {
++      "resolved": "packages/account-manager",
++      "link": true
++    },
++    "node_modules/@agent-studio/agent-core": {
++      "resolved": "packages/agent-core",
++      "link": true
++    },
++    "node_modules/@agent-studio/checkpoint-engine": {
++      "resolved": "packages/checkpoint-engine",
++      "link": true
++    },
++    "node_modules/@agent-studio/database": {
++      "resolved": "packages/database",
++      "link": true
++    },
++    "node_modules/@agent-studio/memory-engine": {
++      "resolved": "packages/memory-engine",
++      "link": true
++    },
++    "node_modules/@agent-studio/provider-claude-code": {
++      "resolved": "packages/providers/claude-code",
++      "link": true
++    },
++    "node_modules/@agent-studio/provider-codex": {
++      "resolved": "packages/providers/codex",
++      "link": true
++    },
++    "node_modules/@agent-studio/provider-fake": {
++      "resolved": "packages/providers/fake",
++      "link": true
++    },
++    "node_modules/@agent-studio/provider-gemini": {
++      "resolved": "packages/providers/gemini",
++      "link": true
++    },
++    "node_modules/@agent-studio/provider-headless": {
++      "resolved": "packages/providers/headless",
++      "link": true
++    },
++    "node_modules/@agent-studio/provider-sdk": {
++      "resolved": "packages/provider-sdk",
++      "link": true
++    },
++    "node_modules/@agent-studio/rule-engine": {
++      "resolved": "packages/rule-engine",
++      "link": true
++    },
++    "node_modules/@agent-studio/runtime": {
++      "resolved": "packages/runtime",
++      "link": true
++    },
++    "node_modules/@types/node": {
++      "version": "24.10.1",
++      "resolved": "https://registry.npmjs.org/@types/node/-/node-24.10.1.tgz",
++      "integrity": "sha512-GNWcUTRBgIRJD5zj+Tq0fKOJ5XZajIiBroOF0yvj2bSU1WvNdYS/dn9UxwsujGW4JX06dnHyjV2y9rRaybH0iQ==",
++      "dev": true,
++      "license": "MIT",
++      "dependencies": {
++        "undici-types": "~7.16.0"
++      }
++    },
++    "node_modules/typescript": {
++      "version": "5.9.3",
++      "resolved": "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz",
++      "integrity": "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==",
++      "dev": true,
++      "license": "Apache-2.0",
++      "bin": {
++        "tsc": "bin/tsc",
++        "tsserver": "bin/tsserver"
++      },
++      "engines": {
++        "node": ">=14.17"
++      }
++    },
++    "node_modules/undici-types": {
++      "version": "7.16.0",
++      "resolved": "https://registry.npmjs.org/undici-types/-/undici-types-7.16.0.tgz",
++      "integrity": "sha512-Zz+aZWSj8LE6zoxD+xrjh4VfkIG8Ya6LvYkZqtUQGJPZjYl53ypCaUwWqo7eI0x66KBGeRo+mlBEkMSeSZ38Nw==",
++      "dev": true,
++      "license": "MIT"
++    },
++    "packages/account-manager": {
++      "name": "@agent-studio/account-manager",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/agent-core": "0.1.0",
++        "@agent-studio/database": "0.1.0",
++        "@agent-studio/provider-sdk": "0.1.0",
++        "@agent-studio/rule-engine": "0.1.0"
++      }
++    },
++    "packages/agent-core": {
++      "name": "@agent-studio/agent-core",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/provider-sdk": "0.1.0",
++        "@agent-studio/rule-engine": "0.1.0"
++      }
++    },
++    "packages/checkpoint-engine": {
++      "name": "@agent-studio/checkpoint-engine",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/account-manager": "0.1.0",
++        "@agent-studio/database": "0.1.0",
++        "@agent-studio/memory-engine": "0.1.0",
++        "@agent-studio/provider-sdk": "0.1.0",
++        "@agent-studio/rule-engine": "0.1.0"
++      }
++    },
++    "packages/database": {
++      "name": "@agent-studio/database",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/agent-core": "0.1.0",
++        "@agent-studio/memory-engine": "0.1.0",
++        "@agent-studio/provider-sdk": "0.1.0",
++        "@agent-studio/rule-engine": "0.1.0"
++      }
++    },
++    "packages/memory-engine": {
++      "name": "@agent-studio/memory-engine",
++      "version": "0.1.0"
++    },
++    "packages/provider-sdk": {
++      "name": "@agent-studio/provider-sdk",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/rule-engine": "0.1.0"
++      }
++    },
++    "packages/providers/claude-code": {
++      "name": "@agent-studio/provider-claude-code",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/provider-headless": "0.1.0"
++      }
++    },
++    "packages/providers/codex": {
++      "name": "@agent-studio/provider-codex",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/provider-sdk": "0.1.0"
++      }
++    },
++    "packages/providers/fake": {
++      "name": "@agent-studio/provider-fake",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/provider-sdk": "0.1.0",
++        "@agent-studio/rule-engine": "0.1.0"
++      }
++    },
++    "packages/providers/gemini": {
++      "name": "@agent-studio/provider-gemini",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/provider-headless": "0.1.0"
++      }
++    },
++    "packages/providers/headless": {
++      "name": "@agent-studio/provider-headless",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/provider-sdk": "0.1.0",
++        "@agent-studio/rule-engine": "0.1.0"
++      }
++    },
++    "packages/rule-engine": {
++      "name": "@agent-studio/rule-engine",
++      "version": "0.1.0"
++    },
++    "packages/runtime": {
++      "name": "@agent-studio/runtime",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/agent-core": "0.1.0",
++        "@agent-studio/provider-codex": "0.1.0",
++        "@agent-studio/provider-sdk": "0.1.0"
++      }
++    },
++    "packages/workflow-engine": {
++      "name": "@agent-studio/workflow-engine",
++      "version": "0.1.0",
++      "dependencies": {
++        "@agent-studio/rule-engine": "0.1.0"
++      }
++    },
++    "node_modules/@agent-studio/workflow-engine": {
++      "resolved": "packages/workflow-engine",
++      "link": true
++    }
++  }
++}
+--- /dev/null
++++ b/package.json
+@@ -0,0 +1,43 @@
++{
++  "name": "agent-studio",
++  "version": "0.1.0",
++  "private": true,
++  "type": "module",
++  "engines": {
++    "node": ">=24.10.0 <25"
++  },
++  "packageManager": "npm@11.6.2",
++  "workspaces": [
++    "packages/provider-sdk",
++    "packages/agent-core",
++    "packages/database",
++    "packages/providers/fake",
++    "packages/providers/codex",
++    "packages/runtime",
++    "packages/account-manager",
++    "packages/providers/headless",
++    "packages/providers/claude-code",
++    "packages/providers/gemini",
++    "packages/memory-engine",
++    "packages/checkpoint-engine",
++    "packages/rule-engine",
++    "packages/workflow-engine"
++  ],
++  "scripts": {
++    "build": "node node_modules/typescript/lib/tsc.js -b",
++    "typecheck": "node node_modules/typescript/lib/tsc.js -p tsconfig.tests.json --noEmit",
++    "pretypecheck": "node node_modules/typescript/lib/tsc.js -b",
++    "pretest": "node node_modules/typescript/lib/tsc.js -b",
++    "test": "node --test tests/*.test.ts",
++    "check": "node scripts/check.mjs",
++    "demo": "node scripts/demo.mjs",
++    "demo:phase2": "node scripts/phase2-demo.mjs",
++    "demo:phase3": "node scripts/phase3-demo.mjs",
++    "demo:backup": "node scripts/phase3-backup-demo.mjs",
++    "demo:readback": "node scripts/phase3-readback-demo.mjs"
++  },
++  "devDependencies": {
++    "@types/node": "24.10.1",
++    "typescript": "5.9.3"
++  }
++}
+--- /dev/null
++++ b/packages/workflow-engine/package.json
+@@ -0,0 +1,8 @@
++{
++  "name":"@agent-studio/workflow-engine",
++  "version":"0.1.0",
++  "private":true,
++  "type":"module",
++  "exports":{".":{"types":"./dist/index.d.ts","import":"./dist/index.js"}},
++  "dependencies":{"@agent-studio/rule-engine":"0.1.0"}
++}
+--- /dev/null
++++ b/packages/workflow-engine/src/index.ts
+@@ -0,0 +1,77 @@
++import {createHash} from 'node:crypto';
++import type {Permissions} from '@agent-studio/rule-engine';
++export type Selector=Readonly<{kind:'role';roleId:string}|{kind:'agent';agentId:string}>;
++export type PauseReason='owner'|'failure'|'cancelled'|'quota'|'auth';
++export type WorkflowNode=Readonly<
++ {id:string;kind:'start'}|{id:string;kind:'done'}|{id:string;kind:'pause';reason:PauseReason}|
++ {id:string;kind:'work';selector:Selector;permissions:Permissions}|
++ {id:string;kind:'approval';purpose:'analysis'|'merge';binding:'artifact-hash'|'exact-commit'}>;
++export type Condition='next'|'completed'|'qa-failed'|'requirements-conflict'|'error'|'cancelled'|'quota'|'auth-required'|'approved'|'rejected';
++export interface WorkflowEdge {readonly from:string;readonly to:string;readonly on:Condition;readonly retry?:Readonly<{maxAttempts:number;exhausted:string}>}
++export interface WorkflowGraph {readonly start:string;readonly nodes:readonly WorkflowNode[];readonly edges:readonly WorkflowEdge[]}
++export interface WorkflowInput {readonly id:string;readonly projectId:string;readonly version:number;readonly approvalRef:string;readonly graph:WorkflowGraph}
++export interface WorkflowVersion extends WorkflowInput {readonly hash:string}
++export interface WorkflowCatalog {readonly roles:readonly string[];readonly agents:readonly string[]}
++const id=(v:unknown):v is string=>typeof v==='string'&&/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(v);
++function keys(v:unknown,allowed:readonly string[]):asserts v is Record<string,unknown>{if(!v||typeof v!=='object'||Array.isArray(v)||Object.keys(v).some(k=>!allowed.includes(k)))throw Error('WORKFLOW_SCHEMA_INVALID');}
++const digest=(v:unknown)=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
++const compare=(a:string,b:string)=>a<b?-1:a>b?1:0;
++const requiredWork=['completed','error','cancelled','quota','auth-required'] as const;
++const retryConditions=new Set(['qa-failed','requirements-conflict','rejected','error']);
++/** Pure graph validation only: no transition execution, permission grant or approval service. */
++export function validateWorkflow(source:WorkflowGraph,catalog:WorkflowCatalog):WorkflowGraph{
++ keys(catalog,['roles','agents']);for(const values of [catalog.roles,catalog.agents])if(!Array.isArray(values)||values.length>10000||values.some(v=>!id(v))||new Set(values).size!==values.length)throw Error('WORKFLOW_CATALOG_INVALID');
++ const roles=new Set(catalog.roles),agents=new Set(catalog.agents);
++ keys(source,['start','nodes','edges']);if(!id(source.start)||!Array.isArray(source.nodes)||source.nodes.length<2||source.nodes.length>128||!Array.isArray(source.edges)||source.edges.length>1024)throw Error('WORKFLOW_GRAPH_INVALID');
++ const nodes:WorkflowNode[]=source.nodes.map((node:WorkflowNode):WorkflowNode=>{
++  if(!id(node?.id))throw Error('WORKFLOW_NODE_INVALID');
++  switch(node.kind){
++   case 'start':case 'done':keys(node,['id','kind']);return Object.freeze({id:node.id,kind:node.kind});
++   case 'pause':keys(node,['id','kind','reason']);if(!['owner','failure','cancelled','quota','auth'].includes(node.reason))throw Error('WORKFLOW_PAUSE_INVALID');return Object.freeze({id:node.id,kind:'pause',reason:node.reason});
++   case 'approval':keys(node,['id','kind','purpose','binding']);if(node.purpose!=='analysis'&&node.purpose!=='merge'||node.binding!==(node.purpose==='merge'?'exact-commit':'artifact-hash'))throw Error('WORKFLOW_APPROVAL_BINDING_INVALID');return Object.freeze({id:node.id,kind:'approval',purpose:node.purpose,binding:node.binding});
++   case 'work':{
++    keys(node,['id','kind','selector','permissions']);const s=node.selector;let selector:Selector;keys(s,s?.kind==='role'?['kind','roleId']:['kind','agentId']);
++    if(s.kind==='role'){if(!id(s.roleId)||!roles.has(s.roleId))throw Error('WORKFLOW_ROLE_UNAVAILABLE');selector=Object.freeze({kind:'role',roleId:s.roleId});}
++    else if(s.kind==='agent'){if(!id(s.agentId)||!agents.has(s.agentId))throw Error('WORKFLOW_AGENT_UNAVAILABLE');selector=Object.freeze({kind:'agent',agentId:s.agentId});}else throw Error('WORKFLOW_SELECTOR_INVALID');
++    const p=node.permissions;keys(p,['write','commands','network','merge']);if(!['write','commands','network'].every(k=>['allow','deny'].includes(p[k as keyof Permissions]))||p.merge!=='deny')throw Error('WORKFLOW_PERMISSION_INVALID');
++    return Object.freeze({id:node.id,kind:'work',selector,permissions:Object.freeze({network:p.network,write:p.write,commands:p.commands,merge:'deny'})});
++   }
++   default:throw Error('WORKFLOW_NODE_INVALID');
++  }
++ }).sort((a,b)=>compare(a.id,b.id));
++ const byId=new Map(nodes.map(n=>[n.id,n]));if(byId.size!==nodes.length||byId.get(source.start)?.kind!=='start'||nodes.filter(n=>n.kind==='start').length!==1||!nodes.some(n=>n.kind==='done'))throw Error('WORKFLOW_START_OR_NODE_CONFLICT');
++ const edgeKeys=new Set<string>();const edges:WorkflowEdge[]=source.edges.map((e:WorkflowEdge):WorkflowEdge=>{
++  keys(e,['from','to','on','retry']);if(!id(e.from)||!id(e.to))throw Error('WORKFLOW_EDGE_INVALID');const from=byId.get(e.from),to=byId.get(e.to);if(!from||!to)throw Error('WORKFLOW_EDGE_TARGET_MISSING');
++  const allowed=from.kind==='start'?['next']:from.kind==='approval'?['approved','rejected']:from.kind==='work'?[...requiredWork,'qa-failed','requirements-conflict']:[];
++  if(!allowed.includes(e.on))throw Error('WORKFLOW_CONDITION_INVALID');const key=e.from+':'+e.on;if(edgeKeys.has(key))throw Error('WORKFLOW_NONDETERMINISTIC_EDGE');edgeKeys.add(key);
++  const expectedReason=e.on==='error'?'failure':e.on==='cancelled'?'cancelled':e.on==='quota'?'quota':e.on==='auth-required'?'auth':undefined;
++  if(expectedReason&&(to.kind!=='pause'||to.reason!==expectedReason))throw Error('WORKFLOW_FAILURE_ROUTE_INVALID');
++  if(['qa-failed','requirements-conflict','rejected'].includes(e.on)&&to.kind!=='work'&&!(to.kind==='pause'&&to.reason==='owner'))throw Error('WORKFLOW_RESOLUTION_ROUTE_INVALID');
++  if(e.on==='approved'&&from.kind==='approval'&&from.purpose==='merge'&&to.kind!=='done')throw Error('WORKFLOW_MERGE_ROUTE_INVALID');
++  let retry:WorkflowEdge['retry'];if(e.retry!==undefined){keys(e.retry,['maxAttempts','exhausted']);const max=e.retry.maxAttempts,exhausted=byId.get(e.retry.exhausted);if(!retryConditions.has(e.on)||!Number.isSafeInteger(max)||max<1||max>1000||e.on==='qa-failed'&&max>3||!exhausted||exhausted.kind!=='pause'||exhausted.reason!=='owner')throw Error('WORKFLOW_RETRY_INVALID');retry=Object.freeze({maxAttempts:max,exhausted:e.retry.exhausted});}
++  if(e.on==='qa-failed'&&!retry)throw Error('WORKFLOW_QA_RETRY_REQUIRED');
++  return Object.freeze({from:e.from,to:e.to,on:e.on,...(retry?{retry}:{})});
++ }).sort((a,b)=>compare(a.from,b.from)||compare(a.on,b.on));
++ for(const n of nodes){const required=n.kind==='start'?['next']:n.kind==='work'?requiredWork:n.kind==='approval'?['approved','rejected']:[];if(required.some(on=>!edgeKeys.has(n.id+':'+on)))throw Error('WORKFLOW_REQUIRED_ROUTE_MISSING');}
++ const reached=new Set<string>();const visit=(at:string)=>{if(reached.has(at))return;reached.add(at);for(const e of edges.filter(e=>e.from===at)){visit(e.to);if(e.retry)visit(e.retry.exhausted);}};visit(source.start);if(reached.size!==nodes.length)throw Error('WORKFLOW_UNREACHABLE_NODE');
++ // Every possible cycle must cross a bounded retry edge. The future interpreter
++ // must retain monotonic attempt counters; metadata alone is not runtime AC07.
++ const visiting=new Set<string>(),visited=new Set<string>();const dag=(at:string)=>{if(visiting.has(at))throw Error('WORKFLOW_UNBOUNDED_CYCLE');if(visited.has(at))return;visiting.add(at);for(const e of edges.filter(e=>e.from===at&&!e.retry))dag(e.to);visiting.delete(at);visited.add(at);};for(const n of nodes)dag(n.id);
++ const graph=Object.freeze({start:source.start,nodes:Object.freeze(nodes),edges:Object.freeze(edges)});if(Buffer.byteLength(JSON.stringify(graph))>262144)throw Error('WORKFLOW_SIZE_LIMIT');return graph;
++}
++export function createWorkflowVersion(input:WorkflowInput,catalog:WorkflowCatalog):WorkflowVersion{
++ keys(input,['id','projectId','version','approvalRef','graph']);if(!id(input.id)||!id(input.projectId)||!id(input.approvalRef)||!Number.isSafeInteger(input.version)||input.version<1)throw Error('WORKFLOW_VERSION_INVALID');
++ const body=Object.freeze({id:input.id,projectId:input.projectId,version:input.version,approvalRef:input.approvalRef,graph:validateWorkflow(input.graph,catalog)});return Object.freeze({...body,hash:digest(body)});
++}
++export function verifyWorkflowVersion(source:WorkflowVersion,catalog:WorkflowCatalog):WorkflowVersion{
++ keys(source,['id','projectId','version','approvalRef','graph','hash']);const {hash,...body}=source,actual=createWorkflowVersion(body,catalog);if(actual.hash!==hash)throw Error('WORKFLOW_HASH_MISMATCH');return actual;
++}
++export function defaultWorkflow(roles:Readonly<{analyst:string;developer:string;tester:string}>):WorkflowGraph{
++ keys(roles,['analyst','developer','tester']);if(!Object.values(roles).every(id))throw Error('WORKFLOW_ROLE_UNAVAILABLE');
++ const deny:Permissions={network:'deny',write:'deny',commands:'deny',merge:'deny'};
++ const work=(nodeId:string,roleId:string,permissions=deny):WorkflowNode=>({id:nodeId,kind:'work',selector:{kind:'role',roleId},permissions});
++ const nodes:WorkflowNode[]=[{id:'backlog',kind:'start'},work('analysis',roles.analyst),{id:'analysis-review',kind:'approval',purpose:'analysis',binding:'artifact-hash'},work('development',roles.developer,{...deny,write:'allow',commands:'allow'}),work('qa',roles.tester),{id:'approval',kind:'approval',purpose:'merge',binding:'exact-commit'},{id:'done',kind:'done'},...(['owner','failure','cancelled','quota','auth'] as const).map(reason=>({id:'paused-'+reason,kind:'pause' as const,reason}))];
++ const edges:WorkflowEdge[]=[{from:'backlog',to:'analysis',on:'next'},{from:'analysis',to:'analysis-review',on:'completed'},{from:'analysis-review',to:'development',on:'approved'},{from:'analysis-review',to:'paused-owner',on:'rejected'},{from:'development',to:'qa',on:'completed'},{from:'qa',to:'approval',on:'completed'},{from:'qa',to:'development',on:'qa-failed',retry:{maxAttempts:3,exhausted:'paused-owner'}},{from:'approval',to:'done',on:'approved'},{from:'approval',to:'paused-owner',on:'rejected'},...(['development','qa'] as const).map(from=>({from,to:'analysis',on:'requirements-conflict' as const,retry:{maxAttempts:3,exhausted:'paused-owner'}}))];
++ for(const from of ['analysis','development','qa'])for(const [on,to] of [['error','failure'],['cancelled','cancelled'],['quota','quota'],['auth-required','auth']] as const)edges.push({from,to:'paused-'+to,on});
++ return validateWorkflow({start:'backlog',nodes,edges},{roles:[...new Set(Object.values(roles))],agents:[]});
++}
+--- /dev/null
++++ b/packages/workflow-engine/tsconfig.json
+@@ -0,0 +1,6 @@
++{
++  "extends":"../../tsconfig.base.json",
++  "compilerOptions":{"rootDir":"src","outDir":"dist"},
++  "references":[{"path":"../rule-engine"}],
++  "include":["src/**/*.ts"]
++}
+--- /dev/null
++++ b/phase5/CHECKPOINT.md
+@@ -0,0 +1,7 @@
++# Checkpoint — Workflow foundation
++
++Predecessor phase4/context/results/checkpoint.json400tests, owner conditional Phase5 activation ADR015. Branch codex/phase-5-workflow; unborn repository, không commit/merge/deploy.
++
++Pure package workflow-engine có immutable graph/version/hash, role/agent ID selectors, explicit typed conditions, approval/permission declarations và bounded cycle metadata. Không actual transitions, XState interpreter, DB repository/run pinning hoặc positive approval/merge. Đọc PLAN/REPORT/QA-REPORT/results checkpoint trước tiếp tục.
++
++Giữ actual3negative FAIL logs và retest/source/evidence hashes. Independent candidate418PASS nhưng final isolated QA/sign-off còn thiếu vì reviewer workspace credits hết; developer-isolated không thay independent QA. Chưa mở mốc persistence/XState cho đến khi hoàn tất QA gate. Mốc sau phải enforce counters/approval outside model, giữ action/recovery/quota/rules/context admission fences. Native/merge tắt, không Phase6/UI/release.
+--- /dev/null
++++ b/phase5/PLAN.md
+@@ -0,0 +1,9 @@
++# Phase 5 — Workflow headless
++
++Owner conditional transition sau G05/headless Phase4 QA400, ghi ADR015. Branch codex/phase-5-workflow. Native/merge vẫn tắt, không UI/Phase6 hoặc release.
++
++Mốc đầu: pure immutable workflow graph/version/hash và validator theo docs12. Selectors dùng role/agent IDs từ trusted catalog, không role-name dispatch hoặc account/provider binding. Typed conditions, explicit error/cancel/quota/auth pause routes, approval purpose + exact artifact/commit binding declarations, missing/unreachable/ambiguous nodes và unbounded cycles fail closed. Retry-edge metadata bounded, QA-failed tối đa3; exhaustion phải tới owner pause. Đây là validation data, chưa runtime enforcement của AC07/approval.
++
++Default graph backlog→analysis→analysis review→development→QA→approval→done. QA-failed quay development, requirement conflict quay analysis qua bounded retry edges. Version mới có thể thêm Designer bằng ID, không sửa core; old snapshot giữ nguyên.
++
++Các mốc tiếp: SQLite version/run pinning + transactional transitions, XState orchestration theo ADR005, typed handoff/exact artifact approval contracts, core/journal/action integration và crash/retry/quota/cancel QA. Mốc đầu không thêm dependency XState vì chưa có interpreter, không dùng custom executor thay XState. Actual authority/UI/Git/native enablement vẫn gate riêng. Tests và independent isolated QA/checkpoint trước chốt mỗi mốc.
+--- /dev/null
++++ b/phase5/QA-REPORT.md
+@@ -0,0 +1,13 @@
++# QA status — Workflow foundation
++
++Ngày2026-11-29. **PENDING FINAL INDEPENDENT SIGN-OFF**. Tài liệu này do developer/root tổng hợp từ evidence đã có; không phải báo cáo ký xác nhận cuối của reviewer độc lập.
++
++Reviewer `/root/phase0_qa` đã bổ sung10 negative cases trong tests/qa-workflows.test.ts và chạy candidate build/typecheck/fullsuite **418/418 PASS**, logs ở results/qa-candidate/. Reviewer bắt3 actual FAIL: qa-failed/requirements-conflict/rejected được đi thẳng tới done; logs gốc ở results/qa-negative-initial/. Root sửa resolution-route guard, focused retest3PASS; candidate độc lập418PASS bao gồm các sửa này. Không rewrite logs FAIL.
++
++QA còn kiểm nested snapshot/hash/provenance, agent Designer version, retry/exhaustion bounds, required negative routes, nondeterminism/unreachable nodes, bounded loop không hợp thức hóa cycle khác, approval/merge metadata và terminal outgoing transitions. Đây là graph validation tests, không runtime AC07/owner authority hoặc actual workflow execution.
++
++Trước khi reviewer viết report/source-hash sign-off và chạy isolated final, phiên agent kết thúc với thông báo: “Your workspace is out of credits. Ask your workspace owner to refill in order to continue.” Không đổi reviewer/account hoặc tạo agent khác để vượt giới hạn. Vì vậy independent candidate PASS không được gọi final isolated QA PASS.
++
++Root tiếp tục developer-final và developer-isolated fresh source build trong phạm vi đã cho phép. Kết quả thực được lưu ở results/verification.json; developer-isolated không thay independent review. Dependency provenance là installed tree hash-verified copy, không cold npmci/registry authenticity proof.
++
++Mốc foundation giữ trạng thái chưa sign-off. Chỉ sau reviewer trở lại, xác minh frozen source/evidence và chốt final isolated QA mới mở mốc persistence/run pinning/XState. Native/merge tắt; chưa wholePhase5/Phase6/release/deploy.
+--- /dev/null
++++ b/phase5/REPORT.md
+@@ -0,0 +1,29 @@
++# Phase 5 — Workflow graph/version foundation
++
++Owner yêu cầu “nếu done thì tiếp tục phase5”. G05 và Phase4 headless đã chốt với developer/independent QA400testsPASS; checkpoint phase4/context/results/checkpoint.json. ADR015 ghi conditional activation, không đổi các gate native/OS/real approval. Nhánh codex/phase-5-workflow, không commit/merge/deploy.
++
++## Implementation và kế hoạch tiếp
++
++Package pure `@agent-studio/workflow-engine` thêm immutable canonical graph/version/hash, exact-schema validators và default graph. Selector chỉ role/agent ID từ trusted catalog; không provider/account/role-name dispatch. Node work có typed permission declarations, merge luôn deny; approval metadata phân biệt analysis artifact-hash và merge exact-commit. Declarations không cấp quyền hoặc xác thực owner.
++
++Default backlog→analysis→analysis-review→development→QA→approval→done; QA failure quay development và requirement conflict quay analysis qua bounded retry metadata. Mọi work node cần completed/error/cancelled/quota/auth-required routes rõ ràng; errors/cancel/quota/auth tới đúng pause reason. Missing/dangling/unreachable node, ambiguous event routes, unknown selectors/permissions và unbounded cycle bị chặn. Negative QA/conflict/rejection không được tới done hoặc terminal khác để giả thành công: chỉ work hoặc owner pause.
++
++Mọi cycle phải đi qua retry edge có bound và exhaustion owner-pause; QA-failed maxAttempts<=3. Metadata maxAttempts biểu diễn giới hạn retry traversals, không được reset khi quay node; interpreter tương lai cần persistent monotonic counters và test pause sau3fix attempts. Pure validation chưa là runtime enforcement AC07.
++
++Graph normalize/sort nodes/edges và nested freeze để hash deterministic không phụ thuộc input order. Verify recompute graph/provenance/hash, chặn thay content dưới hash cũ. New version có thể chèn Designer ID mà không sửa core; old snapshot không bị đổi. Chưa durable repository/CAS/run pinning hoặc actual active workflow interpreter.
++
++Mốc tiếp là SQLite workflow versions/run pinning và transactional transitions, sau đó XState orchestration theo ADR005, exact-artifact approval/handoff contracts và execution/journal/action integration. Chưa thêm XState dependency/interpreter ở pure foundation; không dùng custom executor thay baseline XState. Không UI/Phase6 hoặc real provider/Git merge.
++
++## Tests và QA
++
++Root8 cases kiểm default routes, deterministic hash/nested snapshots, Designer version, role/agent references, unreachable/ambiguous/missing routes, cycles/retry bounds, approval/permission/failure-route schema và hash forgery/limits.
++
++Independent QA bắt được **3 actual FAIL**: qa-failed/requirements-conflict/approval rejected có thể đi tới done. Evidence giữ ở results/qa-negative-initial; đã thêm resolution-route guard và focused negative retest PASS. Root initial fullsuite407PASS/1FAIL vì cycle fixture làm QA/done unreachable trước cycle check; sửa fixture giữ mọi node reachable để cô lập unbounded-cycle assertion, không nới validator. Initial compiler map-inference issue sửa bằng explicit typed callbacks trước first fullcheck; không gọi đó là business runtime failure.
++
++Independent candidate build/typecheck/fullsuite418/418 PASS đã có evidence; final independent isolated QA/sign-off chưa hoàn tất vì reviewer hết workspace credits. Root không gọi developer reproduction là independent QA. Counts/build/typecheck và trạng thái chính xác ở QA-REPORT.md, results/verification.json và checkpoint. Dependency change chỉ internal workspace/package-lock metadata; không external install/model/auth/network/command thật. Developer isolated build dùng hash-verified installed dependency trees, không cold npm ci/registry authenticity proof mới.
++
++## Giới hạn và rủi ro
++
++Đây là pure data foundation, không execution/runtime/state persistence/owner approval service hoặc actual QA-loop proof. Catalog do trusted caller cung cấp; chưa project/role authorization service hoặc DB-derived admission. Hash/approvalRef không signature. Permission declarations cần giao với authoritative rules/host floor sau này; không tự grant tools/network/write/merge. Default graph thể hiện flow, không bảo đảm provider thực hiện hoặc hiểu task.
++
++Native/process isolation và release gates từ Phase4 giữ nguyên. Không đóng wholePhase5 từ pure validation PASS. Bước tiếp trước mắt là hoàn tất independent sign-off khi workspace credits được khôi phục; sau đó workflow persistence/run pinning và XState orchestration theo PLAN, trước bất kỳ automated task launch nào.
+--- /dev/null
++++ b/tests/qa-workflows.test.ts
+@@ -0,0 +1,40 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {defaultWorkflow,validateWorkflow,createWorkflowVersion,verifyWorkflowVersion} from '@agent-studio/workflow-engine';
++import type {WorkflowGraph,WorkflowCatalog,WorkflowNode,WorkflowVersion} from '@agent-studio/workflow-engine';
++const roles={analyst:'role-analysis',developer:'role-development',tester:'role-qa'},catalog:WorkflowCatalog={roles:Object.values(roles),agents:['agent-designer']};
++const copy=()=>JSON.parse(JSON.stringify(defaultWorkflow(roles))) as WorkflowGraph;
++
++for(const condition of ['qa-failed','requirements-conflict','rejected'] as const)test('QA-WF01 negative '+condition+' cannot mark workflow done',()=>{
++ const graph=copy(),edges=graph.edges.map(edge=>edge.on===condition?{...edge,to:'done'}:edge);assert.throws(()=>validateWorkflow({...graph,edges},catalog));
++});
++
++const version=(graph:WorkflowGraph=copy(),n=1)=>createWorkflowVersion({id:'qa-workflow',projectId:'qa-project',version:n,approvalRef:'qa-owner',graph},catalog);
++
++test('QA-WF02 canonical version deeply snapshots graph/catalog and ignores node/edge property order',()=>{
++ const source=JSON.parse(JSON.stringify(copy())) as {start:string;nodes:WorkflowNode[];edges:Array<{from:string;to:string;on:string;retry?:{maxAttempts:number;exhausted:string}}>},v=version(source as WorkflowGraph),permuted={...source,nodes:[...source.nodes].reverse(),edges:[...source.edges].reverse()};assert.equal(version(permuted as WorkflowGraph).hash,v.hash);const work=source.nodes.find(n=>n.kind==='work') as unknown as {selector:{roleId:string};permissions:{write:string}};work.selector.roleId='changed';work.permissions.write='allow';source.edges.find(e=>e.retry)!.retry!.maxAttempts=999;source.nodes.reverse();assert.equal(verifyWorkflowVersion(v,catalog).hash,v.hash);for(const n of v.graph.nodes){assert.equal(Object.isFrozen(n),true);if(n.kind==='work'){assert.equal(Object.isFrozen(n.selector),true);assert.equal(Object.isFrozen(n.permissions),true);}}for(const e of v.graph.edges){assert.equal(Object.isFrozen(e),true);if(e.retry)assert.equal(Object.isFrozen(e.retry),true);}assert.equal(Object.isFrozen(v.graph.nodes),true);assert.equal(Object.isFrozen(v.graph.edges),true);
++});
++
++test('QA-WF03 forged provenance/project/version/hash or injected provider selector metadata fail closed',()=>{
++ const v=version();for(const change of [{projectId:'foreign-project'},{approvalRef:'different-owner'},{version:2},{hash:'0'.repeat(64)}])assert.throws(()=>verifyWorkflowVersion({...v,...change},catalog));for(const extra of [{providerId:'codex'},{accountId:'account-override'},{profileId:'profile-override'}]){const g=copy(),nodes=g.nodes.map(n=>n.kind==='work'?{...n,selector:{...n.selector,...extra}}:n);assert.throws(()=>validateWorkflow({...g,nodes} as WorkflowGraph,catalog),/SCHEMA_INVALID/);}assert.throws(()=>validateWorkflow(copy(),{roles:[],agents:catalog.agents}),/ROLE_UNAVAILABLE/);
++});
++
++test('QA-WF04 new Designer agent selector graph version keeps old snapshot unchanged and checks availability',()=>{
++ const old=version(),g=copy(),analysis=g.nodes.find(n=>n.id==='analysis') as Extract<WorkflowNode,{kind:'work'}>,designer:WorkflowNode={...analysis,id:'designer',selector:{kind:'agent',agentId:'agent-designer'}},nodes=[...g.nodes,designer],edges=[...g.edges.map(e=>e.from==='analysis-review'&&e.on==='approved'?{...e,to:'designer'}:e),...g.edges.filter(e=>e.from==='analysis').map(e=>({...e,from:'designer',to:e.on==='completed'?'development':e.to}))];const next=version({...g,nodes,edges},2);assert.notEqual(next.hash,old.hash);assert.equal(old.graph.nodes.some(n=>n.id==='designer'),false);assert.equal(verifyWorkflowVersion(old,catalog).hash,old.hash);assert.throws(()=>validateWorkflow(next.graph,{roles:catalog.roles,agents:[]}),/AGENT_UNAVAILABLE/);assert.equal((next.graph.nodes.find(n=>n.id==='designer') as Extract<WorkflowNode,{kind:'work'}>).selector.kind,'agent');
++});
++
++test('QA-WF05 QA retry bounds/exhaustion and forbidden retry conditions cannot bypass owner pause metadata',()=>{
++ for(const maxAttempts of [NaN,0,-1,3.5,4,Number.MAX_SAFE_INTEGER]){const g=copy();assert.throws(()=>validateWorkflow({...g,edges:g.edges.map(e=>e.on==='qa-failed'?{...e,retry:{maxAttempts,exhausted:'paused-owner'}}:e)},catalog),/RETRY_INVALID/);}for(const exhausted of ['done','paused-quota','qa','missing']){const g=copy();assert.throws(()=>validateWorkflow({...g,edges:g.edges.map(e=>e.on==='qa-failed'?{...e,retry:{maxAttempts:3,exhausted}}:e)},catalog),/RETRY_INVALID/);}const g=copy();assert.throws(()=>validateWorkflow({...g,edges:g.edges.map(e=>e.from==='development'&&e.on==='completed'?{...e,retry:{maxAttempts:3,exhausted:'paused-owner'}}:e)},catalog),/RETRY_INVALID/);for(const maxAttempts of [1,3])assert.equal(validateWorkflow({...g,edges:g.edges.map(e=>e.on==='qa-failed'?{...e,retry:{maxAttempts,exhausted:'paused-owner'}}:e)},catalog).edges.find(e=>e.on==='qa-failed')?.retry?.maxAttempts,maxAttempts);
++});
++
++test('QA-WF06 every work negative state route is mandatory, correctly typed and deterministic',()=>{
++ for(const on of ['completed','error','cancelled','quota','auth-required']){const g=copy();assert.throws(()=>validateWorkflow({...g,edges:g.edges.filter(e=>!(e.from==='development'&&e.on===on))},catalog),/REQUIRED_ROUTE_MISSING/);}for(const [on,target] of [['error','paused-owner'],['cancelled','paused-quota'],['quota','paused-auth'],['auth-required','paused-failure']] as const){const g=copy();assert.throws(()=>validateWorkflow({...g,edges:g.edges.map(e=>e.from==='development'&&e.on===on?{...e,to:target}:e)},catalog),/FAILURE_ROUTE_INVALID/);}const g=copy();assert.throws(()=>validateWorkflow({...g,edges:[...g.edges,{from:'development',to:'done',on:'completed'}]},catalog),/NONDETERMINISTIC/);assert.throws(()=>validateWorkflow({...g,nodes:[...g.nodes,{id:'orphan',kind:'pause',reason:'owner'}]},catalog),/UNREACHABLE/);
++});
++
++test('QA-WF07 a separate bounded loop does not legalize another unbounded reachable cycle',()=>{
++ const g=copy(),edges=g.edges.map(e=>e.from==='analysis-review'&&e.on==='approved'?{...e,to:'approval'}:e.from==='analysis-review'&&e.on==='rejected'?{...e,to:'development'}:e.from==='qa'&&e.on==='completed'?{...e,to:'development'}:e);assert.throws(()=>validateWorkflow({...g,edges},catalog),/UNBOUNDED_CYCLE/);const duplicates={...g,nodes:[...g.nodes,{id:'analysis',kind:'done' as const}]};assert.throws(()=>validateWorkflow(duplicates,catalog),/NODE_CONFLICT/);assert.throws(()=>validateWorkflow({...g,start:'development'},catalog),/START_OR_NODE_CONFLICT/);
++});
++
++test('QA-WF08 approval bindings/merge grants and outgoing terminal transitions cannot be forged',()=>{
++ const g=copy();for(const binding of ['none','artifact-hash'])assert.throws(()=>validateWorkflow({...g,nodes:g.nodes.map(n=>n.id==='approval'?{...n,binding}:n) as WorkflowNode[]},catalog),/APPROVAL_BINDING_INVALID/);for(const merge of ['allow','approval-required'])assert.throws(()=>validateWorkflow({...g,nodes:g.nodes.map(n=>n.kind==='work'?{...n,permissions:{...n.permissions,merge}}:n) as WorkflowNode[]},catalog),/PERMISSION_INVALID/);assert.throws(()=>validateWorkflow({...g,edges:g.edges.map(e=>e.from==='approval'&&e.on==='approved'?{...e,to:'development'}:e)},catalog),/MERGE_ROUTE_INVALID/);assert.throws(()=>validateWorkflow({...g,edges:[...g.edges,{from:'done',to:'analysis',on:'next'}]},catalog),/CONDITION_INVALID/);assert.throws(()=>validateWorkflow({...g,edges:[...g.edges,{from:'paused-owner',to:'analysis',on:'next'}]},catalog),/CONDITION_INVALID/);
++});
+--- /dev/null
++++ b/tests/workflows.test.ts
+@@ -0,0 +1,60 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {createWorkflowVersion,verifyWorkflowVersion,validateWorkflow,defaultWorkflow} from '@agent-studio/workflow-engine';
++import type {WorkflowGraph,WorkflowNode,WorkflowInput,WorkflowCatalog} from '@agent-studio/workflow-engine';
++const roles={analyst:'role-analysis',developer:'role-dev',tester:'role-test'};
++const catalog:WorkflowCatalog={roles:[...Object.values(roles),'role-design'],agents:['agent-fixed']};
++const graph=()=>defaultWorkflow(roles);
++const version=(g:WorkflowGraph=graph(),n=1)=>createWorkflowVersion({id:'workflow-default',projectId:'project-fixture',version:n,approvalRef:'owner-fixture',graph:g},catalog);
++const clone=()=>JSON.parse(JSON.stringify(graph())) as {start:string;nodes:WorkflowNode[];edges:Array<{from:string;to:string;on:string;retry?:{maxAttempts:number;exhausted:string}}>};
++
++test('default graph uses stable role IDs and explicit failure/approval/QA retry routes as data only',()=>{
++ const v=version();assert.equal(v.graph.start,'backlog');assert.equal(v.graph.nodes.filter(n=>n.kind==='work').length,3);for(const node of v.graph.nodes)if(node.kind==='work')assert.equal(node.selector.kind,'role');
++ assert.deepEqual(v.graph.edges.find(e=>e.on==='qa-failed')?.retry,{maxAttempts:3,exhausted:'paused-owner'});assert.equal(v.graph.edges.find(e=>e.from==='qa'&&e.on==='qa-failed')?.to,'development');assert.equal(v.graph.edges.find(e=>e.from==='development'&&e.on==='requirements-conflict')?.to,'analysis');
++ assert.deepEqual(v.graph.nodes.find(n=>n.id==='approval'),{id:'approval',kind:'approval',purpose:'merge',binding:'exact-commit'});assert.equal(Object.isFrozen(v.graph.edges),true);assert.equal(defaultWorkflow({analyst:'one-role',developer:'one-role',tester:'one-role'}).nodes.filter(n=>n.kind==='work').length,3);
++});
++
++test('canonical hash ignores input order and nested caller mutation cannot change version/pin',()=>{
++ const source=clone(),v=version(source as WorkflowGraph);source.edges.reverse();source.nodes.reverse();assert.equal(version(source as WorkflowGraph).hash,v.hash);source.edges[0]!.to='changed';assert.equal(verifyWorkflowVersion(v,catalog).hash,v.hash);assert.throws(()=>{(v.graph.edges[0] as {to:string}).to='changed';},TypeError);assert.ok(Object.isFrozen(v.graph.nodes.find(n=>n.kind==='work')?.permissions));
++});
++
++test('Designer is inserted through a new role-ID graph version while original snapshot stays unchanged',()=>{
++ const old=version(),g=clone(),base=g.nodes.find(n=>n.id==='analysis')!;assert.equal(base.kind,'work');const designer:WorkflowNode={...(base as Extract<WorkflowNode,{kind:'work'}>),id:'design',selector:{kind:'role',roleId:'role-design'}};
++ g.nodes.push(designer);g.edges.find(e=>e.from==='analysis-review'&&e.on==='approved')!.to='design';g.edges.push(...g.edges.filter(e=>e.from==='analysis').map(e=>({...e,from:'design',to:e.on==='completed'?'development':e.to})));
++ const next=version(g as WorkflowGraph,2);assert.notEqual(next.hash,old.hash);assert.equal(old.graph.nodes.some(n=>n.id==='design'),false);assert.equal(verifyWorkflowVersion(old,catalog).hash,old.hash);assert.equal(next.graph.nodes.find(n=>n.id==='design')?.kind,'work');
++});
++
++test('unknown role/agent and provider/account selector extensions cannot validate',()=>{
++ const g=clone(),work=g.nodes.find(n=>n.id==='development') as Extract<WorkflowNode,{kind:'work'}>;
++ assert.throws(()=>validateWorkflow(graph(),{roles:[],agents:[]}),/ROLE_UNAVAILABLE/);
++ g.nodes[g.nodes.indexOf(work)]={...work,selector:{kind:'agent',agentId:'agent-fixed'}};assert.equal(version(g as WorkflowGraph).graph.nodes.find(n=>n.id==='development')?.kind,'work');assert.throws(()=>validateWorkflow(g as WorkflowGraph,{roles:catalog.roles,agents:[]}),/AGENT_UNAVAILABLE/);
++ (g.nodes.find(n=>n.id==='development') as unknown as {selector:unknown}).selector={kind:'agent',agentId:'agent-fixed',accountId:'account-override'};assert.throws(()=>version(g as WorkflowGraph),/SCHEMA_INVALID/);
++});
++
++test('missing, ambiguous, unreachable and dangling routes block graphs',()=>{
++ const g=clone();g.edges=g.edges.filter(e=>!(e.from==='qa'&&e.on==='quota'));assert.throws(()=>version(g as WorkflowGraph),/REQUIRED_ROUTE_MISSING/);
++ const ambiguous=clone();ambiguous.edges.push({from:'backlog',to:'done',on:'next'});assert.throws(()=>version(ambiguous as WorkflowGraph),/NONDETERMINISTIC/);
++ const unreachable=clone();unreachable.nodes.push({id:'unused',kind:'pause',reason:'owner'});assert.throws(()=>version(unreachable as WorkflowGraph),/UNREACHABLE/);
++ const missing=clone();missing.edges[0]!.to='missing';assert.throws(()=>version(missing as WorkflowGraph),/TARGET_MISSING/);
++});
++
++test('unbounded cycles and invalid QA retry budgets/exhaustion destinations are rejected',()=>{
++ const cycle=clone();cycle.edges.find(e=>e.from==='development'&&e.on==='completed')!.to='analysis';cycle.edges.find(e=>e.from==='development'&&e.on==='requirements-conflict')!.to='qa';assert.throws(()=>version(cycle as WorkflowGraph),/UNBOUNDED_CYCLE/);
++ for(const maxAttempts of [0,4,1.5,Infinity]){const g=clone();g.edges.find(e=>e.on==='qa-failed')!.retry!.maxAttempts=maxAttempts;assert.throws(()=>version(g as WorkflowGraph),/RETRY_INVALID/);}
++ const noRetry=clone();delete noRetry.edges.find(e=>e.on==='qa-failed')!.retry;assert.throws(()=>version(noRetry as WorkflowGraph),/QA_RETRY_REQUIRED/);
++ const exhausted=clone();exhausted.edges.find(e=>e.on==='qa-failed')!.retry!.exhausted='paused-quota';assert.throws(()=>version(exhausted as WorkflowGraph),/RETRY_INVALID/);
++});
++
++test('approval binding, merge permission and failure routes fail closed without granting execution',()=>{
++ const g=clone(),approval=g.nodes.find(n=>n.id==='approval') as unknown as {binding:string};approval.binding='artifact-hash';assert.throws(()=>version(g as WorkflowGraph),/APPROVAL_BINDING_INVALID/);
++ const permissions=clone();(permissions.nodes.find(n=>n.kind==='work') as unknown as {permissions:{merge:string}}).permissions.merge='approval-required';assert.throws(()=>version(permissions as WorkflowGraph),/PERMISSION_INVALID/);
++ const route=clone();route.edges.find(e=>e.on==='cancelled')!.to='paused-failure';assert.throws(()=>version(route as WorkflowGraph),/FAILURE_ROUTE_INVALID/);
++ const terminal=clone();terminal.edges.push({from:'done',to:'analysis',on:'next'});assert.throws(()=>version(terminal as WorkflowGraph),/CONDITION_INVALID/);
++});
++
++test('forged version/provenance hashes, unknown schema and bounded input limits are rejected',()=>{
++ const v=version();for(const change of [{projectId:'other-project'},{version:2},{approvalRef:'other-owner'}])assert.throws(()=>verifyWorkflowVersion({...v,...change},catalog),/HASH_MISMATCH/);
++ assert.throws(()=>createWorkflowVersion({...v,hash:undefined} as unknown as WorkflowInput,catalog),/SCHEMA_INVALID/);
++ assert.throws(()=>validateWorkflow({...graph(),extra:true} as WorkflowGraph,catalog),/SCHEMA_INVALID/);assert.throws(()=>validateWorkflow(graph(),{roles:['dup','dup'],agents:[]}),/CATALOG_INVALID/);
++ const large=clone();for(let n=0;n<128;n++)large.nodes.push({id:'extra-'+n,kind:'pause',reason:'owner'});assert.throws(()=>version(large as WorkflowGraph),/GRAPH_INVALID/);
++});
+--- /dev/null
++++ b/tsconfig.json
+@@ -0,0 +1,47 @@
++{
++  "files": [],
++  "references": [
++    {
++      "path": "packages/provider-sdk"
++    },
++    {
++      "path": "packages/agent-core"
++    },
++    {
++      "path": "packages/database"
++    },
++    {
++      "path": "packages/providers/fake"
++    },
++    {
++      "path": "packages/providers/codex"
++    },
++    {
++      "path": "packages/runtime"
++    },
++    {
++      "path": "packages/account-manager"
++    },
++    {
++      "path": "packages/providers/headless"
++    },
++    {
++      "path": "packages/providers/claude-code"
++    },
++    {
++      "path": "packages/providers/gemini"
++    },
++    {
++      "path": "packages/memory-engine"
++    },
++    {
++      "path": "packages/checkpoint-engine"
++    },
++    {
++      "path": "packages/rule-engine"
++    },
++    {
++      "path": "packages/workflow-engine"
++    }
++  ]
++}

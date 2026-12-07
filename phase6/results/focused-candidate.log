@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: studio fixed read bridge projects real workflow status without internal actor/context/authority fields
+ok 1 - studio fixed read bridge projects real workflow status without internal actor/context/authority fields
+  ---
+  duration_ms: 65.678125
+  type: 'test'
+  ...
+# Subtest: request decoding rejects malformed/extra/mutation channel and enforces bounds before transport
+ok 2 - request decoding rejects malformed/extra/mutation channel and enforces bounds before transport
+  ---
+  duration_ms: 0.310083
+  type: 'test'
+  ...
+# Subtest: trusted project scope hides foreign run and bounded list cannot override scope
+ok 3 - trusted project scope hides foreign run and bounded list cannot override scope
+  ---
+  duration_ms: 60.452375
+  type: 'test'
+  ...
+# Subtest: bridge snapshots request before await and rejects wrong correlation, project and authority metadata
+ok 4 - bridge snapshots request before await and rejects wrong correlation, project and authority metadata
+  ---
+  duration_ms: 60.795125
+  type: 'test'
+  ...
+# Subtest: studio reports recovering state accurately without exposing recovery receipt or source context
+ok 5 - studio reports recovering state accurately without exposing recovery receipt or source context
+  ---
+  duration_ms: 159.272208
+  type: 'test'
+  ...
+# Subtest: service and transport failures return fixed safe errors, no raw provider/database diagnostics
+ok 6 - service and transport failures return fixed safe errors, no raw provider/database diagnostics
+  ---
+  duration_ms: 61.633959
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 487.807584

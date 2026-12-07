@@ -1,0 +1,1490 @@
+--- /dev/null
++++ b/CHANGELOG.md
+@@ -0,0 +1,23 @@
++# Changelog
++- v1.0-spec: initial agreed baseline; no implementation or PoC executed.
++- 2026-11-28 Phase 0: Codex test-profile evidence, fixture sandbox isolation and durable checkpoint candidate recorded under poc/; historical blocker reports retained.
++- 2026-11-28 Phase 1 foundation: owner-authorized Provider SDK/core, injected registry, fake adapter, SQLite execution journal, contract/integration tests and reproducible TypeScript toolchain. Claude tests deferred by owner; real adapters disabled. Independent Phase 1 QA not yet executed.
++- 2026-11-28 Phase 1 Codex candidate: official App Server stdio adapter, pinned managed launcher, native auth/status/stream/cancel/resume, bounded protocol/process cleanup and fail-closed profile locks. Independent foundation/Codex QA now PASS after fixes; authorized test-b live smoke and clean offline reproduction PASS. Default real-provider registry disabled, sandbox unknown; Claude remains deferred. Historical initial QA-unavailable status retained in its evidence.
++- 2026-11-28 Phase 1 integration: explicit runtime composition connects CodexAdapter to ExecutionService/injected SQLite journal; real stdio-process fixtures verify persist-before-delivery, reopen metadata, quota pause across restart without launch/fallback, scoped cancel/peer and cleanup, abort/early return/deadline and auth/provenance errors. No real-provider enablement or Phase 2.
++- 2026-11-28 Phase 2: owner-approved E03 headless UUID role/agent/account metadata registries, optimistic revisions/archive, transactional binding history/approval references, persisted managed-mode admission, role snapshots, explicit injected auth/status and account-operation locks, quota/reassignment guards. SQLite v1→v2 migration and multi-process/Codex-process-fixture tests; real providers remain default-disabled, Claude deferred.
++- 2026-11-28 Phase 2 extension: owner-requested Claude/Gemini headless JSONL adapter candidates with verified-host injection and default-disabled status, explicit local cleanup contract, DB v3 stale-account-operation reconciliation receipts/revision fencing and managed shutdown. No real CLI install/auth/account/model run, API billing or Phase 3.
++- 2026-11-28 Phase 2 managed CLI host candidate: exact version/help/entrypoint SHA verification in empty profiles, canonical private profile/workspace/config guards, explicit env/stdin, cross-instance file locks and scoped Claude native auth-status metadata. Gemini identity remains unknown; fixture-only validation, real provider enablement still gated.
++- 2026-11-28 Phase 2 gate closed in the approved headless/candidate/lifecycle scope: same-reviewer final auth-fencing QA, developer and clean-copy build/typecheck/173 tests PASS. Five independent auth negatives added; no implementation changes in closing run. Real-provider/release gates retained; no Phase 3, merge or deployment.
++- 2026-11-28 Phase 3 started with owner approval (ADR012): immutable scoped context versions/hash/budget, SQLite schema4 checkpoint index/recovery claims, fsynced content-addressed artifacts/manifests and pending-hardlink crash reconciliation, portable recovery readback/receipt and atomic context/source-execution fences. Real providers remain disabled; no Phase4/release.
++- 2026-11-28 Phase 3 backup/retention: allowlisted checkpoint JSON export with external digest/scope/schema/hash verification, exclusive private backup files, clean inspection-only restore without DB/admission/claims, approved plan-hash retention metadata keeping latest/claimed checkpoints. No physical purge or credential/profile/database recursive copy.
++- 2026-11-28 Phase 3 readback/token budget: injected trusted counter/readback orchestration, immutable budget/output reserve, lifecycle cancellation/cleanup and schema6 durable prompt/binding admission proof. Synthetic fixtures only; native tokenizer/model/output enforcement and live adoption remain gated.
++- 2026-11-28 Phase 3 execution controls: optional strict model/config/output/tool support contract, prelease core and journal proof fences, schema7 persistent controls, forbidden event/usage violation detection and cancel-after-launch guard. Fake opt-in fixture byte cap; native candidates explicitly reject unsupported controls before host open. No real-provider enablement/Phase4.
++- 2026-11-28 Phase 3 native qualification: official-doc matrix and empty-profile Codex version/schema evidence; strict native tokenizer/model/output/tool qualification remains BLOCKED. Claude managed host/preset add required deny-all tool argument with existing empty built-ins/strict MCP guards; process-fixture QA only, no account/model/API enablement or Phase4.
++- 2026-11-28 Phase 3 recovery policy: fixed hardcoded trusted-fixture upgrade; schema8 immutable source policy, legacy untrusted defaults, fresh sandbox assertion/current capability checks and source-ID fencing before readback/claim/admission. Historical pre-fix QA FAIL preserved; no native enablement/Phase4.
++- 2026-11-28 Phase 3 headless closed under ADR013: cross-provider process portability, bounded live memory adoption with planCAS/audit/publicationbarrier/semanticreplay guard,293tests + isolated QA PASS. Native gates remain disabled; no full DB/account restore. Phase4 activated under ADR014 with pure immutable rules/effective preview/conflict/pinning foundation; persistence/admission integration pending.
++- 2026-11-28 Phase4 persistence/admission: schema10 immutable rule catalog/taskworkflow/execution snapshots, publishCAS/mandatoryfloor/stickyrequired, authoritative pin check aftercaps in beginTX and checkpoint/recovery fences. Real native rules unsupported/disabled; noPhase5.
++- 2026-11-29 Phase4 lifecycle/migration: schema11 immutable drafts/one-shot approve-or-discard, optional archive CAS/mandatory floor, approved exact-plan memory rule-hash migration with immutable audit and fresh-execution barrier. Native disabled; no Phase5. QA dependency-copy provenance is separate from cold installation.
++- 2026-11-29 Phase4 host gateway: immutable instruction envelope, execution-bound default-deny tools, rule/host policy and allowlist enforcement, private bounded file IO, per-instance effect reservations and unknown-outcome/cleanup fencing. Core/journal synthetic process integration and independent isolated QA; native/merge remain disabled, durable reconciliation pending.
++- 2026-11-29 Phase4 durable actions: schema12 immutable intent/outcome/reconciliation receipts, execution lease/pin/tools checks before committed reservation, permanent per-task effect hashes and unresolved task/recovery gates. SIGKILL, managed core/quota and independent negative QA cover restart/replay/ack failure. No automatic replay or signed supervisor authority; native/merge remain off.
++- 2026-11-29 Phase4 acceptance audit: consolidated E05/AC evidence matrix and remaining native/OS/approval gates; G05 tracks missing general fresh-run memory/decision input binding separately from recovery proof. Verified existing checkpoint/source/evidence hashes and historical383-test results; docs-only review, no new runtime test run or phase-transition approval.
++- 2026-11-29 Phase4 G05: schema13 execution-bound mandatory context framing/preparation metadata and atomic latest-memory/input-hash admission proof; no-memory legacy preserved, full recovery proof keeps exact counted bytes. Developer/isolatedQA400PASS, late admission SQL rollback coverage completed; headless closure satisfies owner conditional Phase5 request, native/product gates remain separate.
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,88 @@
++# Agent Studio — Starter Kit v1.0
++Desktop macOS-first, local-first, multi-provider. Specification with headless provider/core and Phase 2 registry implementation; desktop UI is not implemented.
++
++## Current implementation — Phase 4 started
++
++Phase 4 headless now includes G05 fresh-run mandatory memory/decision framing and atomic input admission proof, with400 tests and independent isolated QA. See [status and remaining gates](phase4/STATUS.md), [G05 report](phase4/context/REPORT.md), [QA](phase4/context/QA-REPORT.md) and [checkpoint](phase4/context/results/checkpoint.json). Owner conditionally requested Phase5 after completion; native mapping/OS isolation/real approval authority remain gated and are not reclassified as PASS.
++
++Phase 2 headless/candidate/lifecycle gate is closed after independent auth-fencing QA;
++build, typecheck and 173 tests passed. See [final report](phase2/FINAL-REPORT.md),
++[final QA](phase2/hosts/AUTH-FENCING-QA.md) and [checkpoint](phase2/results/final-checkpoint.json).
++Real-provider enablement remains gated. Owner approved Phase 3 memory/checkpoint/recovery (ADR-012).
++The first headless milestone adds immutable scoped context versions, byte-budget admission, durable checkpoints
++and one-shot portable recovery with readback/reconciliation fences. See [Phase 3 report](phase3/REPORT.md)
++and [independent QA](phase3/QA-REPORT.md).
++The next milestone adds allowlisted portable backup/inspection restore and retention archive plans;
++see [backup/retention report](phase3/backup/REPORT.md).
++
++Owner approved Phase 2 on 2026-11-28 (ADR-010); Claude live-account testing remains deferred; candidate Claude/Gemini adapters and Phase 2 lifecycle follow ADR-011.
++The repository now includes a TypeScript Provider SDK, injected registry, fake provider,
++execution service and SQLite execution journal. This is a headless foundation, not the desktop application.
++An opt-in Codex App Server adapter now has fixture QA and authorized real-account streaming/resume/cancel evidence.
++The default registry keeps real providers disabled. Claude/Gemini JSONL candidates require a verified injected host;
++Managed CLI host candidates now pin executable/version/flags, private profiles and settings with cross-instance locks;
++Claude native-shape status and Gemini unknown identity are covered by fixtures.
++No real CLI installation/auth or account identity is claimed. See the [managed-host report](phase2/hosts/REPORT.md)
++and [provider/lifecycle report](phase2/providers/REPORT.md).
++Explicit composition via `@agent-studio/runtime` connects the Codex adapter to an injected execution journal.
++Process-fixture integration covers durable audit metadata, quota pause across restart and scoped cancellation.
++See [integration report](phase1/INTEGRATION-REPORT.md), [Codex milestone report](phase1/CODEX-REPORT.md)
++and the separate [integration QA](phase1/INTEGRATION-QA.md).
++Phase 2 adds UUID-based account/role/agent registries and transactional binding history in the journal DB,
++with managed execution admission, pinned role snapshots and quota guards.
++See [Phase 2 report](phase2/REPORT.md), [plan](phase2/PLAN.md) and [independent QA](phase2/QA-REPORT.md).
++Phase 0/1 evidence remains in its original locations.
++
++Use Node 24.10+ within the 24.x line. With npm installed:
++
++```sh
++npm ci --ignore-scripts
++npm run check
++npm run demo
++node scripts/demo.mjs quota
++node scripts/demo.mjs cancel
++node scripts/phase2-demo.mjs
++node scripts/phase2-demo.mjs quota
++node scripts/phase2-demo.mjs cancel
++node scripts/phase3-demo.mjs
++node scripts/phase3-backup-demo.mjs
++node scripts/phase3-readback-demo.mjs
++```
++
++If this host has Node but no npm, `python3 scripts/bootstrap-dev.py` installs the pinned
++workspace dev dependencies using integrity-checked npm in a private temporary directory.
++It needs public registry access, reads no user npm configuration and runs no install scripts.
++Then use `node scripts/check.mjs` and `node scripts/demo.mjs` directly.
++
++`check` performs a real compiler build, typechecks tests and runs contract/integration tests.
++The demos use only synthetic profiles/tasks and temporary local databases; no model or account login occurs.
++Plans, results, limitations and the independent-QA status are recorded in [phase1/REPORT.md](phase1/REPORT.md).
++
++## Start
++1. Extract into a new Git repository. Open it in Codex.
++2. Read AGENTS.md, DECISIONS.md and all docs. Paste prompts/MASTER-PROMPT.md.
++3. Execute only Phase 0 in TECHNICAL-POC.md; report evidence and wait for explicit approval.
++4. Never commit credentials or real account identifiers. Use authorized test accounts and a disposable repository.
++Documentation is in Vietnamese with English technical identifiers. Roadmap is indicative, not a delivery commitment.
++
++Phase 3 trusted readback/token-budget orchestration adds frozen budgets, readback cleanup and durable prompt/binding admission proofs. See [report](phase3/readback/REPORT.md), [plan](phase3/readback/PLAN.md) and [independent QA](phase3/readback/QA-REPORT.md). Native tokenizer/model/output enforcement is not enabled; demo counters use synthetic byte units. Legacy byte-budget recovery remains available to trusted callers. This milestone does not close all Phase 3.
++
++Phase 3 execution-controls contracts now pin model/configuration/output/tool mode before admission and persist them in SQLite schema7. Readback recovery requires advertised support; unsupported native candidates reject controls before launch. See [controls report](phase3/controls/REPORT.md), [plan](phase3/controls/PLAN.md) and [independent QA](phase3/controls/QA-REPORT.md). These trusted contracts do not verify a native tokenizer or provide an OS tool sandbox.
++
++Phase 3 native qualification now records an empty-profile Codex schema probe and an [official-documentation matrix](phase3/native/MATRIX.md). Native tokenizer/control enablement remains blocked. Claude managed-host composition adds a required deny-all tool flag alongside empty built-ins/strict MCP configuration; see [report](phase3/native/REPORT.md) and [independent QA](phase3/native/QA-REPORT.md). Fixture sign-off does not certify official CLI enforcement.
++
++Phase 3 recovery now preserves immutable source trust in SQLite schema8 and resets sandbox attestation for each recovery. Unknown legacy policy defaults to untrusted; coordinator preflight and journal admission block trust upgrades or missing current sandbox verification. See [policy report](phase3/policy/REPORT.md), [plan](phase3/policy/PLAN.md) and [independent QA](phase3/policy/QA-REPORT.md). Application assertions still require real external permission enforcement.
++
++See the consolidated [Phase 3 status and remaining gates](phase3/STATUS.md) before planning further work or requesting a phase transition.
++
++Phase 3 headless gate is closed under owner-approved ADR013 with 293 tests and independent isolated QA: [completion report](phase3/completion/REPORT.md), [QA](phase3/completion/QA-REPORT.md), [checkpoint](phase3/completion/results/checkpoint.json). Native qualification remains disabled/blocked; backup adoption is existing-scope memory restore, not full DB/account disaster recovery.
++
++Phase 4 starts with `@agent-studio/rule-engine`: immutable hashed versions, scope selection, deterministic effective preview/pin and fail-closed conflicts/typed permission declarations. That first milestone was a pure foundation; persistence and execution admission are implemented in the next milestone described below. See [plan](phase4/PLAN.md), [report](phase4/REPORT.md) and [QA](phase4/QA-REPORT.md). Demo: `node scripts/phase4-demo.mjs`.
++
++Phase 4 persistence/admission now adds SQLite schema10 immutable rule versions, sticky managed rule admission, agent-derived scope preview and atomic execution pins after capability checks. Checkpoint/recovery enforce source/context rule pins; native adapters reject unsupported rules. See [persistence report](phase4/persistence/REPORT.md), [plan](phase4/persistence/PLAN.md) and [independent QA](phase4/persistence/QA-REPORT.md). Demo: `node scripts/phase4-persistence-demo.mjs`. Host/OS enforcement and signed approval authority remain separate gates.
++
++Phase 4 lifecycle now provides append-only drafts, hash-bound approve/discard decisions, optional rule archival and approved memory rule-hash migration with a fresh-execution publication barrier. Existing pins/claims remain unchanged. See [lifecycle report](phase4/lifecycle/REPORT.md), [plan](phase4/lifecycle/PLAN.md) and [independent QA](phase4/lifecycle/QA-REPORT.md). Demo: `node scripts/phase4-lifecycle-demo.mjs`. Approval references remain trusted application contracts, not signed authority.
++
++Phase 4 host mapping adds an immutable instruction envelope and execution-bound action gateway with default-disabled tools, typed permission/host policy checks, exact allowlists, bounded private file actions and unknown-outcome/cleanup fencing. Core/journal integration uses synthetic JSONL fixtures. See [report](phase4/host/REPORT.md), [independent QA](phase4/host/QA-REPORT.md) and [checkpoint](phase4/host/results/checkpoint.json). Reservations remain per-instance; durable effect reconciliation, OS enforcement and native qualification remain separate gates.
++
++Phase 4 durable actions now adds schema12 append-only intents/outcomes/reconciliation, commit-before-effect dispatch, current lease/pin/tools validation and pending/unknown gates across task admission and recovery. Injected ledger callers can require durability explicitly; legacy gateways remain memory-only. Effect fingerprints stay consumed after reconciliation, including not-applied, so no automatic replay is permitted. See [report](phase4/actions/REPORT.md), [independent QA](phase4/actions/QA-REPORT.md) and [checkpoint](phase4/actions/results/checkpoint.json). Trusted supervisor receipts still require actual worker termination and effect inspection outside the model; native and merge remain disabled.
+--- /dev/null
++++ b/packages/agent-core/src/index.ts
+@@ -0,0 +1,164 @@
++import {normalizeRuleAdmission} from '@agent-studio/rule-engine';
++import type {RuleAdmission,EffectiveRules} from '@agent-studio/rule-engine';
++import {createHash} from 'node:crypto';
++import {normalizeFreshContextPin,normalizeExecutionPolicy,requireExecutionPolicy,normalizeExecutionControls,requireExecutionControls,auditEvent,snapshotEvent,validateEvent,validId,ProviderUnavailableError} from '@agent-studio/provider-sdk';
++import type {FreshContextPin,PreparedExecutionInput} from '@agent-studio/provider-sdk';
++import type {ExecutionPolicy,ExecutionControls,AgentEvent,AuditEvent,Capabilities,Capability,ExecutionRequest,ProfileReference,ProviderAdapter,ProviderRegistry,ErrorCode} from '@agent-studio/provider-sdk';
++export type ExecutionState='running'|'completed'|'cancelled'|'failed'|'paused_quota'|'paused_auth'|'interrupted';
++export interface ExecutionContext {
++  readonly executionId:string; readonly taskId:string; readonly projectId:string; readonly agentId:string;
++  readonly bindingId:string; readonly accountId:string; readonly providerId:string;
++}
++export interface Lease { readonly executionId:string; readonly taskId:string; readonly epoch:number;readonly rules?:EffectiveRules }
++export interface ExecutionRecord extends ExecutionContext {
++  readonly state:ExecutionState; readonly epoch:number; readonly lastSequence:number;
++  readonly retryAfterSeconds:number|null; readonly capabilities:Capabilities;
++}
++export interface ExecutionJournal {
++  prepareInput?(context:ExecutionContext,input:string):PreparedExecutionInput;
++  begin(context:ExecutionContext,capabilities:Capabilities,ttlMs:number,profile?:ProfileReference,inputHash?:string,controls?:ExecutionControls,policy?:ExecutionPolicy,rulePin?:RuleAdmission,freshContext?:FreshContextPin):Lease;
++  append(lease:Lease,event:AuditEvent,state:ExecutionState,retryAfterSeconds:number|null):void;
++  get(executionId:string):ExecutionRecord|undefined;
++  events(executionId:string):readonly AuditEvent[];
++  recoverInterrupted():number;
++}
++export interface RunInput extends ExecutionContext {
++  readonly profile:ProfileReference; readonly input:string; readonly rulePin?:RuleAdmission; readonly controls?:ExecutionControls;
++  readonly requiredCapabilities?:readonly Capability[];
++  readonly trust:'trusted-fixture'|'untrusted';
++  readonly externalSandboxVerified:boolean;
++  readonly signal?:AbortSignal; readonly timeoutMs?:number;
++}
++function validateInput(input:RunInput):void {
++  if(!input || typeof input!=='object')throw new Error('INVALID_RUN_INPUT');
++  for(const key of ['executionId','taskId','projectId','agentId','bindingId','accountId','providerId'] as const)
++    if(!validId(input[key]))throw new Error('INVALID_EXECUTION_CONTEXT');
++  if(!validId(input.profile?.id) || input.profile.providerId!==input.providerId || typeof input.input!=='string' || input.input.length>262144)
++    throw new Error('INVALID_RUN_INPUT');
++  if(!['trusted-fixture','untrusted'].includes(input.trust) || typeof input.externalSandboxVerified!=='boolean')throw new Error('INVALID_TRUST_POLICY');
++  if(input.timeoutMs!==undefined && (!Number.isSafeInteger(input.timeoutMs)||input.timeoutMs<1||input.timeoutMs>3600000))throw new Error('INVALID_DEADLINE');
++  if(input.signal!==undefined && !(input.signal instanceof AbortSignal))throw new Error('INVALID_ABORT_SIGNAL');
++  if(input.requiredCapabilities!==undefined && (!Array.isArray(input.requiredCapabilities)||input.requiredCapabilities.some(name=>
++    !['streaming','cancel','nativeResume','usage','structuredOutput','sandbox'].includes(name))))throw new Error('INVALID_REQUIRED_CAPABILITIES');
++}
++function stateFor(event:AgentEvent):ExecutionState {
++  if(event.type==='completed')return 'completed';
++  if(event.type!=='error')return 'running';
++  return event.code==='RATE_LIMIT'?'paused_quota':event.code==='AUTH_REQUIRED'?'paused_auth':event.code==='CANCELLED'?'cancelled':'failed';
++}
++function nextOrAbort<T>(promise:Promise<T>,signal:AbortSignal):Promise<T> {
++  return new Promise((resolve,reject)=>{
++    const aborted=()=>{cleanup();reject(new Error('EXECUTION_ABORTED'));};
++    const cleanup=()=>signal.removeEventListener('abort',aborted);
++    if(signal.aborted){aborted();return;}
++    signal.addEventListener('abort',aborted,{once:true});
++    promise.then(value=>{cleanup();resolve(value);},error=>{cleanup();reject(error instanceof ProviderUnavailableError?error:new Error('PROVIDER_STREAM_ERROR'));});
++  });
++}
++export class ExecutionService {
++  readonly #registry:ProviderRegistry; readonly #journal:ExecutionJournal;
++  readonly #active=new Map<string,AbortController>();
++  constructor(registry:ProviderRegistry,journal:ExecutionJournal){this.#registry=registry;this.#journal=journal;}
++  cancel(executionId:string):boolean {
++    const active=this.#active.get(executionId);if(!active)return false;
++    active.abort('cancel');return true;
++  }
++  async *execute(source:RunInput):AsyncGenerator<AgentEvent> {
++    validateInput(source);
++    // Capture caller-owned binding/profile/options before the first async boundary.
++    const input:RunInput=Object.freeze({executionId:source.executionId,taskId:source.taskId,projectId:source.projectId,
++      agentId:source.agentId,bindingId:source.bindingId,accountId:source.accountId,providerId:source.providerId,
++      profile:Object.freeze({id:source.profile.id,providerId:source.profile.providerId}),input:source.input,
++      ...(source.rulePin!==undefined?{rulePin:normalizeRuleAdmission(source.rulePin)}:{}),
++      ...(source.controls!==undefined?{controls:normalizeExecutionControls(source.controls)}:{}),
++      trust:source.trust,externalSandboxVerified:source.externalSandboxVerified,
++      ...(source.requiredCapabilities?{requiredCapabilities:Object.freeze([...source.requiredCapabilities])}:{}),
++      ...(source.signal?{signal:source.signal}:{}),...(source.timeoutMs!==undefined?{timeoutMs:source.timeoutMs}:{})});
++    if(this.#active.has(input.executionId))throw new Error('EXECUTION_ALREADY_ACTIVE');
++    const context:ExecutionContext={executionId:input.executionId,taskId:input.taskId,projectId:input.projectId,
++      agentId:input.agentId,bindingId:input.bindingId,accountId:input.accountId,providerId:input.providerId};
++    const controller=new AbortController();
++    this.#active.set(input.executionId,controller);
++    const abortFromCaller=()=>controller.abort('cancel');
++    input.signal?.addEventListener('abort',abortFromCaller,{once:true});
++    if(input.signal?.aborted)controller.abort('cancel');
++    const deadlineAt=performance.now()+(input.timeoutMs??30000);
++    const timer=setTimeout(()=>controller.abort('deadline'),input.timeoutMs??30000);
++    const checkDeadline=()=>{if(performance.now()>=deadlineAt&&!controller.signal.aborted)controller.abort('deadline');};
++    let terminal=false,sequence=0,iterator:AsyncIterator<AgentEvent>|undefined;
++    let adapter:ProviderAdapter|undefined,capabilities:Capabilities|undefined,lease:Lease|undefined;
++    const outcome:{state:ExecutionState}={state:'running'};
++    let cancelRequested=false,providerStarted=false;
++    const cancelProvider=()=>{
++      if(cancelRequested||!providerStarted||!adapter||capabilities?.cancel!==true)return;
++      cancelRequested=true;
++      try{void adapter.cancel(input.executionId).catch(()=>{});}catch{/* fixed core error events only */}
++    };
++    const abortProvider=()=>{if(controller.signal.reason!=='cleanup')cancelProvider();};
++    controller.signal.addEventListener('abort',abortProvider,{once:true});
++    const generated=(code:ErrorCode):AgentEvent=>({executionId:input.executionId,sequence:sequence+1,
++      timestamp:new Date().toISOString(),type:'error',code});
++    const record=(event:AgentEvent)=>{
++      const state=stateFor(event);this.#journal.append(lease!,auditEvent(event),state,
++        event.type==='error'&&event.code==='RATE_LIMIT'?event.retryAfterSeconds??null:null);
++      sequence=event.sequence;terminal=state!=='running';outcome.state=state;
++    };
++    try {
++      if(controller.signal.aborted)throw new Error('EXECUTION_SETUP_CANCELLED');
++      const raw=this.#journal.prepareInput?.(Object.freeze({...context}),input.input)??{input:input.input};
++      if(typeof raw.input!=='string'||raw.freshContext!==undefined&&Buffer.byteLength(raw.input)>262144)throw new Error('MANDATORY_CONTEXT_BUDGET_EXCEEDED');
++      const prepared:PreparedExecutionInput=Object.freeze({input:raw.input,...(raw.freshContext!==undefined?{freshContext:normalizeFreshContextPin(raw.freshContext)}:{})});
++      try{
++        const selected=await nextOrAbort(this.#registry.require(input.providerId,input.requiredCapabilities??[]),controller.signal);
++        checkDeadline();
++        if(controller.signal.aborted)throw new Error('EXECUTION_ABORTED');
++        adapter=selected.adapter;capabilities=selected.capabilities;
++      }catch(e){
++        if(controller.signal.aborted)throw new Error(controller.signal.reason==='deadline'?'EXECUTION_SETUP_DEADLINE':'EXECUTION_SETUP_CANCELLED');
++        if(e instanceof ProviderUnavailableError)throw e;
++        throw new Error('EXECUTION_SETUP_FAILED');
++      }
++      const policy=normalizeExecutionPolicy({trust:input.trust,externalSandboxVerified:input.externalSandboxVerified});requireExecutionPolicy(capabilities,policy);
++      if(input.controls)requireExecutionControls(capabilities,input.controls);
++      if(input.rulePin&&capabilities.ruleEnforcement!==true)throw new Error('RULE_ENFORCEMENT_UNSUPPORTED');
++      lease=this.#journal.begin(context,capabilities,Math.max(1,Math.ceil(deadlineAt-performance.now())+5000),input.profile,createHash('sha256').update(prepared.input).digest('hex'),input.controls,policy,input.rulePin,prepared.freshContext);
++      checkDeadline();
++      if(!controller.signal.aborted){
++        const request:ExecutionRequest=Object.freeze({...context,profile:Object.freeze({...input.profile}),input:prepared.input,signal:controller.signal,...(lease.rules?{rules:lease.rules}:{}),...(input.controls?{controls:input.controls}:{})});
++        try{providerStarted=true;iterator=adapter.execute(request)[Symbol.asyncIterator]();}
++        catch{const event=generated('PROVIDER_ERROR');record(event);yield event;return;}
++      }
++      while(!terminal){
++        let event:AgentEvent;
++        try {
++          if(controller.signal.aborted)throw new Error('EXECUTION_ABORTED');
++          const next=await nextOrAbort(Promise.resolve(iterator!.next()),controller.signal);
++          checkDeadline();
++          if(controller.signal.aborted)throw new Error('EXECUTION_ABORTED');
++          if(next.done){event=generated('STREAM_CLOSED');}
++          else{
++            try{
++              validateEvent(next.value,input.executionId,sequence+1);
++              if(sequence===0 && next.value.type!=='started' || sequence>0 && next.value.type==='started')throw new Error('INVALID_EVENT');
++              if(input.controls?.tools==='none'&&['tool_request','tool_result'].includes(next.value.type))throw new Error('INVALID_EVENT');
++              if(input.controls&&next.value.type==='usage'&&next.value.outputTokens!==null&&next.value.outputTokens>input.controls.maxOutputTokens)throw new Error('INVALID_EVENT');
++              event=snapshotEvent(next.value);
++            }catch{event=generated('INVALID_EVENT');}
++          }
++        }catch{
++          event=generated(controller.signal.aborted?controller.signal.reason==='deadline'?'DEADLINE_EXCEEDED':'CANCELLED':'PROVIDER_ERROR');
++        }
++        record(event);yield event;
++      }
++    }finally{
++      clearTimeout(timer);input.signal?.removeEventListener('abort',abortFromCaller);
++      controller.signal.removeEventListener('abort',abortProvider);
++      if(!controller.signal.aborted)controller.abort('cleanup');
++      this.#active.delete(input.executionId);
++      // Never await a provider that ignores cancellation or hangs inside iterator.return.
++      if(outcome.state!=='completed')cancelProvider();
++      if(iterator?.return){try{void Promise.resolve(iterator.return()).catch(()=>{});}catch{/* bounded core cleanup */}}
++      if(lease && !terminal)record(generated('CANCELLED'));
++    }
++  }
++}
+--- /dev/null
++++ b/packages/database/src/index.ts
+@@ -0,0 +1,253 @@
++import {RuleRepository} from './rules.js';
++import {ActionRepository} from './actions.js';
++export {ActionRepository} from './actions.js';
++export type {ActionRecord,ActionReconciliation} from './actions.js';
++export {RuleRepository} from './rules.js';
++export type {RuleDraft,RuleDraftInput} from './rules.js';
++import type {RuleAdmission} from '@agent-studio/rule-engine';
++import {DatabaseSync} from 'node:sqlite';
++import {mkdirSync,lstatSync,realpathSync} from 'node:fs';
++import {resolve,join,dirname} from 'node:path';
++import {createHash} from 'node:crypto';
++import {normalizeExecutionPolicy,normalizeExecutionControls,requireExecutionControls,validId,sanitizeAuditEvent,normalizeCapabilities} from '@agent-studio/provider-sdk';
++import type {FreshContextPin,PreparedExecutionInput,ExecutionPolicy,ExecutionControls,ProfileReference,AuditEvent,Capabilities} from '@agent-studio/provider-sdk';
++import type {ExecutionContext,ExecutionJournal,ExecutionRecord,ExecutionState,Lease} from '@agent-studio/agent-core';
++import {MemoryRepository} from './memory.js';
++export {MemoryRepository} from './memory.js';
++export type {CheckpointIndex} from './memory.js';
++import {StudioRegistry} from './registry.js';
++export {StudioRegistry} from './registry.js';
++export type {Role,Agent,Account,Binding,BindingApproval,ExecutionIdentity} from './registry.js';
++type Row=Record<string,string|number|null>;
++export class SQLiteExecutionJournal implements ExecutionJournal {
++  readonly #db:DatabaseSync; readonly #clock:()=>number; readonly registry:StudioRegistry;readonly memory:MemoryRepository;readonly rules:RuleRepository;readonly actions:ActionRepository;
++  constructor(directory:string,options:{clock?:()=>number;requireBindings?:boolean}={}) {
++    const owner=process.getuid?.();if(owner===undefined)throw new Error('JOURNAL_POSIX_PERMISSIONS_UNAVAILABLE');
++    const absolute=resolve(directory),missing:string[]=[];
++    // Check every existing ancestor before creating anything through a path alias.
++    for(let cursor=absolute;;cursor=dirname(cursor)){
++      try{const s=lstatSync(cursor);if(!s.isDirectory()||s.isSymbolicLink())throw new Error('JOURNAL_DIRECTORY_DENIED');}
++      catch(e){if((e as NodeJS.ErrnoException).code!=='ENOENT')throw e;missing.unshift(cursor);}
++      if(dirname(cursor)===cursor)break;
++    }
++    for(const path of missing)mkdirSync(path,{mode:0o700});
++    const stat=lstatSync(absolute);
++    if(stat.isSymbolicLink()||!stat.isDirectory()||stat.uid!==owner||(stat.mode&0o077)||realpathSync(absolute)!==absolute)
++      throw new Error('JOURNAL_DIRECTORY_DENIED');
++    const path=join(absolute,'execution.sqlite');
++    for(const candidate of [path,path+'-wal',path+'-shm',path+'-journal']) {
++      try{const s=lstatSync(candidate);if(!s.isFile()||s.isSymbolicLink()||s.nlink!==1||s.uid!==owner)throw new Error('JOURNAL_FILE_DENIED');}
++      catch(e){if((e as NodeJS.ErrnoException).code!=='ENOENT')throw e;}
++    }
++    this.#clock=options.clock??Date.now;this.#db=new DatabaseSync(path);
++    try{
++    this.#db.exec('PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA fullfsync=ON; PRAGMA foreign_keys=ON;');
++    const version=this.#db.prepare('PRAGMA user_version').get() as Row;
++    if(Number(version['user_version'])>13)throw new Error('UNSUPPORTED_JOURNAL_SCHEMA');
++    this.#db.exec(`BEGIN IMMEDIATE;
++      CREATE TABLE IF NOT EXISTS execution_tasks(task_id TEXT PRIMARY KEY,project_id TEXT NOT NULL,epoch INTEGER NOT NULL,
++        active_execution_id TEXT,expires_at INTEGER NOT NULL);
++      CREATE TABLE IF NOT EXISTS executions(execution_id TEXT PRIMARY KEY,task_id TEXT NOT NULL REFERENCES execution_tasks(task_id),
++        project_id TEXT NOT NULL,agent_id TEXT NOT NULL,binding_id TEXT NOT NULL,account_id TEXT NOT NULL,provider_id TEXT NOT NULL,
++        state TEXT NOT NULL CHECK(state IN ('running','completed','cancelled','failed','paused_quota','paused_auth','interrupted')),
++        epoch INTEGER NOT NULL,last_sequence INTEGER NOT NULL DEFAULT 0,retry_after INTEGER,capabilities_json TEXT NOT NULL);
++      CREATE UNIQUE INDEX IF NOT EXISTS one_active_execution_per_task ON executions(task_id) WHERE state='running';
++      CREATE TABLE IF NOT EXISTS execution_events(execution_id TEXT NOT NULL REFERENCES executions(execution_id),
++        sequence INTEGER NOT NULL,event_id TEXT NOT NULL UNIQUE,payload_json TEXT NOT NULL,
++        PRIMARY KEY(execution_id,sequence));
++      CREATE TABLE IF NOT EXISTS studio_settings(key TEXT PRIMARY KEY,value INTEGER NOT NULL);
++      CREATE TABLE IF NOT EXISTS studio_roles(id TEXT PRIMARY KEY,name TEXT NOT NULL,revision INTEGER NOT NULL,archived INTEGER NOT NULL);
++      CREATE TABLE IF NOT EXISTS studio_agents(id TEXT PRIMARY KEY,name TEXT NOT NULL,role_id TEXT NOT NULL REFERENCES studio_roles(id),revision INTEGER NOT NULL,archived INTEGER NOT NULL);
++      CREATE TABLE IF NOT EXISTS studio_accounts(id TEXT PRIMARY KEY,name TEXT NOT NULL,provider_id TEXT NOT NULL,profile_id TEXT NOT NULL,
++        revision INTEGER NOT NULL,archived INTEGER NOT NULL,status TEXT NOT NULL,authenticated INTEGER NOT NULL,identity_verified INTEGER NOT NULL,
++        UNIQUE(provider_id,profile_id));
++      CREATE TABLE IF NOT EXISTS studio_operation_recovery(operation_id TEXT PRIMARY KEY,account_id TEXT NOT NULL REFERENCES studio_accounts(id),approval_id TEXT NOT NULL,policy_ref TEXT NOT NULL,supervisor_ref TEXT NOT NULL,recovered_at INTEGER NOT NULL);
++      CREATE TABLE IF NOT EXISTS studio_account_operations(account_id TEXT PRIMARY KEY REFERENCES studio_accounts(id),operation_id TEXT NOT NULL UNIQUE);
++      CREATE TABLE IF NOT EXISTS studio_bindings(id TEXT PRIMARY KEY,agent_id TEXT NOT NULL REFERENCES studio_agents(id),
++        account_id TEXT NOT NULL REFERENCES studio_accounts(id),started_at INTEGER NOT NULL,ended_at INTEGER);
++      CREATE TABLE IF NOT EXISTS studio_binding_approvals(binding_id TEXT PRIMARY KEY REFERENCES studio_bindings(id),approval_id TEXT NOT NULL,policy_ref TEXT NOT NULL);
++      CREATE UNIQUE INDEX IF NOT EXISTS studio_one_agent_binding ON studio_bindings(agent_id) WHERE ended_at IS NULL;
++      CREATE UNIQUE INDEX IF NOT EXISTS studio_one_account_binding ON studio_bindings(account_id) WHERE ended_at IS NULL;
++      CREATE TABLE IF NOT EXISTS studio_execution_identity(execution_id TEXT PRIMARY KEY REFERENCES executions(execution_id),
++        role_id TEXT NOT NULL REFERENCES studio_roles(id),role_revision INTEGER NOT NULL,role_name TEXT NOT NULL,agent_name TEXT NOT NULL);
++      CREATE TABLE IF NOT EXISTS memory_contexts(project_id TEXT NOT NULL,agent_id TEXT NOT NULL REFERENCES studio_agents(id),task_id TEXT NOT NULL,revision INTEGER NOT NULL,hash TEXT NOT NULL,content_json TEXT NOT NULL,PRIMARY KEY(project_id,agent_id,task_id,revision));
++      CREATE TABLE IF NOT EXISTS memory_checkpoints(id TEXT PRIMARY KEY,project_id TEXT NOT NULL,agent_id TEXT NOT NULL,task_id TEXT NOT NULL,execution_id TEXT NOT NULL REFERENCES executions(execution_id),sequence INTEGER NOT NULL,digest TEXT NOT NULL,context_revision INTEGER NOT NULL,context_hash TEXT NOT NULL,UNIQUE(execution_id,sequence));
++      CREATE TABLE IF NOT EXISTS memory_recovery_claims(checkpoint_id TEXT PRIMARY KEY REFERENCES memory_checkpoints(id),execution_id TEXT NOT NULL UNIQUE,source_execution_id TEXT NOT NULL REFERENCES executions(execution_id),approval_ref TEXT NOT NULL,supervisor_ref TEXT NOT NULL,side_effects_ref TEXT NOT NULL);
++      CREATE TRIGGER IF NOT EXISTS memory_contexts_immutable_update BEFORE UPDATE ON memory_contexts BEGIN SELECT RAISE(ABORT,'IMMUTABLE_CONTEXT'); END;
++      CREATE TRIGGER IF NOT EXISTS memory_contexts_immutable_delete BEFORE DELETE ON memory_contexts BEGIN SELECT RAISE(ABORT,'IMMUTABLE_CONTEXT'); END;
++      CREATE TRIGGER IF NOT EXISTS memory_checkpoints_immutable_update BEFORE UPDATE ON memory_checkpoints BEGIN SELECT RAISE(ABORT,'IMMUTABLE_CHECKPOINT'); END;
++      CREATE TRIGGER IF NOT EXISTS memory_checkpoints_immutable_delete BEFORE DELETE ON memory_checkpoints BEGIN SELECT RAISE(ABORT,'IMMUTABLE_CHECKPOINT'); END;
++      CREATE TABLE IF NOT EXISTS memory_checkpoint_archive(checkpoint_id TEXT PRIMARY KEY REFERENCES memory_checkpoints(id),approval_ref TEXT NOT NULL,plan_hash TEXT NOT NULL);
++      CREATE TABLE IF NOT EXISTS memory_recovery_admission(execution_id TEXT PRIMARY KEY REFERENCES memory_recovery_claims(execution_id),proof_json TEXT NOT NULL);
++      CREATE TABLE IF NOT EXISTS execution_controls(execution_id TEXT PRIMARY KEY REFERENCES executions(execution_id),controls_json TEXT NOT NULL);
++      CREATE TABLE IF NOT EXISTS execution_policy(execution_id TEXT PRIMARY KEY REFERENCES executions(execution_id),policy_json TEXT NOT NULL);
++      CREATE TRIGGER IF NOT EXISTS execution_policy_immutable_update BEFORE UPDATE ON execution_policy BEGIN SELECT RAISE(ABORT,'IMMUTABLE_EXECUTION_POLICY'); END;
++      CREATE TRIGGER IF NOT EXISTS execution_policy_immutable_delete BEFORE DELETE ON execution_policy BEGIN SELECT RAISE(ABORT,'IMMUTABLE_EXECUTION_POLICY'); END;
++      CREATE TABLE IF NOT EXISTS memory_adoptions(id TEXT PRIMARY KEY,project_id TEXT NOT NULL,agent_id TEXT NOT NULL,task_id TEXT NOT NULL,backup_digest TEXT NOT NULL,source_digest TEXT NOT NULL,context_revision INTEGER NOT NULL,plan_hash TEXT NOT NULL,approval_ref TEXT NOT NULL,supervisor_ref TEXT NOT NULL,side_effects_ref TEXT NOT NULL,minimum_epoch INTEGER NOT NULL,UNIQUE(project_id,agent_id,task_id,backup_digest));
++      CREATE UNIQUE INDEX IF NOT EXISTS memory_adoption_source_once ON memory_adoptions(project_id,agent_id,task_id,source_digest);
++      CREATE TABLE IF NOT EXISTS memory_adoption_barriers(project_id TEXT NOT NULL,agent_id TEXT NOT NULL,task_id TEXT NOT NULL,minimum_epoch INTEGER NOT NULL,PRIMARY KEY(project_id,agent_id,task_id));
++      CREATE TRIGGER IF NOT EXISTS memory_adoptions_immutable_update BEFORE UPDATE ON memory_adoptions BEGIN SELECT RAISE(ABORT,'IMMUTABLE_ADOPTION'); END;
++      CREATE TRIGGER IF NOT EXISTS memory_adoptions_immutable_delete BEFORE DELETE ON memory_adoptions BEGIN SELECT RAISE(ABORT,'IMMUTABLE_ADOPTION'); END;
++      CREATE TRIGGER IF NOT EXISTS memory_barrier_no_decrease BEFORE UPDATE ON memory_adoption_barriers WHEN NEW.minimum_epoch<OLD.minimum_epoch BEGIN SELECT RAISE(ABORT,'ADOPTION_BARRIER_DECREASE'); END;
++      CREATE TRIGGER IF NOT EXISTS memory_barrier_no_delete BEFORE DELETE ON memory_adoption_barriers BEGIN SELECT RAISE(ABORT,'IMMUTABLE_ADOPTION_BARRIER'); END;
++      CREATE TABLE IF NOT EXISTS studio_rule_versions(rule_id TEXT NOT NULL,version INTEGER NOT NULL,hash TEXT NOT NULL,body_json TEXT NOT NULL,PRIMARY KEY(rule_id,version));
++      CREATE TABLE IF NOT EXISTS execution_rules(execution_id TEXT PRIMARY KEY REFERENCES executions(execution_id),effective_json TEXT NOT NULL);
++      CREATE TABLE IF NOT EXISTS studio_task_workflows(task_id TEXT PRIMARY KEY,project_id TEXT NOT NULL,agent_id TEXT NOT NULL,workflow_id TEXT NOT NULL);
++      CREATE TRIGGER IF NOT EXISTS rules_immutable_update BEFORE UPDATE ON studio_rule_versions BEGIN SELECT RAISE(ABORT,'IMMUTABLE_RULE_VERSION'); END;
++      CREATE TRIGGER IF NOT EXISTS rules_immutable_delete BEFORE DELETE ON studio_rule_versions BEGIN SELECT RAISE(ABORT,'IMMUTABLE_RULE_VERSION'); END;
++      CREATE TRIGGER IF NOT EXISTS execution_rules_immutable_update BEFORE UPDATE ON execution_rules BEGIN SELECT RAISE(ABORT,'IMMUTABLE_EXECUTION_RULES'); END;
++      CREATE TRIGGER IF NOT EXISTS execution_rules_immutable_delete BEFORE DELETE ON execution_rules BEGIN SELECT RAISE(ABORT,'IMMUTABLE_EXECUTION_RULES'); END;
++      CREATE TRIGGER IF NOT EXISTS task_workflow_immutable_update BEFORE UPDATE ON studio_task_workflows BEGIN SELECT RAISE(ABORT,'IMMUTABLE_TASK_WORKFLOW'); END;
++      CREATE TRIGGER IF NOT EXISTS task_workflow_immutable_delete BEFORE DELETE ON studio_task_workflows BEGIN SELECT RAISE(ABORT,'IMMUTABLE_TASK_WORKFLOW'); END;
++      CREATE TABLE IF NOT EXISTS studio_rule_drafts(id TEXT PRIMARY KEY,rule_id TEXT NOT NULL,version INTEGER NOT NULL,expected_version INTEGER NOT NULL,draft_hash TEXT NOT NULL,body_json TEXT NOT NULL);
++      CREATE TABLE IF NOT EXISTS studio_rule_draft_decisions(draft_id TEXT PRIMARY KEY REFERENCES studio_rule_drafts(id),draft_hash TEXT NOT NULL,decision TEXT NOT NULL CHECK(decision IN ('approve','discard')),approval_ref TEXT NOT NULL,rule_hash TEXT);
++      CREATE TABLE IF NOT EXISTS studio_rule_archives(rule_id TEXT PRIMARY KEY,version INTEGER NOT NULL,approval_ref TEXT NOT NULL,FOREIGN KEY(rule_id,version) REFERENCES studio_rule_versions(rule_id,version));
++      CREATE TABLE IF NOT EXISTS studio_rule_migrations(id TEXT PRIMARY KEY,project_id TEXT NOT NULL,agent_id TEXT NOT NULL,task_id TEXT NOT NULL,plan_hash TEXT NOT NULL UNIQUE,old_context_hash TEXT NOT NULL,new_context_hash TEXT NOT NULL,effective_hash TEXT NOT NULL,approval_ref TEXT NOT NULL,supervisor_ref TEXT NOT NULL,side_effects_ref TEXT NOT NULL,minimum_epoch INTEGER NOT NULL);
++      CREATE TRIGGER IF NOT EXISTS rule_drafts_no_update BEFORE UPDATE ON studio_rule_drafts BEGIN SELECT RAISE(ABORT,'IMMUTABLE_RULE_DRAFT'); END;
++      CREATE TRIGGER IF NOT EXISTS rule_drafts_no_delete BEFORE DELETE ON studio_rule_drafts BEGIN SELECT RAISE(ABORT,'IMMUTABLE_RULE_DRAFT'); END;
++      CREATE TRIGGER IF NOT EXISTS rule_decisions_no_update BEFORE UPDATE ON studio_rule_draft_decisions BEGIN SELECT RAISE(ABORT,'IMMUTABLE_RULE_DECISION'); END;
++      CREATE TRIGGER IF NOT EXISTS rule_decisions_no_delete BEFORE DELETE ON studio_rule_draft_decisions BEGIN SELECT RAISE(ABORT,'IMMUTABLE_RULE_DECISION'); END;
++      CREATE TRIGGER IF NOT EXISTS rule_archives_no_update BEFORE UPDATE ON studio_rule_archives BEGIN SELECT RAISE(ABORT,'IMMUTABLE_RULE_ARCHIVE'); END;
++      CREATE TRIGGER IF NOT EXISTS rule_archives_no_delete BEFORE DELETE ON studio_rule_archives BEGIN SELECT RAISE(ABORT,'IMMUTABLE_RULE_ARCHIVE'); END;
++      CREATE TRIGGER IF NOT EXISTS rule_migrations_no_update BEFORE UPDATE ON studio_rule_migrations BEGIN SELECT RAISE(ABORT,'IMMUTABLE_RULE_MIGRATION'); END;
++      CREATE TRIGGER IF NOT EXISTS rule_migrations_no_delete BEFORE DELETE ON studio_rule_migrations BEGIN SELECT RAISE(ABORT,'IMMUTABLE_RULE_MIGRATION'); END;
++      CREATE TABLE IF NOT EXISTS host_action_intents(execution_id TEXT NOT NULL REFERENCES executions(execution_id),action_id TEXT NOT NULL,project_id TEXT NOT NULL,task_id TEXT NOT NULL,epoch INTEGER NOT NULL,effective_hash TEXT NOT NULL,effect_hash TEXT NOT NULL,kind TEXT NOT NULL CHECK(kind IN ('write','command','network')),intent_hash TEXT NOT NULL UNIQUE,PRIMARY KEY(execution_id,action_id),UNIQUE(project_id,task_id,effect_hash));
++      CREATE TABLE IF NOT EXISTS host_action_outcomes(intent_hash TEXT PRIMARY KEY REFERENCES host_action_intents(intent_hash),outcome TEXT NOT NULL CHECK(outcome IN ('completed','unknown')));
++      CREATE TABLE IF NOT EXISTS host_action_reconciliations(intent_hash TEXT PRIMARY KEY REFERENCES host_action_intents(intent_hash),receipt_json TEXT NOT NULL);
++      CREATE TRIGGER IF NOT EXISTS host_intents_no_update BEFORE UPDATE ON host_action_intents BEGIN SELECT RAISE(ABORT,'IMMUTABLE_ACTION_INTENT'); END;
++      CREATE TRIGGER IF NOT EXISTS host_intents_no_delete BEFORE DELETE ON host_action_intents BEGIN SELECT RAISE(ABORT,'IMMUTABLE_ACTION_INTENT'); END;
++      CREATE TRIGGER IF NOT EXISTS host_outcomes_no_update BEFORE UPDATE ON host_action_outcomes BEGIN SELECT RAISE(ABORT,'IMMUTABLE_ACTION_OUTCOME'); END;
++      CREATE TRIGGER IF NOT EXISTS host_outcomes_no_delete BEFORE DELETE ON host_action_outcomes BEGIN SELECT RAISE(ABORT,'IMMUTABLE_ACTION_OUTCOME'); END;
++      CREATE TRIGGER IF NOT EXISTS host_reconciliations_no_update BEFORE UPDATE ON host_action_reconciliations BEGIN SELECT RAISE(ABORT,'IMMUTABLE_ACTION_RECONCILIATION'); END;
++      CREATE TRIGGER IF NOT EXISTS host_reconciliations_no_delete BEFORE DELETE ON host_action_reconciliations BEGIN SELECT RAISE(ABORT,'IMMUTABLE_ACTION_RECONCILIATION'); END;
++      CREATE TABLE IF NOT EXISTS memory_input_preparations(input_hash TEXT PRIMARY KEY,execution_id TEXT NOT NULL,project_id TEXT NOT NULL,agent_id TEXT NOT NULL,task_id TEXT NOT NULL,context_revision INTEGER NOT NULL,context_hash TEXT NOT NULL,FOREIGN KEY(project_id,agent_id,task_id,context_revision) REFERENCES memory_contexts(project_id,agent_id,task_id,revision));
++      CREATE TABLE IF NOT EXISTS execution_memory_inputs(execution_id TEXT PRIMARY KEY REFERENCES executions(execution_id),proof_json TEXT NOT NULL);
++      CREATE TRIGGER IF NOT EXISTS input_preparations_no_update BEFORE UPDATE ON memory_input_preparations BEGIN SELECT RAISE(ABORT,'IMMUTABLE_INPUT_PREPARATION'); END;
++      CREATE TRIGGER IF NOT EXISTS input_preparations_no_delete BEFORE DELETE ON memory_input_preparations BEGIN SELECT RAISE(ABORT,'IMMUTABLE_INPUT_PREPARATION'); END;
++      CREATE TRIGGER IF NOT EXISTS execution_inputs_no_update BEFORE UPDATE ON execution_memory_inputs BEGIN SELECT RAISE(ABORT,'IMMUTABLE_EXECUTION_INPUT'); END;
++      CREATE TRIGGER IF NOT EXISTS execution_inputs_no_delete BEFORE DELETE ON execution_memory_inputs BEGIN SELECT RAISE(ABORT,'IMMUTABLE_EXECUTION_INPUT'); END;
++      PRAGMA user_version=13;COMMIT;`);
++    this.actions=new ActionRepository(this.#db,fn=>this.#transaction(fn),this.#clock);
++    this.rules=new RuleRepository(this.#db,fn=>this.#transaction(fn));
++    this.memory=new MemoryRepository(this.#db,fn=>this.#transaction(fn),this.rules,this.actions);
++    this.registry=new StudioRegistry(this.#db,fn=>this.#transaction(()=>{if(!this.bindingsRequired())throw new Error('MANAGED_BINDINGS_REQUIRED');return fn();}),this.#clock);
++    if(options.requireBindings)this.#transaction(()=>{
++      const enabled=this.#db.prepare("SELECT value FROM studio_settings WHERE key='managed_bindings'").get() as Row|undefined;
++      if(!enabled&&this.#db.prepare("SELECT 1 FROM executions WHERE state IN ('running','paused_quota')").get())throw new Error('REGISTRY_LEGACY_EXECUTIONS_REQUIRE_RECONCILIATION');
++      this.#db.prepare("INSERT INTO studio_settings VALUES ('managed_bindings',1) ON CONFLICT(key) DO NOTHING").run();
++    });
++    }catch(error){this.#db.close();throw error;}
++  }
++  bindingsRequired():boolean{return !!this.#db.prepare("SELECT value FROM studio_settings WHERE key='managed_bindings'").get();}
++  close():void{this.#db.close();}
++  #transaction<T>(fn:()=>T):T{
++    this.#db.exec('BEGIN IMMEDIATE');
++    try{const value=fn();this.#db.exec('COMMIT');return value;}catch(e){this.#db.exec('ROLLBACK');throw e;}
++  }
++  prepareInput(context:ExecutionContext,input:string):PreparedExecutionInput {
++    if(this.memory.recoveryAdmission(context.executionId)||!this.memory.latest(context))return Object.freeze({input});
++    return this.memory.prepareFresh(context,input);
++  }
++  begin(context:ExecutionContext,capabilities:Capabilities,ttlMs=35000,profile?:ProfileReference,inputHash?:string,controls?:ExecutionControls,policy?:ExecutionPolicy,rulePin?:RuleAdmission,freshContext?:FreshContextPin):Lease {
++    if(!Number.isSafeInteger(ttlMs)||ttlMs<1||ttlMs>3605000)throw new Error('INVALID_LEASE_TTL');
++    for(const key of ['executionId','taskId','projectId','agentId','bindingId','accountId','providerId'] as const)
++      if(!validId(context?.[key]))throw new Error('INVALID_EXECUTION_CONTEXT');
++    const safePolicy=normalizeExecutionPolicy(policy===undefined?{trust:'untrusted',externalSandboxVerified:false}:policy);
++    const safeCapabilities=normalizeCapabilities(capabilities),safeControls=controls===undefined?undefined:normalizeExecutionControls(controls);
++    if(safeControls)requireExecutionControls(safeCapabilities,safeControls);
++    return this.#transaction(()=>{
++      if(this.#db.prepare('SELECT 1 FROM executions WHERE execution_id=?').get(context.executionId))throw new Error('EXECUTION_ID_ALREADY_USED');
++      const task=this.#db.prepare('SELECT * FROM execution_tasks WHERE task_id=?').get(context.taskId) as Row|undefined;
++      if(task && task['project_id']!==context.projectId)throw new Error('TASK_PROJECT_MISMATCH');
++      if(task?.['active_execution_id']) {
++        if(Number(task['expires_at'])>this.#clock())throw new Error('TASK_ALREADY_RUNNING');
++        this.#db.prepare("UPDATE executions SET state='interrupted' WHERE execution_id=? AND state='running'").run(task['active_execution_id']);
++      }
++      const latest=this.#db.prepare('SELECT state FROM executions WHERE task_id=? ORDER BY rowid DESC LIMIT 1').get(context.taskId) as Row|undefined;
++      // No scheduler/owner-resolution endpoint exists yet. Fail closed rather than
++      // letting a fresh account/binding silently bypass a persisted quota pause.
++      if(latest?.['state']==='paused_quota')throw new Error('TASK_PAUSED_QUOTA');
++      if(this.actions.pending(context.taskId))throw new Error('ACTION_RECONCILIATION_REQUIRED');
++      this.memory.validateRecoveryAdmission(context,inputHash,safeControls,safePolicy,safeCapabilities);
++      const inputPin=this.memory.validateFreshAdmission(context,inputHash,freshContext);
++      const managed=this.#db.prepare("SELECT value FROM studio_settings WHERE key='managed_bindings'").get();
++      const identity=managed?this.registry.validateExecution(context,profile):undefined;
++      const effective=this.rules.admit(context,rulePin);
++      if(effective&&safeCapabilities.ruleEnforcement!==true)throw new Error('RULE_ENFORCEMENT_UNSUPPORTED');
++      const epoch=Number(task?.['epoch']??0)+1;
++      this.#db.prepare(`INSERT INTO execution_tasks VALUES (?,?,?,?,?) ON CONFLICT(task_id) DO UPDATE SET
++        epoch=excluded.epoch,active_execution_id=excluded.active_execution_id,expires_at=excluded.expires_at`)
++        .run(context.taskId,context.projectId,epoch,context.executionId,this.#clock()+ttlMs);
++      this.#db.prepare('INSERT INTO executions VALUES (?,?,?,?,?,?,?,?,?,0,NULL,?)').run(context.executionId,context.taskId,
++        context.projectId,context.agentId,context.bindingId,context.accountId,context.providerId,'running',epoch,JSON.stringify(safeCapabilities));
++      this.#db.prepare('INSERT INTO execution_policy VALUES (?,?)').run(context.executionId,JSON.stringify(safePolicy));
++      if(inputPin)this.#db.prepare('INSERT INTO execution_memory_inputs VALUES (?,?)').run(context.executionId,JSON.stringify(inputPin));
++      if(safeControls)this.#db.prepare('INSERT INTO execution_controls VALUES (?,?)').run(context.executionId,JSON.stringify(safeControls));
++      if(identity)this.#db.prepare('INSERT INTO studio_execution_identity VALUES (?,?,?,?,?)')
++        .run(identity.executionId,identity.roleId,identity.roleRevision,identity.roleName,identity.agentName);
++      if(effective){
++        this.#db.prepare('INSERT INTO studio_task_workflows VALUES (?,?,?,?) ON CONFLICT(task_id) DO NOTHING').run(context.taskId,context.projectId,context.agentId,effective.context.workflowId);
++        this.#db.prepare('INSERT INTO execution_rules VALUES (?,?)').run(context.executionId,JSON.stringify(effective));
++      }
++      return Object.freeze({executionId:context.executionId,taskId:context.taskId,epoch,...(effective?{rules:effective}:{})});
++    });
++  }
++  append(lease:Lease,event:AuditEvent,state:ExecutionState,retryAfterSeconds:number|null):void {
++    const clean=sanitizeAuditEvent(event);
++    if(clean.executionId!==lease.executionId)throw new Error('EVENT_EXECUTION_MISMATCH');
++    const expectedState=clean.type==='completed'?'completed':clean.type==='error'?
++      clean.code==='RATE_LIMIT'?'paused_quota':clean.code==='AUTH_REQUIRED'?'paused_auth':clean.code==='CANCELLED'?'cancelled':'failed':'running';
++    if(state!==expectedState || retryAfterSeconds!==(clean.type==='error'&&clean.code==='RATE_LIMIT'?clean.retryAfterSeconds??null:null))
++      throw new Error('EVENT_STATE_MISMATCH');
++    this.#transaction(()=>{
++      const task=this.#db.prepare('SELECT * FROM execution_tasks WHERE task_id=?').get(lease.taskId) as Row|undefined;
++      const execution=this.#db.prepare('SELECT * FROM executions WHERE execution_id=?').get(lease.executionId) as Row|undefined;
++      if(!task||!execution||task['epoch']!==lease.epoch||execution['epoch']!==lease.epoch||execution['task_id']!==lease.taskId)
++        throw new Error('STALE_EXECUTION_LEASE');
++      const payload=JSON.stringify(clean),existing=this.#db.prepare('SELECT payload_json FROM execution_events WHERE execution_id=? AND sequence=?')
++        .get(lease.executionId,clean.sequence) as Row|undefined;
++      if(existing){if(existing['payload_json']!==payload)throw new Error('EVENT_IDEMPOTENCY_CONFLICT');return;}
++      if(execution['state']!=='running'||task['active_execution_id']!==lease.executionId||Number(task['expires_at'])<=this.#clock())
++        throw new Error('STALE_EXECUTION_LEASE');
++      if(clean.sequence!==Number(execution['last_sequence'])+1)throw new Error('EVENT_SEQUENCE_MISMATCH');
++      const eventId=createHash('sha256').update(lease.executionId+':'+clean.sequence).digest('hex');
++      this.#db.prepare('INSERT INTO execution_events VALUES (?,?,?,?)').run(lease.executionId,clean.sequence,eventId,payload);
++      this.#db.prepare('UPDATE executions SET state=?,last_sequence=?,retry_after=? WHERE execution_id=?')
++        .run(state,clean.sequence,retryAfterSeconds,lease.executionId);
++      if(state!=='running')this.#db.prepare('UPDATE execution_tasks SET active_execution_id=NULL,expires_at=0 WHERE task_id=?').run(lease.taskId);
++    });
++  }
++  policy(executionId:string):ExecutionPolicy {
++    if(!validId(executionId)||!this.get(executionId))throw new Error('EXECUTION_NOT_FOUND');
++    const row=this.#db.prepare('SELECT policy_json FROM execution_policy WHERE execution_id=?').get(executionId) as Row|undefined;
++    return normalizeExecutionPolicy(row?JSON.parse(String(row['policy_json'])):{trust:'untrusted',externalSandboxVerified:false});
++  }
++  controls(executionId:string):ExecutionControls|undefined {
++    if(!validId(executionId))throw new Error('INVALID_EXECUTION_ID');
++    const row=this.#db.prepare('SELECT controls_json FROM execution_controls WHERE execution_id=?').get(executionId) as Row|undefined;
++    return row?normalizeExecutionControls(JSON.parse(String(row['controls_json']))):undefined;
++  }
++  get(executionId:string):ExecutionRecord|undefined {
++    const row=this.#db.prepare('SELECT * FROM executions WHERE execution_id=?').get(executionId) as Row|undefined;
++    if(!row)return undefined;
++    const capabilities=normalizeCapabilities(JSON.parse(String(row['capabilities_json'])));
++    return Object.freeze({executionId:String(row['execution_id']),taskId:String(row['task_id']),projectId:String(row['project_id']),
++      agentId:String(row['agent_id']),bindingId:String(row['binding_id']),accountId:String(row['account_id']),providerId:String(row['provider_id']),
++      state:row['state'] as ExecutionState,epoch:Number(row['epoch']),lastSequence:Number(row['last_sequence']),
++      retryAfterSeconds:row['retry_after']===null?null:Number(row['retry_after']),capabilities});
++  }
++  events(executionId:string):readonly AuditEvent[]{
++    const rows=this.#db.prepare('SELECT payload_json FROM execution_events WHERE execution_id=? ORDER BY sequence').all(executionId) as Row[];
++    return Object.freeze(rows.map(row=>Object.freeze(JSON.parse(String(row['payload_json'])) as AuditEvent)));
++  }
++  recoverInterrupted():number {
++    return this.#transaction(()=>{
++      const tasks=this.#db.prepare('SELECT task_id,active_execution_id FROM execution_tasks WHERE active_execution_id IS NOT NULL AND expires_at<=?').all(this.#clock()) as Row[];
++      for(const task of tasks){
++        this.#db.prepare("UPDATE executions SET state='interrupted' WHERE execution_id=? AND state='running'").run(task['active_execution_id']!);
++        this.#db.prepare('UPDATE execution_tasks SET epoch=epoch+1,active_execution_id=NULL,expires_at=0 WHERE task_id=?').run(task['task_id']!);
++      }
++      return tasks.length;
++    });
++  }
++}
+--- /dev/null
++++ b/packages/database/src/memory.ts
+@@ -0,0 +1,202 @@
++import type {ActionRepository} from './actions.js';
++import type {RuleRepository} from './rules.js';
++import type {RuleAdmission} from '@agent-studio/rule-engine';
++import {normalizeFreshContextPin,normalizeExecutionPolicy,requireExecutionPolicy} from '@agent-studio/provider-sdk';
++import type {FreshContextPin,PreparedExecutionInput} from '@agent-studio/provider-sdk';
++import type {ExecutionPolicy,Capabilities,ExecutionControls} from '@agent-studio/provider-sdk';
++import type {ExecutionContext} from '@agent-studio/agent-core';
++import type {DatabaseSync} from 'node:sqlite';
++import {randomUUID} from 'node:crypto';
++import {buildContext,scope,strictKeys,normalizeContext,contextHash,validKey,hash,normalizeRecoveryProof} from '@agent-studio/memory-engine';
++import type {MemoryScope,ContextContent,ContextVersion,RecoveryAdmissionProof} from '@agent-studio/memory-engine';
++export interface CheckpointIndex extends MemoryScope {readonly id:string;readonly executionId:string;readonly sequence:number;readonly digest:string;readonly contextRevision:number;readonly contextHash:string}
++type Row=Record<string,string|number|null>;
++export class MemoryRepository {
++  #publishing=false;readonly #db:DatabaseSync;readonly #tx:<T>(fn:()=>T)=>T;
++  readonly #rules:RuleRepository;
++  constructor(db:DatabaseSync,tx:<T>(fn:()=>T)=>T,rules:RuleRepository,private readonly actions:ActionRepository){this.#db=db;this.#tx=tx;this.#rules=rules;}
++  withPublication<T>(fn:()=>T):T{
++    if(this.#publishing)throw new Error('CHECKPOINT_PUBLICATION_REENTRANT');
++    return this.#tx(()=>{this.#publishing=true;try{return fn();}finally{this.#publishing=false;}});
++  }
++  /** Trusted preparation: full immutable context plus request-as-data; metadata only in DB. */
++  prepareFresh(source:MemoryScope&{readonly executionId:string},request:string,maxBytes=262144):PreparedExecutionInput{
++    const s=scope(source);if(!validKey(source.executionId)||typeof request!=='string'||!Number.isSafeInteger(maxBytes)||maxBytes<1||maxBytes>262144)throw new Error('INVALID_FRESH_CONTEXT_INPUT');
++    return this.#tx(()=>{
++      const version=this.latest(s);if(!version)throw new Error('FRESH_CONTEXT_NOT_FOUND');
++      const context=JSON.parse(buildContext(version,maxBytes).text) as unknown;
++      const input=JSON.stringify({schemaVersion:1,kind:'fresh-context',executionId:source.executionId,context,request});
++      if(Buffer.byteLength(input)>maxBytes)throw new Error('MANDATORY_CONTEXT_BUDGET_EXCEEDED');
++      const pin=normalizeFreshContextPin({revision:version.revision,contextHash:version.hash,inputHash:hash(input)});
++      this.#db.prepare('INSERT INTO memory_input_preparations VALUES (?,?,?,?,?,?,?) ON CONFLICT(input_hash) DO NOTHING').run(pin.inputHash,source.executionId,s.projectId,s.agentId,s.taskId,pin.revision,pin.contextHash);
++      return Object.freeze({input,freshContext:pin});
++    });
++  }
++  validateFreshAdmission(context:ExecutionContext,inputHash?:string,source?:FreshContextPin):FreshContextPin|undefined{
++    const s=scope(context),version=this.latest(s);
++    // Full recovery proof already binds exact input/context and is checked separately.
++    if(this.recoveryAdmission(context.executionId)){if(source)throw new Error('FRESH_CONTEXT_RECOVERY_CONFLICT');return undefined;}
++    if(!version){if(source)throw new Error('FRESH_CONTEXT_NOT_FOUND');return undefined;}
++    if(!source)throw new Error('FRESH_CONTEXT_PIN_REQUIRED');const pin=normalizeFreshContextPin(source);
++    if(pin.revision!==version.revision||pin.contextHash!==version.hash)throw new Error('FRESH_CONTEXT_CHANGED');
++    if(inputHash!==pin.inputHash)throw new Error('FRESH_CONTEXT_INPUT_MISMATCH');
++    const row=this.#db.prepare('SELECT * FROM memory_input_preparations WHERE input_hash=?').get(pin.inputHash) as Row|undefined;
++    if(!row||row['execution_id']!==context.executionId||row['project_id']!==s.projectId||row['agent_id']!==s.agentId||row['task_id']!==s.taskId||row['context_revision']!==pin.revision||row['context_hash']!==pin.contextHash)throw new Error('FRESH_CONTEXT_NOT_PREPARED');
++    return pin;
++  }
++  inputPin(executionId:string):FreshContextPin|undefined{
++    if(!validKey(executionId))throw new Error('INVALID_EXECUTION_ID');const row=this.#db.prepare('SELECT proof_json FROM execution_memory_inputs WHERE execution_id=?').get(executionId) as Row|undefined;
++    return row?normalizeFreshContextPin(JSON.parse(String(row['proof_json']))):undefined;
++  }
++  validateRecoveryAdmission(context:ExecutionContext,inputHash?:string,controls?:ExecutionControls,policy?:ExecutionPolicy,capabilities?:Capabilities):void{
++    if(this.actions.pending(context.taskId))throw new Error('ACTION_RECONCILIATION_REQUIRED');
++    const row=this.#db.prepare('SELECT c.*,r.source_execution_id FROM memory_recovery_claims r JOIN memory_checkpoints c ON c.id=r.checkpoint_id WHERE r.execution_id=?').get(context.executionId) as Row|undefined;
++    if(!row)return;const index=this.#index(row),latestRun=this.#db.prepare('SELECT execution_id,state FROM executions WHERE task_id=? ORDER BY rowid DESC LIMIT 1').get(index.taskId) as Row|undefined;
++    if(context.projectId!==index.projectId||context.agentId!==index.agentId||context.taskId!==index.taskId||
++      this.latest(index)?.hash!==index.contextHash||this.latestCheckpoint(index)?.id!==index.id||latestRun?.['execution_id']!==row['source_execution_id']||!['cancelled','failed','interrupted'].includes(String(latestRun?.['state'])))throw new Error('RECOVERY_CONTEXT_CHANGED_AT_ADMISSION');
++    this.#assertRecoveryRuleSource(index,String(row['source_execution_id']));
++    const proof=this.recoveryAdmission(context.executionId);
++    if(proof&&(proof.bindingId!==context.bindingId||proof.accountId!==context.accountId||proof.providerId!==context.providerId||proof.contextHash!==index.contextHash||proof.inputHash!==inputHash))throw new Error('RECOVERY_PROOF_CHANGED_AT_ADMISSION');
++    if(proof&&(!controls||controls.modelId!==proof.modelId||controls.configurationRef!==proof.counterRef||controls.maxOutputTokens!==proof.maxOutputTokens||controls.tools!=='allowed'))throw new Error('RECOVERY_CONTROLS_CHANGED_AT_ADMISSION');
++    const source=this.recoverySource(index),incoming=normalizeExecutionPolicy(policy??{trust:'untrusted',externalSandboxVerified:false});
++    if(incoming.trust!==source.policy.trust)throw new Error('RECOVERY_TRUST_CHANGED_AT_ADMISSION');
++    if(incoming.trust==='untrusted'){if(!capabilities)throw new Error('SANDBOX_REQUIRED');requireExecutionPolicy(capabilities,incoming);}
++  }
++  #assertRecoveryRuleSource(index:CheckpointIndex,sourceExecutionId:string):void {
++    if(this.#rules.required()&&(!this.#rules.execution(index.executionId)||!this.#rules.execution(sourceExecutionId)))throw new Error('RECOVERY_SOURCE_RULE_PIN_REQUIRED');
++  }
++  recoverySource(source:MemoryScope):Readonly<{executionId:string;policy:ExecutionPolicy}> {
++    const s=scope(source);if(this.actions.pending(s.taskId))throw new Error('ACTION_RECONCILIATION_REQUIRED');const row=this.#db.prepare('SELECT execution_id,project_id,agent_id,state FROM executions WHERE task_id=? ORDER BY rowid DESC LIMIT 1').get(s.taskId) as Row|undefined;
++    if(!row||row['project_id']!==s.projectId||row['agent_id']!==s.agentId||!['cancelled','failed','interrupted'].includes(String(row['state'])))throw new Error('RECOVERY_SOURCE_NOT_INTERRUPTED');
++    const saved=this.#db.prepare('SELECT policy_json FROM execution_policy WHERE execution_id=?').get(row['execution_id']!) as Row|undefined;
++    return Object.freeze({executionId:String(row['execution_id']),policy:normalizeExecutionPolicy(saved?JSON.parse(String(saved['policy_json'])):{trust:'untrusted',externalSandboxVerified:false})});
++  }
++  put(source:MemoryScope,expectedRevision:number,content:ContextContent):ContextVersion{
++    const s=scope(source),clean=normalizeContext(content);
++    if(!Number.isSafeInteger(expectedRevision)||expectedRevision<0)throw new Error('INVALID_CONTEXT_REVISION');
++    return this.#tx(()=>{
++      if(!this.#db.prepare('SELECT 1 FROM studio_agents WHERE id=? AND archived=0').get(s.agentId))throw new Error('MEMORY_AGENT_NOT_FOUND');
++      const task=this.#db.prepare('SELECT project_id FROM execution_tasks WHERE task_id=?').get(s.taskId) as Row|undefined;
++      if(task&&task['project_id']!==s.projectId)throw new Error('MEMORY_PROJECT_MISMATCH');
++      const latest=this.latest(s);if((latest?.revision??0)!==expectedRevision)throw new Error('CONTEXT_REVISION_CONFLICT');
++      const revision=expectedRevision+1,digest=contextHash(s,revision,clean);
++      this.#db.prepare('INSERT INTO memory_contexts VALUES (?,?,?,?,?,?)').run(s.projectId,s.agentId,s.taskId,revision,digest,JSON.stringify(clean));
++      return this.get(s,revision)!;
++    });
++  }
++  get(source:MemoryScope,revision:number):ContextVersion|undefined{
++    const s=scope(source);if(!Number.isSafeInteger(revision)||revision<1)throw new Error('INVALID_CONTEXT_REVISION');
++    const row=this.#db.prepare('SELECT * FROM memory_contexts WHERE project_id=? AND agent_id=? AND task_id=? AND revision=?').get(s.projectId,s.agentId,s.taskId,revision) as Row|undefined;
++    if(!row)return undefined;const content=normalizeContext(JSON.parse(String(row['content_json'])) as ContextContent),digest=contextHash(s,revision,content);
++    if(digest!==row['hash'])throw new Error('CONTEXT_CHECKSUM_MISMATCH');return Object.freeze({...s,revision,hash:digest,content});
++  }
++  latest(source:MemoryScope):ContextVersion|undefined{
++    const s=scope(source),row=this.#db.prepare('SELECT revision FROM memory_contexts WHERE project_id=? AND agent_id=? AND task_id=? ORDER BY revision DESC LIMIT 1').get(s.projectId,s.agentId,s.taskId) as Row|undefined;
++    return row?this.get(s,Number(row['revision'])):undefined;
++  }
++  #index(row:Row):CheckpointIndex{return Object.freeze({id:String(row['id']),projectId:String(row['project_id']),agentId:String(row['agent_id']),taskId:String(row['task_id']),executionId:String(row['execution_id']),sequence:Number(row['sequence']),digest:String(row['digest']),contextRevision:Number(row['context_revision']),contextHash:String(row['context_hash'])});}
++  publish(source:MemoryScope,executionId:string,sequence:number,revision:number,digest:string):CheckpointIndex{
++    const s=scope(source);if(!validKey(executionId)||!Number.isSafeInteger(sequence)||sequence<1||!/^[a-f0-9]{64}$/.test(digest))throw new Error('INVALID_CHECKPOINT');
++    const publish=()=>{
++      const context=this.latest(s);if(!context||context.revision!==revision)throw new Error('CHECKPOINT_CONTEXT_CHANGED');
++      const execution=this.#db.prepare('SELECT * FROM executions WHERE execution_id=?').get(executionId) as Row|undefined;
++      if(!execution||execution['project_id']!==s.projectId||execution['agent_id']!==s.agentId||execution['task_id']!==s.taskId||execution['last_sequence']!==sequence||execution['state']==='running'||execution['state']==='interrupted')throw new Error('CHECKPOINT_EXECUTION_NOT_STABLE');
++      const barrier=this.#db.prepare('SELECT minimum_epoch FROM memory_adoption_barriers WHERE project_id=? AND agent_id=? AND task_id=?').get(s.projectId,s.agentId,s.taskId) as Row|undefined;
++      if(barrier&&Number(execution['epoch'])<Number(barrier['minimum_epoch']))throw new Error('CHECKPOINT_PREADOPTION_EXECUTION');
++      // An older task execution must not publish after another execution began.
++      const task=this.#db.prepare('SELECT epoch FROM execution_tasks WHERE task_id=?').get(s.taskId) as Row;
++      if(task['epoch']!==execution['epoch'])throw new Error('STALE_CHECKPOINT_WRITER');
++      const old=this.#db.prepare('SELECT * FROM memory_checkpoints WHERE execution_id=? AND sequence=?').get(executionId,sequence) as Row|undefined;
++      if(old){if(old['digest']!==digest)throw new Error('CHECKPOINT_SEQUENCE_CONFLICT');return this.#index(old);}
++      const id=randomUUID();this.#db.prepare('INSERT INTO memory_checkpoints VALUES (?,?,?,?,?,?,?,?,?)').run(id,s.projectId,s.agentId,s.taskId,executionId,sequence,digest,revision,context.hash);
++      return this.#index(this.#db.prepare('SELECT * FROM memory_checkpoints WHERE id=?').get(id) as Row);
++    };return this.#publishing?publish():this.#tx(publish);
++  }
++  latestCheckpoint(source:MemoryScope):CheckpointIndex|undefined{
++    const s=scope(source),row=this.#db.prepare('SELECT * FROM memory_checkpoints WHERE project_id=? AND agent_id=? AND task_id=? ORDER BY rowid DESC LIMIT 1').get(s.projectId,s.agentId,s.taskId) as Row|undefined;
++    return row?this.#index(row):undefined;
++  }
++  checkpointHistory(source:MemoryScope):readonly CheckpointIndex[]{
++    const s=scope(source);return Object.freeze((this.#db.prepare('SELECT * FROM memory_checkpoints WHERE project_id=? AND agent_id=? AND task_id=? ORDER BY rowid DESC').all(s.projectId,s.agentId,s.taskId) as Row[]).map(row=>this.#index(row)));
++  }
++  retentionPlan(source:MemoryScope,keepLast:number):Readonly<{scope:MemoryScope;keepLast:number;protectedIds:readonly string[];archiveIds:readonly string[];hash:string}>{
++    const s=scope(source);if(!Number.isSafeInteger(keepLast)||keepLast<1||keepLast>10000)throw new Error('INVALID_RETENTION_POLICY');
++    const history=this.checkpointHistory(s),protectedIds:string[]=[],archiveIds:string[]=[];
++    for(const [i,index] of history.entries()){
++      if(i<keepLast||this.#db.prepare('SELECT 1 FROM memory_recovery_claims WHERE checkpoint_id=?').get(index.id))protectedIds.push(index.id);
++      else if(!this.#db.prepare('SELECT 1 FROM memory_checkpoint_archive WHERE checkpoint_id=?').get(index.id))archiveIds.push(index.id);
++    }
++    const body={scope:s,keepLast,protectedIds:Object.freeze(protectedIds),archiveIds:Object.freeze(archiveIds)};
++    return Object.freeze({...body,hash:hash(JSON.stringify({...body,contextHash:this.latest(s)?.hash??null,history:history.map(x=>[x.id,x.digest])}))});
++  }
++  archiveCheckpoints(source:MemoryScope,keepLast:number,expectedPlanHash:string,approvalRef:string):number{
++    if(!validKey(approvalRef)||!/^[a-f0-9]{64}$/.test(expectedPlanHash))throw new Error('INVALID_RETENTION_APPROVAL');
++    return this.#tx(()=>{
++      const plan=this.retentionPlan(source,keepLast);if(plan.hash!==expectedPlanHash)throw new Error('RETENTION_PLAN_CHANGED');
++      for(const id of plan.archiveIds)this.#db.prepare('INSERT INTO memory_checkpoint_archive VALUES (?,?,?)').run(id,approvalRef,plan.hash);
++      return plan.archiveIds.length;
++    });
++  }
++  checkpointArchived(id:string):boolean{
++    if(!validKey(id))throw new Error('INVALID_CHECKPOINT_ID');return !!this.#db.prepare('SELECT 1 FROM memory_checkpoint_archive WHERE checkpoint_id=?').get(id);
++  }
++  adoptionPlan(source:MemoryScope,incoming:ContextContent,sourceDigest:string,backupDigest:string):Readonly<{hash:string;revision:number;minimumEpoch:number}>{
++    const s=scope(source),content=normalizeContext(incoming),current=this.latest(s);
++    if(!current||![sourceDigest,backupDigest].every(x=>/^[a-f0-9]{64}$/.test(x)))throw new Error('ADOPTION_AUTHORITY_REQUIRED');
++    for(const key of ['requirements','decisions','ruleVersionHashes','workflowVersion','completedSteps','pendingActions'] as const)
++      if(JSON.stringify(content[key])!==JSON.stringify(current.content[key]))throw new Error('ADOPTION_AUTHORITY_MISMATCH');
++    if(this.#db.prepare('SELECT 1 FROM memory_adoptions WHERE project_id=? AND agent_id=? AND task_id=? AND (backup_digest=? OR source_digest=?)').get(s.projectId,s.agentId,s.taskId,backupDigest,sourceDigest))throw new Error('ADOPTION_ALREADY_APPLIED');
++    const agent=this.#db.prepare('SELECT id,revision,archived FROM studio_agents WHERE id=?').get(s.agentId) as Row|undefined;
++    if(!agent||agent['archived']!==0)throw new Error('ADOPTION_AGENT_UNAVAILABLE');
++    const task=this.#db.prepare('SELECT * FROM execution_tasks WHERE task_id=?').get(s.taskId) as Row|undefined;
++    if(task&&task['project_id']!==s.projectId)throw new Error('ADOPTION_SCOPE_MISMATCH');
++    const latest=this.#db.prepare('SELECT * FROM executions WHERE task_id=? ORDER BY rowid DESC LIMIT 1').get(s.taskId) as Row|undefined;
++    if(latest&&latest['agent_id']!==s.agentId)throw new Error('ADOPTION_SCOPE_MISMATCH');
++    if(latest&&['running','paused_quota','paused_auth'].includes(String(latest['state'])))throw new Error('ADOPTION_TASK_NOT_QUIESCENT');
++    const claims=this.#db.prepare('SELECT r.* FROM memory_recovery_claims r JOIN memory_checkpoints c ON c.id=r.checkpoint_id WHERE c.project_id=? AND c.agent_id=? AND c.task_id=? ORDER BY r.checkpoint_id').all(s.projectId,s.agentId,s.taskId);
++    const proofs=this.#db.prepare('SELECT p.* FROM memory_recovery_admission p JOIN memory_recovery_claims r ON r.execution_id=p.execution_id JOIN memory_checkpoints c ON c.id=r.checkpoint_id WHERE c.project_id=? AND c.agent_id=? AND c.task_id=? ORDER BY p.execution_id').all(s.projectId,s.agentId,s.taskId);
++    const minimumEpoch=Number(task?.['epoch']??0)+1;
++    return Object.freeze({revision:current.revision+1,minimumEpoch,hash:hash(JSON.stringify({scope:s,sourceDigest,backupDigest,currentHash:current.hash,content,agent,task:task??null,latest:latest??null,claims,proofs,checkpoint:this.latestCheckpoint(s)??null,barrier:this.#db.prepare('SELECT * FROM memory_adoption_barriers WHERE project_id=? AND agent_id=? AND task_id=?').get(s.projectId,s.agentId,s.taskId)??null}))});
++  }
++  adopt(source:MemoryScope,incoming:ContextContent,sourceDigest:string,backupDigest:string,planHash:string,receipt:{approvalRef:string;supervisorRef:string;sideEffectsRef:string}):Readonly<{id:string;context:ContextVersion;sourceClaims:'unknown';executable:false}>{
++    const s=scope(source),content=normalizeContext(incoming);strictKeys(receipt,['approvalRef','supervisorRef','sideEffectsRef']);const approval=Object.freeze({...receipt});
++    if(![approval.approvalRef,approval.supervisorRef,approval.sideEffectsRef].every(validKey)||!/^[a-f0-9]{64}$/.test(planHash))throw new Error('INVALID_ADOPTION_RECEIPT');
++    return this.#tx(()=>{
++      const plan=this.adoptionPlan(s,content,sourceDigest,backupDigest);if(plan.hash!==planHash)throw new Error('ADOPTION_PLAN_CHANGED');
++      const id=randomUUID(),digest=contextHash(s,plan.revision,content);
++      this.#db.prepare('INSERT INTO memory_contexts VALUES (?,?,?,?,?,?)').run(s.projectId,s.agentId,s.taskId,plan.revision,digest,JSON.stringify(content));
++      this.#db.prepare('INSERT INTO memory_adoptions VALUES (?,?,?,?,?,?,?,?,?,?,?,?)').run(id,s.projectId,s.agentId,s.taskId,backupDigest,sourceDigest,plan.revision,planHash,approval.approvalRef,approval.supervisorRef,approval.sideEffectsRef,plan.minimumEpoch);
++      this.#db.prepare('INSERT INTO memory_adoption_barriers VALUES (?,?,?,?) ON CONFLICT(project_id,agent_id,task_id) DO UPDATE SET minimum_epoch=MAX(minimum_epoch,excluded.minimum_epoch)').run(s.projectId,s.agentId,s.taskId,plan.minimumEpoch);
++      return Object.freeze({id,context:this.get(s,plan.revision)!,sourceClaims:'unknown' as const,executable:false as const});
++    });
++  }
++  recoveryAdmission(executionId:string):RecoveryAdmissionProof|undefined{
++    if(!validKey(executionId))throw new Error('INVALID_EXECUTION_ID');
++    const row=this.#db.prepare('SELECT proof_json FROM memory_recovery_admission WHERE execution_id=?').get(executionId) as Row|undefined;
++    return row?normalizeRecoveryProof(JSON.parse(String(row['proof_json'])) as RecoveryAdmissionProof):undefined;
++  }
++  claimRecovery(index:CheckpointIndex,newExecutionId:string,receipt:{approvalRef:string;supervisorRef:string;sideEffectsRef:string},sourceProof?:RecoveryAdmissionProof,expectedSourceExecutionId?:string,rulePin?:RuleAdmission):void{
++    const s=scope(index);if(![newExecutionId,receipt?.approvalRef,receipt?.supervisorRef,receipt?.sideEffectsRef].every(validKey))throw new Error('INVALID_RECOVERY_RECEIPT');
++    if(expectedSourceExecutionId!==undefined&&!validKey(expectedSourceExecutionId))throw new Error('INVALID_RECOVERY_SOURCE');
++    const proof=sourceProof?normalizeRecoveryProof(sourceProof):undefined;
++    this.#tx(()=>{
++      if(this.actions.pending(s.taskId))throw new Error('ACTION_RECONCILIATION_REQUIRED');
++      const latest=this.latestCheckpoint(s),context=this.latest(s);
++      if(!latest||latest.id!==index.id||latest.digest!==index.digest||context?.hash!==index.contextHash)throw new Error('RECOVERY_CONTEXT_CHANGED');
++      const original=this.#db.prepare('SELECT * FROM executions WHERE task_id=? ORDER BY rowid DESC LIMIT 1').get(s.taskId) as Row;
++      if(!original||!['cancelled','failed','interrupted'].includes(String(original['state']))||original['agent_id']!==s.agentId||original['project_id']!==s.projectId)throw new Error('RECOVERY_SOURCE_NOT_INTERRUPTED');
++      this.#assertRecoveryRuleSource(index,String(original['execution_id']));
++      if(expectedSourceExecutionId!==undefined&&original['execution_id']!==expectedSourceExecutionId)throw new Error('RECOVERY_SOURCE_CHANGED');
++      if(this.#db.prepare("SELECT 1 FROM executions WHERE task_id=? AND state='running'").get(s.taskId))throw new Error('RECOVERY_TASK_RUNNING');
++      if(this.#db.prepare('SELECT 1 FROM executions WHERE execution_id=?').get(newExecutionId))throw new Error('RECOVERY_EXECUTION_ALREADY_EXISTS');
++      if(this.#db.prepare('SELECT 1 FROM memory_recovery_claims WHERE checkpoint_id=? OR execution_id=?').get(index.id,newExecutionId))throw new Error('RECOVERY_ALREADY_CLAIMED');
++      if(proof){
++        const selection=this.#db.prepare('SELECT b.id AS binding_id,a.id AS account_id,a.provider_id FROM studio_bindings b JOIN studio_accounts a ON a.id=b.account_id WHERE b.agent_id=? AND b.ended_at IS NULL').get(s.agentId) as Row|undefined;
++        if(selection?.['binding_id']!==proof.bindingId||selection['account_id']!==proof.accountId||selection['provider_id']!==proof.providerId||proof.contextHash!==index.contextHash)throw new Error('RECOVERY_PROOF_BINDING_CHANGED');
++      }
++      this.#rules.admit({executionId:newExecutionId,projectId:s.projectId,agentId:s.agentId,taskId:s.taskId,bindingId:proof?.bindingId??'preflight',accountId:proof?.accountId??'preflight',providerId:proof?.providerId??'preflight'},rulePin);
++      this.#db.prepare('INSERT INTO memory_recovery_claims VALUES (?,?,?,?,?,?)').run(index.id,newExecutionId,original['execution_id']!,receipt.approvalRef,receipt.supervisorRef,receipt.sideEffectsRef);
++      if(proof)this.#db.prepare('INSERT INTO memory_recovery_admission VALUES (?,?)').run(newExecutionId,JSON.stringify(proof));
++    });
++  }
++}
+--- /dev/null
++++ b/packages/provider-sdk/src/index.ts
+@@ -0,0 +1,204 @@
++import type {EffectiveRules} from '@agent-studio/rule-engine';
++export interface FreshContextPin {readonly revision:number;readonly contextHash:string;readonly inputHash:string}
++export interface PreparedExecutionInput {readonly input:string;readonly freshContext?:FreshContextPin}
++export function normalizeFreshContextPin(value:unknown):FreshContextPin{
++ if(!value||typeof value!=='object'||Array.isArray(value))throw new Error('INVALID_FRESH_CONTEXT_PIN');const v=value as Record<string,unknown>;
++ if(Object.keys(v).some(k=>!['revision','contextHash','inputHash'].includes(k))||!Number.isSafeInteger(v['revision'])||Number(v['revision'])<1||![v['contextHash'],v['inputHash']].every(h=>typeof h==='string'&&/^[a-f0-9]{64}$/.test(h)))throw new Error('INVALID_FRESH_CONTEXT_PIN');
++ return Object.freeze({revision:Number(v['revision']),contextHash:v['contextHash'] as string,inputHash:v['inputHash'] as string});
++}
++export type Capability = 'streaming' | 'cancel' | 'nativeResume' | 'usage' | 'structuredOutput' | 'sandbox';
++export type AuthMode = 'official-login' | 'api' | 'fake';
++export interface ExecutionPolicy {readonly trust:'trusted-fixture'|'untrusted';readonly externalSandboxVerified:boolean}
++export function normalizeExecutionPolicy(value:unknown):ExecutionPolicy{
++  if(!value||typeof value!=='object'||Array.isArray(value))throw new Error('INVALID_EXECUTION_POLICY');
++  const v=value as Record<string,unknown>;
++  if(Object.keys(v).some(k=>k!=='trust'&&k!=='externalSandboxVerified')||(v['trust']!=='trusted-fixture'&&v['trust']!=='untrusted')||typeof v['externalSandboxVerified']!=='boolean')throw new Error('INVALID_EXECUTION_POLICY');
++  return Object.freeze({trust:v['trust'],externalSandboxVerified:v['externalSandboxVerified']});
++}
++export function requireExecutionPolicy(capabilities:Capabilities,policy:ExecutionPolicy):void{
++  const p=normalizeExecutionPolicy(policy);
++  if(p.trust==='untrusted'&&(!p.externalSandboxVerified||capabilities.sandbox!==true))throw new Error('SANDBOX_REQUIRED');
++}
++export interface ExecutionControls {readonly modelId:string;readonly configurationRef:string;readonly maxOutputTokens:number;readonly tools:'none'|'allowed'}
++export interface ExecutionControlSupport {readonly modelId:string;readonly configurationRef:string;readonly maxOutputTokens:number;readonly tools:readonly ('none'|'allowed')[]}
++export type Capabilities = Readonly<Record<Capability, boolean | null> & { authModes: readonly AuthMode[];ruleEnforcement?:boolean|null;executionControls?:readonly ExecutionControlSupport[]|null }>;
++export interface ProfileReference { readonly id: string; readonly providerId: string }
++export interface AuthResult { readonly authenticated: boolean; readonly identityVerified: boolean }
++export interface AccountStatus extends AuthResult { readonly status: 'ready' | 'signed_out' | 'unknown' }
++export interface ExecutionRequest {
++  readonly executionId: string; readonly taskId: string; readonly agentId: string; readonly projectId: string;
++  readonly bindingId: string; readonly profile: ProfileReference; readonly input: string; readonly signal: AbortSignal;
++  readonly rules?:EffectiveRules;
++  readonly controls?:ExecutionControls;
++}
++export type ErrorCode = 'PROVIDER_ERROR' | 'RATE_LIMIT' | 'AUTH_REQUIRED' | 'CANCELLED' |
++  'INVALID_EVENT' | 'STREAM_CLOSED' | 'DEADLINE_EXCEEDED';
++export interface Envelope { readonly executionId: string; readonly sequence: number; readonly timestamp: string }
++export type AgentEvent = Envelope & (
++  { readonly type: 'started' } |
++  { readonly type: 'message'; readonly text: string } |
++  { readonly type: 'tool_request'; readonly toolName: string; readonly arguments: Readonly<Record<string, unknown>> } |
++  { readonly type: 'tool_result'; readonly succeeded: boolean } |
++  { readonly type: 'artifact'; readonly sha256: string } |
++  { readonly type: 'usage'; readonly inputTokens: number | null; readonly outputTokens: number | null } |
++  { readonly type: 'error'; readonly code: ErrorCode; readonly retryAfterSeconds?: number | null } |
++  { readonly type: 'completed' }
++);
++export interface CancelResult { readonly found: boolean }
++export interface Usage { readonly inputTokens: number | null; readonly outputTokens: number | null }
++export interface ProviderAdapter {
++  readonly providerId: string;
++  capabilities(): Capabilities | Promise<Capabilities>;
++  authenticate(profile: ProfileReference): Promise<AuthResult>;
++  status(profile: ProfileReference): Promise<AccountStatus>;
++  execute(request: ExecutionRequest): AsyncIterable<AgentEvent>;
++  cancel(executionId: string): Promise<CancelResult>;
++  // Local provider process/profile cleanup only, never remote acknowledgement.
++  waitForIdle?(profile:ProfileReference,timeoutMs:number):Promise<boolean>;
++  resumeNative?(sessionId: string, request: ExecutionRequest): AsyncIterable<AgentEvent>;
++  usage?(profile: ProfileReference): Promise<Usage>;
++}
++export class ProviderUnavailableError extends Error {
++  constructor(readonly reason: 'UNKNOWN_PROVIDER' | 'DISABLED_PROVIDER' | 'POLICY_UNVERIFIED' | 'UNSUPPORTED_CAPABILITY' | 'INVALID_CAPABILITIES') {
++    super(reason);this.name='ProviderUnavailableError';
++  }
++}
++export function validId(value: unknown): value is string {
++  return typeof value==='string' && /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(value);
++}
++const capabilityNames: readonly Capability[] = ['streaming','cancel','nativeResume','usage','structuredOutput','sandbox'];
++export function normalizeExecutionControls(value:unknown):ExecutionControls{
++  if(!value||typeof value!=='object'||Array.isArray(value))throw new Error('INVALID_EXECUTION_CONTROLS');
++  const v=value as Record<string,unknown>;
++  if(Object.keys(v).some(k=>!['modelId','configurationRef','maxOutputTokens','tools'].includes(k))||!validId(v['modelId'])||!validId(v['configurationRef'])||!Number.isSafeInteger(v['maxOutputTokens'])||Number(v['maxOutputTokens'])<1||Number(v['maxOutputTokens'])>10000000)throw new Error('INVALID_EXECUTION_CONTROLS');
++  if(v['tools']!=='none'&&v['tools']!=='allowed')throw new Error('INVALID_EXECUTION_CONTROLS');
++  return Object.freeze({modelId:v['modelId'],configurationRef:v['configurationRef'],maxOutputTokens:v['maxOutputTokens'] as number,tools:v['tools']});
++}
++export function requireExecutionControls(capabilities:Capabilities,controls:ExecutionControls):void{
++  const c=normalizeExecutionControls(controls);
++  if(!capabilities.executionControls?.some(s=>s.modelId===c.modelId&&s.configurationRef===c.configurationRef&&s.maxOutputTokens>=c.maxOutputTokens&&s.tools.includes(c.tools)))throw new Error('UNSUPPORTED_EXECUTION_CONTROLS');
++}
++export function normalizeCapabilities(source:unknown):Capabilities {
++  if(!source||typeof source!=='object'||Array.isArray(source))throw new ProviderUnavailableError('INVALID_CAPABILITIES');
++  const input=source as Record<string,unknown>;
++  const copy: Record<string, unknown> = {};
++  for(const name of capabilityNames) {
++    const value=input[name] ?? null;
++    if(value!==null && typeof value!=='boolean')throw new ProviderUnavailableError('INVALID_CAPABILITIES');
++    copy[name]=value;
++  }
++  if(!Array.isArray(input['authModes']) || input['authModes'].some(mode=>!['official-login','api','fake'].includes(mode)))
++    throw new ProviderUnavailableError('INVALID_CAPABILITIES');
++  if(input['ruleEnforcement']!==undefined){if(input['ruleEnforcement']!==null&&typeof input['ruleEnforcement']!=='boolean')throw new ProviderUnavailableError('INVALID_CAPABILITIES');copy['ruleEnforcement']=input['ruleEnforcement'];}
++  copy['authModes']=Object.freeze([...input['authModes']]);
++  if(input['executionControls']!==undefined){
++    const entries=input['executionControls'];
++    if(entries===null)copy['executionControls']=null;
++    else{
++      if(!Array.isArray(entries)||entries.length>128)throw new ProviderUnavailableError('INVALID_CAPABILITIES');
++      try{
++        const seen=new Set<string>();
++        copy['executionControls']=Object.freeze(entries.map((entry:Record<string,unknown>)=>{
++          if(!entry||Object.keys(entry).some(k=>!['modelId','configurationRef','maxOutputTokens','tools'].includes(k))||!Array.isArray(entry['tools'])||!entry['tools'].length||entry['tools'].length>2||new Set(entry['tools']).size!==entry['tools'].length||entry['tools'].some(t=>t!=='none'&&t!=='allowed'))throw new Error();
++          const c=normalizeExecutionControls({...entry,tools:entry['tools'][0]});const key=c.modelId+':'+c.configurationRef;if(seen.has(key))throw new Error();seen.add(key);
++          return Object.freeze({...c,tools:Object.freeze([...entry['tools']])});
++        }));
++      }catch{throw new ProviderUnavailableError('INVALID_CAPABILITIES');}
++    }
++  }
++  return Object.freeze(copy) as unknown as Capabilities;
++}
++export function snapshotCapabilities(adapter: ProviderAdapter, source: Capabilities): Capabilities {
++  const copy=normalizeCapabilities(source);
++  if(copy.nativeResume===true && typeof adapter.resumeNative!=='function' ||
++    copy.usage===true && typeof adapter.usage!=='function' ||
++    copy.cancel===true && typeof adapter.cancel!=='function')throw new ProviderUnavailableError('INVALID_CAPABILITIES');
++  return copy;
++}
++export interface Registration {
++  readonly id: string; readonly state: 'enabled' | 'disabled';
++  readonly policy: 'verified' | 'unverified'; readonly reason: string;
++  readonly adapter?: ProviderAdapter;
++}
++export class ProviderRegistry {
++  readonly #entries = new Map<string, Readonly<Registration>>();
++  register(entry: Registration): void {
++    if(!validId(entry.id) || this.#entries.has(entry.id))throw new Error('INVALID_OR_DUPLICATE_PROVIDER');
++    if(entry.adapter && entry.adapter.providerId!==entry.id)throw new Error('PROVIDER_ID_MISMATCH');
++    if(entry.state==='enabled' && (!entry.adapter || entry.policy!=='verified'))throw new ProviderUnavailableError('POLICY_UNVERIFIED');
++    this.#entries.set(entry.id,Object.freeze({...entry}));
++  }
++  list(): readonly Readonly<Pick<Registration,'id'|'state'|'policy'|'reason'>>[] {
++    return Object.freeze([...this.#entries.values()].map(({id,state,policy,reason})=>Object.freeze({id,state,policy,reason})));
++  }
++  resolve(id: string): ProviderAdapter {
++    const entry=this.#entries.get(id);
++    if(!entry)throw new ProviderUnavailableError('UNKNOWN_PROVIDER');
++    if(entry.state!=='enabled' || !entry.adapter)throw new ProviderUnavailableError('DISABLED_PROVIDER');
++    if(entry.policy!=='verified')throw new ProviderUnavailableError('POLICY_UNVERIFIED');
++    return entry.adapter;
++  }
++  async require(id: string, required: readonly Capability[]=[]): Promise<{adapter: ProviderAdapter; capabilities: Capabilities}> {
++    const adapter=this.resolve(id);
++    let capabilities:Capabilities;
++    try{capabilities=snapshotCapabilities(adapter,await adapter.capabilities());}
++    catch{throw new ProviderUnavailableError('INVALID_CAPABILITIES');}
++    if(required.some(name=>capabilities[name]!==true))throw new ProviderUnavailableError('UNSUPPORTED_CAPABILITY');
++    return {adapter,capabilities};
++  }
++}
++
++export function validateEvent(event: unknown, executionId: string, sequence: number): asserts event is AgentEvent {
++  if(!event || typeof event!=='object')throw new Error('INVALID_EVENT');
++  const e=event as Record<string,unknown>;
++  if(e['executionId']!==executionId || e['sequence']!==sequence || typeof e['timestamp']!=='string' ||
++    !/^\d{4}-\d\d-\d\dT.*Z$/.test(e['timestamp']) || !Number.isFinite(Date.parse(e['timestamp'])))throw new Error('INVALID_EVENT');
++  const numberOrNull=(n:unknown)=>n===null || typeof n==='number' && Number.isSafeInteger(n) && n>=0;
++  switch(e['type']) {
++    case 'started':case 'completed':return;
++    case 'message':if(typeof e['text']==='string' && e['text'].length<=131072)return;break;
++    case 'tool_request':if(validId(e['toolName']) && e['arguments'] && typeof e['arguments']==='object' && !Array.isArray(e['arguments']))return;break;
++    case 'tool_result':if(typeof e['succeeded']==='boolean')return;break;
++    case 'artifact':if(typeof e['sha256']==='string' && /^[a-f0-9]{64}$/.test(e['sha256']))return;break;
++    case 'usage':if(numberOrNull(e['inputTokens']) && numberOrNull(e['outputTokens']))return;break;
++    case 'error':
++      if(typeof e['code']==='string' && ['PROVIDER_ERROR','RATE_LIMIT','AUTH_REQUIRED','CANCELLED','INVALID_EVENT','STREAM_CLOSED','DEADLINE_EXCEEDED'].includes(e['code']) &&
++        (e['retryAfterSeconds']===undefined || numberOrNull(e['retryAfterSeconds'])))return;
++  }
++  throw new Error('INVALID_EVENT');
++}
++
++// Persistence schema deliberately excludes arbitrary text, tool args/results and raw errors.
++export interface AuditEvent extends Envelope {
++  readonly type: AgentEvent['type']; readonly code?: ErrorCode; readonly retryAfterSeconds?: number | null;
++}
++export function auditEvent(event: AgentEvent): AuditEvent {
++  const base={executionId:event.executionId,sequence:event.sequence,timestamp:event.timestamp,type:event.type};
++  return Object.freeze(event.type==='error'?{...base,code:event.code,
++    ...(event.code==='RATE_LIMIT'?{retryAfterSeconds:event.retryAfterSeconds??null}:{})}:base);
++}
++export function sanitizeAuditEvent(value:AuditEvent):AuditEvent {
++  if(!validId(value.executionId)||!Number.isSafeInteger(value.sequence)||value.sequence<1||
++    typeof value.timestamp!=='string'||!/^\d{4}-\d\d-\d\dT.*Z$/.test(value.timestamp)||!Number.isFinite(Date.parse(value.timestamp))||
++    !['started','message','tool_request','tool_result','artifact','usage','error','completed'].includes(value.type))throw new Error('INVALID_AUDIT_EVENT');
++  if(value.type==='error'){
++    const candidate={...value,type:'error'};
++    validateEvent(candidate,value.executionId,value.sequence);
++  }
++  const base={executionId:value.executionId,sequence:value.sequence,timestamp:value.timestamp,type:value.type};
++  if(value.type==='error')return Object.freeze({...base,code:value.code!,
++    ...(value.code==='RATE_LIMIT'?{retryAfterSeconds:value.retryAfterSeconds??null}:{})});
++  return Object.freeze(base);
++}
++export function snapshotEvent(event:AgentEvent):AgentEvent {
++  const base={executionId:event.executionId,sequence:event.sequence,timestamp:event.timestamp};
++  switch(event.type){
++    case 'started':case 'completed':return Object.freeze({...base,type:event.type});
++    case 'message':return Object.freeze({...base,type:'message',text:event.text});
++    case 'tool_request':return Object.freeze({...base,type:'tool_request',toolName:event.toolName,arguments:Object.freeze(structuredClone(event.arguments))});
++    case 'tool_result':return Object.freeze({...base,type:'tool_result',succeeded:event.succeeded});
++    case 'artifact':return Object.freeze({...base,type:'artifact',sha256:event.sha256});
++    case 'usage':return Object.freeze({...base,type:'usage',inputTokens:event.inputTokens,outputTokens:event.outputTokens});
++    case 'error':return Object.freeze({...base,type:'error',code:event.code,...(event.code==='RATE_LIMIT'?{retryAfterSeconds:event.retryAfterSeconds??null}:{})});
++  }
++}
+--- /dev/null
++++ b/phase4/STATUS.md
+@@ -0,0 +1,46 @@
++# Trạng thái Phase 4 — Headless đạt, native/product gates giữ riêng
++
++Ngày 2026-11-29, Asia/Ho_Chi_Minh. Owner đã cho triển khai E05 theo ADR013–014 và các milestone tiếp theo. **E05 headless cùng G05 đã đạt scoped QA400/400. Owner yêu cầu “nếu done thì tiếp tục phase 5”; điều kiện headless được hoàn tất trước khi bắt đầu E06. Không tuyên bố toàn bộ native/product Phase4 đã qualified.** Không sửa approved requirements để biến native/OS/approval gaps thành PASS.
++
++## Đối chiếu E05 / docs11
++
++| ID | Yêu cầu | Kết quả và bằng chứng | Phần chưa được chứng minh |
++|---|---|---|---|
++| R01 | Global/project/role/workflow/task scopes | PASS headless: pure resolver; authoritative repository derive live role và kiểm task/workflow. [Rules tests](../tests/rules.test.ts), [persistence tests](../tests/rule-persistence.test.ts) | Workflow ID selection là trusted contract, chưa workflow graph/project authorization service |
++| R02 | Mandatory constraints không override; conflict chặn | PASS cho typed permissions và cùng instruction key; default deny, ordinary/mandatory conflict và mandatory archive/weakening guards. [QA rules](../tests/qa-rules.test.ts), [lifecycle tests](../tests/rule-lifecycle.test.ts) | Không suy semantic conflict hoặc security intent từ prose khác key |
++| R03 | Version/hash immutable, pin effective rules | PASS headless: catalog/SQL immutability, stored execution pin và checkpoint source fences. [Persistence report](persistence/REPORT.md) | Không signed provenance hoặc chống DB owner sửa file/drop trigger |
++| R04 | Preview trước run; stale/missing pin chặn | PASS headless: preview hash; recompute sau capabilities await trong begin TX. [Persistence tests](../tests/rule-persistence.test.ts), [QA](persistence/QA-REPORT.md) | Adapter capability flag vẫn là trusted assertion trước qualification thật |
++| R05 | Rules mới áp dụng new run; migration phải approved | PASS headless: draft approve/discard, optional archive, old pins giữ nguyên, exact-plan context migration/new revision/fresh execution barrier. [Lifecycle report](lifecycle/REPORT.md), [QA](lifecycle/QA-REPORT.md) | Approval refs chưa là owner authentication/signature; chưa product authoring UI |
++| R06 | Adapter maps instruction sang supported format, không overwrite repo | PARTIAL: deterministic immutable JSON envelope + synthetic child integration, không tự ghi AGENTS/CLAUDE/GEMINI. [Host tests](../tests/host-rule-integration.test.ts), [host report](host/REPORT.md) | Codex/Claude/Gemini chưa được qualify mapping/enforcement; native adapters reject rules. Chưa PASS toàn yêu cầu provider mapping |
++| R07 | Write/commands/network enforced ngoài prompt | PASS trong trusted headless gateway: rules AND host floor, exact allowlists, tools default none, bounded private file IO. [Host tests](../tests/host-rules.test.ts), [QA](host/QA-REPORT.md) | Chưa OS sandbox, credential isolation hoặc real command/network handler enforcement; same-UID TOCTOU còn mở. Read dùng explicit host baseline riêng |
++| R08 | Approval/merge enforced ngoài prompt | SAFE-DENY: merge luôn chặn; không có đường merge vô điều kiện. [Host tests](../tests/host-rules.test.ts), [QA rules](../tests/qa-rules.test.ts) | Chưa dịch vụ xác thực owner/exact-commit approval và Git merge. AC08 chưa được kiểm chứng bằng positive approved merge |
++| R09 | Templates | Templates được giữ tại [rules/](../rules/ROLE-TEMPLATES.md), mandatory baseline tại [global rules](../rules/GLOBAL-RULES.md) | Chưa UI/template import service hoặc tự chuyển prose thành machine permissions; các chức năng đó không được suy là đã có |
++| R10 | Recovery/replay durable; không lặp effect đã hoàn tất | PASS cho canonical typed payload/project/task: schema12 receipts, reservation-before-effect, SIGKILL/reopen, permanent digest, unresolved admission/recovery gates. [Actions tests](../tests/action-ledger.test.ts), [QA](actions/QA-REPORT.md) | Không external semantic exactly-once/cross-task dedupe; supervisor refs không chứng minh worker đã dừng. Not-applied vẫn không auto retry |
++| R11 | QA/checkpoint/evidence | PASS scoped: five milestones có independent QA/checkpoint; current source/evidence/requirements và predecessor hashes khớp. [Review evidence](review/results/baseline-verification.json) | Lượt review không chạy lại build/tests; kết quả tại mốc review là383/383; G05/context sau đó400/400 developer + isolated QA. Không cold npm ci mới |
++
++## Acceptance liên quan
++
++| Acceptance | Kết luận từ Phase4 | Gate còn lại |
++|---|---|---|
++| AC04 | Durable typed action replay/crash và recovery fences được kiểm thử tổng hợp | Không gán kết quả fixture cho mọi external effect hoặc native session |
++| AC05 | Rule pins/stale checks và approved bounded migration có evidence; approved decisions giữ trong immutable memory/checkpoint | G05 đã thêm full authoritative frame + metadata registration/latest-context/input-hash admission proof cho normal memory-backed run. Không chứng minh model comprehension, native effective instructions hoặc owner authentication |
++| AC06 | Unsupported native rules bị reject trước host launch, real providers disabled | Cần qualify từng provider trước khi đổi capability; không silently ignore rules |
++| AC08 | Merge blocked by default | Exact-commit positive approval/merge service thuộc workflow/Git gate, chưa triển khai |
++| AC09 | Metadata-only ledger/audit, protected paths và untrusted/native gates giữ fail closed | Chưa chứng minh cross-profile OS isolation bằng các file/path tests này |
++| AC10 | Quota pause không bị reconciliation xóa; không account rotation | Không có scheduler/quota reset approval endpoint mới |
++| AC12 | Claude vẫn disabled/deferred | Cần account được phép + policy/auth/isolation/CLI evidence trước enablement |
++| AC13 | Bằng chứng runtime cuối400 PASS, 0 fail/cancel/skip; hashes được audit lại | Product/release gate vẫn chặn khi native/OS/approval requirements chưa được kiểm chứng |
++
++Không dùng Phase4 để tuyên bố toàn AC01–13 đạt. AC02/03/11 có evidence ở phase trước, không được tái qualify chỉ bằng review này. AC07 workflow retry/QA loop thuộc E06/Phase5, chưa bắt đầu. Electron UI thuộc roadmap development studio/phase sau, không phải lỗi triển khai mới của gateway headless.
++
++## Gate và bước tiếp
++
++| Gate | Trạng thái | Điều kiện tiếp tục |
++|---|---|---|
++| G01 Native instruction/control mapping | BLOCKED trước enablement | Official format/binary qualification từng provider, full effective context/budget và tool enforcement, không overwrite repo |
++| G02 OS/process/credential isolation | BLOCKED cho workload untrusted/native | External sandbox/process/network enforcement và negative isolation evidence; chmod/path checks không thay thế |
++| G03 Owner/approval authority + exact commit | CHƯA TRIỂN KHAI | Trusted application authentication/approval service gắn exact artifact/commit; chỉ refs hiện tại chưa đủ |
++| G04 Phase transition | CONDITIONAL HEADLESS APPROVAL ĐÃ ĐẠT | Owner “nếu done thì tiếp tục phase5”; G05 + E05 headless QA400 đạt. Tiếp E06 headless, không bật native/OS/merge hoặc gọi product gate PASS |
++| G05 Fresh-run mandatory context binding | PASS HEADLESS | Schema13 core preparation + atomic latest-memory/registered-input proof, whole-frame byte cap, full recovery compatibility và rollback QA. [G05 report](context/REPORT.md), [QA](context/QA-REPORT.md), [checkpoint](context/results/checkpoint.json). Không native/model compliance claim |
++
++Review ở review/ là lịch sử trước G05 và giữ nguyên. Sau G05 QA, E05 headless được chốt trong phạm vi đã kiểm chứng để thực hiện conditional Phase5 của owner; G01–G03 vẫn là gate trước enablement/product feature tương ứng. E06 bắt đầu bằng graph/version/validation headless; XState orchestration, persistence và positive owner approval service sẽ có milestone/QA riêng. Không cài CLI/login/thử account, bật native/merge hoặc đổi approved requirements từ transition này.
+--- /dev/null
++++ b/phase4/context/CHECKPOINT.md
+@@ -0,0 +1,7 @@
++# Checkpoint — G05 context admission
++
++Predecessor phase4/review/results/checkpoint.json, schema13. Core trusted preparation trước capability await; latest scope/revision/registeredinput fence trong begin; full frame giữ mandatory context/request verbatim và bounded UTF8 bytes. New tables metadata-only/immutable, executionproof atomic với admission.
++
++Đọc PLAN/REPORT/QA-DESIGN/QA-REPORT và results/checkpoint.json trước tiếp tục. Full recoveryproof input không doublewrap; proof-less recovery framed, no-memory legacy giữ nguyên. Không retroactive qualify historical runs, native/OS/model compliance hoặc signed owner authority.
++
++Owner conditional Phase5 chỉ thực hiện sau scoped headless QA và checkpoint. Native/merge giữ tắt, release/deploy không được suy từ transition.
+--- /dev/null
++++ b/phase4/context/PLAN.md
+@@ -0,0 +1,9 @@
++# G05 — Fresh execution context binding
++
++Owner cho tiếp Phase5 nếu done. G05 còn mở nên hoàn tất và independent QA trước khi quyết định transition. Giữ native/merge tắt, không account/network/command thật hoặc thay approved requirements.
++
++Schema13 lưu immutable preparation metadata và execution input proof; không raw prompt/approved text/output trong bảng mới. Core gọi trusted journal.prepareInput trước capabilities await, snapshot framed input/fresh pin. Full authoritative context + request-as-data + execution ID trong canonical JSON; whole UTF8 frame tối đa262144 bytes, không truncate.
++
++Begin TX kiểm scope/execution/latest revision/hash/registered input digest, kể cả memory xuất hiện hoặc thay đổi sau preparation. Input proof cùng commit với lease/identity/policy/rules. Direct raw begin không thể self-authorize bằng pin/hash tự tạo. No-memory legacy giữ nguyên, full durable recovery proof giữ counted input không doublewrap; proof-less recovery cũng qua fresh frame.
++
++Tests: verbatim mandatory memory/approved decisions, exact delivered digest/reopen, late memory/rule mutations, first-context race, corrupt/forged/crossscope input pins, actual byte budget, missingproof direct admission, full recovery compatibility, immutable receipt/schema12→13 và late SQL insert rollback toàn lease/identity/policy/rules/workflow/proof. Historical383 suite failures do fixture rawbegin/migration setup phải ghi rõ và sửa fixtures, không nới admission.
+--- /dev/null
++++ b/phase4/context/QA-DESIGN.md
+@@ -0,0 +1,13 @@
++# Independent design review — G05 fresh mandatory context admission
++
++Same reviewer `/root/phase0_qa`, Phase4 headless only. Pre-implementation audit, không runtime signoff, business edits hoặc whole-phase/native approval. Owner conditional Phase5 request chưa tự giải quyết closure scope/external gates.
++
++- Trusted journal preparation phải build toàn authoritative snapshot (requirements/approved decisions/rule hashes/workflow/task state) và frame user request thành data riêng, không nhận caller opt-out. Normalize/snapshot scope/input/pin trước capabilities await; metadata registration không persist/log raw request/framed input.
++- Fresh proof cần exact scope/revision/contextHash/prepared-input hash và registration được tin. Execution-specific binding giúp audit; canonical cache reuse cùng current context/input có thể hợp lệ nếu documented và every admitted execution lưu proof đúng bytes/scope. Không tạo one-shot/retry ban cho normal query như action ledger.
++- Final framed UTF8 input gồm header/JSON escaping/raw request phải <=262144bytes. buildContext segment fit chưa đủ; never truncate mandatory decisions/rules. Byte budget không native token/window proof.
++- begin writer transaction đối chiếu latest authoritative context và registered prepared hash; missing/forged/stale/cross-scope metadata/pin reject trước lease/adapter. Memory xuất hiện trong capability await sau initial no-memory preparation phải fail closed, không legacy bypass. Rule/workflow/identity/action/quota fences hiện có còn nguyên.
++- Recovery no-doublewrap dựa durable matching claim+admission proof/input/context/scope, không dựa string trông giống recovery JSON hoặc caller marker. Preserve exact counted input cho proof path; proof-less recovery framed theo fresh contract và whole-frame budget rõ ràng.
++- Direct journal là trusted metadata API: hash registration/proof không signed delivery attestation hoặc model comprehension. Adapter phải nhận chính prepared string đã hash; không claim native full context/tool/OS qualification từ framing.
++- SQL insert fault tại execution_rules/execution-input-proof phải rollback task epoch/lease/execution/identity/policy/rules/workflow/proof cùng transaction. Preparation metadata tồn tại trước admission cần được phân biệt rõ với execution đã launch, không giả run thành công.
++
++QA sau API: late capability context mutation/appearance, caller mutation, forged direct begin/missing registration/hash/scope, nested scope corruption, full-frame Unicode/escaping budget boundary, normal input contains mandatory context + unchanged raw request, no raw request persistence, recovery proof exact bytes/legacy behavior, genuine12→13 migration, immutable proof metadata và transaction faults. Isolated fresh source build với installed dependency tree hashes; không cold npmci, model/auth/network thật hoặc Phase5 implementation.
+--- /dev/null
++++ b/phase4/context/QA-REPORT.md
+@@ -0,0 +1,36 @@
++# Independent QA — G05 fresh mandatory context binding
++
++Ngày2026-11-29; same reviewer `/root/phase0_qa`. **SCOPED PASS** cho mandatory-context byte delivery/admission của memory-backed headless runs. Không model/auth/network/command thật, business edits, native/OS qualification hoặc signed approval claim. Evidence này hỗ trợ chốt headless Phase4 và điều kiện owner cho Phase5; không biến G01–G03 thành full product PASS.
++
++## Audit, thay đổi và provenance
++
++Core gọi trusted prepareInput trước capability await, snapshot frame/fresh pin; beginTX kiểm latest context và registered metadata bound execution/scope/revision/context/input hashes. No caller opt-out. Frame giữ toàn authoritative requirements/decisions/rules/workflow/knowledge/task state và raw request-as-data; giới hạn whole UTF8 frame, không truncate. Preparation và execution proof chỉ lưu metadata, không raw prompt/frame text.
++
++Static review phát hiện accidental undefined context reference trong recoverySource và byte cap ban đầu áp lên cả no-memory legacy; developer sửa trước final tests (compile FAIL log giữ). Không gọi đó là independent captured runtime FAIL. Legacy byte cap đã được scope đúng chỉ fresh context; no-memory Unicode behavior giữ nguyên.
++
++Initial baseline fixture failures do rawbegin chưa cấp proof hoặc migration setup chưa drop child tables; own QA-P07 positive raw admission được cập nhật trusted prepare/hash/pin, negative policy assertions giữ nguyên. QA candidate **399PASS/1FAIL** do corruption fixture cố sửa project scope nhưng đúng bị composite FOREIGN KEY chặn trước admission. Sửa test assert FK denial, sau đó inject non-FK context_hash corruption để kiểm registration binding; không nới FK/business guard. Logs giữ nguyên.
++
++## Independent negatives
++
++| Case | Expected và actual cuối |
++|---|---|
++| FC01 | Exact authoritative context/approved decisions + unchanged raw request tới adapter; recovery-looking text không bypass. Delivered digest/pin khớp; no raw request trong metadata; proof immutable. PASS |
++| FC02 | Approved decision thay đổi qua capability await làm prepared pin stale,0adapter/lease. PASS |
++| FC03 | Memory lần đầu xuất hiện qua await không dùng legacy bypass, pin required. PASS |
++| FC04 | Directbegin missing registration/pin, wrong byte hash hoặc other-execution pin reuse reject. PASS |
++| FC05 | Immutable preparation/scope FK chặn tamper; injected hash corruption bị NOT_PREPARED. Raw corruption chỉ disposable fixture, không API authority bypass. PASS |
++| FC06 | Whole-frame UTF8/escaping/request budget inclusive exact boundary; oversized mandatory frame không launch/insert preparation cho failed attempt, không truncate. PASS |
++| FC07 | Fault tại task-workflow/execution-rules/input-proof insertion rollback execution/epoch/lease/identity/policy/rules/workflow/proof; chỉ pre-admission preparation metadata còn. PASS; đóng coverage gap TG01 từ review trước |
++| FC08 | Full durable recovery giữ exact counted input/proof hash, không double-frame hoặc fresh-proof giả. PASS |
++| FC09 | Proof-less recovery được fresh-frame; genuine schema12 absence migrate13 giữ historical execution, không backfill proof, future preparation hợp lệ. PASS |
++| FC10 | No-memory legacy Unicode input >262144UTF8bytes nhưng trong old character limit giữ nguyên, không artificial context proof. PASS |
++
++Developer7 cases bổ sung exact delivery/reopen, missing/forged/cross-scope pin, whole-byte budget, late SQL failure/same-ID retry và migration. Current baseline/recovery/control/quota/action/rule tests đều được chạy trong full suite.
++
++## Isolated verification và giới hạn
++
++Runner `python3 phase4/context/results/qa-isolated-final/run.py`: fresh private source copy135files, fresh internal workspace links/build, không developer dist. Build/typecheck exit0; TAP **400PASS/0FAIL/0skipped** =383baseline+7developer+10QA. Actual logs tại `results/qa-isolated-final/check/`; source copy/gốc unchanged và3installed dependency trees/252files version/hash/size/mode khớp trong reproduction.json. HOME/env allowlist, không npm/network; **coldNpmCiVerified=false**, không tarball/publisher authenticity proof. Final source/evidence hashes ghi riêng, gồm current STATUS/PLAN/REPORT/design; không standalone demo.
++
++G05 resolved ở scoped byte-admission: hash/proof không chứng minh model hiểu/tuân decisions hoặc provider nhận full hidden/native context. Byte cap không tokenizer/window guarantee. Trusted journal/raw DB APIs không signed delivery attestation; owner DB tampering và native sandbox/authority gates không đổi. No-memory legacy vẫn explicit passthrough; historical runs không retroactively qualified. Proof-less recovery có full-frame budget mới, không silent truncation.
++
++Không còn actionable finding trong scope cuối. Conditional Phase5 instruction được thực hiện sau scoped headless closure/checkpoint theo owner; QA không tự cấp native/merge/release hoặc workflow execution authority. G01 native mapping/tokenizer, G02 OS/isolation và G03 real approval/exact-commit vẫn tách riêng.
+--- /dev/null
++++ b/phase4/context/REPORT.md
+@@ -0,0 +1,23 @@
++# G05 — Fresh mandatory context admission
++
++Owner yêu cầu tiếp Phase5 nếu done; G05 được hoàn tất trước khi chuyển. Scope headless, không native/account/network/command thật hoặc merge.
++
++## Thay đổi
++
++Core gọi trusted journal.prepareInput trước capability await, snapshot prepared input và fresh pin. Khi task có memory, canonical frame gồm execution ID, toàn bộ authoritative context có scope/revision/hash/content và raw request-as-data. Requirements/approved decisions/rule hashes/workflow/knowledge/completed/pending giữ nguyên, không summary hoặc truncate. Toàn UTF8 frame gồm JSON escaping/request phải <=262144 bytes; vượt thì chặn, không launch.
++
++Schema13 thêm immutable memory_input_preparations và execution_memory_inputs. Preparation chỉ lưu execution/scope/revision/context/input digests; không raw request hoặc text của frame vào bảng mới. Journal.begin recompute latest context, đối chiếu registered input hash/metadata và actual bytes hash core gửi; missing/forged/stale/cross-execution pin chặn. Memory xuất hiện trong lúc await cũng không bypass bằng legacy request. Proof cùng commit với execution/lease/policy/identity/rules/workflow, không phải metadata preparation chứng minh đã chạy.
++
++Normal RunInput không có caller opt-out. No-memory legacy giữ nguyên input/Unicode behavior, không giả proof. Full durable recovery proof giữ nguyên exact counted input không doublewrap; chỉ claim+proof metadata trong DB cho phép đường này, không dựa input trông giống recovery JSON. Proof-less recovery cũng nhận fresh frame và tuân whole-frame budget mới. Source policy, rule pin, quota/action gates và recovery claim/input/context fences vẫn giữ.
++
++## Kiểm thử và sửa lỗi
++
++Initial baseline suite có4FAIL: các disposable rawbegin/migration fixtures cũ chưa truyền fresh proof hoặc chưa drop bảng con mới trước tạo schema cũ. Đã cập nhật fixture dùng trusted preparation; không nới admission. Candidate buildFAIL do replacement nhầm context reference trong recoverySource; đã sửa, giữ log. Independent review chỉ ra byte cap mới ban đầu áp lên no-memory legacy; đã scope lại chỉ fresh preparation để không đổi legacy contract.
++
++Developer-retest build/typecheck và390/390 PASS (383baseline+7root). Final developer và independent isolated QA đều build/typecheck PASS,400/400 tests PASS (383baseline+7root+10QA),0fail/cancel/skip; logs/counts tại results/verification.json, checkpoint và QA-REPORT. QA thêm late approved-decision/context races, direct proof forgery, corruption/immutability, whole-byte budget, end-of-TX insertfault rollback và recovery compatibility. Coverage gap late execution_rules/task-workflow insert rollback từ review trước được kiểm trực tiếp khi sửa admission này.
++
++## Giới hạn và kết luận
++
++G05 được giải quyết ở mức byte-delivery/admission cho normal memory-backed headless run; điều này không chứng minh model hiểu/tuân thủ quyết định. API/DB/supervisor authority vẫn trusted host, không signed delivery attestation hoặc external sandbox. UTF8 byte cap không tokenizer/native full effective request budget; rules channel/native hidden context cần qualification riêng. Legacy historical runs không được retroactively thêm proof.
++
++Native mapping/OS isolation/real approval authority vẫn chưa qualify; merge và real providers tiếp tục tắt. Sau independent scoped QA đạt, có thể chốt Phase4 headless và thực hiện yêu cầu conditional Phase5 trong cùng phạm vi headless; không biến các gate native/product thành PASS.
+--- /dev/null
++++ b/tests/action-ledger-helpers.ts
+@@ -0,0 +1,19 @@
++import {randomUUID,createHash} from 'node:crypto';
++import {SQLiteExecutionJournal} from '@agent-studio/database';
++import {RuleHostGateway} from '@agent-studio/provider-headless';
++import type {RuleHostOptions} from '@agent-studio/provider-headless';
++import {studio} from './phase2-helpers.ts';
++import {input,temporary} from './helpers.ts';
++import {denyHostPolicy} from './host-rule-helpers.ts';
++export async function actionFixture(){
++ const f=await studio({ruleEnforcement:true});
++ for(const key of ['write','commands','network'] as const)f.journal.rules.publish({id:'permit-'+key,version:1,scope:{type:'global'},kind:'permission',key,value:'allow',mandatory:false,approvalRef:'fixture-owner'},0);
++ const context=input({agentId:f.agent.id,bindingId:f.binding.id,accountId:f.account.id,profile:{id:f.account.profileId,providerId:'fake'}}),rules=f.journal.rules.preview({projectId:context.projectId,agentId:context.agentId,taskId:context.taskId,workflowId:'fixture-workflow'}),pin={workflowId:rules.context.workflowId,effectiveHash:rules.hash},caps=f.fake.capabilities();
++ f.journal.close();let now=1000;const journal=new SQLiteExecutionJournal(f.directory,{clock:()=>now});
++ const begin=(executionId:string=randomUUID())=>{const run={...context,executionId};const prepared=journal.prepareInput(run,run.input);const lease=journal.begin(run,caps,100,run.profile,createHash('sha256').update(prepared.input).digest('hex'),undefined,{trust:'trusted-fixture',externalSandboxVerified:false},pin,prepared.freshContext);return {run:{executionId:run.executionId,projectId:run.projectId,taskId:run.taskId},lease};};
++ const current=begin(context.executionId),workspace=temporary('action-workspace-');
++ const options:RuleHostOptions={execution:current.run,rules,expectedHash:rules.hash,workspace,tools:'allowed',policy:{...denyHostPolicy,read:'allow',write:'allow',commands:'allow',network:'allow'},commandIds:['fixture-check','fixture-other'],origins:['https://fixture.example'],ledger:journal.actions,requireDurableLedger:true,command:async()=>({exitCode:0}),network:async()=>({status:200})};
++ const cancel=()=>journal.append(current.lease,{type:'error',code:'CANCELLED',executionId:context.executionId,sequence:1,timestamp:new Date().toISOString()},'cancelled',null);
++ return {directory:f.directory,journal,context,rules,pin,caps,workspace,options,current,begin,cancel,expire(){now=1200;return journal.recoverInterrupted();},gateway:new RuleHostGateway(options)};
++}
++export const actionReceipt=(executionId:string,actionId:string,intentHash:string)=>({executionId,actionId,intentHash,resolution:'applied' as const,approvalRef:'fixture-owner',supervisorRef:'fixture-stopped',evidenceRef:'fixture-observed'});
+--- /dev/null
++++ b/tests/fresh-context.test.ts
+@@ -0,0 +1,60 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {randomUUID} from 'node:crypto';
++import {join} from 'node:path';
++import {DatabaseSync} from 'node:sqlite';
++import {SQLiteExecutionJournal} from '@agent-studio/database';
++import {hash} from '@agent-studio/memory-engine';
++import type {ProviderAdapter} from '@agent-studio/provider-sdk';
++import {studio,managedInput} from './phase2-helpers.ts';
++import {collect} from './helpers.ts';
++import {content} from './phase3-helpers.ts';
++async function fixture(memory=true){
++ const f=await studio({ruleEnforcement:true}),taskId=randomUUID(),s={projectId:'fixture-project',agentId:f.agent.id,taskId};
++ const version=memory?f.journal.memory.put(s,0,content):undefined;
++ const run=managedInput(f.agent.id,{taskId}),context={...run,bindingId:f.binding.id,accountId:f.account.id,providerId:'fake'},profile={id:f.account.profileId,providerId:'fake'};
++ return {...f,s,version,run,context,profile};
++}
++
++test('fresh core input contains complete verbatim authoritative context and stores exact delivered digest before events',async()=>{
++ const f=await fixture();let seen='';const execute=f.fake.execute.bind(f.fake);f.fake.execute=request=>{seen=request.input;const pin=f.journal.memory.inputPin(request.executionId)!;assert.equal(pin.inputHash,hash(seen));assert.equal(pin.contextHash,f.version!.hash);return execute(request);};
++ try{
++  assert.equal((await collect(f.manager.execute(f.run))).at(-1)?.type,'completed');const frame=JSON.parse(seen);assert.equal(frame.kind,'fresh-context');assert.equal(frame.executionId,f.run.executionId);assert.equal(frame.request,f.run.input);assert.deepEqual(frame.context.content,f.version!.content);assert.equal(frame.context.content.decisions[0].content,content.decisions[0]!.content);
++  const db=new SQLiteExecutionJournal(f.directory);try{assert.deepEqual(db.memory.inputPin(f.run.executionId),f.journal.memory.inputPin(f.run.executionId));}finally{db.close();}
++  const raw=new DatabaseSync(join(f.directory,'execution.sqlite'));try{const rows=JSON.stringify(raw.prepare('SELECT * FROM memory_input_preparations').all())+JSON.stringify(raw.prepare('SELECT * FROM execution_memory_inputs').all());assert.equal(rows.includes(content.requirements),false);assert.equal(rows.includes(f.run.input),false);}finally{raw.close();}
++ }finally{f.journal.close();}
++});
++
++for(const initiallyPresent of [true,false])test('memory '+(initiallyPresent?'changes':'first appears')+' during capabilities await blocks before lease and adapter',async()=>{
++ const f=await fixture(initiallyPresent);let release!:()=>void,entered!:()=>void,launches=0;const held=new Promise<void>(r=>release=r),started=new Promise<void>(r=>entered=r),caps=f.fake.capabilities();
++ (f.fake as ProviderAdapter).capabilities=async()=>{entered();await held;return caps;};f.fake.execute=async function*(){launches++;};
++ try{const pending=collect(f.manager.execute(f.run)).catch(e=>e);await started;f.journal.memory.put(f.s,initiallyPresent?1:0,{...content,requirements:'Updated approved mandatory context'});release();assert.match(String(await pending),initiallyPresent?/FRESH_CONTEXT_CHANGED/:/FRESH_CONTEXT_PIN_REQUIRED/);assert.equal(launches,0);assert.equal(f.journal.get(f.run.executionId),undefined);assert.equal(f.journal.memory.inputPin(f.run.executionId),undefined);}finally{release?.();f.journal.close();}
++});
++
++test('raw begin rejects missing/unregistered/mismatched and other-execution prepared pins',async()=>{
++ const f=await fixture();try{
++  const begin=(inputHash?:string,pin?:ReturnType<typeof f.journal.prepareInput>['freshContext'],context=f.context)=>f.journal.begin(context,f.fake.capabilities(),1000,f.profile,inputHash,undefined,{trust:'trusted-fixture',externalSandboxVerified:false},undefined,pin);
++  assert.throws(()=>begin(hash('unframed')),/PIN_REQUIRED/);
++  const forged={revision:1,contextHash:f.version!.hash,inputHash:hash('unframed')};assert.throws(()=>begin(forged.inputHash,forged),/NOT_PREPARED/);
++  const prepared=f.journal.prepareInput(f.context,f.run.input);assert.throws(()=>begin(hash('different'),prepared.freshContext),/INPUT_MISMATCH/);assert.throws(()=>begin(hash(prepared.input),prepared.freshContext,{...f.context,executionId:randomUUID()}),/NOT_PREPARED/);
++  begin(hash(prepared.input),prepared.freshContext);assert.equal(f.journal.memory.inputPin(f.run.executionId)?.inputHash,hash(prepared.input));
++ }finally{f.journal.close();}
++});
++
++test('whole UTF8 framed input byte budget is exact; no truncated context or preparation on failure',async()=>{
++ const f=await fixture();try{
++  const prepared=f.journal.memory.prepareFresh(f.context,'é'.repeat(20)),n=Buffer.byteLength(prepared.input);assert.equal(f.journal.memory.prepareFresh(f.context,'é'.repeat(20),n).input,prepared.input);assert.throws(()=>f.journal.memory.prepareFresh(f.context,'é'.repeat(20),n-1),/BUDGET_EXCEEDED/);
++  const raw=new DatabaseSync(join(f.directory,'execution.sqlite'));try{const before=raw.prepare('SELECT COUNT(*) AS n FROM memory_input_preparations').get()!['n'];await assert.rejects(collect(f.manager.execute({...f.run,input:'界'.repeat(90000)})),/BUDGET_EXCEEDED/);assert.equal(raw.prepare('SELECT COUNT(*) AS n FROM memory_input_preparations').get()!['n'],before);assert.equal(f.journal.get(f.run.executionId),undefined);}finally{raw.close();}
++ }finally{f.journal.close();}
++});
++
++test('late input-proof insert failure rolls back lease and execution metadata then permits same-ID retry',async()=>{
++ const f=await fixture(),raw=new DatabaseSync(join(f.directory,'execution.sqlite'));try{
++  raw.exec("CREATE TRIGGER fixture_input_fault BEFORE INSERT ON execution_memory_inputs BEGIN SELECT RAISE(ABORT,'SYNTHETIC_INPUT_FAILURE'); END;");await assert.rejects(collect(f.manager.execute(f.run)));assert.equal(f.journal.get(f.run.executionId),undefined);assert.equal(f.journal.memory.inputPin(f.run.executionId),undefined);assert.equal(raw.prepare('SELECT COUNT(*) AS n FROM execution_tasks WHERE task_id=?').get(f.s.taskId)!['n'],0);raw.exec('DROP TRIGGER fixture_input_fault');assert.equal((await collect(f.manager.execute(f.run))).at(-1)?.type,'completed');
++ }finally{raw.close();f.journal.close();}
++});
++
++test('genuine schema12 migration preserves historical pins and creates no retroactive input proofs',async()=>{
++ const f=await fixture(false);await collect(f.manager.execute(f.run));f.journal.close();const raw=new DatabaseSync(join(f.directory,'execution.sqlite'));raw.exec('DROP TABLE execution_memory_inputs; DROP TABLE memory_input_preparations; PRAGMA user_version=12');raw.close();
++ const db=new SQLiteExecutionJournal(f.directory);try{assert.equal(db.get(f.run.executionId)?.state,'completed');assert.equal(db.memory.inputPin(f.run.executionId),undefined);db.memory.put(f.s,0,content);const next={...f.context,executionId:randomUUID()},prepared=db.prepareInput(next,'Next request');db.begin(next,f.fake.capabilities(),1000,f.profile,hash(prepared.input),undefined,{trust:'trusted-fixture',externalSandboxVerified:false},undefined,prepared.freshContext);assert.equal(db.memory.inputPin(next.executionId)?.contextHash,prepared.freshContext?.contextHash);}finally{db.close();}
++});
+--- /dev/null
++++ b/tests/memory-checkpoint.test.ts
+@@ -0,0 +1,158 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {randomUUID} from 'node:crypto';
++import {writeFileSync,readFileSync,readdirSync,symlinkSync,linkSync,unlinkSync,chmodSync} from 'node:fs';
++import {join} from 'node:path';
++import {spawnSync} from 'node:child_process';
++import {fileURLToPath} from 'node:url';
++import {DatabaseSync} from 'node:sqlite';
++import {buildContext,hash} from '@agent-studio/memory-engine';
++import {CheckpointEngine} from '@agent-studio/checkpoint-engine';
++import {SQLiteExecutionJournal} from '@agent-studio/database';
++import {AccountManager} from '@agent-studio/account-manager';
++import {memoryFixture,content,expected,readback,receipt} from './phase3-helpers.ts';
++import {managedInput} from './phase2-helpers.ts';
++import {collect,temporary} from './helpers.ts';
++
++test('memory revisions immutable and scoped; budget keeps authoritative text verbatim or blocks',async()=>{
++  const f=await memoryFixture();try{
++    const built=buildContext(f.version,4096);assert.equal(JSON.parse(built.text).content.requirements,content.requirements);
++    assert.throws(()=>buildContext(f.version,10),/MANDATORY_CONTEXT_BUDGET_EXCEEDED/);
++    const v2=f.journal.memory.put(f.s,1,{...content,knowledge:['Revised knowledge']});
++    assert.equal(v2.revision,2);assert.notEqual(v2.hash,f.version.hash);assert.deepEqual(f.journal.memory.get(f.s,1),f.version);
++    assert.throws(()=>f.journal.memory.put(f.s,1,content),/CONTEXT_REVISION_CONFLICT/);
++    assert.equal(f.journal.memory.latest({...f.s,projectId:'other-project'}),undefined);
++    assert.throws(()=>f.journal.memory.put({...f.s,projectId:'other-project'},0,content),/MEMORY_PROJECT_MISMATCH/);
++    assert.throws(()=>f.journal.memory.put(f.s,2,{...content,rawToken:'SYNTHETIC_ONLY'} as never),/INVALID_CONTEXT_SCHEMA/);
++  }finally{f.journal.close();}
++});
++
++test('SQLite context/checkpoint rows immutable and checkpoint bytes verified across reopen',async()=>{
++  const f=await memoryFixture();const index=f.engine.save(f.s,f.snapshot);f.journal.close();
++  const sql=new DatabaseSync(join(f.directory,'execution.sqlite'));
++  try{
++    assert.throws(()=>sql.prepare("UPDATE memory_contexts SET hash='bad'").run(),/IMMUTABLE_CONTEXT/);
++    assert.throws(()=>sql.prepare('DELETE FROM memory_checkpoints').run(),/IMMUTABLE_CHECKPOINT/);
++  }finally{sql.close();}
++  const db=new SQLiteExecutionJournal(f.directory);try{
++    const restored=new CheckpointEngine(db,f.root).restore(f.s,expected(f.version));assert.equal(restored.index.id,index.id);
++    assert.equal(restored.artifacts['requirements.txt'],content.requirements);assert.equal(restored.artifacts['worktree.diff'],'Synthetic diff');
++    assert.equal(db.memory.get(f.s,1)?.hash,f.version.hash);
++  }finally{db.close();}
++});
++
++test('checkpoint idempotency, sequence conflict, stale writer and running execution fail closed',async()=>{
++  const f=await memoryFixture();try{
++    const first=f.engine.save(f.s,f.snapshot);assert.equal(f.engine.save(f.s,f.snapshot).id,first.id);
++    assert.throws(()=>f.engine.save(f.s,{...f.snapshot,worktreeDiff:'conflicting'}),/CHECKPOINT_SEQUENCE_CONFLICT/);
++    const later=managedInput(f.agent.id,{taskId:f.s.taskId}),stream=f.manager.execute(later)[Symbol.asyncIterator]();await stream.next();
++    assert.throws(()=>f.engine.save(f.s,{...f.snapshot,executionId:later.executionId,sequence:1}),/NOT_STABLE/);
++    assert.throws(()=>f.engine.save(f.s,f.snapshot),/STALE_CHECKPOINT_WRITER/);
++    await stream.return?.();
++  }finally{f.journal.close();}
++});
++
++test('checkpoint corruption, changed context, rules/git and wrong scope never silently fallback',async()=>{
++  for(const kind of ['manifest','artifact','context','rules','git','scope'] as const){
++    const f=await memoryFixture();try{
++      const index=f.engine.save(f.s,f.snapshot),pin=expected(f.version);
++      if(kind==='manifest')writeFileSync(join(f.root,'manifests',index.digest),'{}');
++      if(kind==='artifact')writeFileSync(join(f.root,'blobs',hash('Synthetic diff')),'corrupt');
++      if(kind==='context')f.journal.memory.put(f.s,1,{...content,decisions:[{id:'new-decision',content:'new approved decision',approvalRef:'owner'}]});
++      if(kind==='rules')pin.ruleVersionHashes=[];if(kind==='git')pin.gitHead='a'.repeat(40) as never;
++      assert.throws(()=>f.engine.restore(kind==='scope'?{...f.s,taskId:'other'}:f.s,pin));
++    }finally{f.journal.close();}
++  }
++});
++
++test('artifact names/size/reserved files and symlink/hardlink store paths are rejected',async()=>{
++  const f=await memoryFixture();try{
++    for(const artifacts of [{'../outside':'x'},{'requirements.txt':'overwrite'},{'large.txt':'x'.repeat(2097153)}])assert.throws(()=>f.engine.save(f.s,{...f.snapshot,artifacts:artifacts as Record<string,string>}));
++    const index=f.engine.save(f.s,f.snapshot),target=join(f.root,'manifests',index.digest),backup=readFileSync(target);
++    unlinkSync(target);const outside=join(temporary(),'synthetic.json');writeFileSync(outside,backup,{mode:0o600});symlinkSync(outside,target);assert.throws(()=>f.engine.restore(f.s,expected(f.version)));
++    unlinkSync(target);linkSync(outside,target);assert.throws(()=>f.engine.restore(f.s,expected(f.version)));
++    const shared=temporary();chmodSync(shared,0o777);assert.throws(()=>new CheckpointEngine(f.journal,shared),/DIRECTORY_DENIED/);
++  }finally{f.journal.close();}
++});
++
++for(const stage of ['blob-fsynced','blob-linked','blob-published','manifest-fsynced','manifest-linked','manifest-published','before-db-commit','after-db-commit'])
++test('forced SIGKILL at '+stage+' only exposes DB-committed immutable snapshots',async()=>{
++  const f=await memoryFixture();f.journal.close();
++  const child=spawnSync(process.execPath,[fileURLToPath(new URL('./phase3-crash-worker.mjs',import.meta.url)),f.directory,f.root,JSON.stringify({scope:f.s,snapshot:f.snapshot}),stage],{encoding:'utf8',timeout:5000});
++  assert.equal(child.signal,'SIGKILL',child.stderr);
++  const db=new SQLiteExecutionJournal(f.directory);try{
++    const engine=new CheckpointEngine(db,f.root),index=db.memory.latestCheckpoint(f.s);
++    if(stage==='after-db-commit'){assert.ok(index);assert.equal(engine.restore(f.s,expected(f.version)).manifest.context.hash,f.version.hash);}
++    else{assert.equal(index,undefined);assert.throws(()=>engine.restore(f.s,expected(f.version)),/NO_CHECKPOINT/);}
++    if(stage!=='after-db-commit'){assert.ok(engine.save(f.s,f.snapshot));assert.equal(engine.restore(f.s,expected(f.version)).manifest.context.hash,f.version.hash);}
++  }finally{db.close();}
++});
++
++test('portable recovery validates readback/receipt before claim, uses same agent/task and new approved binding once',async()=>{
++  const f=await memoryFixture('cancelled');try{
++    f.engine.save(f.s,f.snapshot);const executionId=randomUUID();
++    assert.throws(()=>f.engine.recover(f.manager,f.s,expected(f.version),{...readback(f.version),completedSteps:[]},receipt,{maxContextBytes:4096,executionId}),/READBACK_MISMATCH/);
++    assert.throws(()=>f.engine.recover(f.manager,f.s,expected(f.version),readback(f.version),{...receipt,sideEffectsRef:''},{maxContextBytes:4096,executionId}),/INVALID_RECOVERY_RECEIPT/);
++    const b=f.registry.createAccount({name:'Authorized synthetic replacement',providerId:'fake',profileId:'fixture-replacement'});await f.manager.connectAccount(b.id);
++    const binding=await f.manager.bind(f.agent.id,b.id,f.binding.id,{approvalId:'fixture-rebind-approval',policyRef:'fixture-policy'});
++    const events=await collect(f.engine.recover(f.manager,f.s,expected(f.version),readback(f.version),receipt,{maxContextBytes:4096,executionId}));
++    assert.equal(events.at(-1)?.type,'completed');const run=f.journal.get(executionId)!;assert.equal(run.agentId,f.agent.id);assert.equal(run.taskId,f.s.taskId);assert.equal(run.bindingId,binding.id);
++    assert.throws(()=>f.engine.recover(f.manager,f.s,expected(f.version),readback(f.version),receipt,{maxContextBytes:4096,executionId:randomUUID()}),/NOT_INTERRUPTED|ALREADY_CLAIMED/);
++  }finally{f.journal.close();}
++});
++
++test('crashed next-step execution restores prior committed checkpoint after fence; unconsumed recovery claim is durable, never auto replayed',async()=>{
++  const f=await memoryFixture();f.engine.save(f.s,f.snapshot);
++  const next=managedInput(f.agent.id,{taskId:f.s.taskId}),caps=f.fake.capabilities();
++  const context={...next,bindingId:f.binding.id,accountId:f.account.id,providerId:'fake'},prepared=f.journal.prepareInput(context,next.input);
++  f.journal.begin(context,caps,1,{id:f.account.profileId,providerId:'fake'},hash(prepared.input),undefined,{trust:'trusted-fixture',externalSandboxVerified:false},undefined,prepared.freshContext);
++  await new Promise(resolve=>setTimeout(resolve,5));assert.equal(f.journal.recoverInterrupted(),1);
++  const executionId=randomUUID();f.engine.recover(f.manager,f.s,expected(f.version),readback(f.version),receipt,{maxContextBytes:4096,executionId});
++  assert.equal(f.journal.get(executionId),undefined); // recovery stream not consumed, no launch
++  f.journal.close();const db=new SQLiteExecutionJournal(f.directory);try{
++    const engine=new CheckpointEngine(db,f.root),manager=new AccountManager(db,f.providers);
++    assert.throws(()=>engine.recover(manager,f.s,expected(f.version),readback(f.version),receipt,{maxContextBytes:4096,executionId:randomUUID()}),/RECOVERY_ALREADY_CLAIMED/);
++    assert.equal(db.get(executionId),undefined);
++  }finally{db.close();}
++});
++
++test('schema v3 to v4 preserves account bindings/executions and empty memory scope',async()=>{
++  const f=await memoryFixture();f.journal.close();const sql=new DatabaseSync(join(f.directory,'execution.sqlite'));
++  sql.exec('DROP TABLE execution_memory_inputs; DROP TABLE memory_input_preparations; DROP TABLE memory_recovery_claims; DROP TABLE memory_checkpoints; DROP TABLE memory_contexts; PRAGMA user_version=3;');sql.close();
++  const db=new SQLiteExecutionJournal(f.directory);try{assert.equal(db.get(f.run.executionId)?.state,'completed');assert.equal(db.registry.activeBinding(f.agent.id)?.id,f.binding.id);assert.equal(db.memory.latest(f.s),undefined);}finally{db.close();}
++});
++
++test('actual execution worker SIGKILL fences durable running state and resumes only from previous committed checkpoint',{timeout:5000},async()=>{
++  const {fork}=await import('node:child_process');const f=await memoryFixture();f.engine.save(f.s,f.snapshot);
++  const request=managedInput(f.agent.id,{taskId:f.s.taskId});
++  const child=fork(fileURLToPath(new URL('./phase3-execution-worker.mjs',import.meta.url)),[f.directory,JSON.stringify({request,profile:{id:f.account.profileId,providerId:'fake'}})],{execArgv:[],stdio:['ignore','ignore','ignore','ipc']});
++  try{
++    await new Promise<void>((resolve,reject)=>{child.once('message',()=>resolve());child.once('error',reject);child.once('exit',()=>reject(new Error('WORKER_EXIT_BEFORE_STARTED')));});
++    assert.equal(f.journal.get(request.executionId)?.state,'running');const exit=new Promise(resolve=>child.once('exit',resolve));child.kill('SIGKILL');await exit;
++  }finally{child.kill();f.journal.close();}
++  const db=new SQLiteExecutionJournal(f.directory,{clock:()=>Date.now()+40000});try{
++    assert.equal(db.recoverInterrupted(),1);assert.equal(db.get(request.executionId)?.state,'interrupted');
++    const manager=new AccountManager(db,f.providers),engine=new CheckpointEngine(db,f.root),executionId=randomUUID();
++    const events=await collect(engine.recover(manager,f.s,expected(f.version),readback(f.version),receipt,{maxContextBytes:4096,executionId}));
++    assert.equal(events.at(-1)?.type,'completed');assert.equal(db.get(executionId)?.agentId,f.agent.id);
++    assert.equal(db.events(f.run.executionId).filter(e=>e.type==='completed').length,1);assert.equal(db.events(request.executionId).length,1);
++    assert.equal((await manager.shutdown()).canCloseJournal,true);
++  }finally{db.close();}
++});
++
++test('recovery refuses another journal manager before consuming claim or launching',async()=>{
++  const f=await memoryFixture('cancelled'),other=new SQLiteExecutionJournal(temporary(),{requireBindings:true});try{
++    f.engine.save(f.s,f.snapshot);const wrong=new AccountManager(other,f.providers),executionId=randomUUID();
++    assert.throws(()=>f.engine.recover(wrong,f.s,expected(f.version),readback(f.version),receipt,{maxContextBytes:4096,executionId}),/JOURNAL_MISMATCH/);
++    assert.equal((await collect(f.engine.recover(f.manager,f.s,expected(f.version),readback(f.version),receipt,{maxContextBytes:4096,executionId}))).at(-1)?.type,'completed');
++  }finally{other.close();f.journal.close();}
++});
++
++test('recovery prepared before a newer completed run cannot replay stale pending actions',async()=>{
++  const f=await memoryFixture('cancelled');try{
++    f.engine.save(f.s,f.snapshot);const executionId=randomUUID();
++    const pending=f.engine.recover(f.manager,f.s,expected(f.version),readback(f.version),receipt,{maxContextBytes:4096,executionId});
++    await collect(f.manager.execute(managedInput(f.agent.id,{taskId:f.s.taskId})));
++    await assert.rejects(collect(pending),/RECOVERY_CONTEXT_CHANGED_AT_ADMISSION/);assert.equal(f.journal.get(executionId),undefined);
++  }finally{f.journal.close();}
++});
+--- /dev/null
++++ b/tests/qa-fresh-context.test.ts
+@@ -0,0 +1,55 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {randomUUID} from 'node:crypto';
++import {join} from 'node:path';
++import {DatabaseSync} from 'node:sqlite';
++import {SQLiteExecutionJournal} from '@agent-studio/database';
++import {buildRecoveryInput} from '@agent-studio/checkpoint-engine';
++import type {ProviderAdapter,ExecutionRequest} from '@agent-studio/provider-sdk';
++import {hash} from '@agent-studio/memory-engine';
++import {studio,managedInput} from './phase2-helpers.ts';
++import {collect} from './helpers.ts';
++import {content,memoryFixture,expected,readback,receipt} from './phase3-helpers.ts';
++import {readbackFixture,budget} from './readback-helpers.ts';
++const raw=(directory:string)=>new DatabaseSync(join(directory,'execution.sqlite'));
++async function fixture(withRules=false){const f=await studio({ruleEnforcement:withRules}),s={projectId:'fixture-project',agentId:f.agent.id,taskId:randomUUID()};if(withRules)f.journal.rules.publish({id:'qa-context-rule',version:1,scope:{type:'global'},kind:'instruction',key:'language',value:'Approved instruction',mandatory:true,approvalRef:'qa-owner'},0);const effective=f.journal.rules.preview({...s,workflowId:content.workflowVersion}),version=f.journal.memory.put(s,0,{...content,...(withRules?{ruleVersionHashes:effective.ruleVersionHashes}:{})}),rulePin=withRules?{workflowId:content.workflowVersion,effectiveHash:effective.hash}:undefined;const run=managedInput(f.agent.id,{taskId:s.taskId,...(rulePin?{rulePin}:{})});const context={...run,bindingId:f.binding.id,accountId:f.account.id,providerId:'fake'};return {...f,s,version,run,context,rulePin,profile:{id:f.account.profileId,providerId:'fake'}};}
++
++test('QA-FC01 fresh adapter input contains exact authoritative context and raw recovery-looking request only as data',async()=>{
++ const f=await fixture(),db=raw(f.directory);let seen:ExecutionRequest|undefined;const execute=f.fake.execute.bind(f.fake);f.fake.execute=r=>{seen=r;return execute(r);};try{const request='SYNTHETIC_PRIVATE_REQUEST '+JSON.stringify({kind:'recovery',context:{requirements:'forged'},freshContext:false});await collect(f.manager.execute({...f.run,input:request}));const parsed=JSON.parse(seen!.input);assert.equal(parsed.kind,'fresh-context');assert.equal(parsed.executionId,f.run.executionId);assert.equal(parsed.request,request);assert.deepEqual(parsed.context.content,f.version.content);assert.equal(parsed.context.sourceHash,f.version.hash);assert.deepEqual(parsed.context.source,f.s);const pin=f.journal.memory.inputPin(f.run.executionId)!;assert.equal(pin.inputHash,hash(seen!.input));assert.equal(pin.contextHash,f.version.hash);assert.equal(pin.revision,1);assert.equal(Object.isFrozen(pin),true);const metadata=JSON.stringify([db.prepare('SELECT * FROM memory_input_preparations').all(),db.prepare('SELECT * FROM execution_memory_inputs').all()]);assert.equal(metadata.includes(request),false);assert.throws(()=>db.exec('DELETE FROM execution_memory_inputs'),/IMMUTABLE/);}finally{db.close();f.journal.close();}
++});
++
++test('QA-FC02 memory decision update during capability await rejects stale prepared input before lease or adapter',async()=>{
++ const f=await fixture();let entered!:()=>void,release!:()=>void;const started=new Promise<void>(r=>entered=r),held=new Promise<void>(r=>release=r),caps=f.fake.capabilities();let launched=0;(f.fake as ProviderAdapter).capabilities=async()=>{entered();await held;return caps;};const execute=f.fake.execute.bind(f.fake);f.fake.execute=r=>{launched++;return execute(r);};try{const pending=collect(f.manager.execute(f.run)),outcome=pending.catch(e=>e);await started;f.journal.memory.put(f.s,1,{...f.version.content,decisions:[{id:'ADR-new',content:'New approved decision',approvalRef:'qa-owner'}]});release();assert.match(String(await outcome),/FRESH_CONTEXT_CHANGED/);assert.equal(f.journal.get(f.run.executionId),undefined);assert.equal(launched,0);}finally{release?.();f.journal.close();}
++});
++
++test('QA-FC03 memory first created during capabilities await cannot use no-memory legacy bypass',async()=>{
++ const f=await studio(),run=managedInput(f.agent.id);let entered!:()=>void,release!:()=>void;const started=new Promise<void>(r=>entered=r),held=new Promise<void>(r=>release=r),caps=f.fake.capabilities();(f.fake as ProviderAdapter).capabilities=async()=>{entered();await held;return caps;};try{const pending=collect(f.manager.execute(run)),outcome=pending.catch(e=>e);await started;f.journal.memory.put({projectId:run.projectId,agentId:run.agentId,taskId:run.taskId},0,content);release();assert.match(String(await outcome),/FRESH_CONTEXT_PIN_REQUIRED/);assert.equal(f.journal.get(run.executionId),undefined);}finally{release?.();f.journal.close();}
++});
++
++test('QA-FC04 raw begin rejects absent registration/pin, wrong bytes and cross-execution reuse',async()=>{
++ const f=await fixture();try{const caps=f.fake.capabilities(),policy={trust:'trusted-fixture' as const,externalSandboxVerified:false},forged={revision:1,contextHash:f.version.hash,inputHash:hash('Unframed')};assert.throws(()=>f.journal.begin(f.context,caps,1000,f.profile,forged.inputHash,undefined,policy,undefined,forged),/NOT_PREPARED/);const p=f.journal.prepareInput(f.context,'Synthetic');assert.throws(()=>f.journal.begin(f.context,caps,1000,f.profile,hash(p.input),undefined,policy),/PIN_REQUIRED/);assert.throws(()=>f.journal.begin(f.context,caps,1000,f.profile,hash('Different'),undefined,policy,undefined,p.freshContext),/INPUT_MISMATCH/);assert.throws(()=>f.journal.begin({...f.context,executionId:randomUUID()},caps,1000,f.profile,hash(p.input),undefined,policy,undefined,p.freshContext),/NOT_PREPARED/);assert.equal(f.journal.get(f.run.executionId),undefined);}finally{f.journal.close();}
++});
++
++test('QA-FC05 corrupted preparation scope fails registration binding; preparation itself is immutable',async()=>{
++ const f=await fixture(),db=raw(f.directory);try{const p=f.journal.prepareInput(f.context,'Synthetic');assert.throws(()=>db.exec("UPDATE memory_input_preparations SET project_id='foreign-project'"),/IMMUTABLE/);for(const row of db.prepare("SELECT name FROM sqlite_master WHERE type='trigger' AND tbl_name='memory_input_preparations'").all())db.exec('DROP TRIGGER '+String(row['name']));assert.throws(()=>db.exec("UPDATE memory_input_preparations SET project_id='foreign-project'"),/FOREIGN KEY/);db.exec("UPDATE memory_input_preparations SET context_hash='"+'0'.repeat(64)+"'");assert.throws(()=>f.journal.begin(f.context,f.fake.capabilities(),1000,f.profile,hash(p.input),undefined,{trust:'trusted-fixture',externalSandboxVerified:false},undefined,p.freshContext),/NOT_PREPARED/);assert.equal(f.journal.get(f.run.executionId),undefined);}finally{db.close();f.journal.close();}
++});
++
++test('QA-FC06 full-frame UTF8/escaping budget includes request and no mandatory context is silently trimmed',async()=>{
++ const f=await fixture(),db=raw(f.directory);try{const request='Quotes " \\ '+ '😀'.repeat(10),prepared=f.journal.prepareInput(f.context,request),bytes=Buffer.byteLength(prepared.input),badId=randomUUID();assert.throws(()=>f.journal.memory.prepareFresh({...f.s,executionId:badId},request,bytes-1),/BUDGET_EXCEEDED/);assert.equal(db.prepare('SELECT COUNT(*) AS n FROM memory_input_preparations WHERE execution_id=?').get(badId)!['n'],0);const exact=f.journal.memory.prepareFresh({...f.s,executionId:randomUUID()},request,bytes);assert.equal(Buffer.byteLength(exact.input),bytes);let launched=0;const exec=f.fake.execute.bind(f.fake);f.fake.execute=r=>{launched++;return exec(r);};const oversized=managedInput(f.agent.id,{taskId:f.s.taskId,input:'😀'.repeat(70000)});await assert.rejects(collect(f.manager.execute(oversized)),/MANDATORY_CONTEXT_BUDGET_EXCEEDED/);assert.equal(launched,0);assert.equal(f.journal.get(oversized.executionId),undefined);}finally{db.close();f.journal.close();}
++});
++
++test('QA-FC07 faults at workflow/rules/input-proof insertion rollback entire admission while keeping only preparation metadata',async()=>{
++ for(const table of ['studio_task_workflows','execution_rules','execution_memory_inputs']){const f=await fixture(true),db=raw(f.directory);try{db.exec(`CREATE TRIGGER qa_admission_failure BEFORE INSERT ON ${table} BEGIN SELECT RAISE(ABORT,'QA_ADMISSION_ROLLBACK'); END;`);await assert.rejects(collect(f.manager.execute(f.run)),/QA_ADMISSION_ROLLBACK/);assert.equal(f.journal.get(f.run.executionId),undefined);assert.equal(f.journal.memory.inputPin(f.run.executionId),undefined);for(const t of ['executions','execution_policy','execution_rules','execution_memory_inputs','studio_execution_identity'])assert.equal(db.prepare('SELECT COUNT(*) AS n FROM '+t+' WHERE execution_id=?').get(f.run.executionId)!['n'],0);assert.equal(db.prepare('SELECT COUNT(*) AS n FROM execution_tasks WHERE task_id=?').get(f.s.taskId)!['n'],0);assert.equal(db.prepare('SELECT COUNT(*) AS n FROM studio_task_workflows WHERE task_id=?').get(f.s.taskId)!['n'],0);assert.equal(db.prepare('SELECT COUNT(*) AS n FROM memory_input_preparations WHERE execution_id=?').get(f.run.executionId)!['n'],1);}finally{db.close();f.journal.close();}}
++});
++
++test('QA-FC08 full recovery proof preserves exact counted bytes and cannot be double-framed',async()=>{
++ const f=await readbackFixture();let seen:ExecutionRequest|undefined;const execute=f.fake.execute.bind(f.fake);f.fake.execute=r=>{seen=r;return execute(r);};try{const id=randomUUID(),prepared=await f.coordinator.prepare(f.s,expected(f.version),receipt,{executionId:id,budget,maxContextBytes:4096});assert.equal((await collect(prepared.events)).at(-1)?.type,'completed');assert.equal(seen!.input,buildRecoveryInput(f.version,4096));assert.equal(hash(seen!.input),prepared.proof.inputHash);assert.equal(f.journal.memory.inputPin(id),undefined);assert.equal(JSON.parse(seen!.input).kind,undefined);}finally{f.journal.close();}
++});
++
++test('QA-FC09 proof-less recovery receives fresh frame and schema12 absence upgrades without proof backfill',async()=>{
++ const f=await memoryFixture('cancelled');f.engine.save(f.s,f.snapshot);let seen:ExecutionRequest|undefined;const execute=f.fake.execute.bind(f.fake);f.fake.execute=r=>{seen=r;return execute(r);};const id=randomUUID();await collect(f.engine.recover(f.manager,f.s,expected(f.version),readback(f.version),receipt,{executionId:id,maxContextBytes:4096}));assert.equal(JSON.parse(seen!.input).kind,'fresh-context');assert.equal(f.journal.memory.inputPin(id)?.contextHash,f.version.hash);f.journal.close();const db=raw(f.directory);db.exec('DROP TABLE execution_memory_inputs; DROP TABLE memory_input_preparations; PRAGMA user_version=12');db.close();const journal=new SQLiteExecutionJournal(f.directory);try{assert.equal(journal.get(id)?.state,'completed');assert.equal(journal.memory.inputPin(id),undefined);const next={...f.run,executionId:randomUUID(),bindingId:f.binding.id,accountId:f.account.id,providerId:'fake'};const prepared=journal.prepareInput(next,'New normal request');assert.equal(prepared.freshContext?.contextHash,f.version.hash);}finally{journal.close();}
++});
++
++test('QA-FC10 no-memory legacy Unicode input is unchanged and produces no artificial context proof',async()=>{
++ const f=await studio();let seen:ExecutionRequest|undefined;const execute=f.fake.execute.bind(f.fake);f.fake.execute=r=>{seen=r;return execute(r);};try{const request='😀'.repeat(70000),run=managedInput(f.agent.id,{input:request});assert.equal((await collect(f.manager.execute(run))).at(-1)?.type,'completed');assert.equal(seen!.input,request);assert.equal(f.journal.memory.inputPin(run.executionId),undefined);}finally{f.journal.close();}
++});
+--- /dev/null
++++ b/tests/qa-recovery-policy.test.ts
+@@ -0,0 +1,79 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {randomUUID} from 'node:crypto';
++import type {ProviderAdapter} from '@agent-studio/provider-sdk';
++import {DatabaseSync} from 'node:sqlite';
++import {join} from 'node:path';
++import {SQLiteExecutionJournal} from '@agent-studio/database';
++import {AccountManager} from '@agent-studio/account-manager';
++import {readbackFixture,budget} from './readback-helpers.ts';
++import {CheckpointEngine} from '@agent-studio/checkpoint-engine';
++import {hash} from '@agent-studio/memory-engine';
++import {studio,managedInput} from './phase2-helpers.ts';
++import {content,expected,readback,receipt} from './phase3-helpers.ts';
++import {temporary,collect} from './helpers.ts';
++async function untrustedSource(){
++ const f=await studio(),caps=f.fake.capabilities();f.fake.capabilities=()=>({...caps,sandbox:true});
++ const taskId=randomUUID(),s={projectId:'fixture-project',agentId:f.agent.id,taskId},version=f.journal.memory.put(s,0,content);
++ const run=managedInput(f.agent.id,{taskId,trust:'untrusted',externalSandboxVerified:true});
++ const it=f.manager.execute(run)[Symbol.asyncIterator]();await it.next();f.manager.cancel(run.executionId);await collect({[Symbol.asyncIterator]:()=>it});
++ const root=temporary('qa-policy-'),engine=new CheckpointEngine(f.journal,root);
++ engine.save(s,{executionId:run.executionId,sequence:f.journal.get(run.executionId)!.lastSequence,gitHead:null,worktreeDiff:'Synthetic diff',artifacts:{'evidence.txt':'Synthetic'},testEvidence:['fixture'],modelSettings:{model:null}});
++ return {...f,caps,s,version,run,root,engine};
++}
++
++test('QA-P01 recovery cannot upgrade untrusted source or reuse historical sandbox attestation',async()=>{
++ const f=await untrustedSource();
++ try{f.fake.capabilities=()=>f.caps;const id=randomUUID();await assert.rejects(async()=>collect(f.engine.recover(f.manager,f.s,expected(f.version),readback(f.version),receipt,{executionId:id,maxContextBytes:4096})),/SANDBOX_REQUIRED|RECOVERY_POLICY/);assert.equal(f.journal.get(id),undefined);}finally{f.journal.close();}
++});
++
++
++test('QA-P02 source attestation is not reusable even when current sandbox capability remains true',async()=>{
++ const f=await untrustedSource();try{const id=randomUUID();await assert.rejects(async()=>collect(f.engine.recover(f.manager,f.s,expected(f.version),readback(f.version),receipt,{executionId:id,maxContextBytes:4096})),/SANDBOX_REQUIRED|RECOVERY_POLICY/);assert.equal(f.journal.get(id),undefined);}finally{f.journal.close();}
++});
++
++test('QA-P03 fresh attestation permits untrusted recovery without honoring caller trust override',async()=>{
++ const f=await untrustedSource();try{const id=randomUUID(),options={executionId:id,maxContextBytes:4096,externalSandboxVerified:true,trust:'trusted-fixture'};
++ const events=f.engine.recover(f.manager,f.s,expected(f.version),readback(f.version),receipt,options);options.externalSandboxVerified=false;
++ assert.equal((await collect(events)).at(-1)?.type,'completed');assert.deepEqual(f.journal.policy(id),{trust:'untrusted',externalSandboxVerified:true});assert.equal(Object.isFrozen(f.journal.policy(id)),true);
++ }finally{f.journal.close();}
++});
++
++test('QA-P04 genuine schema7 policy absence defaults untrusted after reopen and cannot recover as trusted',async()=>{
++ const f=await untrustedSource();f.journal.close();const db=new DatabaseSync(join(f.directory,'execution.sqlite'));
++ for(const row of db.prepare("SELECT name FROM sqlite_master WHERE type='trigger' AND tbl_name='execution_policy'").all())db.exec('DROP TRIGGER '+String(row['name']));
++ db.exec('DROP TABLE execution_policy; PRAGMA user_version=7');db.close();
++ const journal=new SQLiteExecutionJournal(f.directory),manager=new AccountManager(journal,f.providers),engine=new CheckpointEngine(journal,f.root);
++ try{assert.deepEqual(journal.policy(f.run.executionId),{trust:'untrusted',externalSandboxVerified:false});await assert.rejects(async()=>collect(engine.recover(manager,f.s,expected(f.version),readback(f.version),receipt,{executionId:randomUUID(),maxContextBytes:4096})),/SANDBOX_REQUIRED|RECOVERY_POLICY/);}finally{journal.close();}
++});
++
++test('QA-P05 new untrusted source during capability await prevents trusted readback before any counter or driver',async()=>{
++ const f=await readbackFixture(),original=f.fake.capabilities(),caps={...original,sandbox:true};let entered!:()=>void,release!:()=>void;const started=new Promise<void>(r=>entered=r),held=new Promise<void>(r=>release=r);let hold=true;
++ (f.fake as ProviderAdapter).capabilities=async()=>{if(hold){entered();await held;}return caps;};
++ try{const pending=f.coordinator.prepare(f.s,expected(f.version),receipt,{executionId:randomUUID(),budget,maxContextBytes:4096});const outcome=pending.catch(e=>e);await started;hold=false;
++ const run=managedInput(f.agent.id,{taskId:f.s.taskId,trust:'untrusted',externalSandboxVerified:true}),stream=f.manager.execute(run)[Symbol.asyncIterator]();await stream.next();f.manager.cancel(run.executionId);await collect({[Symbol.asyncIterator]:()=>stream});
++ release();assert.match(String(await outcome),/RECOVERY_PREPARATION_CHANGED/);assert.equal(f.counts.readback,0);assert.equal(f.counts.token,0);
++ }finally{release?.();f.journal.close();}
++});
++
++test('QA-P06 driver receives frozen untrusted policy and fresh option remains pinned through token-count await',async()=>{
++ const f=await readbackFixture(),caps={...f.fake.capabilities(),sandbox:true};f.fake.capabilities=()=>caps;
++ let release!:()=>void,entered!:()=>void;const held=new Promise<void>(r=>release=r),started=new Promise<void>(r=>entered=r);
++ try{
++ const run=managedInput(f.agent.id,{taskId:f.s.taskId,trust:'untrusted',externalSandboxVerified:true}),stream=f.manager.execute(run)[Symbol.asyncIterator]();await stream.next();f.manager.cancel(run.executionId);await collect({[Symbol.asyncIterator]:()=>stream});
++ const count=f.hooks.count;let hold=true;f.hooks.count=async request=>{if(hold){hold=false;entered();await held;}return count(request);};
++ f.hooks.run=async request=>{assert.deepEqual(request.policy,{trust:'untrusted',externalSandboxVerified:true});assert.equal(Object.isFrozen(request.policy),true);return readback(f.version);};
++ const options={executionId:randomUUID(),budget,maxContextBytes:4096,externalSandboxVerified:true};const pending=f.coordinator.prepare(f.s,expected(f.version),receipt,options);await started;options.externalSandboxVerified=false;release();const prepared=await pending;assert.equal((await collect(prepared.events)).at(-1)?.type,'completed');assert.deepEqual(f.journal.policy(options.executionId),{trust:'untrusted',externalSandboxVerified:true});
++ }finally{release?.();f.journal.close();}
++});
++
++test('QA-P07 durable recovery admission rejects forged trust and missing current sandbox even through raw journal',async()=>{
++ const f=await untrustedSource();try{
++ const id=randomUUID(),checkpoint=f.journal.memory.latestCheckpoint(f.s)!;f.journal.memory.claimRecovery(checkpoint,id,receipt,undefined,f.run.executionId);
++ const context={...f.run,executionId:id,bindingId:f.binding.id,accountId:f.account.id,providerId:'fake'},profile={id:f.account.profileId,providerId:'fake'};
++ assert.throws(()=>f.journal.begin(context,{...f.caps,sandbox:true},1000,profile,undefined,undefined,{trust:'trusted-fixture',externalSandboxVerified:true}),/RECOVERY_TRUST_CHANGED/);
++ assert.throws(()=>f.journal.begin(context,f.caps,1000,profile,undefined,undefined,{trust:'untrusted',externalSandboxVerified:true}),/SANDBOX_REQUIRED/);
++ assert.throws(()=>f.journal.begin(context,{...f.caps,sandbox:true},1000,profile,undefined,undefined,{trust:'untrusted',externalSandboxVerified:false}),/SANDBOX_REQUIRED/);
++ assert.equal(f.journal.get(id),undefined);const prepared=f.journal.prepareInput(context,'Synthetic legacy recovery request');f.journal.begin(context,{...f.caps,sandbox:true},1000,profile,hash(prepared.input),undefined,{trust:'untrusted',externalSandboxVerified:true},undefined,prepared.freshContext);assert.equal(f.journal.policy(id).trust,'untrusted');
++ }finally{f.journal.close();}
++});

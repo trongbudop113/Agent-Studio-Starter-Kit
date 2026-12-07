@@ -1,0 +1,33 @@
+{
+  "command": "node poc/results/qa/adversarial.mjs",
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "darwin"
+  },
+  "findings": [
+    {
+      "id": "QA-01",
+      "expected": "Reject checkpoint missing mandatory context",
+      "actual": "MANIFEST_FIELD:agentId",
+      "status": "PASS"
+    },
+    {
+      "id": "QA-02",
+      "expected": "Reject Git HEAD mismatch before recovery",
+      "actual": "CONTEXT_MISMATCH:gitHead",
+      "status": "PASS"
+    },
+    {
+      "id": "QA-03",
+      "expected": "Quota remains paused if provider sends contradictory completed event",
+      "actual": "paused_quota",
+      "status": "PASS"
+    },
+    {
+      "id": "QA-04",
+      "expected": "Reject sensitive/malformed metadata rather than persisting arbitrary nested values",
+      "actual": "EVENT_METADATA",
+      "status": "PASS"
+    }
+  ]
+}

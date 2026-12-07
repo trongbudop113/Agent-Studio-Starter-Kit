@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "checks": [
+    "local adhoc deep strict signature verification (not Developer ID)",
+    "hardened real packaged app completes six UI/IPC/network/persistence assertions",
+    "RunAsNode fuse ignores injected Node execution and product still boots",
+    "NODE_OPTIONS injection ignored while product boots",
+    "Node --inspect listener unavailable (separate from Chromium test CDP)",
+    "actual ASAR header tamper rejected by runtime before product bootstrap",
+    "actual external payload tamper rejected before modified main executes",
+    "ASAR-only runtime ignores loose app fallback while verified ASAR product boots",
+    "original hardened application tree bytes/modes/links unchanged by every launch"
+  ],
+  "scenarios": 9,
+  "packagedRuntimeAssertionsNested": 6,
+  "fusesApplied": true,
+  "signing": "LOCAL_ADHOC_ONLY",
+  "developerID": false,
+  "notarized": false,
+  "nativeEnabled": false,
+  "mergeEnabled": false,
+  "releaseReady": false,
+  "app": "/private/tmp/agent-studio-qa-phase7-hardening-lxexrsxo/source/phase7/local-release/artifacts/qa-own-local-adhoc/Agent Studio.app",
+  "candidateDigest": "e122b80d3e6f4b19f25c5ac371086c6078bf5b4947ba23ae2fbb04938cd2a00a",
+  "fuseReadback": {
+    "EnableCookieEncryption": false,
+    "EnableEmbeddedAsarIntegrityValidation": true,
+    "EnableNodeCliInspectArguments": false,
+    "EnableNodeOptionsEnvironmentVariable": false,
+    "GrantFileProtocolExtraPrivileges": false,
+    "LoadBrowserProcessSpecificV8Snapshot": false,
+    "OnlyLoadAppFromAsar": true,
+    "RunAsNode": false,
+    "WasmTrapHandlers": true
+  },
+  "desiredFuses": {
+    "EnableCookieEncryption": false,
+    "EnableEmbeddedAsarIntegrityValidation": true,
+    "EnableNodeCliInspectArguments": false,
+    "EnableNodeOptionsEnvironmentVariable": false,
+    "GrantFileProtocolExtraPrivileges": false,
+    "LoadBrowserProcessSpecificV8Snapshot": false,
+    "OnlyLoadAppFromAsar": true,
+    "RunAsNode": false,
+    "WasmTrapHandlers": true
+  },
+  "nodeInspectorProbe": {
+    "checkedWhileAlive": true,
+    "connectionRefused": true
+  },
+  "signerArguments": [
+    "--sign",
+    "-",
+    "--force",
+    "--preserve-metadata=entitlements,requirements,flags,runtime",
+    "--deep"
+  ],
+  "ownerLocalAdhocAuthorization": true
+}

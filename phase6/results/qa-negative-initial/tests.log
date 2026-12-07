@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: QA-ST01 transport coercible status object cannot become a valid primitive DTO field
+not ok 1 - QA-ST01 transport coercible status object cannot become a valid primitive DTO field
+  ---
+  duration_ms: 68.961208
+  type: 'test'
+  location: '/Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-studio.test.ts:7:47'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+    +   data: {
+    +     mergeEnabled: false,
+    +     nativeEnabled: false,
+    +     nodeId: 'backlog',
+    +     pauseReason: null,
+    +     projectId: 'fixture-project',
+    +     qaFailures: 0,
+    +     revision: 0,
+    +     runId: 'a0635920-26da-4959-a569-a62be68a378f',
+    +     status: {
+    +       private: 'SYNTHETIC_PRIVATE_OBJECT',
+    +       toString: [Function: toString]
+    +     },
+    +     version: 1,
+    +     workflowId: 'workflow-fixture'
+    +   },
+    +   kind: 'workflow',
+    +   ok: true,
+    -   code: 'READ_FAILED',
+    -   ok: false,
+        requestId: 'qa-read'
+      }
+    
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: QA-ST01 transport coercible code object cannot become a valid primitive DTO field
+not ok 2 - QA-ST01 transport coercible code object cannot become a valid primitive DTO field
+  ---
+  duration_ms: 62.761209
+  type: 'test'
+  location: '/Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-studio.test.ts:7:47'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+    +   code: {
+    +     private: 'SYNTHETIC_PRIVATE_OBJECT',
+    +     toString: [Function: toString]
+    +   },
+    -   code: 'READ_FAILED',
+        ok: false,
+        requestId: 'qa-read'
+      }
+    
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 203.820042

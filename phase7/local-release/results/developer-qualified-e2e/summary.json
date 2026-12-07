@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "checks": [
+    "same-source/toolchain double build byte/mode/link manifest reproducibility",
+    "fresh local install selects exact verified package with CAS generation1",
+    "six actual packaged v1 main/renderer/security checks from installed bundle",
+    "update to v2 and six actual packaged checks preserve external task/context/rule pins",
+    "implicit downgrade denied without changing active generation",
+    "explicit prior-version rollback and six packaged checks preserve external state",
+    "historical idempotent replay never changes current rollback pointer",
+    "packaged Mach-O helper executes and rejects invalid argv without output",
+    "final exact tree checks keep bundle free of app state/credentials and release disabled",
+    "actual tampered bundle refuses startup before modified product main can execute"
+  ],
+  "packageChecks": 10,
+  "packagedRuntimeChecks": 18,
+  "sameHostToolchainReproducible": true,
+  "networkExternalUsed": false,
+  "testOnlyLoopbackCDP": true,
+  "realSigningNotarizationPerformed": false,
+  "nativeEnabled": false,
+  "mergeEnabled": false,
+  "distributionReady": false,
+  "builds": {
+    "a": {
+      "root": "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase7/local-release/artifacts/qualified-release/v1-a",
+      "app": "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase7/local-release/artifacts/qualified-release/v1-a/Agent Studio.app",
+      "version": "0.1.0",
+      "packageDigest": "8317a79c9cab20d085f4f57e66a5ab49db767a5f89896b450c243b21b6aecfef",
+      "payloadDigest": "95404775e5386286da6014a6bf00b71ce463bf086f1a0ce8ccf58d2d9c39d5c8",
+      "entries": 597
+    },
+    "b": {
+      "root": "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase7/local-release/artifacts/qualified-release/v1-b",
+      "app": "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase7/local-release/artifacts/qualified-release/v1-b/Agent Studio.app",
+      "version": "0.1.0",
+      "packageDigest": "8317a79c9cab20d085f4f57e66a5ab49db767a5f89896b450c243b21b6aecfef",
+      "payloadDigest": "95404775e5386286da6014a6bf00b71ce463bf086f1a0ce8ccf58d2d9c39d5c8",
+      "entries": 597
+    },
+    "v2": {
+      "root": "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase7/local-release/artifacts/qualified-release/v2",
+      "app": "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase7/local-release/artifacts/qualified-release/v2/Agent Studio.app",
+      "version": "0.1.1",
+      "packageDigest": "fd3aeab2bc28d097597c449a996a31c5925dbf461ce5ed412eddd747efbde683",
+      "payloadDigest": "ea65498730836d799471cab1b21a789604d718ac5743e52e6a11064df4f1eca2",
+      "entries": 597
+    }
+  },
+  "sandbox": "/private/tmp/agent-studio-install-e2e-pbt1g532",
+  "stateFactsSha256": "424f9b0e3d92e9fb260ee45f050e244e9ed7387970ef4db772f882f1d31904fe"
+}

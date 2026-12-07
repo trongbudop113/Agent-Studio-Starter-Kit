@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "electron": "45.6.1",
+  "node": "24.23.0",
+  "checks": [
+    "production missing authorizer keeps editor readonly and mutation unavailable",
+    "foreign preload and renderer authority fields rejected before confirmation",
+    "actual form cancellation writes nothing or invokes authorizer",
+    "actual editor saves plaintext draft without publishing",
+    "actual approve publishes exactly once and preserves historical child pin",
+    "actual verified version load and discard never publish version two",
+    "actual exact hash archive preserves old approval receipt and pin",
+    "dialog race rejects stale plan and root revocation clears details",
+    "reopen replays historical receipts without new confirmation or pin migration",
+    "lost commit response locks new writes and exact UI retry reconciles without duplicate draft",
+    "compact editor keyboard focus, native and merge gates and unavailable migration"
+  ],
+  "scope": "Controlled local metadata lifecycle with synthetic host, no migration/provider/file execution or native/merge"
+}

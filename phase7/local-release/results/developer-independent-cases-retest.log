@@ -1,0 +1,72 @@
+test_01_exact_tree_tamper (__main__.PackageQA) ... ERROR
+test_02_links_and_special (__main__.PackageQA) ... ok
+test_03_internal_cycle (__main__.PackageQA) ... ok
+test_04_write_scope (__main__.PackageQA) ... ok
+test_05_replay_conflict_and_cas (__main__.PackageQA) ... ERROR
+test_06_update_rollback_and_downgrade (__main__.PackageQA) ... ERROR
+test_07_atomic_sql_fault (__main__.PackageQA) ... ERROR
+test_08_rehashed_receipt_version_must_match_bundle (__main__.PackageQA) ... ERROR
+test_09_parent_alias_rejects_before_creation (__main__.PackageQA) ... ok
+
+======================================================================
+ERROR: test_01_exact_tree_tamper (__main__.PackageQA)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase7/local-release/results/qa-package-negative.py", line 19, in test_01_exact_tree_tamper
+    root,h=self.fixture();self.assertEqual(p.verify(root,h)['version'],'1.0.0');(root/'Agent Studio.app/extra').write_text('extra')
+  File "/Users/trongluu/Work/Agent-Studio-Starter-Kit/scripts/local_package.py", line 201, in verify
+    if info.get('CFBundleIdentifier')!='dev.agentstudio.preview' or info.get('CFBundleShortVersionString')!=m['version'] or info.get('CFBundleExecutable')!='AgentStudio':raise ValueError('PACKAGE_BUNDLE_IDENTITY')
+ValueError: PACKAGE_BUNDLE_IDENTITY
+
+======================================================================
+ERROR: test_05_replay_conflict_and_cas (__main__.PackageQA)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase7/local-release/results/qa-package-negative.py", line 34, in test_05_replay_conflict_and_cas
+    root,h=self.fixture();install=self.root/'install';a=p.activate(install,root,h,0,'one');self.assertEqual(p.activate(install,root,h,0,'one'),a)
+  File "/Users/trongluu/Work/Agent-Studio-Starter-Kit/scripts/local_package.py", line 251, in activate
+    m=verify(package_root,expected)
+  File "/Users/trongluu/Work/Agent-Studio-Starter-Kit/scripts/local_package.py", line 201, in verify
+    if info.get('CFBundleIdentifier')!='dev.agentstudio.preview' or info.get('CFBundleShortVersionString')!=m['version'] or info.get('CFBundleExecutable')!='AgentStudio':raise ValueError('PACKAGE_BUNDLE_IDENTITY')
+ValueError: PACKAGE_BUNDLE_IDENTITY
+
+======================================================================
+ERROR: test_06_update_rollback_and_downgrade (__main__.PackageQA)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase7/local-release/results/qa-package-negative.py", line 38, in test_06_update_rollback_and_downgrade
+    a,ha=self.fixture('a');b,hb=self.fixture('b','1.0.1');install=self.root/'install';p.activate(install,a,ha,0,'one');p.activate(install,b,hb,1,'two');r=p.activate(install,None,ha,2,'rollback','rollback');self.assertEqual(r['currentDigest'],ha)
+  File "/Users/trongluu/Work/Agent-Studio-Starter-Kit/scripts/local_package.py", line 251, in activate
+    m=verify(package_root,expected)
+  File "/Users/trongluu/Work/Agent-Studio-Starter-Kit/scripts/local_package.py", line 201, in verify
+    if info.get('CFBundleIdentifier')!='dev.agentstudio.preview' or info.get('CFBundleShortVersionString')!=m['version'] or info.get('CFBundleExecutable')!='AgentStudio':raise ValueError('PACKAGE_BUNDLE_IDENTITY')
+ValueError: PACKAGE_BUNDLE_IDENTITY
+
+======================================================================
+ERROR: test_07_atomic_sql_fault (__main__.PackageQA)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase7/local-release/results/qa-package-negative.py", line 42, in test_07_atomic_sql_fault
+    with self.assertRaises(sqlite3.DatabaseError):p.activate(install,root,h,0,'one')
+  File "/Users/trongluu/Work/Agent-Studio-Starter-Kit/scripts/local_package.py", line 251, in activate
+    m=verify(package_root,expected)
+  File "/Users/trongluu/Work/Agent-Studio-Starter-Kit/scripts/local_package.py", line 201, in verify
+    if info.get('CFBundleIdentifier')!='dev.agentstudio.preview' or info.get('CFBundleShortVersionString')!=m['version'] or info.get('CFBundleExecutable')!='AgentStudio':raise ValueError('PACKAGE_BUNDLE_IDENTITY')
+ValueError: PACKAGE_BUNDLE_IDENTITY
+
+======================================================================
+ERROR: test_08_rehashed_receipt_version_must_match_bundle (__main__.PackageQA)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase7/local-release/results/qa-package-negative.py", line 45, in test_08_rehashed_receipt_version_must_match_bundle
+    root,h=self.fixture();install=self.root/'install';p.activate(install,root,h,0,'one');db=sqlite3.connect(install/'install.sqlite');db.execute('DROP TRIGGER installs_no_update');body=json.loads(db.execute('SELECT body_json FROM installs').fetchone()[0]);body['version']=body['maxVersion']='9.0.0';db.execute('UPDATE installs SET body_json=?,body_hash=?',(p.canonical(body).decode(),p.sha(p.canonical(body))));db.commit();db.close()
+  File "/Users/trongluu/Work/Agent-Studio-Starter-Kit/scripts/local_package.py", line 251, in activate
+    m=verify(package_root,expected)
+  File "/Users/trongluu/Work/Agent-Studio-Starter-Kit/scripts/local_package.py", line 201, in verify
+    if info.get('CFBundleIdentifier')!='dev.agentstudio.preview' or info.get('CFBundleShortVersionString')!=m['version'] or info.get('CFBundleExecutable')!='AgentStudio':raise ValueError('PACKAGE_BUNDLE_IDENTITY')
+ValueError: PACKAGE_BUNDLE_IDENTITY
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.063s
+
+FAILED (errors=5)

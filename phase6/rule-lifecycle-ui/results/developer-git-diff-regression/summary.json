@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "electron": "45.5.0",
+  "node": "24.22.3",
+  "gitVersion": "git version 2.50.1 (Apple Git-155)",
+  "checks": [
+    "real packed linked blob acquisition -> exact proposal-bound diff IPC and UI with per-file checksums",
+    "untrusted HTML remains plaintext and newline labels do not execute repository source",
+    "added and deleted file paths distinguish absent sides and never upgrade merge permission",
+    "whole-file sensitive-content gate removes all text from actual renderer and response",
+    "renderer path/OID/command authority is rejected before any blob output",
+    "refresh generation discards in-flight old diff instead of resurrecting source text",
+    "root grant revoke clears content view and restored grant requires a fresh file selection"
+  ],
+  "scope": "Bounded plaintext diff with known-sensitive-content heuristic; no universal secret detection, artifact/workingtree/owner/merge approval"
+}
