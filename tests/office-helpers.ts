@@ -1,0 +1,6 @@
+import {AccountManager} from '@agent-studio/account-manager';import {WorkflowCoordinator} from '@agent-studio/runtime';import {StudioOfficeService} from '@agent-studio/studio/office-service';import {soloUiFixture} from './solo-ui-helpers.ts';import {workflowControls} from './workflow-handoff-helpers.ts';import {randomUUID} from 'node:crypto';
+export async function officeFixture(){const f=await soloUiFixture(),manager=new AccountManager(f.journal,f.providers),coordinator=new WorkflowCoordinator(f.journal,manager),office=new StudioOfficeService(f.journal,f.run.projectId,f.projectHost);
+ const read=(after:string|null=null)=>office.read({requestId:randomUUID(),after}).data;
+ const create=()=>f.service.prepare({...f.request,choiceId:f.service.catalog().find(c=>c.agentId===f.request.agentId&&c.roleId===f.request.roleId)!.choiceId,requestId:randomUUID()}).commit();
+ const plan=(runId:string)=>{const run=f.journal.workflows.advance(runId,0,{eventId:randomUUID(),type:'next'});return f.journal.workflows.planStep(runId,run.revision,{executionId:randomUUID(),agentId:f.request.agentId,request:'Synthetic office task',controls:workflowControls,policy:{trust:'trusted-fixture',externalSandboxVerified:false}});};
+ return {...f,manager,coordinator,office,read,create,plan};}

@@ -1,0 +1,4 @@
+# Sprint plan
+Sprint 0 W1: E01; gate PoC report. Sprint 1 W2–3: E02; fake adapter contract tests. Sprint 2 W4: E03; account/role tests. Sprint 3 W5–6: E04; crash and rebind tests. Sprint 4 W7: E05; rule enforcement tests. Sprint 5 W8–9: E06; workflow E2E. Sprint 6 W10: E07; UI and Git review. Sprint 7 W11–12: E08; security, packaging, release gate. Each sprint: Analyst acceptance → Dev implementation → independent QA → owner approval. Estimates provisional.
+
+Phase 8 / Sprint 8: E09 — EXT-01 skill profiles/evaluation/level → EXT-03 mode một role/Agent → EXT-02 dashboard phòng làm việc → integration/E2E/independent QA/checkpoint. Owner-approved roadmap allocation ngày2026-12-02 (ADR-017); triển khai sau Phase7, chưa ấn định tuần/thời lượng, chưa bắt đầu code. Gate mở/chốt phase và native/merge restrictions giữ nguyên.

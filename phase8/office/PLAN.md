@@ -1,0 +1,15 @@
+# Phase 8.3A — Dashboard phòng làm việc pixel art
+
+Owner yêu cầu room dashboard, mỗi Agent là nhân vật, giao đúng Agent và trạng thái thật; đã chọn **pixel art kiểu phòng làm việc**. Kế thừa8.2B c430cbe97f1a08c2dd365e36c9a174785f993d28829f5f4e2c9ebafff5978c42. Release BLOCKED; native/merge OFF.
+
+Dev25 opt-in và main/preload/IPC cùng boundary của solo UI. Default22/managed22 không rollout25; không thêm schema hoặc dependency. Room dùng CSS pixel characters/desks tĩnh, hue từ stable Agent ID, text name/role/ID đi kèm; role/account rename không tạo nhân vật khác. Có room/list và keyboard; không dùng animation để suy ra làm việc.
+
+Readonly office projection trong một SQLite transaction: registry toàn ứng dụng (kể cả archived), activity chỉ project đã authorize. Pagination24Agent, tổng số Agent thật; mỗi Agent hiển thị12root/activities và limited flags, counts từ toàn bộ bounded read (cap5000roots/10000activities mỗiAgent, vượt thì unavailable). Không suy thiếu dữ liệu thànhidle. Root solo assignment khác team workflow owner; actual worker lấy execution/step AgentID. No raw output/errors/account/profile/auth/approval refs trong response.
+
+State là recorded facts. Reserved chưalaunch; running kèm liveStatusVerified:false. Lease active/expired là fact local, không OS liveness. Quota/auth/error/cancel/interrupted/completed giữ riêng, không ưu tiên một status để giấu pause. Host observedAt riêng với lastRecordedEventAt do provider; future timestamp có label, không dùng làm fresh heartbeat. Read không renew/recover hoặc mutate execution.
+
+Read contract exact/dense/frozen, project fixed, actual owner window/mainFrame/documentURL. Project authority pre/post read, SQL project filter trước materialize; kiểm registry types/flags, step↔execution↔task/identity, event sequence/terminal proof. Poll10s, read timeout5s, snapshot stale sau15s tính từ monotonic receipt time; out-of-order/generation/unmount fence. Read fail giữ snapshot có nhãnstale và disable assignment, không bịa thành công.
+
+Chọn nhân vật gắn exact Agent/role vào existingSoloTaskCreateView, không đổi Agent tự động. Form khóa identity, stale/archived/role drift disable giao mới. Synchronous blockedRef và childinFlight chặn đổi nhân vật/double-submit trong native confirmation. Unknown reply giữ request cũ và chặn chọn người khác; retry chỉ theo existing exact request. Native review/currentcatalog/rules/root/SQL grant fences từ8.2B vẫn bắt buộc. Chỉ lưu assignment/context trước dispatch; không auto-launch, rotation hoặc merge.
+
+QA backend state provenance/counts/foreigncorrupt/limits/archival/leases/futuretimestamp/read-only; actual Electron room/list/keyboard/exactpeer/nativecancel+race/stale+latepoll/reopen/compactVIEN. Tổng20mode168assertions (office10+legacy158) và full controlled Node +fresh-copy independent, checkpoint. Không đo level mới hoặc claim toànEXT02criterionskill/level/history; detail hiện có assignment/execution và approved skill preview. Không real provider/auth/network/install/release.

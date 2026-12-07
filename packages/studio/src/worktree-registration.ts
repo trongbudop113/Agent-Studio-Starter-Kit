@@ -1,0 +1,13 @@
+import {validId} from '@agent-studio/provider-sdk';
+import {normalizeStudioProjectView} from './index.js';
+import {normalizeProjectRegistrationRequest,decodeProjectRegistrationRequest} from './project-registration.js';
+import type {StudioRegisterProjectRequest} from './project-registration.js';
+import type {StudioProjectView} from './index.js';
+export const STUDIO_WORKTREE_CHANNEL='studio:register-worktree' as const;
+export const normalizeWorktreeRequest=normalizeProjectRegistrationRequest,decodeWorktreeRequest=decodeProjectRegistrationRequest;
+export const WORKTREE_ERRORS=['INVALID_REQUEST','UNAVAILABLE','BUSY','CANCELLED','STALE','CONFLICT','REGISTRATION_FAILED'] as const;
+export type WorktreeError=typeof WORKTREE_ERRORS[number];
+export type WorktreeResponse=Readonly<{requestId:string;ok:true;data:Readonly<{project:StudioProjectView;worktreeId:string}>}|{requestId:string|null;ok:false;code:WorktreeError}>;
+export const worktreeFailure=(requestId:string|null,code:WorktreeError):WorktreeResponse=>Object.freeze({requestId,ok:false,code});
+const exact=(v:unknown,keys:readonly string[]):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&Object.keys(v).every(k=>keys.includes(k));
+export function createWorktreeBridge(projectId:string,send:(channel:typeof STUDIO_WORKTREE_CHANNEL,request:StudioRegisterProjectRequest)=>Promise<unknown>){if(!validId(projectId)||typeof send!=='function')throw Error('WORKTREE_INVALID');const transport=send;return Object.freeze({async registerWorktree(raw:StudioRegisterProjectRequest):Promise<WorktreeResponse>{let request;try{request=normalizeWorktreeRequest(raw);}catch{return worktreeFailure(null,'INVALID_REQUEST');}try{const v=await transport(STUDIO_WORKTREE_CHANNEL,request);if(!v||typeof v!=='object')throw Error();const r={...v} as Record<string,unknown>;if(r.requestId!==request.requestId)throw Error();if(r.ok===false){if(!exact(r,['requestId','ok','code'])||!WORKTREE_ERRORS.includes(r.code as WorktreeError))throw Error();return worktreeFailure(request.requestId,r.code as WorktreeError);}if(!exact(r,['requestId','ok','data'])||r.ok!==true||!exact(r.data,['project','worktreeId']))throw Error();const project=normalizeStudioProjectView(r.data.project,projectId),id=r.data.worktreeId;if(project.registration!=='registered'||!validId(id)||!project.worktrees.some(w=>w.id===id&&w.name===request.name))throw Error();return Object.freeze({requestId:request.requestId,ok:true,data:Object.freeze({project,worktreeId:id})});}catch{return worktreeFailure(request.requestId,'REGISTRATION_FAILED');}}});}

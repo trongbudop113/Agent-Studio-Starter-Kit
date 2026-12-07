@@ -1,0 +1,11 @@
+# Phase 4 — Kết quả rà soát acceptance/gates
+
+Đã đối chiếu docs11, acceptance liên quan, ADR013–014 với năm milestone và implementation/tests hiện hành. Kết quả cụ thể tại [STATUS](../STATUS.md). Nhánh `codex/phase-4-rule-engine`, repository unborn; không commit/merge/deploy.
+
+Phần headless có version/scope/conflict/preview, durable catalog + admission pin, lifecycle/migration, host permission gateway và durable effect/reconciliation. Không xác nhận lỗi business mới trong phạm vi E05; native instruction mapping chỉ partial, OS isolation chưa qualify, approval refs chưa là owner/exact-commit approval authority. Review độc lập còn chỉ ra giới hạn tích hợp AC05: normal fresh run chưa bắt buộc bind memory revision/approved decisions vào input như recovery proof. G05 ghi riêng, không tuyên bố mọi fresh prompt đã giữ đầy đủ mandatory context. Merge/native vẫn tắt; không gọi tổng số tests là full product PASS.
+
+Đã xác minh predecessor hashes và toàn bộ artifact hashes của năm checkpoint Phase4; baseline audit khớp toàn bộ 244 source files cùng approved requirements tại actions checkpoint trước khi thêm tài liệu review. Sau cập nhật, chỉ README/CHANGELOG khác snapshot cũ; business/tests/scripts/locks và approved requirements giữ nguyên. Developer và independent isolated runtime evidence gần nhất đều build/typecheck PASS, **383/383 tests**, 0 fail/cancel/skip. Lần này chỉ audit source/evidence và bổ sung tài liệu; **không chạy lại suite hoặc tạo kết quả runtime mới**. Baseline evidence ở results/baseline-verification.json, audit cuối ở results/verification-final.json và QA-REPORT.md. Installed dependency provenance của runtime suite trước vẫn là hash-verified copy, không cold npm ci mới.
+
+Không triển khai thêm vendor mapping, OS sandbox, account tests hoặc authentication/approval service trong lần review. Các phần này cần technical gate/scope tương ứng; workflow/UI/Git đầy đủ thuộc phase sau. Approved requirements và lịch sử báo cáo/checkpoint giữ nguyên.
+
+Đề xuất candidate E05 headless để owner review chốt phạm vi, giữ G01–G03 trước enablement và quyết định lịch xử lý G05 trước full-app AC05; Phase5 chỉ sau explicit owner approval. Đây là đề xuất, chưa là quyết định thay gate của owner.

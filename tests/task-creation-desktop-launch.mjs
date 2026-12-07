@@ -1,0 +1,4 @@
+import {app} from 'electron';
+process.on('uncaughtException',error=>{console.error(error.stack);app.exit(1);});
+process.on('unhandledRejection',error=>{console.error(error);app.exit(1);});
+import('./task-creation-desktop-smoke.mjs').catch(error=>{console.error(error.stack);app.exit(1);});

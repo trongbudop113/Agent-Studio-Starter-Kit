@@ -1,0 +1,19 @@
+# Native qualification matrix — 2026-11-28
+
+Baseline controls checkpoint257. Tài liệu web được đọc trực tiếp trong milestone này; không dùng search snippet làm chứng nhận CLI đã cài. Các trạng thái bên dưới là documentation/static qualification, không runtime/account PASS. Không bật native executionControls.
+
+| Provider | Model / output / tools | Token counting | Kết luận hiện tại |
+|---|---|---|---|
+| Codex | Installed CLI0.171.0-alpha.13.2 có `model` ở thread/turn params; TurnStartParams không có top-level output cap hoặc toolChoice. Generic config vẫn cần mapping riêng, không suy rằng mọi cách cap đều không tồn tại | API có input counting cho request shape; local text count chưa gồm toàn harness | BLOCKED cho strict controls/readback: output cap, model pin/response verification, tools/hidden context chưa đủ proof |
+| Claude Code | CLI docs có --model, --tools và --disallowedTools; env output cap được mô tả cho “most requests”. --tools chỉ tác động built-in, MCP cần deny riêng | API count nhận messages/system/tools, không chứng minh biết hidden CLI context | BLOCKED: không CLI/version/account thật được probe, chưa full-request tokenizer/output enforcement/policy qualification |
+| Gemini CLI | Docs có generation config maxOutputTokens và model alias/override resolution; cần kiểm effective config theo version, routing và tool policy | API count_tokens nhận input, không đồng nghĩa CLI có exposed preflight count | BLOCKED: chưa CLI/config/account identity/tokenizer qualification; existing Gemini identity vẫn unknown |
+
+## Sources và diễn giải
+
+- [Codex App Server](https://developers.openai.com/codex/app-server/): RPC model selection/turn interface. Probe local trong results/codex-schema-probe.json và selected schema snapshots cho bằng chứng **version đã cài**, không dùng ví dụ model trên web làm model availability của account. Không gọi model/list hoặc account RPC. Việc thiếu field trực tiếp là quan sát schema, không kết luận tuyệt đối về mọi generic config.
+- [OpenAI token counting](https://developers.openai.com/api/docs/guides/token-counting): full request count gồm structure, trong khi local text tokenization có giới hạn. [ChatGPT-plan preview limits](https://developers.openai.com/siwc/token-sharing-open-source/preview-limitations) mô tả các tham số route đó không nhận, gồm max_output_tokens, và App Server không nhận tùy ý Responses params. Đây là lý do không chuyển tham số REST API sang CLI bằng suy đoán; không thử OAuth/API route.
+- [Claude CLI reference](https://code.claude.com/docs/en/cli-reference): built-in tool restriction khác MCP restriction; strict MCP config có lưu ý managed configuration. Host vẫn giữ strict empty MCP và bổ sung wildcard deny-all, không coi help text là enforce được trên máy thật. [Claude env vars](https://code.claude.com/docs/en/env-vars) có output cap nhưng wording không chứng nhận toàn bộ request của harness.
+- [Claude token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting): đếm các messages/system/tools đã cung cấp; chưa phải proof của toàn context CLI. Không gọi count endpoint hoặc suy quyền API từ subscription.
+- [Gemini generation settings](https://geminicli.com/docs/cli/generation-settings/): effective config phụ thuộc aliases và overrides. [Gemini token docs](https://ai.google.dev/gemini-api/docs/tokens): count input và usage là các cơ chế API; không thay unknown CLI overhead bằng ước lượng ký tự.
+
+Các nhận định blocker là **kết luận kỹ thuật của dự án từ evidence hữu hạn**, không là tuyên bố provider không thể hỗ trợ tính năng. Chưa có model-specific local tokenizer nào được cài/xác minh; không thêm byte/character estimate làm production token counter, không tự gửi dữ liệu đến counting API. Fresh profiles không tạo chứng cứ credential isolation hoặc policy/account authorization.

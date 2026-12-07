@@ -1,0 +1,2 @@
+# Product vision
+Agent Studio quản lý đội ngũ AI phát triển phần mềm trên máy cá nhân. Người dùng là Product Owner; Analyst, Developer, Tester là role ban đầu, Designer là ví dụ mở rộng. Tài khoản chỉ là tài nguyên thực thi. Thành công: giao task, theo dõi bằng chứng, phục hồi công việc, thêm role/provider không sửa core. Không cam kết AI suy luận giống nhau hoặc chạy offline; dữ liệu gửi provider vẫn được xử lý từ xa.

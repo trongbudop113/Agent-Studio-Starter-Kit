@@ -1,0 +1,3 @@
+import {rulesFixture} from '../tests/rules-ui-helpers.ts';
+import {writeFileSync} from 'node:fs';
+const f=await rulesFixture();f.journal.rules.publish({id:'private-foreign',version:1,scope:{type:'project',id:'foreign-project'},kind:'instruction',key:'foreign-note',value:'SYNTHETIC_PRIVATE_FOREIGN_TEXT',mandatory:false,approvalRef:'SYNTHETIC_PRIVATE_FOREIGN_APPROVAL'},0);await f.manager.shutdown();f.journal.close();writeFileSync(process.argv[2],JSON.stringify({directory:f.directory,root:f.root,path:f.path,projectId:f.run.projectId,runId:f.current.runId,executionId:f.step.executionId,ownerAgentId:f.run.agentId,workerAgentId:f.step.agentId,ownerRoleId:f.roles.developer,workerRoleId:f.roles.analyst,base:f.base}));

@@ -1,0 +1,3 @@
+import {decodeAccountsRequest,accountsFailure} from '@agent-studio/studio/accounts-ui';
+import {DOCUMENT_URL} from './policy.mjs';
+export function createAccountsHandler(window,{service}){const contents=window.webContents;return async(event,wire)=>{let request;try{if(window.isDestroyed()||contents.isDestroyed()||event?.sender!==contents||event.senderFrame!==contents.mainFrame||event.senderFrame?.url!==DOCUMENT_URL)throw Error();request=decodeAccountsRequest(wire);}catch{return accountsFailure(null,'INVALID_REQUEST');}if(!service)return accountsFailure(request.requestId,'UNAVAILABLE');try{return service.read(request);}catch(error){return accountsFailure(request.requestId,error?.message==='ACCOUNT_VIEW_NOT_FOUND'?'NOT_FOUND':'READ_FAILED');}};}

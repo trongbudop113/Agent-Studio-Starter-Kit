@@ -1,0 +1,6 @@
+import {readFileSync,unlinkSync} from 'node:fs';
+import {join} from 'node:path';
+import {gitReviewFixture,realGitSnapshot} from './git-review-helpers.ts';
+export function packSnapshot(f:ReturnType<typeof realGitSnapshot>,ofs=true){const ids=[f.baseTree,f.targetTree,f.baseCommit,f.targetCommit,f.blobA,f.blobB],prefix=join(f.path,'.git','objects','pack','pack'),hash=f.git(['pack-objects','--window=50','--depth=16',...(ofs?['--delta-base-offset']:[]),prefix],ids.join('\n')+'\n');const index=readFileSync(prefix+'-'+hash+'.idx'),pack=readFileSync(prefix+'-'+hash+'.pack');for(const id of ids)unlinkSync(join(f.path,'.git','objects',id.slice(0,2),id.slice(2)));return {hash,index,pack,prefix};}
+export async function packedReviewFixture(contents:{before?:string;after?:string}={}){const f=await gitReviewFixture(contents);const packed=packSnapshot(f);return {...f,...packed};}
+export async function linkedPackedReviewFixture(contents:{before?:string;after?:string}={}){const f=await packedReviewFixture(contents),worktree=join(f.path,'worktrees','task-tree');f.git(['worktree','add','--quiet','--detach',worktree,f.targetCommit]);const worktreeId='linked-task-tree';f.projectHost.register(f.current.projectId,{name:'Git snapshot fixture',path:f.path,worktrees:[{id:worktreeId,name:'Linked task tree',path:worktree}]});return {...f,worktree,worktreeId};}

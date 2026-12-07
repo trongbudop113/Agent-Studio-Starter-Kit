@@ -1,0 +1,17 @@
+# Phase 8 — ACTIVE / 8.3A pixel office SCOPED_COMPLETE (controlled environment)
+
+Owner kích hoạt ngày 2026-12-05 qua ADR019 sau Phase7 COMPLETE_LOCAL_VERIFIED. Nhánh codex/phase-8-agent-capabilities. Release BLOCKED; native/merge OFF.
+
+8.1A instruction-only foundation SCOPED_COMPLETE: developer/independent815Node PASS, checkpoint foundation/results/checkpoint.json giữ nguyên.
+
+8.1B SCOPED_COMPLETE: opt-in schema23 append-only catalog/profile/enrollment/step/execution pins, trusted host approval mặc định từ chối và mandatory admission qua execution core/journal. Developer và independent final834/834Node +18mode/148Electron PASS; independent9focused PASS,378source/30dependency trees không đổi. Getter authority swap và transitive Node util làm fresh browser build FAIL đã tái hiện/sửa; initialFAIL và stale-bundle caveat giữ nguyên. Xem persistence/REPORT.md, QA-REPORT.md và results/checkpoint.json. Default/managed desktop vẫn schema22, từ chối23; chưa packaged rollout.
+
+8.1C SCOPED_COMPLETE evaluation/level headless theo owner-approved configurable versioned policy, không ngưỡng mặc định. Benchmark/attempt/output proof/result giữ bền trong explicit schema24; level tách theo Agent/role/benchmark/policy, không XP hoặc tăng quyền. Developer/independent850Node +18mode/148Electron PASS; independent382source/30dependency trees stable. Checkpoint tại evaluation/results/checkpoint.json. Xem evaluation/PLAN.md, REPORT.md và QA-REPORT.md.
+
+8.2A SCOPED_COMPLETE **trong môi trường kiểm soát**: solo workflow exact Agent/role/profile, atomic context/skill assignment và explicit idempotent team handoff không dispatch. Developer/independent865Node và148Electron PASS ở HOME/TMPDIR riêng; independent387source/30deps stable, dedicated synthetic solo recovery PASS. Hai full môi trường gốc có864/865 và863/865 do CLI fixture availability errors chưa rõ nguyên nhân; giữ mọiFAIL, không đổi caps/assertions và không suy nguyên nhân đã chứng minh. Risk này cần điều tra trước enablement. Checkpoint solo/results/checkpoint.json; xem solo/REPORT.md, QA-REPORT.md.
+
+8.2B SCOPED_COMPLETE dev UI create-only: explicit role→Agent, approved skill/purpose preview, native confirmation và durable task/create/detail/retry qua project IPC, không auto launch. Default22/managed22 giữ nguyên; dev opt-in25 dùng state riêng. Developer/independent878Node +19mode/158Electron PASS (solo10+legacy148), independent396source/30deps stable; zero getter retest/sourceplan fences. Checkpoint solo-ui/results/checkpoint.json, báo cáo/QA tại solo-ui/. Qualification kiểm soát môi trường; CLI availability risk kế thừa8.2A chưa rõ nguyên nhân, không coi đã hết.
+
+8.3A SCOPED_COMPLETE dev pixel office theo style owner đã chọn: mỗi nhân vật map stable Agent ID, room/list/keyboard và exact locked-Agent native-confirmed metadata assignment. Recorded facts tách owner/worker, quota/auth/error/reserved/stale lease, worker liveness luôn chưa xác minh; poll failure/old snapshot khóa giao mới, không fakeprogress/autoexecute/rotation. Developer/independent891Node +20mode/168Electron PASS; independent407source/30deps stable. Checkpoint office/results/checkpoint.json; báo cáo/QA tại office/.
+
+Còn benchmark calibration/level UI/training lifecycle, solo execution/recovery/handoff UI, office operational controls/skill-level-history panels và integration E2E. Style office đã chốt pixel art; benchmark thực tế cần review trước triển khai tương ứng. Managed schema23/24/25 rollout chưa enable. Không tự cài skill/plugin, fine-tune, auth provider hoặc mở quyền.

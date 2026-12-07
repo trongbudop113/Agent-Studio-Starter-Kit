@@ -1,0 +1,6 @@
+// QA-only DB writer race; never executes a provider/effect.
+import {SQLiteExecutionJournal} from '@agent-studio/database';
+import {FakeProvider} from '@agent-studio/provider-fake';
+import {hash} from '@agent-studio/memory-engine';
+const [directory,executionId,planHash,operation]=process.argv.slice(2),j=new SQLiteExecutionJournal(directory);
+try{if(operation==='reconcile')j.workflows.reconcileUnlaunched(executionId,planHash,{approvalRef:'qa-owner',supervisorRef:'qa-stopped',evidenceRef:'qa-evidence'});else{const s=j.workflows.step(executionId),a=j.registry.getAccount(s.accountId),context={executionId:s.executionId,projectId:s.projectId,taskId:s.taskId,agentId:s.agentId,bindingId:s.bindingId,accountId:s.accountId,providerId:a.providerId},p=j.prepareInput(context,j.workflows.stepInput(s.runId,'Synthetic workflow step')),caps=new FakeProvider({ruleEnforcement:true,workflowEnforcement:true,executionControls:[{...s.controls,tools:['none','allowed']}]}).capabilities();j.begin(context,caps,30000,{id:a.profileId,providerId:a.providerId},hash(p.input),s.controls,s.policy,s.rulePin,p.freshContext,{executionId:s.executionId,stepHash:s.stepHash});}console.log(JSON.stringify({operation,status:'ok'}));}catch(e){console.log(JSON.stringify({operation,status:'rejected',reason:e.message}));}finally{j.close();}

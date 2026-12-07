@@ -1,0 +1,10 @@
+import {SQLiteExecutionJournal} from '@agent-studio/database';
+import {FakeProvider} from '@agent-studio/provider-fake';
+import {readFileSync} from 'node:fs';
+const [directory,inputPath]=process.argv.slice(2);
+const context=JSON.parse(readFileSync(inputPath,'utf8'));
+const journal=new SQLiteExecutionJournal(directory,{clock:()=>1000});
+const lease=journal.begin(context,new FakeProvider().capabilities(),100);
+journal.append(lease,{executionId:context.executionId,sequence:1,timestamp:new Date().toISOString(),type:'started'},'running',null);
+process.stdout.write('COMMITTED_READY\n');
+setInterval(()=>{},1000);

@@ -1,0 +1,19 @@
+{
+  "name": "@agent-studio/provider-sdk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./skill-admission": {
+      "types": "./dist/skill-admission.d.ts",
+      "import": "./dist/skill-admission.js"
+    }
+  },
+  "dependencies": {
+    "@agent-studio/rule-engine": "0.1.0"
+  }
+}

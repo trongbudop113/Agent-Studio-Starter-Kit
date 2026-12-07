@@ -1,0 +1,4 @@
+# Provider contract
+TypeScript interface: capabilities(), authenticate(profile), status(profile), execute(request): AsyncIterable<AgentEvent>, cancel(runId), resumeNative(sessionId) optional, usage() optional. Portable recovery is a core operation creating a fresh request, not a promise of native cross-provider resume.
+Events: started, message, tool_request, tool_result, artifact, usage, error, completed. Include executionId, sequence, timestamp; redact before persistence. Capabilities: streaming, cancel, nativeResume, usage, structuredOutput, sandbox, authModes. Unknown fields remain unknown.
+Codex: validate official CLI/App Server and isolated profiles. Claude: verify current terms for third-party orchestration and supported authentication; disable adapter if not authorized, offer API mode only with owner approval. Gemini/custom deferred. No private endpoints, token harvesting or browser automation.

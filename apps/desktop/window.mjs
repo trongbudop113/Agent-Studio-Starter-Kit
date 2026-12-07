@@ -1,0 +1,87 @@
+import {StudioOfficeService} from '@agent-studio/studio/office-service';
+import {OFFICE_READ} from '@agent-studio/studio/office-ui';
+import {createOfficeReadHandler} from './office.mjs';
+import {StudioSoloService} from '@agent-studio/studio/solo-service';
+import {SOLO_READ,SOLO_CREATE} from '@agent-studio/studio/solo-ui';
+import {createSoloHandlers} from './solo.mjs';
+import {StudioCompletionService} from '@agent-studio/studio/completion-service';
+import {COMPLETION_READ,WORKFLOW_VALIDATE,WORKFLOW_PUBLISH} from '@agent-studio/studio/completion-ui';
+import {createCompletionReadHandler,createWorkflowPublishHandler} from './completion.mjs';
+import {StudioRuleLifecycleService} from '@agent-studio/studio/rule-lifecycle-service';
+import {RULE_LIFECYCLE_READ,RULE_LIFECYCLE_WRITE} from '@agent-studio/studio/rule-lifecycle-ui';
+import {createRuleLifecycleReadHandler,createRuleLifecycleMutationHandler} from './rule-lifecycle.mjs';
+import {StudioRulesService} from '@agent-studio/studio/rules-service';
+import {RULES_READ_CHANNEL} from '@agent-studio/studio/rules-ui';
+import {createRulesHandler} from './rules.mjs';
+import {StudioAccountsService} from '@agent-studio/studio/accounts-service';
+import {ACCOUNTS_READ_CHANNEL} from '@agent-studio/studio/accounts-ui';
+import {createAccountsHandler} from './accounts.mjs';
+import {StudioRegistryService} from '@agent-studio/studio/registry-service';
+import {REGISTRY_READ_CHANNEL,REGISTRY_WRITE_CHANNEL} from '@agent-studio/studio/registry-ui';
+import {createRegistryReadHandler,createRegistryMutationHandler} from './registry.mjs';
+import {STUDIO_WORKTREE_CHANNEL} from '@agent-studio/studio/worktree-registration';
+import {createWorktreeHandler} from './worktree-registration.mjs';
+import {StudioReviewService} from '@agent-studio/studio/review-service';
+import {STUDIO_REVIEW_CHANNEL} from '@agent-studio/studio/review-control';
+import {createReviewHandler} from './review-control.mjs';
+import {StudioOperatorService} from '@agent-studio/studio/operator-service';
+import {STUDIO_RECONCILE_CHANNEL} from '@agent-studio/studio/operator';
+import {createOperatorHandler} from './operator.mjs';
+import {STUDIO_CREATE_TASK_CHANNEL} from '@agent-studio/studio/task-creation';
+import {StudioTaskService} from '@agent-studio/studio/task-service';
+import {createTaskCreationHandler} from './task-creation.mjs';
+import {BrowserWindow,ipcMain,session,dialog} from 'electron';
+import {STUDIO_REGISTER_PROJECT_CHANNEL} from '@agent-studio/studio/project-registration';
+import {createProjectRegistrationHandler} from './project-registration.mjs';
+import {readFile,lstat} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import {randomUUID} from 'node:crypto';
+import {StudioReadService,STUDIO_READ_CHANNEL} from '@agent-studio/studio';
+import {ASSETS,CSP,DOCUMENT_URL,assetPath,createReadHandler,fenceSession} from './policy.mjs';
+export async function createStudioWindow({journal,projectId,projectHost,gitReviewReader,show=true,projectDialogs=dialog,operatorHost,reviewHost,registryHost,ruleHost,workflowHost,soloHost}){
+ const completionService=projectHost?new StudioCompletionService(journal,projectId,projectHost,workflowHost):undefined;
+ const ruleService=projectHost?new StudioRuleLifecycleService(journal,projectId,projectHost,ruleHost):undefined;
+ const registryService=projectHost?new StudioRegistryService(journal,projectId,projectHost,registryHost):undefined;
+ const operatorService=projectHost?new StudioOperatorService(journal,projectId,projectHost,operatorHost):undefined;
+ const controlService=projectHost?new StudioReviewService(journal,projectId,projectHost,reviewHost):undefined;
+ const service=new StudioReadService(journal,projectId,projectHost,gitReviewReader,operatorService,controlService);
+ const assets=new Map();
+ for(const [path,type] of Object.entries(ASSETS)){
+  const url=new URL('./dist'+path,import.meta.url),stat=await lstat(url);
+  if(!stat.isFile()||stat.isSymbolicLink()||stat.size>4*1024*1024)throw Error('DESKTOP_ASSET_INVALID');
+  assets.set(path,{body:await readFile(url),type});
+ }
+ const privateSession=session.fromPartition('studio-'+randomUUID());fenceSession(privateSession);
+ privateSession.protocol.handle('studio-app',request=>{
+  const path=assetPath(request.url,request.method),asset=assets.get(path);
+  if(!asset)return new Response(null,{status:404});
+  return new Response(asset.body,{headers:{'content-type':asset.type,'content-security-policy':CSP,'x-content-type-options':'nosniff','cache-control':'no-store'}});
+ });
+ const window=new BrowserWindow({width:1100,height:760,minWidth:760,minHeight:540,show,title:'Agent Studio',backgroundColor:'#0d1320',autoHideMenuBar:true,
+  webPreferences:{session:privateSession,preload:fileURLToPath(new URL('./dist/preload.cjs',import.meta.url)),additionalArguments:['--studio-project-id='+projectId,...(soloHost?['--studio-solo-enabled=1']:[])],sandbox:true,contextIsolation:true,nodeIntegration:false,nodeIntegrationInWorker:false,nodeIntegrationInSubFrames:false,webSecurity:true,allowRunningInsecureContent:false,webviewTag:false,navigateOnDragDrop:false,devTools:false}});
+ window.webContents.setWindowOpenHandler(()=>({action:'deny'}));
+ for(const eventName of ['will-navigate','will-frame-navigate','will-redirect','will-attach-webview'])window.webContents.on(eventName,event=>event.preventDefault());
+ const solo=createSoloHandlers(window,{service:projectHost&&soloHost?new StudioSoloService(journal,projectId,projectHost,soloHost):undefined,dialogs:projectDialogs});
+ ipcMain.handle(OFFICE_READ,createOfficeReadHandler(window,{service:projectHost&&soloHost?new StudioOfficeService(journal,projectId,projectHost):undefined}));
+ ipcMain.handle(SOLO_READ,solo.read);ipcMain.handle(SOLO_CREATE,solo.create);
+ const handler=createReadHandler(window,service);
+ // One owner window per app; no renderer-selected project or generic command IPC.
+ ipcMain.handle(STUDIO_READ_CHANNEL,handler);
+ ipcMain.handle(COMPLETION_READ,createCompletionReadHandler(window,{service:completionService}));
+ ipcMain.handle(WORKFLOW_VALIDATE,createCompletionReadHandler(window,{service:completionService,validate:true}));
+ ipcMain.handle(WORKFLOW_PUBLISH,createWorkflowPublishHandler(window,{service:completionService,dialogs:projectDialogs}));
+ ipcMain.handle(RULE_LIFECYCLE_READ,createRuleLifecycleReadHandler(window,{service:ruleService}));
+ ipcMain.handle(RULE_LIFECYCLE_WRITE,createRuleLifecycleMutationHandler(window,{service:ruleService,dialogs:projectDialogs}));
+ ipcMain.handle(RULES_READ_CHANNEL,createRulesHandler(window,{service:projectHost?new StudioRulesService(journal,projectId,projectHost):undefined}));
+ ipcMain.handle(ACCOUNTS_READ_CHANNEL,createAccountsHandler(window,{service:projectHost?new StudioAccountsService(journal,projectId,projectHost):undefined}));
+ ipcMain.handle(REGISTRY_READ_CHANNEL,createRegistryReadHandler(window,{service:registryService}));
+ ipcMain.handle(REGISTRY_WRITE_CHANNEL,createRegistryMutationHandler(window,{service:registryService,dialogs:projectDialogs}));
+ ipcMain.handle(STUDIO_WORKTREE_CHANNEL,createWorktreeHandler(window,{projectId,host:projectHost,dialogs:projectDialogs}));
+ ipcMain.handle(STUDIO_REVIEW_CHANNEL,createReviewHandler(window,{service:controlService,dialogs:projectDialogs}));
+ ipcMain.handle(STUDIO_RECONCILE_CHANNEL,createOperatorHandler(window,{service:operatorService,dialogs:projectDialogs}));
+ ipcMain.handle(STUDIO_CREATE_TASK_CHANNEL,createTaskCreationHandler(window,{service:projectHost?new StudioTaskService(journal,projectId,projectHost):undefined,dialogs:projectDialogs}));
+ ipcMain.handle(STUDIO_REGISTER_PROJECT_CHANNEL,createProjectRegistrationHandler(window,{projectId,host:projectHost,dialogs:projectDialogs}));
+ window.once('closed',()=>{ipcMain.removeHandler(OFFICE_READ);ipcMain.removeHandler(SOLO_READ);ipcMain.removeHandler(SOLO_CREATE);ipcMain.removeHandler(COMPLETION_READ);ipcMain.removeHandler(WORKFLOW_VALIDATE);ipcMain.removeHandler(WORKFLOW_PUBLISH);ipcMain.removeHandler(RULE_LIFECYCLE_READ);ipcMain.removeHandler(RULE_LIFECYCLE_WRITE);ipcMain.removeHandler(RULES_READ_CHANNEL);ipcMain.removeHandler(ACCOUNTS_READ_CHANNEL);ipcMain.removeHandler(REGISTRY_READ_CHANNEL);ipcMain.removeHandler(REGISTRY_WRITE_CHANNEL);ipcMain.removeHandler(STUDIO_WORKTREE_CHANNEL);ipcMain.removeHandler(STUDIO_REVIEW_CHANNEL);ipcMain.removeHandler(STUDIO_READ_CHANNEL);ipcMain.removeHandler(STUDIO_RECONCILE_CHANNEL);ipcMain.removeHandler(STUDIO_REGISTER_PROJECT_CHANNEL);ipcMain.removeHandler(STUDIO_CREATE_TASK_CHANNEL);privateSession.protocol.unhandle('studio-app');});
+ await window.loadURL(DOCUMENT_URL);
+ return window;
+}

@@ -1,0 +1,5 @@
+import { t } from './i18n.mjs';
+import React from 'react';
+export function TaskDefinitionView({ definition }) {
+    return <section className="task-definition" aria-label={t("Y\u00EAu c\u1EA7u task")}><h2>{t("Y\u00EAu c\u1EA7u v\u00E0 acceptance criteria")}</h2>{definition ? <><h3>{definition.title}</h3>{definition.mode === 'solo' && <p className="solo-task-mode">{t('Làm việc riêng')} · {definition.roleName} · Agent {definition.agentName} <small><code>{definition.agentId}</code></small><br/>{t('Chỉ ghi nhận task; hoàn tất solo không phải phê duyệt QA hoặc merge.')}</p>}<pre>{definition.requirements}</pre><ol>{definition.acceptanceCriteria.map((c, i) => <li key={i}>{c}</li>)}</ol><small>Requirements SHA256: <code>{definition.requirementsHash}</code></small><small>{t("Context ban \u0111\u1EA7u: ")}<code>{definition.contextHash}</code></small><p>Yêu cầu lúc tạo đã được pin vào context. Tiêu chí này chưa phải bằng chứng test đạt hoặc phê duyệt của owner.</p></> : <p>Task legacy chưa có hồ sơ yêu cầu theo luồng tạo task này; không suy diễn tiêu chí từ logs hoặc diff.</p>}</section>;
+}

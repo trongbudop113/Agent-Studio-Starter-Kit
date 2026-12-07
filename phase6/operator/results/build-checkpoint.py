@@ -1,0 +1,57 @@
+from pathlib import Path
+import json,hashlib,datetime,re,os,subprocess,difflib
+root=Path.cwd();out=Path('phase6/operator/results');previous=Path('phase6/evidence/results/checkpoint.json')
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def write(p,value):Path(p).write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n')
+prior=json.loads(previous.read_text());rep=json.loads((out/'qa-isolated/reproduction.json').read_text());assert rep['status']=='PASS_AFTER_WARM_RETEST'
+for f,h in prior['requirementsHashes'].items():assert sha(f)==h,('requirements',f)
+qa=json.loads((out/'qa-final/source-hashes.json').read_text())
+for group in ['sourceFiles','evidenceFiles']:
+ for f,h in qa[group].items():assert sha(f)==h,(group,f)
+for f,h in rep['sourceHashes'].items():assert sha(f)==sha(Path(rep['workspace'])/f)==h,('source',f)
+regular=links=0
+for name,data in rep['dependencies'].items():
+ for base in [root/name,Path(rep['workspace'])/name]:
+  tree={}
+  for at,dirs,files in os.walk(base):
+   for name2 in sorted(dirs+files):
+    p=Path(at)/name2;relative=str(p.relative_to(base))
+    if p.is_symlink():assert p.resolve().is_relative_to(base.resolve());tree[relative]={'link':os.readlink(p)}
+    elif p.is_file():tree[relative]={'sha256':sha(p),'size':p.stat().st_size,'mode':p.stat().st_mode&0o777}
+  assert tree==data['files'],('dependency',name)
+ regular+=sum('sha256' in value for value in data['files'].values());links+=sum('link' in value for value in data['files'].values())
+checks={}
+initial=json.loads((out/'developer/summary.json').read_text());assert initial['status']=='FAIL' and len(initial['records'])==4 and all(r['exitCode']==0 for r in initial['records'][:3]) and initial['records'][3]['exitCode']==1
+initialTap=(out/'developer/tests.log').read_text();assert re.search(r'^# tests 661$',initialTap,re.M) and re.search(r'^# pass 660$',initialTap,re.M) and re.search(r'^# fail 1$',initialTap,re.M)
+bounded=json.loads((out/'developer/bounded-retest.json').read_text());assert bounded['status']=='PASS' and len(bounded['records'])==2 and all(r['exitCode']==0 for r in bounded['records'])
+assert bounded['records'][0]['counts']['pass']==1 and '--test-concurrency=2' in bounded['records'][1]['command'] and bounded['records'][1]['harnessTimeoutSeconds']==180
+for label,path in [('developer',out/'developer/tests-concurrency2.log'),('independent',out/'qa-isolated/check/tests.log')]:
+ tap=path.read_text();counts={k:int(re.search(r'^# '+k+r' (\d+)$',tap,re.M)[1]) for k in ['tests','pass','fail','cancelled','skipped']};assert counts=={'tests':661,'pass':661,'fail':0,'cancelled':0,'skipped':0};checks[label]={'path':str(path),**counts}
+independentSummary=json.loads((out/'qa-isolated/check/summary.json').read_text());assert independentSummary['status']=='PASS' and independentSummary['scriptsCheckInvoked'] is False and len(independentSummary['records'])==4 and all(v['exitCode']==0 for v in independentSummary['records'])
+assert independentSummary['records'][-1]['concurrency']==2 and independentSummary['records'][-1]['harnessTimeoutSeconds']==180
+assert rep['verificationMethod']['scriptsCheckInvoked'] is False and rep['verificationMethod']['testConcurrency']==2
+comparison=json.loads((out/'qa-perf/focused-comparison.json').read_text());assert comparison['firstExitCode']==1 and comparison['retryExitCode']==0 and comparison['sameSourceAndBinary'] is True and comparison['capsChanged'] is False and comparison['rootCauseProven'] is False
+first=json.loads((out/'qa-perf/independent-helper-timings-first.json').read_text());retry=json.loads((out/'qa-perf/independent-helper-timings-retry.json').read_text());assert any(r['errorCode']=='ETIMEDOUT' and r['signal']=='SIGTERM' and r['stdoutBytes']==0 for r in first['records']);assert len(retry['records'])>0 and all(r['errorCode'] is None for r in retry['records'])
+checks['harness']={'finalMethod':'Manual fullsuite concurrency2/180s, original scripts/check remains FAIL660/661 atconcurrency4/60s','originalScriptsCheckStatus':'FAIL','originalPass':660,'originalFail':1,'focusedRetryPass':1,'finalConcurrency':2,'finalHarnessTimeoutSeconds':180,'productionTimeoutsUnchanged':True,'rootCauseConfirmed':False,'firstFreshHelperQualified':False,'coldStartGate':'OPEN','observedMechanism':'First helper invocation timed out at500ms; warm unchanged retry passed; OS rootcause unproven'}
+for label,relative,count in [('developerDesktop', 'developer-desktop-regression', 10), ('independentDesktop', 'qa-isolated/runtime-baseline', 10), ('developerProjects', 'developer-projects-regression', 5), ('independentProjects', 'qa-isolated/runtime-projects', 5), ('developerTasks', 'developer-tasks-regression', 6), ('independentTasks', 'qa-isolated/runtime-tasks', 6), ('developerGit', 'developer-git-regression', 5), ('independentGit', 'qa-isolated/runtime-git', 5), ('developerReader', 'developer-git-reader-regression', 6), ('independentReader', 'qa-isolated/runtime-git-reader', 6), ('developerPackedLinked', 'developer-git-packed-regression', 7), ('independentPackedLinked', 'qa-isolated/runtime-git-packed', 7), ('developerDiff', 'developer-git-diff-regression', 7), ('independentDiff', 'qa-isolated/runtime-git-diff', 7), ('developerRegistration', 'developer-project-registration-regression', 8), ('independentRegistration', 'qa-isolated/runtime-project-registration', 8), ('developerTaskCreation', 'developer-task-creation-regression', 8), ('independentTaskCreation', 'qa-isolated/runtime-task-creation', 8), ('developerEvidence', 'developer-evidence-regression', 7), ('independentEvidence', 'qa-isolated/runtime-evidence', 7), ('developerOperator', 'developer-runtime-qualified', 8), ('independentOperator', 'qa-isolated/runtime-operator', 8)]:
+ path=out/relative/'summary.json';summary=json.loads(path.read_text());assert summary['status']=='PASS' and len(summary['checks'])==count and summary['electron']=='45.5.0';checks[label]={'path':str(path),'status':'PASS','checks':count,'electron':summary['electron'],'node':summary['node']}
+qaVerdict=Path('phase6/operator/QA-REPORT.md').read_text();assert 'SCOPED_PASS_AFTER_WARM_RETEST' in qaVerdict and 'cold/availability gate OPEN' in qaVerdict
+branch=subprocess.check_output(['git','branch','--show-current'],text=True).strip();assert branch=='codex/phase-6-development-studio'
+verification={'recordedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sourceCopyFilesVerified':len(rep['sourceHashes']),'dependencyTreesVerified':len(rep['dependencies']),'dependencyFilesVerified':regular,'dependencySymlinksVerified':links,'dependencyProvenance':rep['dependencyProvenance'],'coldNpmCiVerified':False,'requirementsUnchanged':True,'checks':checks,'nativeEnabled':False,'mergeEnabled':False}
+write(out/'verification.json',verification)
+files=set(prior['sourceHashes'])
+for top in ['apps','packages','scripts','tests']:
+ files.update(str(p) for p in Path(top).rglob('*') if p.is_file() and not any(v in p.parts for v in ['node_modules','dist','__pycache__']) and not p.name.endswith('.tsbuildinfo'))
+for top in ['docs','prompts','rules','backlog','phase1','phase2','phase3','phase4','phase5','phase6']:files.update(str(p) for p in Path(top).rglob('*.md'))
+files.update(p.name for p in root.iterdir() if p.is_file() and (p.suffix in ['.md','.json'] or p.name=='.gitignore'))
+source={f:sha(f) for f in sorted(files) if Path(f).is_file()};changed=[f for f,h in source.items() if prior['sourceHashes'].get(f)!=h]
+(out/'changed-files.txt').write_text('\n'.join(changed)+'\n')
+with (out/'source.diff').open('w') as dest:
+ for f in changed:dest.writelines(difflib.unified_diff([],Path(f).read_text().splitlines(keepends=True),fromfile='/dev/null',tofile='b/'+f))
+artifacts={str(p):sha(p) for p in sorted(out.rglob('*')) if p.is_file() and not any(v in p.parts for v in ['private-profile','empty-state','__pycache__']) and p.name!='checkpoint.json' and p.suffix in ['.json','.log','.png','.py','.mjs','.txt','.diff']}
+checkpoint={'schemaVersion':1,'recordedAt':verification['recordedAt'],'timezone':'Asia/Ho_Chi_Minh','phase':6,'milestone':'Host-gated unlaunched operator UI with final synchronous coordinator commit guard','branch':branch,'gitHead':None,'gitHeadReason':'Repository unborn; no commit performed','previousCheckpoint':str(previous),'previousCheckpointSha256':sha(previous),'requirementsHashes':prior['requirementsHashes'],'sourceHashes':source,'changedFilesSincePreviousCheckpoint':changed,'sourceDiffFormat':'Changed current snapshots as additions; unborn repository, not incremental predecessor diff','artifactHashes':artifacts,'verification':verification,'independentQAReport':'phase6/operator/QA-REPORT.md','scope':'SCOPED PASS host-gated unlaunched operator candidate after warm manual concurrency2/180s retest; first-fresh helper500ms timeout observed and cold availability OPEN; initial scripts/check660/661 Gitdiff availability failure remains and rootcause unproven; production action unavailable without trusted supervisor; synthetic OS-stop/owner proof unqualified; whole Phase6 incomplete; native/merge disabled'}
+write(out/'checkpoint.json',checkpoint)
+for group in ['sourceHashes','artifactHashes','requirementsHashes']:
+ for f,h in checkpoint[group].items():assert sha(f)==h,(group,f)
+assert sha(previous)==checkpoint['previousCheckpointSha256']
+print(json.dumps({'status':'PASS','sourceFiles':len(source),'artifacts':len(artifacts),'changedFiles':changed,'checks':checks},ensure_ascii=False,indent=2))

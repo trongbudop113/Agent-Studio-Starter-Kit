@@ -1,0 +1,4 @@
+# Architecture
+Electron renderer → typed preload IPC → main process services → orchestrator → provider adapter → isolated CLI process. SQLite stores durable state; artifact store holds immutable snapshots; Git worktrees isolate task changes. Renderer has contextIsolation=true, nodeIntegration=false; validate IPC payloads and paths.
+Packages: agent-core, provider-sdk, providers/codex, providers/claude-code, account-manager, memory-engine, checkpoint-engine, rule-engine, workflow-engine, git-manager, database, shared. apps/desktop.
+Core never imports provider-specific implementations. Adapter registry injected at composition root. XState interprets versioned graph; persistent DB is authoritative, not in-memory state. Use leases and fencing tokens for single active execution per task. Event IDs and idempotency keys prevent duplicate transitions. Reconcile external side effects before replay.

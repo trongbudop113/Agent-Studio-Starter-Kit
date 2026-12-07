@@ -1,0 +1,27 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "references": [
+    {
+      "path": "../provider-sdk"
+    },
+    {
+      "path": "../agent-core"
+    },
+    {
+      "path": "../memory-engine"
+    },
+    {
+      "path": "../rule-engine"
+    },
+    {
+      "path": "../workflow-engine"
+    }
+  ],
+  "include": [
+    "src/**/*.ts"
+  ]
+}

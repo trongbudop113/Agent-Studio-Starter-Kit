@@ -1,0 +1,35 @@
+{
+  "name": "@agent-studio/database",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./task-definition": {
+      "types": "./dist/task-definition.d.ts",
+      "import": "./dist/task-definition.js"
+    },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./registry-management-contract": {
+      "types": "./dist/registry-management-contract.d.ts",
+      "import": "./dist/registry-management-contract.js"
+    },
+    "./rule-management-contract": {
+      "types": "./dist/rule-management-contract.d.ts",
+      "import": "./dist/rule-management-contract.js"
+    },
+    "./studio-completion-contract": {
+      "types": "./dist/studio-completion-contract.d.ts",
+      "import": "./dist/studio-completion-contract.js"
+    }
+  },
+  "dependencies": {
+    "@agent-studio/provider-sdk": "0.1.0",
+    "@agent-studio/agent-core": "0.1.0",
+    "@agent-studio/memory-engine": "0.1.0",
+    "@agent-studio/rule-engine": "0.1.0",
+    "@agent-studio/workflow-engine": "0.1.0"
+  }
+}

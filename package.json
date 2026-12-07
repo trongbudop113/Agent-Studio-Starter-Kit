@@ -1,0 +1,47 @@
+{
+  "name": "agent-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.10.0 <25"
+  },
+  "packageManager": "npm@11.6.2",
+  "workspaces": [
+    "packages/provider-sdk",
+    "packages/agent-core",
+    "packages/database",
+    "packages/providers/fake",
+    "packages/providers/codex",
+    "packages/runtime",
+    "packages/account-manager",
+    "packages/providers/headless",
+    "packages/providers/claude-code",
+    "packages/providers/gemini",
+    "packages/memory-engine",
+    "packages/checkpoint-engine",
+    "packages/rule-engine",
+    "packages/workflow-engine",
+    "packages/studio",
+    "apps/desktop"
+  ],
+  "scripts": {
+    "build": "node node_modules/typescript/lib/tsc.js -b",
+    "typecheck": "node node_modules/typescript/lib/tsc.js -p tsconfig.tests.json --noEmit",
+    "pretypecheck": "node node_modules/typescript/lib/tsc.js -b",
+    "pretest": "node node_modules/typescript/lib/tsc.js -b",
+    "test": "node --test tests/*.test.ts",
+    "check": "node scripts/check.mjs",
+    "demo": "node scripts/demo.mjs",
+    "demo:phase2": "node scripts/phase2-demo.mjs",
+    "demo:phase3": "node scripts/phase3-demo.mjs",
+    "demo:backup": "node scripts/phase3-backup-demo.mjs",
+    "demo:readback": "node scripts/phase3-readback-demo.mjs",
+    "build:desktop": "node scripts/build-desktop.mjs",
+    "desktop": "electron apps/desktop/main.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "typescript": "5.9.3"
+  }
+}

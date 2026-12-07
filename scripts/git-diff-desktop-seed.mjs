@@ -1,0 +1,7 @@
+import {linkedPackedReviewFixture} from '../tests/git-packed-helpers.ts';
+import {writeFileSync} from 'node:fs';
+import {randomUUID} from 'node:crypto';
+const before='const result = 1;\r\nlast',after='const result = 2;\n<img src=x onerror="globalThis.fixtureExecuted=true">\nlast\n',f=await linkedPackedReviewFixture({before,after});
+const unsafeBlob=f.git(['hash-object','-w','--stdin'],'const api_key = "SYNTHETIC_VALUE_123456789";\n'),unsafeTree=f.git(['mktree'],`100644 blob ${unsafeBlob}\tmain.ts\n`),unsafeCommit=f.git(['commit-tree',unsafeTree,'-p',f.baseCommit],'Synthetic content-filter fixture\n');
+let unsafe=f.journal.workflows.createRun({runId:randomUUID(),projectId:f.current.projectId,taskId:randomUUID(),agentId:f.current.agentId,workflowId:f.current.workflowId,version:f.current.version,workflowHash:f.current.workflowHash});unsafe=f.advance(f.advance(unsafe,{type:'next'}),{type:'completed'});unsafe=f.approved(unsafe);unsafe=f.advance(f.advance(unsafe,{type:'completed'}),{type:'completed'});unsafe=f.advance(unsafe,{type:'propose-approval',artifactHash:'a'.repeat(64),commitHash:unsafeCommit});
+await f.manager.shutdown();f.journal.close();writeFileSync(process.argv[2],JSON.stringify({directory:f.directory,root:f.root,path:f.path,worktree:f.worktree,worktreeId:f.worktreeId,projectId:f.current.projectId,runId:f.current.runId,unsafeRunId:unsafe.runId,baseCommit:f.baseCommit,targetCommit:f.targetCommit,proposalHash:f.current.approval.proposalHash,gitVersion:f.version,before,after}));

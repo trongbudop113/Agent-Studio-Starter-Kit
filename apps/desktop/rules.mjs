@@ -1,0 +1,3 @@
+import {decodeRulesRequest,rulesFailure} from '@agent-studio/studio/rules-ui';
+import {DOCUMENT_URL} from './policy.mjs';
+export function createRulesHandler(window,{service}){const contents=window.webContents;return async(event,wire)=>{let r;try{if(window.isDestroyed()||contents.isDestroyed()||event?.sender!==contents||event.senderFrame!==contents.mainFrame||event.senderFrame?.url!==DOCUMENT_URL)throw Error();r=decodeRulesRequest(wire);}catch{return rulesFailure(null,'INVALID_REQUEST');}if(!service)return rulesFailure(r.requestId,'UNAVAILABLE');try{return service.read(r);}catch(error){return rulesFailure(r.requestId,error?.message==='RULE_VIEW_NOT_FOUND'?'NOT_FOUND':'READ_FAILED');}};}

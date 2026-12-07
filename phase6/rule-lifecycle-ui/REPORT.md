@@ -1,0 +1,24 @@
+# Báo cáo — Rules editor/lifecycle
+
+Ngày 2026-12-03. Developer và independent fresh-final đều đạt771/771tests và133/133actual Electron. Verdict SCOPED PASS/final source binding nằm trong QA-REPORT.md và results/checkpoint.json. Mốc có phạm vi metadata lifecycle qua trusted host, không toàn Phase6.
+
+Schema21 thêm studio_rule_ui_receipts immutable và migration additive. RuleManagementRepository private core adapter kiểm đang trong transaction; dùng lại core createDraft/approveDraft/discardDraft/archive trong outer IMMEDIATE transaction, append receipt cùng commit. Không sửa RuleRepository/rule-engine hoặc memory/admission core. Requests canonical/strict/version+hash-bound; scope Global/Role dùng chung, scope còn lại query ownership trước materialization. Draft catalog keyset100, detail bounded text32768, request65536/envelope262144 byte. Unknown metadata scope failclosed; valid-known foreign body không parse.
+
+Main giữ authorizer riêng mặc định absent, native confirmation exact action/scope/old/new/hash, expires120s/singleflight/document/currentroot và plan CAS trong transaction. Authorizer false/Promise/throw không cấp quyền; final guard có thể rollback toàn bộ mutation. Receipt replay kiểm immutable historical draft/version/decision/archive và action-specific plan coherence, không dùng latest catalog để viết lại lịch sử. Approval reference do main derive từ plan hash, là contract tổng hợp chứ không signed owner proof và không transport ra renderer.
+
+UI editor tạo draft/newversion, nạp old version/hash qua readonly verifier, xem draft plaintext và approve/discard/archive qua native confirmation. Unknown outcome khóa new writes, giữ exact request cho explicit retry; generation/selection fences bỏ late responses. Rules read channel vẫn chỉ đọc và lifecycleActions=unavailable; capability ghi chỉ ở channel lifecycle riêng. Default production thiếu trusted authorizer nên controls readonly. Context migration vẫn unavailable, không file provider/auth write, auto run hoặc memory pin rewrite.
+
+## Kết quả kiểm thử
+
+- Developer focused **8/8**, independent focused **9/9** đạt. Initial typecheck thiếu annotation cho desktop ESM test imports đã sửa; đây không phải lỗi nghiệp vụ.
+- QA đã tái hiện lỗi receipt: thay plan.body và tính lại hash nhưng lookup vẫn chấp nhận. Evidence `qa-receipt-before-fix.log/json` giữ nguyên. Fix đối chiếu request/action, phiên bản cũ bất biến, draftHash/baseHash và kết quả. Canonical nested scope là phát hiện từ source audit, đã sửa trước runtime repro; không gọi đó là captured FAIL.
+- Developer default đầu tiên đạt **771/771** trong 68,859 giây. Sau visual fix, build/C/typecheck và suite cuối đạt **771/771** trong 66,818 giây; không fail/cancel/skip. Giữ concurrency4, test90s/build60s.
+- Electron ban đầu đạt10/10; sau bổ sung lost-ack/exact retry đạt11/11. Wrapper fixture lost-ack từng thiếu closing brace và phát sinh SyntaxError tại `developer-runtime-final/runtime.log`; đã sửa trước qualified run, tách khỏi lỗi receipt nghiệp vụ.
+- Visual inspection phát hiện hash receipt dài bị cắt dù kiểm tra chiều rộng trang đạt. Đã giữ screenshot/hash tại `visual-before-fix.json`, thêm CSS ngắt dòng và assertion chiều rộng của chính notice. Ảnh cuối xác nhận hash hiển thị đủ, focus rõ và literal <b> là plaintext. Final16 mode cũ122 checks và mode lifecycle11 checks đạt **133/133**; Electron45.5.0, wrapper50s không đổi.
+- QA độc lập cuối dùng fresh copy **338 source files**, build/C/typecheck và **771/771 tests** đạt70,243 giây; 17mode Electron đạt **133/133**. Source/dependencies không đổi sau run. 20copied pinned dependency trees gồm1099 regular files và14symlinks được đối chiếu version/hash/size/mode/link; không phải cold npm ci hoặc publisher verification.
+- Lượt QA trước visual fix bị dừng do source freeze thay đổi, có `qa-isolated/superseded.json`; không phải test FAIL hoặc verdict cuối. Final proof dùng `qa-isolated-final/` riêng.
+- Không tăng production Git budgets500ms/call,2s/operation,84calls. QA/report/source manifest và checkpoint hashes được đối chiếu riêng. Visual inspection trên fixture chưa phải usability study hoặc owner identity verification.
+
+## Giới hạn/rủi ro
+
+Đây là main host authorization contract, chưa actual owner identity/signature; project grant không cấp global write. Provider/auth thật, OS credential isolation, native enforcement và merge giữ gate riêng. Approve/archive thay current catalog có thể chặn next admission do context cũ; context migration cần milestone riêng với exact plan/supervisor/fresh execution. Draft receipt/UI retry bền vững phía journal, request chờ kết quả trong renderer chỉ giữ trong phiên; không auto replay/retry sau restart. Bounded catalog/selectors không thay comprehensive audit/search UI. Không thay đổi requirements đã duyệt, dùng mạng, cài package, đọc token, deploy/commit/merge hoặc kích hoạt Phase7/8.

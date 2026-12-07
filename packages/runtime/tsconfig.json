@@ -1,0 +1,27 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "references": [
+    {
+      "path": "../provider-sdk"
+    },
+    {
+      "path": "../agent-core"
+    },
+    {
+      "path": "../providers/codex"
+    },
+    {
+      "path": "../database"
+    },
+    {
+      "path": "../account-manager"
+    }
+  ],
+  "include": [
+    "src/**/*.ts"
+  ]
+}

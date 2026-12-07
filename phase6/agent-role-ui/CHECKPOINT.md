@@ -1,0 +1,7 @@
+# Checkpoint — Agent/Role UI
+
+Ngày2026-12-02, branch codex/phase-6-development-studio. Predecessor phase6/worktree-registration-ui/results/checkpoint.json. Native/merge OFF; không Phase7/commit/merge/deploy.
+
+Global Agent/Role catalog/CRUD soft archive, UUID/revision và separate main global authorization default unavailable. Current project/root/document fences, schema20 atomic durable receipts/expected plan CAS, conservative all-project busy/workflow/recovery guards. Detail chỉ current project refs và redacted binding metadata, không auth/account/provider/worker authority.
+
+Sparse DTO và SQL guard failures đã giữ evidence và sửa; developer9/QA10 focused cùng actualAgentRole13PASS. Developer first default722/722PASS59.612s và106/106actualElectron PASS sau exactsame50s Task retest6/6. Original TaskBLOCKED50s/emptylog giữ nguyên, không OS-rootcause claim. Independent firstdefault60s không đủ thời gian:677partialPASS/no finalcounts, FAIL giữ nguyên. Test-only harness cap tăng90s và thêm diagnostics; rootfinal722/722PASS59.034s, business/test sources và productioncaps/Electron50s không đổi. Independent secondfresh305source/20copied dependency trees unchanged, default90722/722PASS59.028s và14modes106/106Electron PASS. Original60sFAIL không đổi thànhPASS; finalmethod90 explicit, build60/Electron50/productionbudgets không đổi. Final hashes/changed files/predecessor và QA binding ghi results/checkpoint.json sau actual evidence; không wholePhase6 sign-off.
