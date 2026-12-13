@@ -1,0 +1,275 @@
+{
+  "status": "PASS",
+  "reviewer": "/root/mobile_sources_qa",
+  "scope": "Acceptance evidence audit for local configured-host completion; no production/real-provider/SDK/default-managed enablement.",
+  "scanGeneration": 5,
+  "files": 60,
+  "screens": 17,
+  "masters": [
+    {
+      "masterId": "agent-progress",
+      "version": 2,
+      "implementation": "apps/desktop/agent-progress-view.jsx",
+      "design": "apps/desktop/design-system/agent-progress.md",
+      "tokens": "apps/desktop/style.css",
+      "manifest": "apps/desktop/design-system/agent-progress.master.json",
+      "manifestSha256": "350855be60b1c2337f51654bc2180389977209ea24ca8402aef54e83dd01b222",
+      "implementationSha256": "e912db5c7dd12194f987f048b2c2b19105626e798eecdc200c027869a326b1c5",
+      "designSha256": "b9bd8233b26e03b95af94d06103818fabd1cd8a79b36c6104eae82fedc3a2a15",
+      "tokensSha256": "b2c205725d316e20f5afe8a54de52dc8486c0d0be6de282b1ea7133ef6687148",
+      "directModuleConsumers": [
+        "apps/desktop/office-view.jsx",
+        "apps/desktop/registry-view.jsx"
+      ],
+      "transitiveModuleConsumers": [
+        "apps/desktop/office-view.jsx",
+        "apps/desktop/registry-view.jsx",
+        "apps/desktop/renderer.jsx"
+      ],
+      "staticStatus": "MAPPING_PASS",
+      "runtimeScope": "Declared import graph only; module reachability can include unrendered exports. GUI coverage is reported separately."
+    },
+    {
+      "masterId": "agent-reports",
+      "version": 2,
+      "implementation": "apps/desktop/report-view.jsx",
+      "design": "apps/desktop/design-system/reports.md",
+      "tokens": "apps/desktop/style.css",
+      "manifest": "apps/desktop/design-system/reports.master.json",
+      "manifestSha256": "e68a400a07b354bd7ed71475066ec7d9b262edfa7470604c9493021dadecfc82",
+      "implementationSha256": "0c344fe602f3600c9d07998985e732440980484e48258e71973133e250870b78",
+      "designSha256": "18c4aacbc5e1993d04082d4d788f73380ddcc5c12a5701dc0d9d5186bcea1c76",
+      "tokensSha256": "b2c205725d316e20f5afe8a54de52dc8486c0d0be6de282b1ea7133ef6687148",
+      "directModuleConsumers": [
+        "apps/desktop/office-view.jsx",
+        "apps/desktop/registry-view.jsx",
+        "apps/desktop/task-view.jsx"
+      ],
+      "transitiveModuleConsumers": [
+        "apps/desktop/office-view.jsx",
+        "apps/desktop/registry-view.jsx",
+        "apps/desktop/renderer.jsx",
+        "apps/desktop/task-view.jsx"
+      ],
+      "staticStatus": "MAPPING_PASS",
+      "runtimeScope": "Declared import graph only; module reachability can include unrendered exports. GUI coverage is reported separately."
+    },
+    {
+      "masterId": "source-controls",
+      "version": 3,
+      "implementation": "apps/desktop/source-view.jsx",
+      "design": "apps/desktop/design-system/source-controls.md",
+      "tokens": "apps/desktop/style.css",
+      "manifest": "apps/desktop/design-system/source-controls.master.json",
+      "manifestSha256": "97cf8d3d363bfe89c1b98a0f0b8847dd64c8c0051eaea6fbcabf756b2d77f6a2",
+      "implementationSha256": "d46fa49cbdc5f6129c896be2e623c2e94abf982e36a383305674b1577996e23a",
+      "designSha256": "53b7b62166ba800b2cfba9b3b3ff3189287410ce775f8ce88c8b3e6d7651aca9",
+      "tokensSha256": "b2c205725d316e20f5afe8a54de52dc8486c0d0be6de282b1ea7133ef6687148",
+      "directModuleConsumers": [
+        "apps/desktop/project-view.jsx",
+        "apps/desktop/team-view.jsx"
+      ],
+      "transitiveModuleConsumers": [
+        "apps/desktop/project-view.jsx",
+        "apps/desktop/renderer.jsx",
+        "apps/desktop/task-view.jsx",
+        "apps/desktop/team-view.jsx"
+      ],
+      "staticStatus": "MAPPING_PASS",
+      "runtimeScope": "Declared import graph only; module reachability can include unrendered exports. GUI coverage is reported separately."
+    },
+    {
+      "masterId": "team-controls",
+      "version": 2,
+      "implementation": "apps/desktop/team-view.jsx",
+      "design": "apps/desktop/design-system/team.md",
+      "tokens": "apps/desktop/style.css",
+      "manifest": "apps/desktop/design-system/team.master.json",
+      "manifestSha256": "553a3dad69abb5bf4d9fc310828b6ba4c54868bb0f6be99ac0dc0378b7883a2d",
+      "implementationSha256": "a04a29aa346ec821823959569ef386c5ed3bdf2a4ea2bfdfe670ed25761de7bc",
+      "designSha256": "5cefe1b37d6a72ebf11fe7851f0943515f88cad993e4a8fac1b47ecf4c9ceab9",
+      "tokensSha256": "b2c205725d316e20f5afe8a54de52dc8486c0d0be6de282b1ea7133ef6687148",
+      "directModuleConsumers": [
+        "apps/desktop/renderer.jsx",
+        "apps/desktop/task-view.jsx"
+      ],
+      "transitiveModuleConsumers": [
+        "apps/desktop/renderer.jsx",
+        "apps/desktop/task-view.jsx"
+      ],
+      "staticStatus": "MAPPING_PASS",
+      "runtimeScope": "Declared import graph only; module reachability can include unrendered exports. GUI coverage is reported separately."
+    }
+  ],
+  "controlledDesignFullSuiteCases": [
+    "complete direct and nested consumer matrix pins actual mapping, baseline and independent evidence",
+    "app pending pins do not auto-upgrade; explicit baseline migration and approved rollback preserve exact versions",
+    "actual static scanner finds orphan views, aliases/reexports/nested imports, and source changes invalidate inventory",
+    "actual JSX build and SSR propagate one shared master update to both screens including nested variant",
+    "actual repository master inventory covers both Office and Registry through shared implementation",
+    "real fake-core source handoff requires current design report; accepted delivery persists across reopen and blocks stale design"
+  ],
+  "controlledCasesIncludedInFull": true,
+  "acceptance": [
+    {
+      "id": "P9-01",
+      "behavior": "Approved role/task skills and mandatory/permission gates",
+      "evidence": "selection, team-ui, mobile-sources",
+      "assessment": "PASS_LOCAL_CONTRACT_WITH_DECLARED_GATES",
+      "limit": "Local policy/host scope; not globally best skills"
+    },
+    {
+      "id": "P9-02",
+      "behavior": "Selection/evaluation provenance, versioned rollback and immutable pins",
+      "evidence": "selection, mobile-sources, qa-phase9-closing PC02",
+      "assessment": "PASS_LOCAL_CONTRACT_WITH_DECLARED_GATES",
+      "limit": "No default level/causal proficiency claims"
+    },
+    {
+      "id": "P9-03",
+      "behavior": "Exact recipient, pinned requirements/decisions/skills/context/content",
+      "evidence": "handoff, team-gates, source-gateway",
+      "assessment": "PASS_LOCAL_CONTRACT_WITH_DECLARED_GATES",
+      "limit": "Trusted main evidence/readback contract"
+    },
+    {
+      "id": "P9-04",
+      "behavior": "Missing criteria/readback/artifact drift rejection and audited correction",
+      "evidence": "handoff, team-gates, light-resolution",
+      "assessment": "PASS_LOCAL_CONTRACT_WITH_DECLARED_GATES",
+      "limit": "No semantic model comprehension proof"
+    },
+    {
+      "id": "P9-05",
+      "behavior": "Fake Analyst→Developer→QA, fail/fix/retest and bounded owner pause",
+      "evidence": "team-ui, team-gates",
+      "assessment": "PASS_LOCAL_CONTRACT_WITH_DECLARED_GATES",
+      "limit": "No automatic merge"
+    },
+    {
+      "id": "P9-06",
+      "behavior": "Atomic CAS/duplicates/ACK/reopen and explicit recovery",
+      "evidence": "team-ui, team-gates, source-ui, qa-source-import IM08–14, qa-phase9-closing PC05",
+      "assessment": "PASS_LOCAL_CONTRACT_WITH_DECLARED_GATES",
+      "limit": "No automatic replay of unknown effects"
+    },
+    {
+      "id": "P9-07",
+      "behavior": "Quota/auth/cancel/cleanup pause, no account or Agent rotation",
+      "evidence": "team-ui, team-gates",
+      "assessment": "PASS_LOCAL_CONTRACT_WITH_DECLARED_GATES",
+      "limit": "OS-stop/real-provider gates remain"
+    },
+    {
+      "id": "P9-08",
+      "behavior": "Per-role report versions/history and verified evidence",
+      "evidence": "reports, report-ui, team-gates",
+      "assessment": "PASS_LOCAL_CONTRACT_WITH_DECLARED_GATES",
+      "limit": "Generated provider output is synthetic"
+    },
+    {
+      "id": "P9-09",
+      "behavior": "Owner summary criteria traceability and separate quality/owner states",
+      "evidence": "reports, report-ui, team-gates",
+      "assessment": "PASS_LOCAL_CONTRACT_WITH_DECLARED_GATES",
+      "limit": "Recorded owner metadata is not signed approval"
+    },
+    {
+      "id": "P9-10",
+      "behavior": "Actual configured renderer/preload/main Team/Reports/Resolution/import flows",
+      "evidence": "team-ui, report-ui, light-resolution, completion",
+      "assessment": "PASS_LOCAL_CONTRACT_WITH_DECLARED_GATES",
+      "limit": "Source development main does not provision teamHost/policies/accounts"
+    },
+    {
+      "id": "P9-11",
+      "behavior": "Strict reader/IPC/path/text/secret and scope fences",
+      "evidence": "selection, handoff, source-gateway, qa-source-import IM01–10",
+      "assessment": "PASS_LOCAL_CONTRACT_WITH_DECLARED_GATES",
+      "limit": "No universal secret/OS sandbox guarantee"
+    },
+    {
+      "id": "P9-12",
+      "behavior": "Legacy compatibility, explicit opt-in/default/packaged unsupported states",
+      "evidence": "selection, team-ui, source-gateway, qa-source-import IM16",
+      "assessment": "PASS_LOCAL_CONTRACT_WITH_DECLARED_GATES",
+      "limit": "Managed31 migration/backup/rollout remains disabled and unqualified"
+    },
+    {
+      "id": "P9-13",
+      "behavior": "Optional exact Designer routing/skip/context gates",
+      "evidence": "routing, team-ui",
+      "assessment": "PASS_LOCAL_CONTRACT_WITH_DECLARED_GATES",
+      "limit": "Design impact facts approved by host"
+    },
+    {
+      "id": "P9-14",
+      "behavior": "Four-kind Designer context and stale/cross-project denial",
+      "evidence": "selection, routing, qa-phase9-closing PC01–03",
+      "assessment": "PASS_LOCAL_CONTRACT_WITH_DECLARED_GATES",
+      "limit": "No natural-language semantic attestation"
+    },
+    {
+      "id": "P9-15",
+      "behavior": "Designer approved task skill policy and evaluation provenance",
+      "evidence": "selection, qa-phase9-closing PC01–06",
+      "assessment": "PASS_LOCAL_CONTRACT_WITH_DECLARED_GATES",
+      "limit": "No privilege or level increase"
+    },
+    {
+      "id": "P9-16",
+      "behavior": "Actual shared JSX direct/nested master propagation and restore",
+      "evidence": "consistency, current full-suite controlled design cases",
+      "assessment": "PASS_LOCAL_CONTRACT_WITH_DECLARED_GATES",
+      "limit": "Controlled two-screen fixture; not production deployment"
+    },
+    {
+      "id": "P9-17",
+      "behavior": "Declared complete consumer inventory/impact/evidence matrix and stale denial",
+      "evidence": "consistency, consumer-qa, current master inventory",
+      "assessment": "PASS_LOCAL_CONTRACT_WITH_DECLARED_GATES",
+      "limit": "Static module graph is not every rendered branch"
+    },
+    {
+      "id": "P9-18",
+      "behavior": "Current warm shared tokens and explicit target/state evidence",
+      "evidence": "light-resolution, source-ui, source-gateway, completion GUI",
+      "assessment": "PASS_LOCAL_CONTRACT_WITH_DECLARED_GATES",
+      "limit": "Not full-app/WCAG certification"
+    },
+    {
+      "id": "P9-19",
+      "behavior": "Approved foundation pin, pending migration block and rollback",
+      "evidence": "consistency controlled contract/SSR tests",
+      "assessment": "PASS_LOCAL_CONTRACT_WITH_DECLARED_GATES",
+      "limit": "No managed or production app migration claim"
+    },
+    {
+      "id": "P9-20",
+      "behavior": "Four-role design review/readback/report and bounded correction",
+      "evidence": "team-ui, team-gates, light-resolution",
+      "assessment": "PASS_LOCAL_CONTRACT_WITH_DECLARED_GATES",
+      "limit": "No self-approval/merge"
+    },
+    {
+      "id": "P9-21",
+      "behavior": "Exact Designer solo task-aware/design pins, reopen/recovery/permissions",
+      "evidence": "qa-phase9-closing PC01–06",
+      "assessment": "PASS_LOCAL_CONTRACT_WITH_DECLARED_GATES",
+      "limit": "New createWithTask main API; legacy Solo UI remains distinct"
+    },
+    {
+      "id": "P9-22",
+      "behavior": "Designer join/skip/design/impact/review states and scoped UI fences",
+      "evidence": "team-ui, report-ui, light-resolution, completion",
+      "assessment": "PASS_LOCAL_CONTRACT_WITH_DECLARED_GATES",
+      "limit": "Unknown/NOT_RUN never promoted to PASS; configured host scope"
+    }
+  ],
+  "ownerResultsReview": "PENDING_OWNER_REVIEW",
+  "realFlutterProjectAvailable": false,
+  "realSdkDeviceTests": "NOT_RUN_OWNER_CONTEXT_UNAVAILABLE",
+  "releaseStatus": "BLOCKED",
+  "nativeEnabled": false,
+  "mergeEnabled": false
+}

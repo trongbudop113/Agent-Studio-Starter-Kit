@@ -1,0 +1,2 @@
+import {sourceImportFixture} from '../tests/source-import-helpers.ts';import {writeFileSync} from 'node:fs';
+const f=await sourceImportFixture();writeFileSync(process.argv[2],JSON.stringify({directory:f.directory,projectId:f.run.projectId,root:f.root,agents:f.agents,roles:f.roles,drafts:f.teamDrafts,sources:[...f.contextSources.values()],artifacts:[...f.artifacts.values()],input:f.input,request:f.importRequest,profiles:f.names.map(n=>f.journal.registry.selection(f.agents[n]).account.profileId)}));await f.manager.shutdown();f.journal.close();

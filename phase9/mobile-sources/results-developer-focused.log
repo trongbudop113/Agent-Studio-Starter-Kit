@@ -1,0 +1,40 @@
+✖ Flutter pack separates QC/developer, persists profiles without dropping old refs, no measured level claim (604.534125ms)
+✖ multi-source bundle changes active target per new context, references remain read-only and source drift blocks core admission (518.704959ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1226.346042
+
+✖ failing tests:
+
+test at tests/mobile-sources.test.ts:4:1
+✖ Flutter pack separates QC/developer, persists profiles without dropping old refs, no measured level claim (604.534125ms)
+  Error: SKILL_REVISION_CONFLICT
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/skills.js:138:15
+      at SkillRepository.tx (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/skills.js:102:108)
+      at SkillRepository.publishProfile (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/skills.js:136:60)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/skills.js:102:306
+      at Array.map (<anonymous>)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/skills.js:102:288
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:449:27)
+      at SkillRepository.tx (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:408:111)
+      at SkillRepository.publishPack (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/skills.js:102:21)
+      at Object.publish (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/studio/dist/flutter-capabilities.js:23:50)
+
+test at tests/mobile-sources.test.ts:5:1
+✖ multi-source bundle changes active target per new context, references remain read-only and source drift blocks core admission (518.704959ms)
+  Error: SKILL_REVISION_CONFLICT
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/skills.js:138:15
+      at SkillRepository.tx (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/skills.js:102:108)
+      at SkillRepository.publishProfile (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/skills.js:136:60)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/skills.js:102:306
+      at Array.map (<anonymous>)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/skills.js:102:288
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:449:27)
+      at SkillRepository.tx (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:408:111)
+      at SkillRepository.publishPack (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/skills.js:102:21)
+      at Object.publish (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/studio/dist/flutter-capabilities.js:23:50)

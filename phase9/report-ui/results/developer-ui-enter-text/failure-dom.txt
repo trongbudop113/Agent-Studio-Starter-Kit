@@ -1,0 +1,361 @@
+A
+Agent Studio
+
+DEVELOPMENT STUDIO
+
+Ngôn ngữ
+Tiếng Việt
+English
+Tổng quan
+Dự án
+Công việc
+Luồng công việc
+Nhật ký
+Cài đặt
+Workflow / Task
+Agents
+Tài khoản
+Rules
+Roles
+Phase 6 · Development Studio
+
+Dữ liệu từ journal của project đã cấu hình.
+
+KHÔNG GIAN LÀM VIỆC
+
+Công việc
+
+Theo dõi trạng thái đã lưu và điểm dừng của từng lượt chạy.
+
+Làm mới
+Native Tắt
+Merge Tắt
+Không tự chạy workflow
+Project
+
+Synthetic report UI projectĐã đăng ký
+
+Thư mục đã được main xác minh. 0 worktree đã đăng ký.
+
+Đăng ký thư mục không xác minh cấu trúc Git hoặc cấp quyền thực thi.
+Tên thư mục worktree
+Chọn thư mục worktree hiện có
+Chỉ đăng ký thư mục con bên trong project. Không tạo Git worktree hoặc cấp quyền chạy agent.
+Tạo task
+
+Chỉ lưu task và yêu cầu; không tự chạy workflow hoặc agent.
+
+Thiết lập task mới
+Làm việc riêng
+Làm mới lựa chọn
+
+Chọn một role và Agent cụ thể. Chỉ lưu task; chưa chạy Agent hay chuyển sang đội.
+
+Chưa có cấu hình role, Agent và skill được duyệt cho chế độ làm riêng.
+
+Lượt chạy đã lưu
+Tối đa 100 lượt
+Lượt chạy / Workflow	Trạng thái đã lưu	Node	QA thất bại
+1334f02f-e3d4-4837-9483-b353512d71c0
+team-1334f02f-e3d4-4837-9483-b353512d71c0 · v1
+	Khởi đầu	backlog	0 / 3
+327770fa-02a1-4d15-ad6f-b770040376dd
+task-aware-four-role · v1
+	Khởi đầu	start	0 / 3
+949ab2e6-e72f-498c-a21d-7cadc6beed19
+workflow-fixture · v1
+	Khởi đầu	backlog	0 / 3
+c1c7fe60-1d47-47b4-b673-56d943a4d049
+team-c1c7fe60-1d47-47b4-b673-56d943a4d049 · v1
+	Chờ phê duyệt	approval	0 / 3
+Chi tiết phục hồi
+Yêu cầu và acceptance criteria
+
+Task legacy chưa có hồ sơ yêu cầu theo luồng tạo task này; không suy diễn tiêu chí từ logs hoặc diff.
+
+Chi tiết task
+Revision 9
+1da802c5-1de1-4381-913d-8ac6588d6678
+
+Lượt chạy: c1c7fe60-1d47-47b4-b673-56d943a4d049
+
+Project: fixture-project · Agent của workflow: 6d6825a3-8c3d-4259-a65f-923041484e72
+
+Node: approval · Workflow v1
+
+Lịch sử chuyển trạng thái
+
+9 sự kiện
+
+r1
+next
+analysis
+r2
+completed
+analysis-review
+r3
+propose-approval
+analysis-review
+r4
+approved
+design
+r5
+completed
+design-review
+r6
+propose-approval
+design-review
+r7
+approved
+development
+r8
+completed
+qa
+r9
+completed
+approval
+Execution và bước công việc
+
+4 bước
+
+Execution / Node	Trạng thái journal	Cleanup xác nhận	Đã chốt bước	Đã đối soát
+71c3941b-479a-4a27-a025-f37f8260dccf
+analysis · r1 · Đã admission
+	Completed	Có	Có	Chưa
+0c054b34-390b-4f07-9600-f5dfe6afb4a6
+design · r4 · Đã admission
+	Completed	Có	Có	Chưa
+2746a01d-21ef-4425-849d-a41781ad5fbd
+development · r7 · Đã admission
+	Completed	Có	Có	Chưa
+c6e14f0b-a25f-49c1-abdb-70274e351f9f
+qa · r8 · Đã admission
+	Completed	Có	Có	Chưa
+Execution terminal và cleanup không tự xác nhận handoff hoặc test đạt. Running là trạng thái đã lưu, chưa xác minh worker còn hoạt động.
+Hồ sơ review trong journal
+
+Đề xuất phân tích · Đã ghi nhận phê duyệt
+
+Node / Revision đề xuất
+design-review / 6
+Proposal hash
+f725ff9497e1a5b3825c71709f22d6442a8fc76c5dbdd2067009ec3dd672cd6e
+Artifact hash
+3ca6cc12bcf38e533622a571ba58717d2b8b4f89f64f47a885208a0f2468c4ad
+Commit hash
+Không áp dụng cho review phân tích
+
+Hồ sơ này ghi quyết định trong journal; xem Git review để biết phạm vi đối chiếu. Chưa xác minh danh tính owner. Merge vẫn tắt.
+
+Báo cáo Agent
+
+Chỉ thuộc project đang mở. Báo cáo lịch sử và kiểm chứng hiện tại được hiển thị riêng.
+
+Làm mới báo cáo
+Tổng hợp cho owner
+
+Bị chặn · r9 · approval
+
+Preserve exact objective and design baseline
+
+Quyết định owner đã ghi: false · Danh tính owner có chữ ký: false
+
+Output hoàn tất, QA kiểm chứng và quyết định owner là các trạng thái riêng. Merge vẫn tắt.
+
+Báo cáo còn thiếu: 0 · Cleanup còn thiếu: 0 · Hiệu ứng còn chờ: false
+
+AC01 · PASS · AC output is complete and independently checked · c6e14f0b-a25f-49c1-abdb-70274e351f9f
+Worker analyst · Phân tích v22 · completed · Bằng chứng hiện tại hợp lệ
+Designer fixture · Thiết kế v1 · completed · Bằng chứng hiện tại hợp lệ
+Agent fixture · Triển khai v1 · completed · Bằng chứng hiện tại hợp lệ
+Worker tester · Kiểm thử v1 · completed · Bằng chứng hiện tại chưa xác minh
+Lịch sử báo cáo
+Worker analyst · Phân tích v1
+
+Worker analyst · Analysis fixture · Phân tích v1
+6d6825a3-8c3d-4259-a65f-923041484e72 · 71c3941b-479a-4a27-a025-f37f8260dccf
+2026-12-11T15:23:43.185Z · completed
+Bằng chứng hiện tại hợp lệ · 3e43b1edeaa4887b6a2fcafaec5de63851e62c687bb3eb2eaed50e6b07d5532a
+
+Worker analyst · Phân tích v2
+
+Worker analyst · Analysis fixture · Phân tích v2
+6d6825a3-8c3d-4259-a65f-923041484e72 · 71c3941b-479a-4a27-a025-f37f8260dccf
+2026-12-11T15:23:43.196Z · completed
+Bằng chứng hiện tại hợp lệ · b47a2e3f159f0f2b5151e446e336bced60be917e6efe5ee804f500a5f5908e81
+
+Worker analyst · Phân tích v3
+
+Worker analyst · Analysis fixture · Phân tích v3
+6d6825a3-8c3d-4259-a65f-923041484e72 · 71c3941b-479a-4a27-a025-f37f8260dccf
+2026-12-11T15:23:43.208Z · completed
+Bằng chứng hiện tại hợp lệ · 26727e910659f5be627f3622bd94285df13fa578d7f156a2187275ac790182b9
+
+Worker analyst · Phân tích v4
+
+Worker analyst · Analysis fixture · Phân tích v4
+6d6825a3-8c3d-4259-a65f-923041484e72 · 71c3941b-479a-4a27-a025-f37f8260dccf
+2026-12-11T15:23:43.219Z · completed
+Bằng chứng hiện tại hợp lệ · ec3f9ace61153de4666caea23c79a46f73b28782d990c33935436bd96fc02c1c
+
+Worker analyst · Phân tích v5
+
+Worker analyst · Analysis fixture · Phân tích v5
+6d6825a3-8c3d-4259-a65f-923041484e72 · 71c3941b-479a-4a27-a025-f37f8260dccf
+2026-12-11T15:23:43.230Z · completed
+Bằng chứng hiện tại hợp lệ · 799d2e4206fbc7c3768872412ebaa213b324920f2f9c5748090a3128f9d2596c
+
+Worker analyst · Phân tích v6
+
+Worker analyst · Analysis fixture · Phân tích v6
+6d6825a3-8c3d-4259-a65f-923041484e72 · 71c3941b-479a-4a27-a025-f37f8260dccf
+2026-12-11T15:23:43.240Z · completed
+Bằng chứng hiện tại hợp lệ · e3633c7ded9b27ebce81fa54989b6f38ef0e045756534a2c70d6ed3e1400c02e
+
+Worker analyst · Phân tích v7
+
+Worker analyst · Analysis fixture · Phân tích v7
+6d6825a3-8c3d-4259-a65f-923041484e72 · 71c3941b-479a-4a27-a025-f37f8260dccf
+2026-12-11T15:23:43.250Z · completed
+Bằng chứng hiện tại hợp lệ · 08963294b96ae1c96d79d0f6af840453e5c85bc8e2f0b055852e641c319352a9
+
+Worker analyst · Phân tích v8
+
+Worker analyst · Analysis fixture · Phân tích v8
+6d6825a3-8c3d-4259-a65f-923041484e72 · 71c3941b-479a-4a27-a025-f37f8260dccf
+2026-12-11T15:23:43.261Z · completed
+Bằng chứng hiện tại hợp lệ · 305a3d51efe0f71cb13c70c7bb18cc584f40e19717b4a871a6168e1cf0866164
+
+Worker analyst · Phân tích v9
+
+Worker analyst · Analysis fixture · Phân tích v9
+6d6825a3-8c3d-4259-a65f-923041484e72 · 71c3941b-479a-4a27-a025-f37f8260dccf
+2026-12-11T15:23:43.272Z · completed
+Bằng chứng hiện tại hợp lệ · 39df45adebdf6593f6c4f32d5bc3c970d1b4053e28bd214a99ea513765951cda
+
+Worker analyst · Phân tích v10
+
+Worker analyst · Analysis fixture · Phân tích v10
+6d6825a3-8c3d-4259-a65f-923041484e72 · 71c3941b-479a-4a27-a025-f37f8260dccf
+2026-12-11T15:23:43.282Z · completed
+Bằng chứng hiện tại hợp lệ · a0ae80ee3179f0672d4f63e04233e066e30c6bef5c2e56b09a02cb1d00270015
+
+Worker analyst · Phân tích v11
+
+Worker analyst · Analysis fixture · Phân tích v11
+6d6825a3-8c3d-4259-a65f-923041484e72 · 71c3941b-479a-4a27-a025-f37f8260dccf
+2026-12-11T15:23:43.292Z · completed
+Bằng chứng hiện tại hợp lệ · 54211203ba04dad813cb7c5febcc042413a8abdd44327c3afaf8c30a366f345f
+
+Worker analyst · Phân tích v12
+
+Worker analyst · Analysis fixture · Phân tích v12
+6d6825a3-8c3d-4259-a65f-923041484e72 · 71c3941b-479a-4a27-a025-f37f8260dccf
+2026-12-11T15:23:43.302Z · completed
+Bằng chứng hiện tại hợp lệ · 20bd72d8315266a61f573b205d78aac216c6551d50ee489e6a7af529b02bbf4a
+
+Worker analyst · Phân tích v13
+
+Worker analyst · Analysis fixture · Phân tích v13
+6d6825a3-8c3d-4259-a65f-923041484e72 · 71c3941b-479a-4a27-a025-f37f8260dccf
+2026-12-11T15:23:43.312Z · completed
+Bằng chứng hiện tại hợp lệ · 6c7a5008c8efa7e74959ea0f912d6f63b7efce8c7d08da82068354d139bcc7c7
+
+Worker analyst · Phân tích v14
+
+Worker analyst · Analysis fixture · Phân tích v14
+6d6825a3-8c3d-4259-a65f-923041484e72 · 71c3941b-479a-4a27-a025-f37f8260dccf
+2026-12-11T15:23:43.322Z · completed
+Bằng chứng hiện tại hợp lệ · 6703e710baceee10a1580f965f723fe2f03829a6f8d49dfbe8347b1eafdd6f9f
+
+Worker analyst · Phân tích v15
+
+Worker analyst · Analysis fixture · Phân tích v15
+6d6825a3-8c3d-4259-a65f-923041484e72 · 71c3941b-479a-4a27-a025-f37f8260dccf
+2026-12-11T15:23:43.331Z · completed
+Bằng chứng hiện tại hợp lệ · 4954f49d04602ce3328440afe3b2ea119b0e6c8ad6636cfb99856edc5a6fb171
+
+Worker analyst · Phân tích v16
+
+Worker analyst · Analysis fixture · Phân tích v16
+6d6825a3-8c3d-4259-a65f-923041484e72 · 71c3941b-479a-4a27-a025-f37f8260dccf
+2026-12-11T15:23:43.340Z · completed
+Bằng chứng hiện tại hợp lệ · 9c27d4f70832ab9652cddae0e1521564ae77555966ba220a4cf9d35d1f1f0031
+
+Worker analyst · Phân tích v17
+
+Worker analyst · Analysis fixture · Phân tích v17
+6d6825a3-8c3d-4259-a65f-923041484e72 · 71c3941b-479a-4a27-a025-f37f8260dccf
+2026-12-11T15:23:43.351Z · completed
+Bằng chứng hiện tại hợp lệ · 241ca339ffd792e6730887a8b4bb41ac2d84b95e6fb96dbd5911ecb560eab8e8
+
+Worker analyst · Phân tích v18
+
+Worker analyst · Analysis fixture · Phân tích v18
+6d6825a3-8c3d-4259-a65f-923041484e72 · 71c3941b-479a-4a27-a025-f37f8260dccf
+2026-12-11T15:23:43.360Z · completed
+Bằng chứng hiện tại hợp lệ · cdf196de8f28ac3f66ddaee0bdb94649c39aa8dc4590aaed8bb107cd746c215f
+
+Worker analyst · Phân tích v19
+
+Worker analyst · Analysis fixture · Phân tích v19
+6d6825a3-8c3d-4259-a65f-923041484e72 · 71c3941b-479a-4a27-a025-f37f8260dccf
+2026-12-11T15:23:43.368Z · completed
+Bằng chứng hiện tại hợp lệ · f4084f016b65d20116559ac4097ddd0e10e2c88975e4d7e03405a5df19307b39
+
+Worker analyst · Phân tích v20
+
+Worker analyst · Analysis fixture · Phân tích v20
+6d6825a3-8c3d-4259-a65f-923041484e72 · 71c3941b-479a-4a27-a025-f37f8260dccf
+2026-12-11T15:23:43.378Z · completed
+Bằng chứng hiện tại hợp lệ · 23bed50bd2524bf62e39eba25272d80cb0f9257279ba21285eaa48cd77f52b42
+
+Trang trước
+Trang sau
+
+Còn báo cáo ở trang tiếp theo; chưa phải toàn bộ lịch sử.
+
+Chi tiết báo cáo
+Đóng báo cáo
+
+Đang đọc báo cáo…
+
+Bằng chứng thay đổi và kiểm thử
+
+Nguồn: journal · Handoff hiển thị đã đối chiếu liên kết receipt, context, execution và transition. Ref và SHA256 do handoff cung cấp; chưa đọc artifact hoặc xác minh test đạt.
+
+4 handoff · 0 control receipt recovery được tách riêng.
+
+analysis · r1 → r2 · Transition: completed
+design · r4 → r5 · Transition: completed
+development · r7 → r8 · Transition: completed
+qa · r8 → r9 · Transition: completed
+
+Execution completed hoặc receipt có test ref không chứng minh test đã PASS. Chưa xác minh nội dung artifact, danh tính owner hoặc quyền merge. Merge vẫn tắt.
+
+Quyết định phân tích
+
+Không có proposal phân tích đang chờ. Quyết định merge không được mở trong màn hình này.
+
+Ghi quyết định không xác minh nội dung artifact hoặc danh tính owner. Native và merge vẫn tắt.
+
+Preview phục hồi workflow
+
+Chưa có execution bị gián đoạn phù hợp với node hiện tại.
+
+Operator · Reservation chưa launch
+
+Chỉ thu hồi reservation đủ điều kiện; giữ nguyên node, counters, context và quyền. Không tự retry, reset quota hoặc chạy lại agent.
+
+Node hiện tại không phải bước công việc.
+
+Confirmation không chứng minh worker đã dừng. Host phải supervise worker; chưa xác minh OS-stop hoặc danh tính owner. Native và merge vẫn tắt.
+
+Git review
+Chưa khả dụng
+
+Chưa có đề xuất merge gắn commit để đối chiếu.
+
+Chưa xác minh nội dung file, working tree hoặc artifact. Chưa có diff nội dung; merge vẫn tắt.
+
+Trạng thái lưu không biểu thị tiến độ hoặc tình trạng hoạt động hiện tại. Không tự chạy hoặc merge. Quyết định phân tích chỉ qua quyền main đã cấu hình; recovery chỉ preview. Đối soát reservation cần host supervisor.

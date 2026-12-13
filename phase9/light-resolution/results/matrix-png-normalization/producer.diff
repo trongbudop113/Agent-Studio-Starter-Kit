@@ -1,0 +1,14 @@
+--- before
++++ after
+@@ -36,8 +36,9 @@
+   assert.ok(Math.abs(r.width-info.rect.width)<=1&&Math.abs(r.height-info.rect.height)<=1,'SCREENSHOT_LAYOUT_CHANGED');
+   const y=Math.max(0,Math.round(r.y+offset)),h=Math.min(height-offset,r.viewport-y);assert.ok(h>0,'SCREENSHOT_TILE_VISIBLE');
+   const img=(await window.webContents.capturePage({x:Math.round(r.x),y,width,height:h})).resize({width,height:h});
+-  const raw=img.toBitmap();assert.equal(raw.length,width*h*4);raw.copy(bitmap,offset*width*4);
+-  const tilePng=img.toPNG(),tile=consumer+'-'+state+'-tile-'+tiles.length+'.png';writeFileSync(join(out,tile),tilePng);
++  // Compose from decoded retained PNG pixels so ICC conversion matches the independent audit.
++  const tilePng=img.toPNG(),raw=nativeImage.createFromBuffer(tilePng).toBitmap();assert.equal(raw.length,width*h*4);raw.copy(bitmap,offset*width*4);
++  const tile=consumer+'-'+state+'-tile-'+tiles.length+'.png';writeFileSync(join(out,tile),tilePng);
+   tiles.push({offset,height:h,png:tile,pngSha256:createHash('sha256').update(tilePng).digest('hex')});offset+=h;
+  }
+  const png=nativeImage.createFromBitmap(bitmap,{width,height,scaleFactor:1}).toPNG();writeFileSync(join(out,file),png);

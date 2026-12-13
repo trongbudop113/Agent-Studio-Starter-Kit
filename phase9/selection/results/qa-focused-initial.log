@@ -1,0 +1,34 @@
+✖ QA-TS01 selector rejects policy hashes inconsistent with the supplied approved catalog/profile (263.908417ms)
+✔ QA-TS02 inspection validates the durable header even when corrupted selection list is empty (325.773083ms)
+✔ QA-TS03 declared task-aware skill enrollment cannot silently become legacy after task metadata loss (326.941792ms)
+✔ QA-TS04 source reader rejects Proxy/accessor/foreign/oversize content before enrollment without calling getters (313.845584ms)
+✔ QA-TS05 source changes after reservation cannot reach core by raw caller omission or stale prepared input (336.898625ms)
+✔ QA-TS06 asynchronous authority and reader callbacks never grant selection or store a partial run (320.09675ms)
+✔ QA-TS07 facts and policy reject authority extras, sparse data, getters and design baseline omission (284.34125ms)
+✔ QA-TS08 configured evidence requires actual evaluated skill bundle and remains scoped to the same Agent/role/project (478.491708ms)
+✔ QA-TS09 selected exact Agent cannot be replaced by a same-role peer and reader absence cannot fall back (340.935417ms)
+✔ QA-TS10 damaged schema26 trigger is rejected before journal mode or byte changes and managed22 stays blocked (273.245125ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3350.684
+
+✖ failing tests:
+
+test at tests/qa-task-skills.test.ts:6:1
+✖ QA-TS01 selector rejects policy hashes inconsistent with the supplied approved catalog/profile (263.908417ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-task-skills.test.ts:6:371)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }

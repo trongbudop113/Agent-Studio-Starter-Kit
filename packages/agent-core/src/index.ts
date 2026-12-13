@@ -33,6 +33,8 @@ export interface RunInput extends ExecutionContext {
   readonly trust:'trusted-fixture'|'untrusted';
   readonly externalSandboxVerified:boolean;
   readonly signal?:AbortSignal; readonly timeoutMs?:number;
+  /** Trusted host revalidation after asynchronous preparation, before journal/provider admission. */
+  readonly admissionGuard?:()=>boolean;
 }
 function validateInput(input:RunInput):void {
   if(!input || typeof input!=='object')throw new Error('INVALID_RUN_INPUT');
@@ -42,6 +44,7 @@ function validateInput(input:RunInput):void {
     throw new Error('INVALID_RUN_INPUT');
   if(!['trusted-fixture','untrusted'].includes(input.trust) || typeof input.externalSandboxVerified!=='boolean')throw new Error('INVALID_TRUST_POLICY');
   if(input.timeoutMs!==undefined && (!Number.isSafeInteger(input.timeoutMs)||input.timeoutMs<1||input.timeoutMs>3600000))throw new Error('INVALID_DEADLINE');
+  if(input.admissionGuard!==undefined&&typeof input.admissionGuard!=='function')throw Error('INVALID_ADMISSION_GUARD');
   if(input.signal!==undefined && !(input.signal instanceof AbortSignal))throw new Error('INVALID_ABORT_SIGNAL');
   if(input.requiredCapabilities!==undefined && (!Array.isArray(input.requiredCapabilities)||input.requiredCapabilities.some(name=>
     !['streaming','cancel','nativeResume','usage','structuredOutput','sandbox'].includes(name))))throw new Error('INVALID_REQUIRED_CAPABILITIES');
@@ -80,7 +83,7 @@ export class ExecutionService {
       ...(source.controls!==undefined?{controls:normalizeExecutionControls(source.controls)}:{}),
       trust:source.trust,externalSandboxVerified:source.externalSandboxVerified,
       ...(source.requiredCapabilities?{requiredCapabilities:Object.freeze([...source.requiredCapabilities])}:{}),
-      ...(source.signal?{signal:source.signal}:{}),...(source.timeoutMs!==undefined?{timeoutMs:source.timeoutMs}:{})});
+      ...(source.admissionGuard?{admissionGuard:source.admissionGuard}:{}),...(source.signal?{signal:source.signal}:{}),...(source.timeoutMs!==undefined?{timeoutMs:source.timeoutMs}:{})});
     if(this.#active.has(input.executionId))throw new Error('EXECUTION_ALREADY_ACTIVE');
     const context:ExecutionContext={executionId:input.executionId,taskId:input.taskId,projectId:input.projectId,
       agentId:input.agentId,bindingId:input.bindingId,accountId:input.accountId,providerId:input.providerId};
@@ -129,6 +132,7 @@ export class ExecutionService {
       const policy=normalizeExecutionPolicy({trust:input.trust,externalSandboxVerified:input.externalSandboxVerified});requireExecutionPolicy(capabilities,policy);
       if(input.controls)requireExecutionControls(capabilities,input.controls);
       if(input.rulePin&&capabilities.ruleEnforcement!==true)throw new Error('RULE_ENFORCEMENT_UNSUPPORTED');
+      if(input.admissionGuard){const accepted:unknown=input.admissionGuard();if(accepted!==true){if(accepted instanceof Promise)void accepted.catch(()=>{});throw Error('HOST_ADMISSION_REJECTED');}}
       lease=this.#journal.begin(context,capabilities,Math.max(1,Math.ceil(deadlineAt-performance.now())+5000),input.profile,createHash('sha256').update(prepared.input).digest('hex'),input.controls,policy,input.rulePin,prepared.freshContext,input.workflowStep,input.skills);
       if(input.skills&&lease.skills?.hash!==input.skills.pinHash)throw Error('SKILL_ADMISSION_UNSUPPORTED');
       checkDeadline();

@@ -55,5 +55,18 @@ phase7/**/results/**/empty-state/
 phase8/**/results/**/private-profile/
 phase8/**/results/**/empty-state/
 
+# Phase 9 QA keeps review evidence, never transient Electron/browser state.
+phase9/**/results/**/private-profile/
+phase9/**/results/**/empty-state/
+
 # Local preview binaries are deliverable artifacts, never source commits.
 phase7/local-release/artifacts/
+
+# Transient GPU/ICC probe profiles; retain screenshots/manifests outside profiles.
+phase9/**/results/**/diagnostic-profile/
+phase9/**/results/**/normalization-profile/
+
+# Repeated synthetic CLI scratch output from regression; existing tracked evidence remains tracked.
+phase1/results/qa-codex-live-review/synthetic-cancel-tool-*.json
+phase1/results/qa-codex-live-review/synthetic-missing-session-*.json
+phase1/results/qa-codex-live-review/synthetic-resume-tool-*.json

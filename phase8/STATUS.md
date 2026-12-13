@@ -1,4 +1,8 @@
-# Phase 8 — ACTIVE / 8.3A pixel office SCOPED_COMPLETE (controlled environment)
+# Phase 8 — COMPLETE_LOCAL_VERIFIED (controlled development environment)
+
+Ngày2026-12-07: chốt toàn acceptance EXT01–03 trong phạm vi local đã kiểm chứng theo ADR021. Developer/independent916Node và21mode/177Electron PASS; independent417source/30dependency trees unchanged, manual rollback và provider/account rebind giữ identity/progress/pins PASS. Xem [closing report](completion/REPORT.md), [QA acceptance matrix](completion/QA-REPORT.md) và [checkpoint](completion/results/checkpoint.json). Owner conditional instruction cho phép kích hoạt Phase9 sau verdict này; releaseBLOCKED/native+mergeOFF.
+
+Nội dung dưới là lịch sử từng milestone; các mục “còn” ở cuối mô tả thời điểm8.3A, được closing bổ sung như bên trên. Calibration benchmark thực tế, managed25 rollout và real-provider/OS/supervisor/release vẫn là gate trước enablement; không đổi thành PASS.
 
 Owner kích hoạt ngày 2026-12-05 qua ADR019 sau Phase7 COMPLETE_LOCAL_VERIFIED. Nhánh codex/phase-8-agent-capabilities. Release BLOCKED; native/merge OFF.
 

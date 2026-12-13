@@ -1,5 +1,5 @@
 import {createHash} from 'node:crypto';
-export {initialWorkflowSnapshot,transitionWorkflow,verifyWorkflowSnapshot,controlWorkflowRecovery} from './runtime.js';
+export {initialWorkflowSnapshot,transitionWorkflow,verifyWorkflowSnapshot,controlWorkflowRecovery,controlWorkflowHandoff} from './runtime.js';
 export type {WorkflowSnapshot,WorkflowCounters} from './runtime.js';
 import type {Permissions} from '@agent-studio/rule-engine';
 export type Selector=Readonly<{kind:'role';roleId:string}|{kind:'agent';agentId:string}>;

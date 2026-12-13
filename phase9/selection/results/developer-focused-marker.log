@@ -1,0 +1,112 @@
+✔ task skill policy selects role/task/stack fit deterministically and explains optional exclusions without inventing evaluation (275.054458ms)
+✖ four roles including Designer receive exact approved skill subset and verified actual project/system/design context through execution core (289.495541ms)
+✖ Designer cannot enroll without design-system baseline and missing/stale/cross-project source prevents planning (258.007458ms)
+✖ context changes during capability await fail before provider launch and cannot fall back to legacy skill selection (270.487667ms)
+✖ task selection enrollment SQL fault rolls back skill enrollment and all new rows, duplicate enroll cannot rewrite pinned decisions (306.805084ms)
+✖ schema26 reopen retains exact task selection/context, missing reader blocks and older schema readers refuse byte-identically (283.335875ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 1
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1788.318917
+
+✖ failing tests:
+
+test at tests/task-skills.test.ts:3:1
+✖ four roles including Designer receive exact approved skill subset and verified actual project/system/design context through execution core (289.495541ms)
+  Error: RULE_WORKFLOW_MISMATCH
+      at RuleRepository.preview (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/rules.js:134:19)
+      at TaskSkillRepository.permissions (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/task-skills.js:62:71)
+      at TaskSkillRepository.compute (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/task-skills.js:80:244)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/task-skills.js:83:81
+      at Array.map (<anonymous>)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/task-skills.js:83:67
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:338:27)
+      at SQLiteExecutionJournal.taskSkills [as tx] (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:312:116)
+      at TaskSkillRepository.enroll (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/task-skills.js:82:58)
+      at Object.enroll (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/task-skills-helpers.ts:12:53)
+
+test at tests/task-skills.test.ts:4:1
+✖ Designer cannot enroll without design-system baseline and missing/stale/cross-project source prevents planning (258.007458ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /CONTEXT_REQUIRED/. Input:
+  
+  'Error: RULE_WORKFLOW_MISMATCH'
+  
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/task-skills.test.ts:4:359)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: RULE_WORKFLOW_MISMATCH
+        at RuleRepository.preview (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/rules.js:134:19)
+        at TaskSkillRepository.permissions (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/task-skills.js:62:71)
+        at TaskSkillRepository.compute (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/task-skills.js:80:244)
+        at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/task-skills.js:83:81
+        at Array.map (<anonymous>)
+        at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/task-skills.js:83:67
+        at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:338:27)
+        at SQLiteExecutionJournal.taskSkills [as tx] (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:312:116)
+        at TaskSkillRepository.enroll (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/task-skills.js:82:58)
+        at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/task-skills.test.ts:4:377,
+    expected: /CONTEXT_REQUIRED/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests/task-skills.test.ts:5:1
+✖ context changes during capability await fail before provider launch and cannot fall back to legacy skill selection (270.487667ms)
+  Error: RULE_WORKFLOW_MISMATCH
+      at RuleRepository.preview (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/rules.js:134:19)
+      at TaskSkillRepository.permissions (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/task-skills.js:62:71)
+      at TaskSkillRepository.compute (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/task-skills.js:80:244)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/task-skills.js:83:81
+      at Array.map (<anonymous>)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/task-skills.js:83:67
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:338:27)
+      at SQLiteExecutionJournal.taskSkills [as tx] (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:312:116)
+      at TaskSkillRepository.enroll (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/task-skills.js:82:58)
+      at Object.enroll (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/task-skills-helpers.ts:12:53)
+
+test at tests/task-skills.test.ts:6:1
+✖ task selection enrollment SQL fault rolls back skill enrollment and all new rows, duplicate enroll cannot rewrite pinned decisions (306.805084ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /SYNTHETIC_TASK_SKILL_FAULT/. Input:
+  
+  'Error: RULE_WORKFLOW_MISMATCH'
+  
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/task-skills.test.ts:6:417)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: RULE_WORKFLOW_MISMATCH
+        at RuleRepository.preview (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/rules.js:134:19)
+        at TaskSkillRepository.permissions (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/task-skills.js:62:71)
+        at TaskSkillRepository.compute (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/task-skills.js:80:244)
+        at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/task-skills.js:83:81
+        at Array.map (<anonymous>)
+        at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/task-skills.js:83:67
+        at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:338:27)
+        at SQLiteExecutionJournal.taskSkills [as tx] (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:312:116)
+        at TaskSkillRepository.enroll (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/task-skills.js:82:58)
+        at Object.enroll (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/task-skills-helpers.ts:12:53),
+    expected: /SYNTHETIC_TASK_SKILL_FAULT/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests/task-skills.test.ts:7:1
+✖ schema26 reopen retains exact task selection/context, missing reader blocks and older schema readers refuse byte-identically (283.335875ms)
+  Error: RULE_WORKFLOW_MISMATCH
+      at RuleRepository.preview (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/rules.js:134:19)
+      at TaskSkillRepository.permissions (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/task-skills.js:62:71)
+      at TaskSkillRepository.compute (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/task-skills.js:80:244)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/task-skills.js:83:81
+      at Array.map (<anonymous>)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/task-skills.js:83:67
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:338:27)
+      at SQLiteExecutionJournal.taskSkills [as tx] (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:312:116)
+      at TaskSkillRepository.enroll (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/task-skills.js:82:58)
+      at Object.enroll (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/task-skills-helpers.ts:12:53)

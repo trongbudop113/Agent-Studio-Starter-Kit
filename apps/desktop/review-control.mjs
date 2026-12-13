@@ -1,10 +1,11 @@
+import {watchDocument} from './document-lifetime.mjs';
 import {decodeReviewRequest,reviewFailure} from '@agent-studio/studio/review-control';
 import {DOCUMENT_URL} from './policy.mjs';
 /** Main owns confirmation and lifetime. Renderer cannot supply owner authority or approval references. */
 export function createReviewHandler(window,{service,dialogs,now=()=>performance.now()}){
  const contents=window.webContents;let generation=0,busy=false,active;
  const invalidate=()=>{generation++;active?.abort('document');};
- for(const name of ['did-start-navigation','did-navigate-in-page','render-process-gone','destroyed'])contents.on(name,invalidate);window.on('closed',invalidate);
+ watchDocument(window,invalidate);
  const valid=e=>!window.isDestroyed()&&!contents.isDestroyed()&&e?.sender===contents&&e.senderFrame===contents.mainFrame&&e.senderFrame?.url===DOCUMENT_URL;
  return async(event,wire)=>{
   let request;try{if(!valid(event))throw Error();request=decodeReviewRequest(wire);}catch{return reviewFailure(null,'INVALID_REQUEST');}

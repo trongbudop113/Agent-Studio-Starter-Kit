@@ -1,0 +1,52 @@
+✔ QA-VH01 strict offer data rejects getters, proxies, duplicate refs and criterion gaps without cursor writes (636.185708ms)
+✔ QA-VH02 false PASS, swapped evidence kind, cross-project and revision/hash drift are rejected (699.912083ms)
+✔ QA-VH03 private repository cannot finish verified source without verifier and exact source replay rechecks content (629.395458ms)
+✔ QA-VH04 wrong recipient, stale revision and wrong objective cannot create acceptance (688.895541ms)
+✔ QA-VH05 design review rejection delivers to actual designer retry and rejects presumed developer actor (759.089583ms)
+✔ QA-VH06 deletion of declaration, policy, offer or acceptance never falls back to legacy admission (1632.987416ms)
+✔ QA-VH07 source artifact size and canonical policy criterion coverage are enforced before write (372.532417ms)
+✔ QA-VH08 handoff options reject accessors and snapshot callbacks instead of accepting later replacement (296.288458ms)
+✔ QA-VH09 callback reentry cannot write nested decision or launch and outer artifact drift rolls offer back (373.848292ms)
+✔ QA-VH10 no-op schema28 immutability trigger is rejected before journal mutation (298.266834ms)
+✔ QA-VH11 accepted delivery cannot be superseded by new decision after business recipient admission (456.712667ms)
+✔ QA-VH12 recipient preview rejects reader mutation of an earlier-read artifact during materialization (386.904667ms)
+✖ QA-VH13 verifier callback cannot return delivery after changing current member authority (5608.72325ms)
+✔ QA-VH14 artifact text safety denies control, bidi, malformed unicode and credential patterns before offer persistence (376.678416ms)
+✔ QA-VH15 missing or asynchronous host callbacks cannot publish policy or verify actual source (386.194625ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 14
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13701.417917
+
+✖ failing tests:
+
+test at tests/qa-verified-handoff.test.ts:40:1
+✖ QA-VH13 verifier callback cannot return delivery after changing current member authority (5608.72325ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /MEMBER_UNAVAILABLE|AUTHORITY_CHANGED/. Input:
+  
+  'Error: database is locked'
+  
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-verified-handoff.test.ts:40:637)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: database is locked
+        at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:381:18)
+        at StudioRegistry.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:359:81)
+        at StudioRegistry.updateAgent (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/registry.js:94:33)
+        at VerifiedHandoffRepository.verifier (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-verified-handoff.test.ts:40:427)
+        at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/verified-handoff.js:142:89
+        at VerifiedHandoffRepository.invoke (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/verified-handoff.js:86:16)
+        at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/verified-handoff.js:142:71
+        at Array.map (<anonymous>)
+        at VerifiedHandoffRepository.verifyChecks (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/verified-handoff.js:133:75)
+        at VerifiedHandoffRepository.integrity (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/verified-handoff.js:157:71),
+    expected: /MEMBER_UNAVAILABLE|AUTHORITY_CHANGED/,
+    operator: 'throws',
+    diff: 'simple'
+  }

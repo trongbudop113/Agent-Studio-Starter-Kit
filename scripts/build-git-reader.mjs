@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
 if(process.platform!=='darwin')throw Error('GIT_READER_PLATFORM_UNQUALIFIED');
 const source=resolve('packages/studio/native/git-object-reader.c'),directory=resolve('packages/studio/dist/native'),binary=directory+'/git-object-reader';mkdirSync(directory,{recursive:true});
-const result=spawnSync('/usr/bin/clang',['-std=c11','-Wall','-Wextra','-Werror','-O2','-fstack-protector-strong','-D_FORTIFY_SOURCE=2',source,'-o',binary],{env:{PATH:'/usr/bin:/bin',HOME:'/private/tmp'},encoding:'utf8',timeout:30000});
+const result=spawnSync('/usr/bin/clang',['-std=c11','-Wall','-Wextra','-Werror','-O2','-fstack-protector-strong','-D_FORTIFY_SOURCE=2',source,'-o',binary],{env:{PATH:'/usr/bin:/bin',HOME:'/private/tmp',...(process.env.DEVELOPER_DIR==='/Library/Developer/CommandLineTools'?{DEVELOPER_DIR:process.env.DEVELOPER_DIR}:{})},encoding:'utf8',timeout:30000});
 if(result.status!==0){console.error(result.stderr);throw Error('GIT_READER_BUILD_FAILED');}chmodSync(binary,0o700);
 const sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
 writeFileSync(binary+'.manifest.json',JSON.stringify({schema:1,platform:process.platform,arch:process.arch,sourceSha256:sha(source),binarySha256:sha(binary),binary:realpathSync(binary)},null,2)+'\n');console.log('Git descriptor reader built');

@@ -1,0 +1,31 @@
+{
+  "recordedAt": "2026-12-09T15:25:04.930Z",
+  "scenario": "trusted policy callback enrolls legacy route using historical revision0",
+  "declaredPolicyHash": null,
+  "actualRevision": 1,
+  "suppliedRevision": 0,
+  "enrollReturned": false,
+  "enrollError": "HANDOFF_CALLBACK_REENTRY",
+  "orphanRows": 0,
+  "release": "BLOCKED",
+  "native": false,
+  "merge": false
+}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+false !== true
+
+    at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/phase9/handoff/results/repro-enroll-composition.mjs:31:15 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

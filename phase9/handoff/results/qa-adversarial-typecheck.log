@@ -1,0 +1,4 @@
+tests/qa-verified-handoff.test.ts(44,343): error TS2375: Type '{ authorize: HandoffAuthority | undefined; readArtifact: HandoffArtifactReader; verifyCriterion: HandoffCriterionVerifier; }' is not assignable to type '{ authorize?: HandoffAuthority; readArtifact?: HandoffArtifactReader; verifyCriterion?: HandoffCriterionVerifier; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+  Types of property 'authorize' are incompatible.
+    Type 'HandoffAuthority | undefined' is not assignable to type 'HandoffAuthority'.
+      Type 'undefined' is not assignable to type 'HandoffAuthority'.

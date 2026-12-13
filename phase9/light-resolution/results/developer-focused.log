@@ -1,0 +1,43 @@
+✔ QA-CM01 exact synthetic evidence contract covers40applicable+8sourceN/A cells without claiming decoded pixels (1.800375ms)
+✔ QA-CM02 omitted, duplicate or altered target cannot certify a complete four-target matrix (1.29ms)
+✔ QA-CM03 cell omission, duplicate, foreign target and unknown consumer/state deny completeness (0.853334ms)
+✔ QA-CM04 source-unreachableRegistry N/A cannot hide Office evidence or carry a fake screenshot/PASS (1.04275ms)
+✔ QA-CM05 source provenance requires exact consumer source set and current matching digests (0.594875ms)
+✔ QA-CM06 a process failure, worker launch, duplicate commit or extra confirmation cannot be called UI-onlyPASS (0.541833ms)
+✔ QA-CM07 interaction proof must include real keyboard, unknown-effect and old-Agent response fences (0.768333ms)
+✔ QA-CM08 PNG bytes are hash-bound and must have bounded signature/header rather than an unrelated file (0.993625ms)
+✔ QA-CM09 a tiny cropped PNG must not certify the declared full component geometry (0.175833ms)
+✔ QA-CM10 geometry must reject nonnumeric heights, overflow and clipped children (0.8285ms)
+✖ QA-CM11 locale/theme/accessible label cannot be guessed or left stale from another target (1.001375ms)
+✔ QA-CM12 contrast rejects false normal-textPASS and nonfinite typography but retains the declared large-text rule (1.586291ms)
+✔ QA-CM13 Registry operations and enabled refresh during loading/pending are denied (0.682291ms)
+✔ QA-CM14 master token comparison denies contextual padding/radius overrides and crossconsumer font drift (0.762625ms)
+✔ configured schema30 UI resolves rejection atomically, disables accept, replays exact receipt and preserves correction readback (710.64825ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 14
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 826.8535
+
+✖ failing tests:
+
+test at tests/qa-consumer-matrix.test.ts:31:1
+✖ QA-CM11 locale/theme/accessible label cannot be guessed or left stale from another target (1.001375ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-consumer-matrix.test.ts:31:320)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /GEOMETRY/,
+    operator: 'throws',
+    diff: 'simple'
+  }

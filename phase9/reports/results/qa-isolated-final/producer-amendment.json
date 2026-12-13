@@ -1,0 +1,34 @@
+{
+  "kind": "QA_MATRIX_PRODUCER_ONLY",
+  "recordedAt": "2026-12-10T16:05:33.943798+00:00",
+  "path": "tests/consumer-matrix-desktop-smoke.mjs",
+  "before": {
+    "sha256": "5cf8a3c0ce463f043e79a75f05ebd3eced19ed8d70de84079913c2db09a1f031",
+    "size": 14780,
+    "mode": 420
+  },
+  "after": {
+    "sha256": "6f545f070a40fb87f433b71fca1784252a37cc3d0756fca381ce0b9c5df64bc1",
+    "size": 15007,
+    "mode": 420
+  },
+  "reason": "Controlled focus diagnostic confirms Registry forwardTab crosses document boundary; test now uses same CDP ShiftTab-first/Tab-forward in-page path and bounded foreground paint. No product/backend, Node test, legacy GUI or assertion/cap changes.",
+  "originalFailure": "phase9/reports/results/qa-isolated-final/matrix-before-producer-amendment/reproduction.json",
+  "initialFailedCommand": {
+    "name": "consumer-matrix",
+    "command": [
+      "python3",
+      "phase9/consumer-qa/results/run-matrix.py",
+      "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase9/reports/results/qa-isolated-final/consumer-matrix"
+    ],
+    "exitCode": 1
+  },
+  "unchangedScopes": [
+    "apps",
+    "packages",
+    "scripts",
+    "tests/*.test.ts",
+    "tests/office-desktop-smoke.mjs",
+    "all captured drivers except approved producer"
+  ]
+}

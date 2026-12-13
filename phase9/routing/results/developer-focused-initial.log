@@ -1,0 +1,69 @@
+✖ host-approved Designer join routes exact team with reviews, skill/context pins and no automatic dispatch (561.913333ms)
+✖ host-approved backend design skip routes exact team with reviews, skill/context pins and no automatic dispatch (487.483958ms)
+✔ design assessment cannot skip mandatory Designer, missing design context or wrong policy purpose; all writes rollback (296.065417ms)
+✔ SQL failure rolls back graph/run/context/task skill enrollment and exact retry creates only one route (355.290875ms)
+✔ reopen preserves join decision; schema26/default reader refuse schema27 before mutating bytes (337.991333ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 3
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2137.135666
+
+✖ failing tests:
+
+test at tests/team-routing.test.ts:2:34
+✖ host-approved Designer join routes exact team with reviews, skill/context pins and no automatic dispatch (561.913333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + {
+  +   artifactHash: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+  +   commitHash: null,
+  +   decision: 'approved',
+  +   nodeId: 'design-review',
+  +   proposalHash: 'e401577355316ab42a8fb0c4141f951a41d6c545c701b7745082b9184cf29648',
+  +   purpose: 'analysis',
+  +   revision: 6
+  + }
+  - null
+  
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/team-routing.test.ts:2:1713)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { proposalHash: 'e401577355316ab42a8fb0c4141f951a41d6c545c701b7745082b9184cf29648', artifactHash: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', commitHash: null, nodeId: 'design-review', revision: 6, purpose: 'analysis', decision: 'approved' },
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/team-routing.test.ts:2:34
+✖ host-approved backend design skip routes exact team with reviews, skill/context pins and no automatic dispatch (487.483958ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + {
+  +   artifactHash: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+  +   commitHash: null,
+  +   decision: 'approved',
+  +   nodeId: 'analysis-review',
+  +   proposalHash: '189003124f8757746a72fb9cdbe73e4dec40323d3bf8b09acbb29c273692b181',
+  +   purpose: 'analysis',
+  +   revision: 3
+  + }
+  - null
+  
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/team-routing.test.ts:2:1713)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { proposalHash: '189003124f8757746a72fb9cdbe73e4dec40323d3bf8b09acbb29c273692b181', artifactHash: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', commitHash: null, nodeId: 'analysis-review', revision: 3, purpose: 'analysis', decision: 'approved' },
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

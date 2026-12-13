@@ -1,0 +1,110 @@
+TAP version 13
+# Subtest: QA MS01 Flutter packs separate roles, preserve immutable hashes and never grant tools or measured level
+ok 1 - QA MS01 Flutter packs separate roles, preserve immutable hashes and never grant tools or measured level
+  ---
+  duration_ms: 1.5165
+  type: 'test'
+  ...
+# Subtest: QA MS02 Flutter capability publication merges approved old profiles and preserves policy budget fail-closed
+ok 2 - QA MS02 Flutter capability publication merges approved old profiles and preserves policy budget fail-closed
+  ---
+  duration_ms: 387.973125
+  type: 'test'
+  ...
+# Subtest: QA MS03 aliases canonicalize and each active implementation gets only its own writable declaration
+ok 3 - QA MS03 aliases canonicalize and each active implementation gets only its own writable declaration
+  ---
+  duration_ms: 419.020583
+  type: 'test'
+  ...
+# Subtest: QA MS04 secret/traversal/import paths are denied before any source reader call
+not ok 4 - QA MS04 secret/traversal/import paths are denied before any source reader call
+  ---
+  duration_ms: 349.797458
+  type: 'test'
+  location: '/Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-mobile-sources.test.ts:25:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /PATH/. Input:
+    
+    'Error: SOURCE_FILE_SCOPE'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: 'SOURCE_FILE_SCOPE'
+  stack: |-
+    file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/source-bundles.js:81:23
+    Array.map (<anonymous>)
+    file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/source-bundles.js:80:274
+    Array.map (<anonymous>)
+    SourceBundleRepository.materialize (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/source-bundles.js:80:39)
+    file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/source-bundles.js:96:65
+    #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:449:27)
+    SQLiteExecutionJournal.sourceBundles [as tx] (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:421:124)
+    SourceBundleRepository.lock (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/source-bundles.js:54:52)
+    SourceBundleRepository.publish (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/source-bundles.js:94:58)
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-mobile-sources.test.ts:25:420)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: QA MS05 duplicate aliases, feature namespace errors and reference write targets fail before persistence
+ok 5 - QA MS05 duplicate aliases, feature namespace errors and reference write targets fail before persistence
+  ---
+  duration_ms: 385.770875
+  type: 'test'
+  ...
+# Subtest: QA MS06 physical source aliases and readOnly downgrade are denied before file materialization
+ok 6 - QA MS06 physical source aliases and readOnly downgrade are denied before file materialization
+  ---
+  duration_ms: 422.067375
+  type: 'test'
+  ...
+# Subtest: QA MS07 revoked grants, changed identities and selected donor content invalidate a pinned reference
+ok 7 - QA MS07 revoked grants, changed identities and selected donor content invalidate a pinned reference
+  ---
+  duration_ms: 408.390708
+  type: 'test'
+  ...
+# Subtest: QA MS08 callback content drift rolls back bundle publication and oversized context never truncates
+ok 8 - QA MS08 callback content drift rolls back bundle publication and oversized context never truncates
+  ---
+  duration_ms: 427.14075
+  type: 'test'
+  ...
+# Subtest: QA MS09 source bundle context reaches actual core input and changed donor fences planned admission
+ok 9 - QA MS09 source bundle context reaches actual core input and changed donor fences planned admission
+  ---
+  duration_ms: 516.901042
+  type: 'test'
+  ...
+# Subtest: QA MS10 source namespace goal and context kind cannot replace requirements/system design
+ok 10 - QA MS10 source namespace goal and context kind cannot replace requirements/system design
+  ---
+  duration_ms: 381.670375
+  type: 'test'
+  ...
+# Subtest: QA MS11 source bundle hash and read-only projections persist across journal reopen
+ok 11 - QA MS11 source bundle hash and read-only projections persist across journal reopen
+  ---
+  duration_ms: 469.130167
+  type: 'test'
+  ...
+# Subtest: QA MS12 stale second profile rolls back catalog and first profile in atomic Flutter publication
+ok 12 - QA MS12 stale second profile rolls back catalog and first profile in atomic Flutter publication
+  ---
+  duration_ms: 421.220333
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 11
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4683.749375

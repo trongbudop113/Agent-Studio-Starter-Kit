@@ -1,0 +1,53 @@
+✔ complete direct and nested consumer matrix pins actual mapping, baseline and independent evidence (7.978833ms)
+✔ app pending pins do not auto-upgrade; explicit baseline migration and approved rollback preserve exact versions (1.928834ms)
+✔ actual static scanner finds orphan views, aliases/reexports/nested imports, and source changes invalidate inventory (109.300291ms)
+✖ actual JSX build and SSR propagate one shared master update to both screens including nested variant (48.75225ms)
+✔ actual repository master inventory covers both Office and Registry through shared implementation (51.362083ms)
+✔ real fake-core source handoff requires current design report; accepted delivery persists across reopen and blocks stale design (452.074125ms)
+✔ QA-DC01 full nested consumers and matrix return frozen attributable report (8.186ms)
+✔ QA-DC02 project/generation/source drift and malformed retained contents fail closed (2.994625ms)
+✔ QA-DC03 missing nested consumer and missing master mapping cannot be approved as complete (1.0325ms)
+✔ QA-DC04 every discovered screen/app must be in contract even an orphan screen (0.264791ms)
+✔ QA-DC05 matrix missing/duplicate/foreign context never becomes PASS (1.196708ms)
+✔ QA-DC06 visual-only evidence and independent verdict disagreement are rejected (0.765333ms)
+✔ QA-DC07 NOT_RUN/BLOCKED and actual FAIL are preserved separately (0.73325ms)
+✔ QA-DC08 not-applicable requires exact approved exception and evidence (1.506834ms)
+✔ QA-DC09 pinned old app/pending migration blocks global sync and invalid target is denied (1.046083ms)
+✔ QA-DC10 callback options snapshot functions and reject getter/async authority (0.528833ms)
+✔ QA-DC11 nested callback invocation is fenced without poisoning subsequent verify (0.582833ms)
+✔ QA-DC12 inventory changes during evidence verification cannot issue receipt (0.34425ms)
+✔ QA-DC13 strict contract data rejects accessors/proxies/sparse arrays without execution (0.21225ms)
+✔ QA-DC14 criterion binds exact current report and run/execution/project/requirements (1.307542ms)
+✔ QA-DC15 actual AST scan finds nested/orphan screens and flags unsupported modules/symlinks (7.591125ms)
+✔ QA-DC16 evidence changed after earlier cell verification cannot produce global PASS (0.33225ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 21
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 758.196333
+
+✖ failing tests:
+
+test at tests/design-consistency.test.ts:29:1
+✖ actual JSX build and SSR propagate one shared master update to both screens including nested variant (48.75225ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 3
+  
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/design-consistency.test.ts:47:234)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 3,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

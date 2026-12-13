@@ -1,0 +1,100 @@
+✖ task skill policy selects role/task/stack fit deterministically and explains optional exclusions without inventing evaluation (218.208458ms)
+✖ four roles including Designer receive exact approved skill subset and verified actual project/system/design context through execution core (242.186125ms)
+✖ Designer cannot enroll without design-system baseline and missing/stale/cross-project source prevents planning (264.042625ms)
+✖ context changes during capability await fail before provider launch and cannot fall back to legacy skill selection (243.270792ms)
+✖ task selection enrollment SQL fault rolls back skill enrollment and all new rows, duplicate enroll cannot rewrite pinned decisions (209.966416ms)
+✖ schema26 reopen retains exact task selection/context, missing reader blocks and older schema readers refuse byte-identically (227.270875ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 0
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1570.404959
+
+✖ failing tests:
+
+test at tests/task-skills.test.ts:2:1
+✖ task skill policy selects role/task/stack fit deterministically and explains optional exclusions without inventing evaluation (218.208458ms)
+  Error: WORKFLOW_REQUIRED_ROUTE_MISSING
+      at validateWorkflow (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/workflow-engine/dist/index.js:104:19)
+      at createWorkflowVersion (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/workflow-engine/dist/index.js:134:139)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:46:29
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:338:27)
+      at WorkflowRepository.tx (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:309:86)
+      at WorkflowRepository.publish (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:45:21)
+      at taskSkillsFixture (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/task-skills-helpers.ts:8:35)
+      at async TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/task-skills.test.ts:2:152)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at tests/task-skills.test.ts:3:1
+✖ four roles including Designer receive exact approved skill subset and verified actual project/system/design context through execution core (242.186125ms)
+  Error: WORKFLOW_REQUIRED_ROUTE_MISSING
+      at validateWorkflow (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/workflow-engine/dist/index.js:104:19)
+      at createWorkflowVersion (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/workflow-engine/dist/index.js:134:139)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:46:29
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:338:27)
+      at WorkflowRepository.tx (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:309:86)
+      at WorkflowRepository.publish (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:45:21)
+      at taskSkillsFixture (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/task-skills-helpers.ts:8:35)
+      at async TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/task-skills.test.ts:3:165)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/task-skills.test.ts:4:1
+✖ Designer cannot enroll without design-system baseline and missing/stale/cross-project source prevents planning (264.042625ms)
+  Error: WORKFLOW_REQUIRED_ROUTE_MISSING
+      at validateWorkflow (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/workflow-engine/dist/index.js:104:19)
+      at createWorkflowVersion (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/workflow-engine/dist/index.js:134:139)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:46:29
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:338:27)
+      at WorkflowRepository.tx (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:309:86)
+      at WorkflowRepository.publish (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:45:21)
+      at taskSkillsFixture (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/task-skills-helpers.ts:8:35)
+      at async TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/task-skills.test.ts:4:137)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/task-skills.test.ts:5:1
+✖ context changes during capability await fail before provider launch and cannot fall back to legacy skill selection (243.270792ms)
+  Error: WORKFLOW_REQUIRED_ROUTE_MISSING
+      at validateWorkflow (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/workflow-engine/dist/index.js:104:19)
+      at createWorkflowVersion (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/workflow-engine/dist/index.js:134:139)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:46:29
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:338:27)
+      at WorkflowRepository.tx (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:309:86)
+      at WorkflowRepository.publish (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:45:21)
+      at taskSkillsFixture (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/task-skills-helpers.ts:8:35)
+      at async TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/task-skills.test.ts:5:141)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/task-skills.test.ts:6:1
+✖ task selection enrollment SQL fault rolls back skill enrollment and all new rows, duplicate enroll cannot rewrite pinned decisions (209.966416ms)
+  Error: WORKFLOW_REQUIRED_ROUTE_MISSING
+      at validateWorkflow (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/workflow-engine/dist/index.js:104:19)
+      at createWorkflowVersion (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/workflow-engine/dist/index.js:134:139)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:46:29
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:338:27)
+      at WorkflowRepository.tx (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:309:86)
+      at WorkflowRepository.publish (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:45:21)
+      at taskSkillsFixture (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/task-skills-helpers.ts:8:35)
+      at async TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/task-skills.test.ts:6:157)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/task-skills.test.ts:7:1
+✖ schema26 reopen retains exact task selection/context, missing reader blocks and older schema readers refuse byte-identically (227.270875ms)
+  Error: WORKFLOW_REQUIRED_ROUTE_MISSING
+      at validateWorkflow (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/workflow-engine/dist/index.js:104:19)
+      at createWorkflowVersion (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/workflow-engine/dist/index.js:134:139)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:46:29
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:338:27)
+      at WorkflowRepository.tx (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:309:86)
+      at WorkflowRepository.publish (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:45:21)
+      at taskSkillsFixture (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/task-skills-helpers.ts:8:35)
+      at async TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/task-skills.test.ts:7:151)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

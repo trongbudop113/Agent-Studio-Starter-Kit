@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "electron": "45.6.1",
+  "node": "24.23.0",
+  "dialogAnswers": "main-only synthetic callbacks; native human dialog interaction not qualified",
+  "checks": [
+    "actual unregistered UI, bounded bridge and picker cancellation leave journal empty",
+    "outside approved root rejected before confirmation without path disclosure",
+    "native confirmation cancel records nothing",
+    "foreign webContents cannot open registration dialog through real preload IPC",
+    "same URL document reload during confirmation discards old registration",
+    "directory replaced during confirmation cannot register new inode",
+    "confirmed exact directory registration refreshes UI and persists across service restart",
+    "persisted metadata cannot restore revoked root grant after restart"
+  ]
+}

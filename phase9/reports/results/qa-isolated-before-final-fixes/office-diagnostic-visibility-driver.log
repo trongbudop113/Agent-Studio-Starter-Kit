@@ -1,0 +1,91 @@
+esponse after leaving office cannot overwrite current snapshot or selected identity
+QA_DIAG_JS_START 60 document.querySelector(".refresh-office").click()
+QA_DIAG_JS_END 60
+QA_DIAG_JS_START 61 document.querySelector(".nav-tasks").click()
+QA_DIAG_JS_END 61
+QA_DIAG_JS_START 62 !document.querySelector("header button").disabled
+QA_DIAG_JS_END 62
+QA_DIAG_JS_START 63 !document.querySelector("header button").disabled
+QA_DIAG_JS_END 63
+QA_DIAG_JS_START 64 document.querySelector(".nav-dashboard").click()
+QA_DIAG_JS_END 64
+QA_DIAG_JS_START 65 document.querySelectorAll(".office-agent").length===4&&!document.querySelector(".refresh-office").disabled&&!d
+QA_DIAG_JS_END 65
+QA_DIAG_JS_START 66 document.querySelectorAll(".office-agent").length===4&&!document.querySelector(".refresh-office").disabled&&!d
+QA_DIAG_JS_END 66
+QA_DIAG_JS_START 67 document.querySelector("[data-agent-id=\"eec11250-8c13-4709-b3a1-d68d6c3eae52\"]").textContent.includes("Lates
+QA_DIAG_JS_END 67
+QA_DIAG_CHECK_END late response after leaving office cannot overwrite current snapshot or selected identity
+QA_DIAG_CHECK_START confirmed office assignment persists exactly the chosen Agent, with no launch or quota/account rotation
+QA_DIAG_JS_START 68 document.querySelector("[data-agent-id=\"eec11250-8c13-4709-b3a1-d68d6c3eae52\"] .office-select-agent").click(
+QA_DIAG_JS_END 68
+QA_DIAG_JS_START 69 document.getElementById("solo-agent")?.value==="eec11250-8c13-4709-b3a1-d68d6c3eae52"&&!document.querySelector
+QA_DIAG_JS_END 69
+QA_DIAG_JS_START 70 document.getElementById("solo-agent")?.value==="eec11250-8c13-4709-b3a1-d68d6c3eae52"&&!document.querySelector
+QA_DIAG_JS_END 70
+QA_DIAG_JS_START 71 (()=>{for(const [id,value] of [["solo-title","Office assigned task"],["solo-requirements","<b>Literal office r
+QA_DIAG_JS_END 71
+QA_DIAG_JS_START 72 !document.querySelector(".create-solo-task").disabled
+QA_DIAG_JS_END 72
+QA_DIAG_JS_START 73 document.querySelector(".create-solo-task").click()
+QA_DIAG_JS_END 73
+QA_DIAG_JS_START 74 !!document.querySelector(".solo-task-mode")
+QA_DIAG_JS_END 74
+QA_DIAG_JS_START 75 !!document.querySelector(".solo-task-mode")
+QA_DIAG_JS_END 75
+QA_DIAG_JS_START 76 document.querySelector(".nav-dashboard").click()
+QA_DIAG_JS_END 76
+QA_DIAG_JS_START 77 document.querySelectorAll(".office-agent").length===4&&!document.querySelector(".refresh-office").disabled&&!d
+QA_DIAG_JS_END 77
+QA_DIAG_JS_START 78 document.querySelectorAll(".office-agent").length===4&&!document.querySelector(".refresh-office").disabled&&!d
+QA_DIAG_JS_END 78
+QA_DIAG_JS_START 79 document.querySelector("[data-agent-id=\"eec11250-8c13-4709-b3a1-d68d6c3eae52\"] .office-select-agent").click(
+QA_DIAG_JS_END 79
+QA_DIAG_JS_START 80 document.getElementById("solo-agent")?.value==="eec11250-8c13-4709-b3a1-d68d6c3eae52"&&!document.querySelector
+QA_DIAG_JS_END 80
+QA_DIAG_JS_START 81 document.getElementById("solo-agent")?.value==="eec11250-8c13-4709-b3a1-d68d6c3eae52"&&!document.querySelector
+QA_DIAG_JS_END 81
+QA_DIAG_JS_START 82 document.querySelector(".office-detail").scrollIntoView()
+QA_DIAG_JS_END 82
+QA_DIAG_JS_START 83 new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r())))
+QA_DIAG_VISIBILITY {"visible":true,"focused":true,"minimized":false,"appHidden":false,"renderer":{"visibility":"visible","focus":true,"width":1100,"height":728}}
+QA_DIAG_JS_END 83
+QA_DIAG_CHECK_END confirmed office assignment persists exactly the chosen Agent, with no launch or quota/account rotation
+QA_DIAG_CHECK_START rename/role change and reopen retain character identity, while compact English room/list remain readable without animation
+QA_DIAG_JS_START 84 getComputedStyle(document.querySelector("[data-agent-id=\"eec11250-8c13-4709-b3a1-d68d6c3eae52\"] .office-char
+QA_DIAG_JS_END 84
+QA_DIAG_JS_START 85 document.querySelector(".refresh-office").click()
+QA_DIAG_JS_END 85
+QA_DIAG_JS_START 86 !document.querySelector(".refresh-office").disabled&&!document.querySelector(".office-stale")
+QA_DIAG_JS_END 86
+QA_DIAG_JS_START 87 !document.querySelector(".refresh-office").disabled&&!document.querySelector(".office-stale")
+QA_DIAG_JS_END 87
+QA_DIAG_JS_START 88 getComputedStyle(document.querySelector("[data-agent-id=\"eec11250-8c13-4709-b3a1-d68d6c3eae52\"] .office-char
+QA_DIAG_JS_END 88
+QA_DIAG_JS_START 89 !!window.agentStudio.readOffice&&!document.querySelector("header button").disabled
+QA_DIAG_JS_END 89
+QA_DIAG_JS_START 90 !!window.agentStudio.readOffice&&!document.querySelector("header button").disabled
+QA_DIAG_JS_END 90
+QA_DIAG_JS_START 91 document.querySelector(".nav-dashboard").click()
+QA_DIAG_JS_END 91
+QA_DIAG_JS_START 92 document.querySelectorAll(".office-agent").length===4&&!document.querySelector(".refresh-office").disabled&&!d
+QA_DIAG_JS_END 92
+QA_DIAG_JS_START 93 document.querySelectorAll(".office-agent").length===4&&!document.querySelector(".refresh-office").disabled&&!d
+QA_DIAG_JS_END 93
+QA_DIAG_JS_START 94 document.querySelector("[data-agent-id=\"eec11250-8c13-4709-b3a1-d68d6c3eae52\"]").textContent.includes("Persi
+QA_DIAG_JS_END 94
+QA_DIAG_JS_START 95 (()=>{const e=document.querySelector(".language-choice");e.value="en";e.dispatchEvent(new Event("change",{bubb
+QA_DIAG_JS_END 95
+QA_DIAG_JS_START 96 document.querySelector(".office-view h1").textContent==="Office"
+QA_DIAG_JS_END 96
+QA_DIAG_JS_START 97 document.documentElement.scrollWidth<=window.innerWidth
+QA_DIAG_JS_END 97
+QA_DIAG_JS_START 98 document.querySelector(".office-list-toggle").click()
+QA_DIAG_JS_END 98
+QA_DIAG_JS_START 99 getComputedStyle(document.querySelector(".office-character")).animationName
+QA_DIAG_JS_END 99
+QA_DIAG_JS_START 100 new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r())))
+QA_DIAG_VISIBILITY {"visible":true,"focused":true,"minimized":false,"appHidden":false,"renderer":{"visibility":"visible","focus":true,"width":820,"height":680}}
+QA_DIAG_JS_END 100
+QA_DIAG_CHECK_END rename/role change and reopen retain character identity, while compact English room/list remain readable without animation
+

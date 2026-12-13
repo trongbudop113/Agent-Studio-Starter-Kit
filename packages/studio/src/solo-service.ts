@@ -1,17 +1,17 @@
 /** Main-only. Native-confirmed grants never leave this module. */
 import {createHash,randomUUID} from 'node:crypto';import {types} from 'node:util';
-import {SQLiteExecutionJournal} from '@agent-studio/database';import type {SoloCreate,SkillMutation} from '@agent-studio/database';
+import {SQLiteExecutionJournal} from '@agent-studio/database';import type {SoloCreate,SkillMutation,SoloAuthority,SkillAuthority} from '@agent-studio/database';
 import {canonicalTaskRequirements,normalizeTaskDefinition} from '@agent-studio/database/task-definition';
 import type {StudioProjectHost} from './projects.js';import {normalizeSoloRequest,normalizeSoloTask,normalizeSoloChoices,soloRecord} from './solo-ui.js';import type {SoloRequest,SoloChoice,SoloTask} from './solo-ui.js';
 const definition=(r:SoloRequest)=>normalizeTaskDefinition({title:r.title,requirements:r.requirements,acceptanceCriteria:r.acceptanceCriteria});
 const hash=(v:unknown)=>createHash('sha256').update(JSON.stringify(v)).digest('hex');const bytes=(s:string)=>createHash('sha256').update(s).digest('hex');
 function freeze<T>(v:T):T{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;}
-export function openSoloDesktopState(directory:string,options:Readonly<{mode?:string;packaged:boolean}>){
+export function openSoloDesktopState(directory:string,options:Readonly<{mode?:string;packaged:boolean}>,operationAuthorities?:Readonly<{solo:SoloAuthority;skills:SkillAuthority}>){
  if(options.mode!==undefined&&options.mode!=='development')throw Error('SOLO_DESKTOP_CONFIG_INVALID');if(options.mode!==undefined&&options.packaged)throw Error('SOLO_PACKAGED_DISABLED');
  if(options.mode===undefined)return Object.freeze({journal:new SQLiteExecutionJournal(directory),host:undefined});
  let grant:ReturnType<NonNullable<SQLiteExecutionJournal['solo']>['approvalPlan']>|undefined,approvalRef='',remaining=0;
  const take=(kind:'create'|'enroll',plan:unknown)=>{if(!grant||remaining!==(kind==='create'?2:1))return null;const expected=kind==='create'?grant.create:grant.enroll;if(JSON.stringify(plan)!==JSON.stringify(expected))return null;remaining--;return {approvalRef};};
- const journal=new SQLiteExecutionJournal(directory,{skills:{authorize:(plan:SkillMutation)=>plan.kind==='enroll'?take('enroll',plan):null},solo:{authorize:plan=>plan.kind==='create'?take('create',plan):null}});
+ const journal=new SQLiteExecutionJournal(directory,{skills:{authorize:(plan:SkillMutation)=>plan.kind==='enroll'?(grant?take('enroll',plan):operationAuthorities?.skills(plan)??null):null},evaluation:{},solo:{authorize:plan=>plan.kind==='create'?take('create',plan):plan.kind==='handoff'?operationAuthorities?.solo(plan)??null:null}});
  const host=Object.freeze({usesJournal:(value:SQLiteExecutionJournal)=>value===journal,commit(source:SoloCreate,ref:string,beforeCommit:()=>boolean){if(grant)throw Error('SOLO_DESKTOP_BUSY');grant=journal.solo!.approvalPlan(source,ref);approvalRef=ref;remaining=2;try{const result=journal.solo!.create(source,beforeCommit);if(remaining!==0)throw Error('SOLO_DESKTOP_GRANT_INCOMPLETE');return result;}finally{grant=undefined;approvalRef='';remaining=0;}}});return Object.freeze({journal,host});
 }
 export type SoloDesktopHost=NonNullable<ReturnType<typeof openSoloDesktopState>['host']>;

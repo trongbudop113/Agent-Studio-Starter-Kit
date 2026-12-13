@@ -10,11 +10,11 @@ export type UnlaunchedSupervisor=(plan:UnlaunchedStepPlan,signal:AbortSignal)=>P
 export class WorkflowCoordinator {
  constructor(private readonly journal:SQLiteExecutionJournal,private readonly manager:AccountManager){if(!manager.usesJournal(journal))throw Error('WORKFLOW_JOURNAL_MISMATCH');}
  usesJournal(journal:SQLiteExecutionJournal):boolean{return this.journal===journal;}
- async *execute(source:WorkflowStep,request:string,signal?:AbortSignal):AsyncGenerator<AgentEvent>{
+ async *execute(source:WorkflowStep,request:string,signal?:AbortSignal,admissionGuard?:()=>boolean):AsyncGenerator<AgentEvent>{
   const step=this.journal.workflows.step(source.executionId);if(step.stepHash!==source.stepHash||createHash('sha256').update(request).digest('hex')!==step.requestHash)throw Error('WORKFLOW_STEP_MISMATCH');
   this.journal.workflows.assertStepUnreconciled(step.executionId);
   const input=this.journal.workflows.stepInput(step.runId,request,step.executionId);
-  for await(const event of this.manager.execute({executionId:step.executionId,taskId:step.taskId,projectId:step.projectId,agentId:step.agentId,input,...(step.skills?{skills:step.skills}:{}),rulePin:step.rulePin,workflowStep:{executionId:step.executionId,stepHash:step.stepHash},controls:step.controls,trust:step.policy.trust,externalSandboxVerified:step.policy.externalSandboxVerified,...(signal?{signal}:{})}))yield event;
+  for await(const event of this.manager.execute({executionId:step.executionId,taskId:step.taskId,projectId:step.projectId,agentId:step.agentId,input,...(step.skills?{skills:step.skills}:{}),rulePin:step.rulePin,workflowStep:{executionId:step.executionId,stepHash:step.stepHash},controls:step.controls,trust:step.policy.trust,externalSandboxVerified:step.policy.externalSandboxVerified,...(admissionGuard?{admissionGuard}:{}),...(signal?{signal}:{})}))yield event;
   if(await this.manager.confirmExecutionIdle(step.executionId))this.journal.workflows.confirmStepCleanup(step.executionId,'local-'+step.executionId);
  }
  finish(runId:string,revision:number,handoff:Omit<WorkflowHandoff,'cleanupRef'>):WorkflowRun{

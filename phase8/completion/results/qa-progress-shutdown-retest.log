@@ -1,0 +1,40 @@
+✔ QA-AP01 project filter excludes foreign corrupted evaluation attempts before decoding (249.271375ms)
+✔ QA-AP02 history rejects coherently rehashed false result instead of publishing a measured level (256.509375ms)
+✔ QA-AP03 skill history excludes foreign corruption and rejects current-project pin mismatch (240.784667ms)
+✔ QA-AP04 approved operation plan is revoked by project authority change before commit (234.500292ms)
+✔ QA-AP05 background finish failure remains reconcilable and cannot restart completed execution (215.077875ms)
+✖ QA-AP06 progress DTO never accepts measured level without evaluated evidence (187.176ms)
+✖ QA-AP07 shutdown drains a pending first event and forbids late success after returning (206.06675ms)
+(node:3724) PromiseRejectionHandledWarning: Promise rejection was handled asynchronously (rejection id: 2)
+(Use `node --trace-warnings ...` to show where the warning was created)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1678.189208
+
+✖ failing tests:
+
+test at tests/qa-agent-progress.test.ts:84:1
+✖ QA-AP06 progress DTO never accepts measured level without evaluated evidence (187.176ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-agent-progress.test.ts:89:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests/qa-agent-progress.test.ts:93:1
+✖ QA-AP07 shutdown drains a pending first event and forbids late success after returning (206.06675ms)
+  Error: SOLO_EXECUTION_NO_EVENT
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/studio/dist/solo-workflow-host.js:55:35
+      at async Promise.all (index 0)
+      at async Object.shutdown (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/studio/dist/solo-workflow-host.js:87:11)

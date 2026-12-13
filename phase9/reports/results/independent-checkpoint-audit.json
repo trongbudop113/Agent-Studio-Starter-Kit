@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "recordedAt": "2026-12-10T16:10:27.691884+00:00",
+  "reviewer": "/root/phase93_qa",
+  "checkpoint": "phase9/reports/results/checkpoint.json",
+  "checkpointSha256": "0ea32a39a0a7179ecb399d0fcb1f2a8b288507b76b1304d38b82a4fc42634d5a",
+  "hashCounts": {
+    "sourceHashes": 517,
+    "artifactHashes": 779,
+    "requirementsHashes": 30
+  },
+  "parentCheckpoint": "phase9/consumer-qa/results/checkpoint.json",
+  "parentSha256": "f2f1fe88e4f987f41fad8869f35e584862def7545f640b8be8faad9dbb066af4",
+  "independentFrozenSourceFiles": 453,
+  "dependencyTrees": 30,
+  "testFiles": 126,
+  "nodeTests": 1042,
+  "focusedIncludedInFull": 18,
+  "electronModes": 21,
+  "electronAssertions": 177,
+  "inheritedConsumerMatrix": {
+    "targets": 4,
+    "passed": 40,
+    "notApplicable": 8,
+    "decodedPngs": 40,
+    "rawTiles": 56
+  },
+  "localMarkdownLinksChecked": 264,
+  "brokenLinks": [],
+  "frozenMetadataRecheckedAfterClosure": true,
+  "dependenciesRecheckedAfterClosure": true,
+  "sourceAndArtifactHashesMatch": true,
+  "runtimeAndNodeTestsChanged": false,
+  "sourceUnchangedFromInitialCheck": false,
+  "approvedQAMatrixProducerAmendment": {
+    "kind": "QA_MATRIX_PRODUCER_ONLY",
+    "recordedAt": "2026-12-10T16:05:33.943798+00:00",
+    "path": "tests/consumer-matrix-desktop-smoke.mjs",
+    "before": {
+      "sha256": "5cf8a3c0ce463f043e79a75f05ebd3eced19ed8d70de84079913c2db09a1f031",
+      "size": 14780,
+      "mode": 420
+    },
+    "after": {
+      "sha256": "6f545f070a40fb87f433b71fca1784252a37cc3d0756fca381ce0b9c5df64bc1",
+      "size": 15007,
+      "mode": 420
+    },
+    "reason": "Controlled focus diagnostic confirms Registry forwardTab crosses document boundary; test now uses same CDP ShiftTab-first/Tab-forward in-page path and bounded foreground paint. No product/backend, Node test, legacy GUI or assertion/cap changes.",
+    "originalFailure": "phase9/reports/results/qa-isolated-final/matrix-before-producer-amendment/reproduction.json",
+    "initialFailedCommand": {
+      "name": "consumer-matrix",
+      "command": [
+        "python3",
+        "phase9/consumer-qa/results/run-matrix.py",
+        "/Users/trongluu/Work/Agent-Studio-Starter-Kit/phase9/reports/results/qa-isolated-final/consumer-matrix"
+      ],
+      "exitCode": 1
+    },
+    "unchangedScopes": [
+      "apps",
+      "packages",
+      "scripts",
+      "tests/*.test.ts",
+      "tests/office-desktop-smoke.mjs",
+      "all captured drivers except approved producer"
+    ]
+  },
+  "sourceMetadataVerifiedAfterAmendment": true,
+  "scope": "Backend schema29 reports; no reportUI29/fullPhase9/provider/OS/owner qualification",
+  "release": "BLOCKED",
+  "native": false,
+  "merge": false
+}

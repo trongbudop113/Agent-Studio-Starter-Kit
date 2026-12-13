@@ -1,0 +1,128 @@
+TAP version 13
+# Subtest: QA SG01 unsafe paths and extra authority fail before consent or helper invocation
+ok 1 - QA SG01 unsafe paths and extra authority fail before consent or helper invocation
+  ---
+  duration_ms: 382.632291
+  type: 'test'
+  ...
+# Subtest: QA SG02 approved selected real bytes are immutable text projections and metadata-only draft validation never invokes helper
+ok 2 - QA SG02 approved selected real bytes are immutable text projections and metadata-only draft validation never invokes helper
+  ---
+  duration_ms: 412.969542
+  type: 'test'
+  ...
+# Subtest: QA SG03 actual descriptor helper denies leaf symlink, hardlink and FIFO without output or blocking
+ok 3 - QA SG03 actual descriptor helper denies leaf symlink, hardlink and FIFO without output or blocking
+  ---
+  duration_ms: 332.98875
+  type: 'test'
+  ...
+# Subtest: QA SG04 intermediate symlink and writable directory/file are denied even with matching approved bytes
+ok 4 - QA SG04 intermediate symlink and writable directory/file are denied even with matching approved bytes
+  ---
+  duration_ms: 323.768292
+  type: 'test'
+  ...
+# Subtest: QA SG05 registered project inode replacement cannot adopt an identically named project and file
+ok 5 - QA SG05 registered project inode replacement cannot adopt an identically named project and file
+  ---
+  duration_ms: 314.068375
+  type: 'test'
+  ...
+# Subtest: QA SG06 invalid UTF8, NUL, synthetic sensitive text and bounds never return a text projection
+ok 6 - QA SG06 invalid UTF8, NUL, synthetic sensitive text and bounds never return a text projection
+  ---
+  duration_ms: 332.89275
+  type: 'test'
+  ...
+# Subtest: QA SG07 consent binds exact project/ref/path/revision and rejects async callbacks before helper
+ok 7 - QA SG07 consent binds exact project/ref/path/revision and rejects async callbacks before helper
+  ---
+  duration_ms: 316.042
+  type: 'test'
+  ...
+# Subtest: QA SG08 source mutation inside final consent callback is caught by the second actual descriptor read
+ok 8 - QA SG08 source mutation inside final consent callback is caught by the second actual descriptor read
+  ---
+  duration_ms: 315.024625
+  type: 'test'
+  ...
+# Subtest: QA SG09 consent revision drift and revocation deny current reads and do not create source publication
+ok 9 - QA SG09 consent revision drift and revocation deny current reads and do not create source publication
+  ---
+  duration_ms: 426.731583
+  type: 'test'
+  ...
+# Subtest: QA SG10 helper location is excluded from every approved root and tampered helper cannot run
+ok 10 - QA SG10 helper location is excluded from every approved root and tampered helper cannot run
+  ---
+  duration_ms: 374.7525
+  type: 'test'
+  ...
+# Subtest: QA SG11 partial output, stderr, timeout and oversize transport fail closed with zero automatic retry
+ok 11 - QA SG11 partial output, stderr, timeout and oversize transport fail closed with zero automatic retry
+  ---
+  duration_ms: 413.593791
+  type: 'test'
+  ...
+# Subtest: QA SG12 real source drift after SourceService prepare rolls back, while historical receipt never renews file consent
+not ok 12 - QA SG12 real source drift after SourceService prepare rolls back, while historical receipt never renews file consent
+  ---
+  duration_ms: 498.221041
+  type: 'test'
+  location: '/Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-source-gateway.test.ts:31:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'FAILED' !== 'STALE'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'STALE'
+  actual: 'FAILED'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-source-gateway.test.ts:31:1007)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: QA SG13 real selected sources pin through Team and actual core admission; later content drift prevents a new task
+ok 13 - QA SG13 real selected sources pin through Team and actual core admission; later content drift prevents a new task
+  ---
+  duration_ms: 1205.6085
+  type: 'test'
+  ...
+# Subtest: QA SG14 historical SourceService ACK survives journal reopen without new file consent or source host catalog
+ok 14 - QA SG14 historical SourceService ACK survives journal reopen without new file consent or source host catalog
+  ---
+  duration_ms: 494.525959
+  type: 'test'
+  ...
+# Subtest: QA SG15 registered draft factory rejects wrong-host composition and revoked selected file consent before helper
+ok 15 - QA SG15 registered draft factory rejects wrong-host composition and revoked selected file consent before helper
+  ---
+  duration_ms: 357.558625
+  type: 'test'
+  ...
+# Subtest: QA SG16 copied host helper rejects byte mutation, symlink, hardlink and writable binary without invocation
+ok 16 - QA SG16 copied host helper rejects byte mutation, symlink, hardlink and writable binary without invocation
+  ---
+  duration_ms: 886.913042
+  type: 'test'
+  ...
+# Subtest: QA SG17 replaced approved root and malformed descriptor identity never produce selected file bytes
+ok 17 - QA SG17 replaced approved root and malformed descriptor identity never produce selected file bytes
+  ---
+  duration_ms: 430.315167
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 16
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7918.6825

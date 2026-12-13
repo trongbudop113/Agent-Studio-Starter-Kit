@@ -1,0 +1,12 @@
+# Findings — Flutter và nhiều source
+
+- Hiện trạng trước mở rộng: role templates Dev/Tester chung; TaskFacts.sources chỉ4kind duy nhất, không phải danh sách repo. Giữ giới hạn này và dùng aggregate project-structure source thay vì tăng cap hoặc trộn refs không namespace.
+- Flutter pack8instruction skills và role profiles dùng IDs theo role binding, immutable text/hash/version. Profile cũ được merge, không xóa skill đã duyệt hoặc sửa pin run cũ. Publish catalog+2profiles có transaction; stale profile thứ hai rollback toàn pack.
+- Nhiều implementation repo được phép trong workspace, nhưng mỗi context/run chỉ chọn1active target. Source reference không thể làm target; BE/DB có thể làm target task riêng. Context không union write roots, không tự cấp quyền filesystem/network/DB.
+- SourceBundleAuthority phải xác minh root/grant ngoài model; ProjectSourceAuthority dùng current StudioProjectHost + explicit consent. DB registered identity phải khớp, deny duplicate physical identity/ancestor overlap trước reader. Snapshot reader phải approved immutable/redacted content, không raw untrusted filesystem traversal.
+- Source bundle được persist version/hash ở opt-in schema31. Namespace router và kind/goal/active-project checks nối vào TaskSkill preview/planning/admission; nội dung/grant đổi thì block trước worker. Aggregate16KiB/selected text12KiB, không truncate.
+- QA phát hiện .GiT/.SSH path cần so không phân biệt hoa thường và .git-credentials/.envrc có thể tới callback reader. Đã bổ sung common credential/authstore/signing/dump path deny trước read; probe dùng dữ liệu tổng hợp, không đọc credential thật.
+- Root focused ban đầu dùng profileVersion1 trong fixture đã có profile mới hơn nên CAS fail đúng. Sửa fixture lấy expected version chính xác; không sửa runtime hoặc giảm assertion để vượt CAS.
+- Feature mapping criterion IDs hiện là provenance khai báo/được host duyệt; chưa tự chứng minh semantic coverage. Verified handoff/report gate hiện hành vẫn kiểm actual criteria/evidence.
+- Flutter/Dart tìm thấy trên PATH. Chưa gọi SDK, không cài/upgrade/package/emulator; không chạy QC app thật vì chưa có project/device scope. Không dùng kiểm thử Node/fake provider để gọi Flutter/device PASS hoặc tăng level.
+- Phạm vi hiện tại là main API + persistence/context/admission + skill profiles; chưa có UI importer nhiều repo hoặc remote clone. Default/managed31, real multi-root OS enforcement và real provider/device gates chưa mở.

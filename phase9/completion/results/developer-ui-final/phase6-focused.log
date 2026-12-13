@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: closing workflow editor validates Designer graph before atomic publish and preserves existing run pin
+ok 1 - closing workflow editor validates Designer graph before atomic publish and preserves existing run pin
+  ---
+  duration_ms: 329.714208
+  type: 'test'
+  ...
+# Subtest: closing projections are scoped bounded metadata and recovery does not fabricate checkpoint age or confirmation
+ok 2 - closing projections are scoped bounded metadata and recovery does not fabricate checkpoint age or confirmation
+  ---
+  duration_ms: 316.451042
+  type: 'test'
+  ...
+# Subtest: completion bridge exact channels and foreign/native/approval injection rejected
+ok 3 - completion bridge exact channels and foreign/native/approval injection rejected
+  ---
+  duration_ms: 299.175292
+  type: 'test'
+  ...
+# Subtest: VI EN UI labels and system states change, literal business text remains outside label resources
+ok 4 - VI EN UI labels and system states change, literal business text remains outside label resources
+  ---
+  duration_ms: 0.364834
+  type: 'test'
+  ...
+# Subtest: QA-PC01 workflow publication canonical replay, version2 and old run pins survive reopen
+ok 5 - QA-PC01 workflow publication canonical replay, version2 and old run pins survive reopen
+  ---
+  duration_ms: 144.153875
+  type: 'test'
+  ...
+# Subtest: QA-PC02 competing version and archived selector role invalidate prepared publication
+ok 6 - QA-PC02 competing version and archived selector role invalidate prepared publication
+  ---
+  duration_ms: 241.220375
+  type: 'test'
+  ...
+# Subtest: QA-PC03 receipt SQL fault rolls back published graph and leaves request retryable
+ok 7 - QA-PC03 receipt SQL fault rolls back published graph and leaves request retryable
+  ---
+  duration_ms: 156.620459
+  type: 'test'
+  ...
+# Subtest: QA-PC04 foreign workflow body, logs and recovery never materialize outside current project
+ok 8 - QA-PC04 foreign workflow body, logs and recovery never materialize outside current project
+  ---
+  duration_ms: 136.876917
+  type: 'test'
+  ...
+# Subtest: QA-PC05 recovery shows verified recorded binding/unknown checkpoint age and rejects corrupted source step
+ok 9 - QA-PC05 recovery shows verified recorded binding/unknown checkpoint age and rejects corrupted source step
+  ---
+  duration_ms: 290.074541
+  type: 'test'
+  ...
+# Subtest: QA-PC06 timestamp, sparse overview and privileged settings flags are rejected by strict bridge
+ok 10 - QA-PC06 timestamp, sparse overview and privileged settings flags are rejected by strict bridge
+  ---
+  duration_ms: 68.027208
+  type: 'test'
+  ...
+# Subtest: QA-PC07 graph validation rejects unreachable nodes and QA retries beyond three without publishing
+ok 11 - QA-PC07 graph validation rejects unreachable nodes and QA retries beyond three without publishing
+  ---
+  duration_ms: 64.747792
+  type: 'test'
+  ...
+# Subtest: QA-PC08 default authority, same-URL reload and current-root revocation never authorize workflow writes
+ok 12 - QA-PC08 default authority, same-URL reload and current-root revocation never authorize workflow writes
+  ---
+  duration_ms: 71.136084
+  type: 'test'
+  ...
+# Subtest: QA-PC09 workflow receipt corruption and read-only projections do not leak owner refs or mutate cursor
+ok 13 - QA-PC09 workflow receipt corruption and read-only projections do not leak owner refs or mutate cursor
+  ---
+  duration_ms: 88.087583
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1355.956875

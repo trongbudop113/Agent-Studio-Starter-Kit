@@ -1,0 +1,25 @@
+✔ complete direct and nested consumer matrix pins actual mapping, baseline and independent evidence (7.815208ms)
+✔ app pending pins do not auto-upgrade; explicit baseline migration and approved rollback preserve exact versions (1.707042ms)
+✖ actual static scanner finds orphan views, aliases/reexports/nested imports, and source changes invalidate inventory (95.032417ms)
+✔ actual JSX build and SSR propagate one shared master update to both screens including nested variant (79.370542ms)
+✔ actual repository master inventory covers both Office and Registry through shared implementation (59.520584ms)
+✔ real fake-core source handoff requires current design report; accepted delivery persists across reopen and blocks stale design (490.064458ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 827.963833
+
+✖ failing tests:
+
+test at tests/design-consistency.test.ts:23:1
+✖ actual static scanner finds orphan views, aliases/reexports/nested imports, and source changes invalidate inventory (95.032417ms)
+  Error: SCAN_ROOT
+      at scanDesignInventory (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/scripts/design-inventory.mjs:9:96)
+      at stableDesignScan (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/scripts/design-inventory.mjs:47:51)
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/design-consistency.test.ts:26:96)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

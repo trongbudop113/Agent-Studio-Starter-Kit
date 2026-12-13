@@ -1,0 +1,138 @@
+TAP version 13
+# Subtest: QA G01 mandatory latest report blocks review without changing cursor; newer pending cannot hide behind old PASS
+ok 1 - QA G01 mandatory latest report blocks review without changing cursor; newer pending cannot hide behind old PASS
+  ---
+  duration_ms: 562.444292
+  type: 'test'
+  ...
+# Subtest: QA G02 recipient cannot accept unresolved reject; owner resolution returns same source with preserved pins and history
+ok 2 - QA G02 recipient cannot accept unresolved reject; owner resolution returns same source with preserved pins and history
+  ---
+  duration_ms: 711.62175
+  type: 'test'
+  ...
+# Subtest: QA G03 resolution denies stale/wrong rejection, authority denial and aborted commit atomically
+not ok 3 - QA G03 resolution denies stale/wrong rejection, authority denial and aborted commit atomically
+  ---
+  duration_ms: 476.037375
+  type: 'test'
+  location: '/Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-team-gates.test.ts:22:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /AUTHORITY|SCHEMA/. Input:
+    
+    'Error: TASK_SKILL_FIELDS'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: 'TASK_SKILL_FIELDS'
+  stack: |-
+    taskRecord (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/agent-core/dist/task-skills.js:9:11)
+    TeamGateRepository.approve (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/team-gates.js:44:7)
+    file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/team-gates.js:122:215
+    #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:424:27)
+    SQLiteExecutionJournal.teamGates [as tx] (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:396:146)
+    TeamGateRepository.resolve (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/team-gates.js:88:25)
+    file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-team-gates.test.ts:22:505
+    getActual (node:assert:611:5)
+    strict.throws (node:assert:759:24)
+    TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-team-gates.test.ts:22:473)
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-team-gates.test.ts:22:473)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: QA G04 latest report version invalidates accepted delivery and planned execution admission
+ok 4 - QA G04 latest report version invalidates accepted delivery and planned execution admission
+  ---
+  duration_ms: 556.783125
+  type: 'test'
+  ...
+# Subtest: QA G05 third run-wide rejected delivery resolution pauses owner without resetting retry counters
+ok 5 - QA G05 third run-wide rejected delivery resolution pauses owner without resetting retry counters
+  ---
+  duration_ms: 820.081042
+  type: 'test'
+  ...
+# Subtest: QA G06 resolution receipt persists across restart, exact retry neither advances again nor launches worker
+ok 6 - QA G06 resolution receipt persists across restart, exact retry neither advances again nor launches worker
+  ---
+  duration_ms: 506.660625
+  type: 'test'
+  ...
+# Subtest: QA G07 verifier callback drift during resolution rolls back cursor and receipt
+ok 7 - QA G07 verifier callback drift during resolution rolls back cursor and receipt
+  ---
+  duration_ms: 484
+  type: 'test'
+  ...
+# Subtest: QA G08 quota terminal pause remains possible before report exists
+ok 8 - QA G08 quota terminal pause remains possible before report exists
+  ---
+  duration_ms: 433.190875
+  type: 'test'
+  ...
+# Subtest: QA G08 auth terminal pause remains possible before report exists
+ok 9 - QA G08 auth terminal pause remains possible before report exists
+  ---
+  duration_ms: 426.405417
+  type: 'test'
+  ...
+# Subtest: QA G08 cancelled terminal pause remains possible before report exists
+ok 10 - QA G08 cancelled terminal pause remains possible before report exists
+  ---
+  duration_ms: 436.425083
+  type: 'test'
+  ...
+# Subtest: QA G09 resolution final commit guard cannot change artifact and still move workflow
+ok 11 - QA G09 resolution final commit guard cannot change artifact and still move workflow
+  ---
+  duration_ms: 516.903208
+  type: 'test'
+  ...
+# Subtest: QA G10 schema30 authority refusal rolls back atomic fresh team enrollment
+not ok 12 - QA G10 schema30 authority refusal rolls back atomic fresh team enrollment
+  ---
+  duration_ms: 366.849916
+  type: 'test'
+  location: '/Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-team-gates.test.ts:36:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /AUTHORITY|SCHEMA/. Input:
+    
+    'Error: TASK_SKILL_FIELDS'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: 'TASK_SKILL_FIELDS'
+  stack: |-
+    taskRecord (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/agent-core/dist/task-skills.js:9:11)
+    TeamGateRepository.approve (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/team-gates.js:44:7)
+    TeamGateRepository.enroll (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/team-gates.js:50:96)
+    Object.created (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:393:392)
+    file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/team-routing.js:189:41
+    #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:424:27)
+    TeamRouteRepository.tx (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:393:117)
+    TeamRouteRepository.create (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/team-routing.js:140:21)
+    file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-team-gates.test.ts:36:213
+    getActual (node:assert:611:5)
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-team-gates.test.ts:36:180)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 10
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6397.696125

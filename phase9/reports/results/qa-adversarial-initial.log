@@ -1,0 +1,59 @@
+✔ QA-AR01 request strictness rejects accessors/proxy/sparse arrays and report-only criteria/status injection without writes (411.895333ms)
+✔ QA-AR02 exact execution kind and evidence references cannot be replaced by reporter role claims (464.523708ms)
+✔ QA-AR03 unsafe narrative and command metadata are denied without exposing values or writing reports (397.051791ms)
+✔ QA-AR04 default-deny report authority gates publish/read/summary and no callback is inferred from handoff approval (470.826084ms)
+✔ QA-AR05 options reject getters and capture callback identity; async report authority cannot authorize (471.963ms)
+✔ QA-AR06 claimed test PASS needs correct-kind source evidence and host verifier matching verdict (461.935333ms)
+✔ QA-AR07 authority reentry and artifact mutation cannot insert a report after the original verified snapshot changes (431.884958ms)
+✔ QA-AR08 second-pass test verification detects backing evidence drift across report test callbacks (468.157083ms)
+✔ QA-AR09 immutable report rows reject ordinary SQL changes and corrupted stored payload cannot be read (437.680833ms)
+✔ QA-AR10 schema29 trigger preflight refuses a corrupt database before PRAGMA mutations byte-identically (456.244959ms)
+✔ QA-AR11 mutable current Agent label does not replace admitted historical role/Agent snapshot (462.648583ms)
+✔ QA-AR12 pagination covers append-only versions without duplicates and scoped continuation is bounded (704.782959ms)
+✔ QA-AR13 owner summary missing a prior work report cannot promote the last QA report to readiness (584.309583ms)
+✖ QA-AR14 owner summary blocks actual host-verified regression FAIL even when required handoff criterion is PASS (581.752333ms)
+✔ QA-AR15 cancelled/auth/error sources preserve terminal-only history and cleanup changes never fabricate verified criteria (1282.963833ms)
+✖ QA-AR16 large records keep dynamic pages and compact owner summary inside128KiB without hiding limited coverage (540.090083ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 14
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8728.374542
+
+✖ failing tests:
+
+test at tests/qa-agent-reports.test.ts:39:1
+✖ QA-AR14 owner summary blocks actual host-verified regression FAIL even when required handoff criterion is PASS (581.752333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'QA_STEP_VERIFIED'
+  - 'BLOCKED'
+  
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-agent-reports.test.ts:39:242)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'QA_STEP_VERIFIED',
+    expected: 'BLOCKED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/qa-agent-reports.test.ts:43:1
+✖ QA-AR16 large records keep dynamic pages and compact owner summary inside128KiB without hiding limited coverage (540.090083ms)
+  AssertionError [ERR_ASSERTION]: LIST_SERIALIZED_BUDGET
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-agent-reports.test.ts:43:605)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

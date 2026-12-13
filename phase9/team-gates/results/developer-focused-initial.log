@@ -1,0 +1,76 @@
+✖ mandatory report blocks review, acceptance and next worker; fresh report version invalidates accepted delivery (457.39675ms)
+✖ rejection cannot be accepted until exact owner resolution; corrected worker sees reason and report pin (432.751959ms)
+✖ full four-role gated path preserves each report and QA failure can route to correction (425.913417ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1406.482375
+
+✖ failing tests:
+
+test at tests/team-gates.test.ts:5:1
+✖ mandatory report blocks review, acceptance and next worker; fresh report version invalidates accepted delivery (457.39675ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /REPORT_REQUIRED/. Input:
+  
+  'Error: cannot start a transaction within a transaction'
+  
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/team-gates.test.ts:5:283)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: cannot start a transaction within a transaction
+        at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:422:18)
+        at SQLiteExecutionJournal.reports [as tx] (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:395:117)
+        at AgentReportRepository.lock (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:103:21)
+        at AgentReportRepository.progression (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:259:21)
+        at TeamGateRepository.assertEvent (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/team-gates.js:67:22)
+        at Object.assertEvent (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:394:465)
+        at VerifiedHandoffRepository.assertEvent (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/verified-handoff.js:207:49)
+        at Object.event (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:389:297)
+        at #advance (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:346:31)
+        at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:307:43,
+    expected: /REPORT_REQUIRED/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests/team-gates.test.ts:6:1
+✖ rejection cannot be accepted until exact owner resolution; corrected worker sees reason and report pin (432.751959ms)
+  Error: cannot start a transaction within a transaction
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:422:18)
+      at SQLiteExecutionJournal.reports [as tx] (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:395:117)
+      at AgentReportRepository.lock (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:103:21)
+      at AgentReportRepository.progression (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:259:21)
+      at TeamGateRepository.assertEvent (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/team-gates.js:67:22)
+      at Object.assertEvent (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:394:465)
+      at VerifiedHandoffRepository.assertEvent (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/verified-handoff.js:207:49)
+      at Object.event (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:389:297)
+      at #advance (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:346:31)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:307:43 {
+    code: 'ERR_SQLITE_ERROR',
+    errcode: 1,
+    errstr: 'SQL logic error'
+  }
+
+test at tests/team-gates.test.ts:7:1
+✖ full four-role gated path preserves each report and QA failure can route to correction (425.913417ms)
+  Error: cannot start a transaction within a transaction
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:422:18)
+      at SQLiteExecutionJournal.reports [as tx] (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:395:117)
+      at AgentReportRepository.lock (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:103:21)
+      at AgentReportRepository.progression (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:259:21)
+      at TeamGateRepository.assertEvent (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/team-gates.js:67:22)
+      at Object.assertEvent (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:394:465)
+      at VerifiedHandoffRepository.assertEvent (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/verified-handoff.js:207:49)
+      at Object.event (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:389:297)
+      at #advance (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:346:31)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:307:43 {
+    code: 'ERR_SQLITE_ERROR',
+    errcode: 1,
+    errstr: 'SQL logic error'
+  }

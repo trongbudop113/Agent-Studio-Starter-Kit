@@ -1,0 +1,66 @@
+✔ QA-AP01 project filter excludes foreign corrupted evaluation attempts before decoding (257.960041ms)
+✔ QA-AP02 history rejects coherently rehashed false result instead of publishing a measured level (263.698792ms)
+✔ QA-AP03 skill history excludes foreign corruption and rejects current-project pin mismatch (260.638166ms)
+✔ QA-AP04 approved operation plan is revoked by project authority change before commit (229.7895ms)
+✔ QA-AP05 background finish failure remains reconcilable and cannot restart completed execution (232.430792ms)
+✖ QA-AP06 progress DTO never accepts measured level without evaluated evidence (224.122625ms)
+✖ QA-AP07 shutdown drains a pending first event and forbids late success after returning (254.168875ms)
+✖ QA-AP08 asynchronous provider preparation cannot bypass revoked project authority (291.236333ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 5
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2095.652125
+
+✖ failing tests:
+
+test at tests/qa-agent-progress.test.ts:84:1
+✖ QA-AP06 progress DTO never accepts measured level without evaluated evidence (224.122625ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-agent-progress.test.ts:89:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests/qa-agent-progress.test.ts:93:1
+✖ QA-AP07 shutdown drains a pending first event and forbids late success after returning (254.168875ms)
+  AssertionError [ERR_ASSERTION]: shutdown must not return while admitted first-event work remains active
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-agent-progress.test.ts:107:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/qa-agent-progress.test.ts:112:1
+✖ QA-AP08 asynchronous provider preparation cannot bypass revoked project authority (291.236333ms)
+  AssertionError [ERR_ASSERTION]: revoked main-owned root must be revalidated after asynchronous capability preparation before provider launch
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-agent-progress.test.ts:123:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

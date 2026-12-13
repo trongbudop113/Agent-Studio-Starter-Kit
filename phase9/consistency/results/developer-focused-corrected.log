@@ -1,0 +1,37 @@
+✔ complete direct and nested consumer matrix pins actual mapping, baseline and independent evidence (7.993458ms)
+✔ app pending pins do not auto-upgrade; explicit baseline migration and approved rollback preserve exact versions (3.869ms)
+✔ actual static scanner finds orphan views, aliases/reexports/nested imports, and source changes invalidate inventory (146.312708ms)
+✖ actual JSX build and SSR propagate one shared master update to both screens including nested variant (75.678708ms)
+✔ actual repository master inventory covers both Office and Registry through shared implementation (69.680875ms)
+✔ real fake-core source handoff requires current design report; accepted delivery persists across reopen and blocks stale design (517.917375ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 955.748917
+
+✖ failing tests:
+
+test at tests/design-consistency.test.ts:29:1
+✖ actual JSX build and SSR propagate one shared master update to both screens including nested variant (75.678708ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 3
+  
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/design-consistency.test.ts:47:234)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 3,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

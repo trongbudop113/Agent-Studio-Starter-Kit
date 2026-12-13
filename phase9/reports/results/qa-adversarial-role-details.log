@@ -1,0 +1,99 @@
+✔ QA-AR01 request strictness rejects accessors/proxy/sparse arrays and report-only criteria/status injection without writes (426.174791ms)
+✖ QA-AR02 exact execution kind and evidence references cannot be replaced by reporter role claims (435.926375ms)
+✔ QA-AR03 unsafe narrative and command metadata are denied without exposing values or writing reports (400.736292ms)
+✔ QA-AR04 default-deny report authority gates publish/read/summary and no callback is inferred from handoff approval (457.810959ms)
+✔ QA-AR05 options reject getters and capture callback identity; async report authority cannot authorize (477.96925ms)
+✔ QA-AR06 claimed test PASS needs correct-kind source evidence and host verifier matching verdict (472.900833ms)
+✔ QA-AR07 authority reentry and artifact mutation cannot insert a report after the original verified snapshot changes (455.0455ms)
+✔ QA-AR08 second-pass test verification detects backing evidence drift across report test callbacks (462.908208ms)
+✖ QA-AR09 immutable report rows reject ordinary SQL changes and corrupted stored payload cannot be read (457.008666ms)
+✔ QA-AR10 schema29 trigger preflight refuses a corrupt database before PRAGMA mutations byte-identically (449.203875ms)
+✔ QA-AR11 mutable current Agent label does not replace admitted historical role/Agent snapshot (456.660209ms)
+✔ QA-AR12 pagination covers append-only versions without duplicates and scoped continuation is bounded (687.39875ms)
+✔ QA-AR13 owner summary missing a prior work report cannot promote the last QA report to readiness (598.098125ms)
+✔ QA-AR14 owner summary blocks actual host-verified regression FAIL even when required handoff criterion is PASS (601.904125ms)
+✔ QA-AR15 cancelled/auth/error sources preserve terminal-only history and cleanup changes never fabricate verified criteria (1273.823041ms)
+✔ QA-AR16 large records keep dynamic pages and compact owner summary inside128KiB without hiding limited coverage (544.078459ms)
+✔ QA-AR17 repaired QA cycle retains failed attempt/report and current readiness references the new QA attempt (784.054375ms)
+✖ QA-AR18 rehashed derived report criteria cannot remain currently verified against contradictory actual offer checks (437.756916ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 15
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9965.408208
+
+✖ failing tests:
+
+test at tests/qa-agent-reports.test.ts:15:1
+✖ QA-AR02 exact execution kind and evidence references cannot be replaced by reporter role claims (435.926375ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /KIND_MISMATCH/. Input:
+  
+  'Error: TASK_SKILL_FIELDS'
+  
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-agent-reports.test.ts:15:158)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: TASK_SKILL_FIELDS
+        at taskRecord (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/agent-core/dist/task-skills.js:12:15)
+        at roleDetails (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:44:5)
+        at canonical (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:71:446)
+        at AgentReportRepository.publish (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:139:25)
+        at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-agent-reports.test.ts:15:179
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-agent-reports.test.ts:15:158)
+        at async Test.run (node:internal/test_runner/test:1409:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:974:7),
+    expected: /KIND_MISMATCH/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests/qa-agent-reports.test.ts:29:1
+✖ QA-AR09 immutable report rows reject ordinary SQL changes and corrupted stored payload cannot be read (457.008666ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /REPORT_CORRUPT/. Input:
+  
+  'Error: TASK_SKILL_FIELDS'
+  
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-agent-reports.test.ts:29:516)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: TASK_SKILL_FIELDS
+        at taskRecord (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/agent-core/dist/task-skills.js:9:11)
+        at AgentReportRepository.body (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:175:90)
+        at AgentReportRepository.view (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:177:37)
+        at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:187:165
+        at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:405:27)
+        at SQLiteExecutionJournal.reports [as tx] (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:379:117)
+        at AgentReportRepository.lock (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:100:21)
+        at AgentReportRepository.get (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:186:124)
+        at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-agent-reports.test.ts:29:537
+        at getActual (node:assert:611:5),
+    expected: /REPORT_CORRUPT/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests/qa-agent-reports.test.ts:47:1
+✖ QA-AR18 rehashed derived report criteria cannot remain currently verified against contradictory actual offer checks (437.756916ms)
+  AssertionError [ERR_ASSERTION]: DERIVED_REPORT_CONTRADICTION
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-agent-reports.test.ts:47:782)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

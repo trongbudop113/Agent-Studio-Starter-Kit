@@ -1,3 +1,27 @@
+import {SourceBundleRepository,SOURCE_BUNDLE_DDL,verifySourceBundleSchema} from './source-bundles.js';
+import type {SourceBundleAuthority,SourceFileReader} from './source-bundles.js';
+export {SourceBundleRepository,normalizeSourceBundleInput} from './source-bundles.js';
+export type {SourceDraftArchive,SourceUiMarker,SourceBundleInput,WorkspaceSource,SourceFile,SourceBundleAuthority,SourceFileReader} from './source-bundles.js';
+import {TeamGateRepository,TEAM_GATE_DDL,verifyTeamGateSchema} from './team-gates.js';
+import type {TeamGateAuthority} from './team-gates.js';
+export {TeamGateRepository} from './team-gates.js';
+export type {TeamGateAuthority,HandoffResolutionRequest,HandoffResolutionReceipt} from './team-gates.js';
+import {AgentReportRepository,REPORT_DDL,verifyReportSchema} from './agent-reports.js';
+import type {ReportAuthority,ReportTestVerifier} from './agent-reports.js';
+export {AgentReportRepository} from './agent-reports.js';
+export type {AgentReportRequest,AgentReportRecord,ReportSource,ReportSummaryItem,ReportTest,ReportKind,ReportRoleDetails,ReportAuthority,ReportTestVerifier} from './agent-reports.js';
+import {VerifiedHandoffRepository,HANDOFF_DDL,verifyHandoffSchema} from './verified-handoff.js';
+import type {HandoffAuthority,HandoffArtifactReader,HandoffCriterionVerifier} from './verified-handoff.js';
+export {VerifiedHandoffRepository} from './verified-handoff.js';
+export type {HandoffPolicy,HandoffArtifact,HandoffCriterion,HandoffOfferRequest,HandoffAuthority,HandoffArtifactReader,HandoffCriterionVerifier,HandoffReadback,HandoffDecision} from './verified-handoff.js';
+import {TeamRouteRepository,TEAM_ROUTE_DDL,verifyTeamRouteSchema} from './team-routing.js';
+import type {TeamRouteAuthority} from './team-routing.js';
+export {TeamRouteRepository} from './team-routing.js';
+export type {TeamRouteAuthority,TeamRouteRequest,TeamMember,DesignAssessment} from './team-routing.js';
+import {TaskSkillRepository,TASK_SKILL_DDL,verifyTaskSkillSchema} from './task-skills.js';
+import type {TaskSkillAuthority,TaskContextReader} from './task-skills.js';
+export {TaskSkillRepository} from './task-skills.js';
+export type {TaskSkillAuthority,TaskContextReader,TaskSkillEnrollment} from './task-skills.js';
 import {OfficeRepository} from './office.js';
 export type {OfficePage,OfficeAgent,OfficeActivity,OfficeAssignment} from './office.js';
 import {SoloRepository,SOLO_DDL,verifySoloSchema} from './solo.js';
@@ -56,9 +80,9 @@ export {StudioRegistry} from './registry.js';
 export type {Role,Agent,Account,Binding,BindingApproval,ExecutionIdentity} from './registry.js';
 type Row=Record<string,string|number|null>;
 export class SQLiteExecutionJournal implements ExecutionJournal {
-  readonly office:OfficeRepository;readonly solo:SoloRepository|undefined;readonly evaluations:EvaluationRepository|undefined;readonly skills:SkillRepository|undefined;readonly skillAdmissionSupported:boolean;
+  readonly sourceBundles:SourceBundleRepository|undefined;readonly teamGates:TeamGateRepository|undefined;readonly reports:AgentReportRepository|undefined;readonly handoffs:VerifiedHandoffRepository|undefined;readonly teamRoutes:TeamRouteRepository|undefined;readonly taskSkills:TaskSkillRepository|undefined;readonly office:OfficeRepository;readonly solo:SoloRepository|undefined;readonly evaluations:EvaluationRepository|undefined;readonly skills:SkillRepository|undefined;readonly skillAdmissionSupported:boolean;
   readonly #db:DatabaseSync; readonly #clock:()=>number; readonly registry:StudioRegistry;readonly memory:MemoryRepository;readonly rules:RuleRepository;readonly actions:ActionRepository;readonly workflows:WorkflowRepository;readonly projects:ProjectRepository;readonly registryManagement:RegistryManagementRepository;readonly accountsView:AccountViewRepository;readonly rulesView:RulesViewRepository;readonly ruleManagement:RuleManagementRepository;readonly studioCompletion:StudioCompletionRepository;
-  constructor(directory:string,options:{clock?:()=>number;requireBindings?:boolean;skills?:{authorize?:SkillAuthority};evaluation?:{authorize?:EvaluationAuthority};solo?:{authorize?:SoloAuthority}}={}) {
+  constructor(directory:string,options:{clock?:()=>number;requireBindings?:boolean;skills?:{authorize?:SkillAuthority};evaluation?:{authorize?:EvaluationAuthority};solo?:{authorize?:SoloAuthority};taskSkills?:{authorize?:TaskSkillAuthority;readContext?:TaskContextReader};teamRoutes?:{authorize?:TeamRouteAuthority};handoffs?:{authorize?:HandoffAuthority;readArtifact?:HandoffArtifactReader;verifyCriterion?:HandoffCriterionVerifier};reports?:{authorize?:ReportAuthority;verifyTest?:ReportTestVerifier};teamGates?:{authorize?:TeamGateAuthority};sourceBundles?:{authorize?:SourceBundleAuthority;readFile?:SourceFileReader}}={}) {
     const skillOptions=options.skills;this.skillAdmissionSupported=skillOptions!==undefined;
     let skillAuthority:SkillAuthority|undefined;
     if(skillOptions!==undefined){
@@ -72,6 +96,20 @@ export class SQLiteExecutionJournal implements ExecutionJournal {
     }
     const soloOptions=options.solo;let soloAuthority:SoloAuthority|undefined;
     if(soloOptions!==undefined){if(!this.skillAdmissionSupported||skillTypes.isProxy(soloOptions)||!soloOptions||typeof soloOptions!=='object'||Array.isArray(soloOptions)||![Object.prototype,null].includes(Object.getPrototypeOf(soloOptions)))throw Error('SOLO_OPTIONS_INVALID');for(const key of Reflect.ownKeys(soloOptions)){const d=Object.getOwnPropertyDescriptor(soloOptions,key)!;if(key!=='authorize'||!('value'in d)||!d.enumerable||d.value!==undefined&&typeof d.value!=='function')throw Error('SOLO_OPTIONS_INVALID');soloAuthority=d.value as SoloAuthority|undefined;}}
+    const taskOptions=options.taskSkills;let taskAuthority:TaskSkillAuthority|undefined,taskReader:TaskContextReader|undefined;
+    if(taskOptions!==undefined){if(!skillOptions||!evaluationOptions||!soloOptions||skillTypes.isProxy(taskOptions)||!taskOptions||typeof taskOptions!=='object'||Array.isArray(taskOptions)||![Object.prototype,null].includes(Object.getPrototypeOf(taskOptions)))throw Error('TASK_SKILL_OPTIONS_INVALID');for(const key of Reflect.ownKeys(taskOptions)){const d=Object.getOwnPropertyDescriptor(taskOptions,key)!;if(!['authorize','readContext'].includes(String(key))||!('value'in d)||!d.enumerable||d.value!==undefined&&typeof d.value!=='function')throw Error('TASK_SKILL_OPTIONS_INVALID');if(key==='authorize')taskAuthority=d.value as TaskSkillAuthority|undefined;else taskReader=d.value as TaskContextReader|undefined;}}
+    const routeOptions=options.teamRoutes;let routeAuthority:TeamRouteAuthority|undefined;
+    if(routeOptions!==undefined){if(!taskOptions||skillTypes.isProxy(routeOptions)||!routeOptions||typeof routeOptions!=='object'||Array.isArray(routeOptions)||![Object.prototype,null].includes(Object.getPrototypeOf(routeOptions)))throw Error('TEAM_ROUTE_OPTIONS_INVALID');for(const k of Reflect.ownKeys(routeOptions)){const d=Object.getOwnPropertyDescriptor(routeOptions,k)!;if(k!=='authorize'||!('value'in d)||!d.enumerable||d.value!==undefined&&typeof d.value!=='function')throw Error('TEAM_ROUTE_OPTIONS_INVALID');routeAuthority=d.value as TeamRouteAuthority|undefined;}}
+    const handoffOptions=options.handoffs;let handoffAuthority:HandoffAuthority|undefined,handoffReader:HandoffArtifactReader|undefined,handoffVerifier:HandoffCriterionVerifier|undefined;
+    if(handoffOptions!==undefined){if(!routeOptions||skillTypes.isProxy(handoffOptions)||!handoffOptions||typeof handoffOptions!=='object'||Array.isArray(handoffOptions)||![Object.prototype,null].includes(Object.getPrototypeOf(handoffOptions)))throw Error('HANDOFF_OPTIONS_INVALID');for(const k of Reflect.ownKeys(handoffOptions)){const d=Object.getOwnPropertyDescriptor(handoffOptions,k)!;if(!['authorize','readArtifact','verifyCriterion'].includes(String(k))||!('value'in d)||!d.enumerable||d.value!==undefined&&typeof d.value!=='function')throw Error('HANDOFF_OPTIONS_INVALID');if(k==='authorize')handoffAuthority=d.value as HandoffAuthority|undefined;else if(k==='readArtifact')handoffReader=d.value as HandoffArtifactReader|undefined;else handoffVerifier=d.value as HandoffCriterionVerifier|undefined;}}
+    const reportOptions=options.reports;let reportAuthority:ReportAuthority|undefined,reportVerifier:ReportTestVerifier|undefined;
+    const gateOptions=options.teamGates;let gateAuthority:TeamGateAuthority|undefined;
+    if(gateOptions!==undefined){if(!reportOptions||skillTypes.isProxy(gateOptions)||!gateOptions||typeof gateOptions!=='object'||Array.isArray(gateOptions)||![Object.prototype,null].includes(Object.getPrototypeOf(gateOptions)))throw Error('TEAM_GATE_OPTIONS_INVALID');for(const k of Reflect.ownKeys(gateOptions)){const d=Object.getOwnPropertyDescriptor(gateOptions,k)!;if(k!=='authorize'||!('value'in d)||!d.enumerable||d.value!==undefined&&typeof d.value!=='function')throw Error('TEAM_GATE_OPTIONS_INVALID');gateAuthority=d.value as TeamGateAuthority|undefined;}}
+    if(reportOptions!==undefined){if(!handoffOptions||skillTypes.isProxy(reportOptions)||!reportOptions||typeof reportOptions!=='object'||Array.isArray(reportOptions)||![Object.prototype,null].includes(Object.getPrototypeOf(reportOptions)))throw Error('REPORT_OPTIONS_INVALID');for(const k of Reflect.ownKeys(reportOptions)){const d=Object.getOwnPropertyDescriptor(reportOptions,k)!;if(!['authorize','verifyTest'].includes(String(k))||!('value'in d)||!d.enumerable||d.value!==undefined&&typeof d.value!=='function')throw Error('REPORT_OPTIONS_INVALID');if(k==='authorize')reportAuthority=d.value as ReportAuthority|undefined;else reportVerifier=d.value as ReportTestVerifier|undefined;}}
+    const sourceOptions=options.sourceBundles;let sourceAuthority:SourceBundleAuthority|undefined,sourceReader:SourceFileReader|undefined;
+    if(sourceOptions!==undefined){if(!gateOptions||skillTypes.isProxy(sourceOptions)||!sourceOptions||typeof sourceOptions!=='object'||Array.isArray(sourceOptions)||![Object.prototype,null].includes(Object.getPrototypeOf(sourceOptions)))throw Error('SOURCE_OPTIONS_INVALID');for(const key of Reflect.ownKeys(sourceOptions)){const d=Object.getOwnPropertyDescriptor(sourceOptions,key)!;if(!['authorize','readFile'].includes(String(key))||!('value'in d)||!d.enumerable||d.value!==undefined&&typeof d.value!=='function')throw Error('SOURCE_OPTIONS_INVALID');if(key==='authorize')sourceAuthority=d.value as SourceBundleAuthority|undefined;else sourceReader=d.value as SourceFileReader|undefined;}}
+    const baseTaskReader=taskReader;
+    if(sourceOptions!==undefined)taskReader=q=>q.ref.startsWith('source-bundle-')?this.sourceBundles!.context(q.projectId,q.ref.slice('source-bundle-'.length),q.revision):baseTaskReader?.(q)??null;
     const owner=process.getuid?.();if(owner===undefined)throw new Error('JOURNAL_POSIX_PERMISSIONS_UNAVAILABLE');
     const absolute=resolve(directory),missing:string[]=[];
     // Check every existing ancestor before creating anything through a path alias.
@@ -92,10 +130,14 @@ export class SQLiteExecutionJournal implements ExecutionJournal {
     this.#clock=options.clock??Date.now;this.#db=new DatabaseSync(path);
     try{
     const version=this.#db.prepare('PRAGMA user_version').get() as Row;
-    if(Number(version['user_version'])>(soloOptions!==undefined?25:evaluationOptions!==undefined?24:this.skillAdmissionSupported?23:22))throw new Error('UNSUPPORTED_JOURNAL_SCHEMA');
+    if(Number(version['user_version'])>(sourceOptions!==undefined?31:gateOptions!==undefined?30:reportOptions!==undefined?29:handoffOptions!==undefined?28:routeOptions!==undefined?27:taskOptions!==undefined?26:soloOptions!==undefined?25:evaluationOptions!==undefined?24:this.skillAdmissionSupported?23:22))throw new Error('UNSUPPORTED_JOURNAL_SCHEMA');
     if(Number(version['user_version'])>=23)verifySkillSchema(this.#db);
     if(Number(version['user_version'])>=24)verifyEvaluationSchema(this.#db);
-    if(Number(version['user_version'])===25)verifySoloSchema(this.#db);
+    if(Number(version['user_version'])>=25)verifySoloSchema(this.#db);
+    if(Number(version['user_version'])>=26)verifyTaskSkillSchema(this.#db);
+    if(Number(version['user_version'])>=27)verifyTeamRouteSchema(this.#db);
+    if(Number(version['user_version'])>=28)verifyHandoffSchema(this.#db);
+    if(Number(version['user_version'])>=29)verifyReportSchema(this.#db);
     this.#db.exec('PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA fullfsync=ON; PRAGMA foreign_keys=ON;');
     this.#db.exec(`BEGIN IMMEDIATE;
       CREATE TABLE IF NOT EXISTS execution_tasks(task_id TEXT PRIMARY KEY,project_id TEXT NOT NULL,epoch INTEGER NOT NULL,
@@ -239,16 +281,30 @@ export class SQLiteExecutionJournal implements ExecutionJournal {
       ${this.skillAdmissionSupported&&Number(version['user_version'])<23?SKILL_DDL:''}
       ${(evaluationOptions!==undefined||soloOptions!==undefined)&&Number(version['user_version'])<24?EVALUATION_DDL:''}
       ${soloOptions!==undefined&&Number(version['user_version'])<25?SOLO_DDL:''}
-      PRAGMA user_version=${soloOptions!==undefined?25:evaluationOptions!==undefined?24:this.skillAdmissionSupported?23:22};COMMIT;`);
+      ${taskOptions!==undefined&&Number(version['user_version'])<26?TASK_SKILL_DDL:''}
+      ${routeOptions!==undefined&&Number(version['user_version'])<27?TEAM_ROUTE_DDL:''}
+      ${handoffOptions!==undefined&&Number(version['user_version'])<28?HANDOFF_DDL:''}
+      ${reportOptions!==undefined&&Number(version['user_version'])<29?REPORT_DDL:''}
+      ${gateOptions!==undefined&&Number(version['user_version'])<30?TEAM_GATE_DDL:''}
+      ${sourceOptions!==undefined&&Number(version['user_version'])<31?SOURCE_BUNDLE_DDL:''}
+      PRAGMA user_version=${sourceOptions!==undefined?31:gateOptions!==undefined?30:reportOptions!==undefined?29:handoffOptions!==undefined?28:routeOptions!==undefined?27:taskOptions!==undefined?26:soloOptions!==undefined?25:evaluationOptions!==undefined?24:this.skillAdmissionSupported?23:22};COMMIT;`);
     this.accountsView=new AccountViewRepository(this.#db,fn=>this.#transaction(fn));
     this.projects=new ProjectRepository(this.#db,fn=>this.#transaction(fn));
     this.actions=new ActionRepository(this.#db,fn=>this.#transaction(fn),this.#clock);
     this.rules=new RuleRepository(this.#db,fn=>this.#transaction(fn));
     this.memory=new MemoryRepository(this.#db,fn=>this.#transaction(fn),this.rules,this.actions);
-    this.skills=this.skillAdmissionSupported?new SkillRepository(this.#db,fn=>this.#transaction(fn),this.memory,id=>this.workflows.get(id),id=>this.workflows.step(id),skillAuthority):undefined;
-    this.workflows=new WorkflowRepository(this.#db,fn=>this.#transaction(fn),this.actions,this.memory,this.rules,this.skills,(run,agentId)=>this.solo?.assert(run,agentId),soloOptions!==undefined?workflowId=>this.solo!.ownsWorkflow(workflowId):undefined);
+    this.skills=this.skillAdmissionSupported?new SkillRepository(this.#db,fn=>this.#transaction(fn),this.memory,id=>this.workflows.get(id),id=>this.workflows.step(id),skillAuthority,pin=>this.taskSkills?.context(pin)):undefined;
+    this.workflows=new WorkflowRepository(this.#db,fn=>this.#transaction(fn),this.actions,this.memory,this.rules,this.skills,(run,agentId)=>{this.solo?.assert(run,agentId);const v=this.workflows.version(run.workflowId,run.version);if(v.approvalRef.startsWith('team-route-v1-')&&!this.teamRoutes)throw Error('TEAM_ROUTE_VERIFIER_REQUIRED');this.teamRoutes?.assert(run,agentId);this.teamGates?.assertRun(run,agentId);},soloOptions!==undefined?workflowId=>this.solo!.ownsWorkflow(workflowId):undefined,undefined,(run,agentId)=>{if(!this.teamRoutes)throw Error('TEAM_ROUTE_VERIFIER_REQUIRED');this.teamRoutes.assert(run,agentId);},handoffOptions!==undefined?{input:runId=>this.handoffs!.input(runId),finish:(run,step,receipt)=>this.handoffs!.assertFinish(run,step,receipt),event:(run,event)=>this.handoffs!.assertEvent(run,event)}:undefined);
     this.evaluations=evaluationOptions!==undefined?new EvaluationRepository(this.#db,fn=>this.#transaction(fn),this.skills!,this.workflows,evaluationAuthority):undefined;
-    this.solo=soloOptions!==undefined?new SoloRepository(this.#db,fn=>this.#transaction(fn),this.rules,this.actions,skillAuthority,soloAuthority):undefined;
+    this.solo=soloOptions!==undefined?new SoloRepository(this.#db,fn=>this.#transaction(fn),this.rules,this.actions,skillAuthority,soloAuthority,taskOptions!==undefined?{evaluations:this.evaluations!,authority:taskAuthority,reader:taskReader,bundleContexts:sourceOptions!==undefined}:undefined):undefined;
+    this.taskSkills=taskOptions!==undefined?new TaskSkillRepository(this.#db,fn=>this.#transaction(fn),skillAuthority,this.workflows,this.memory,this.rules,this.evaluations!,taskAuthority,taskReader,sourceOptions!==undefined):undefined;
+    this.teamRoutes=routeOptions!==undefined?new TeamRouteRepository(this.#db,fn=>this.#transaction(fn),this.actions,this.rules,this.evaluations!,skillAuthority,taskAuthority,taskReader,routeAuthority,handoffOptions!==undefined?{enrollRoute:(run,hash)=>this.handoffs!.enrollRoute(run,hash),...(gateOptions!==undefined?{created:(run:import('./workflows.js').WorkflowRun)=>this.teamGates!.enroll(run)}:{}),assertRun:(run,agent)=>this.handoffs!.assertRun(run,agent)}:undefined,sourceOptions!==undefined):undefined;
+    this.handoffs=handoffOptions!==undefined?new VerifiedHandoffRepository(this.#db,fn=>this.#db.isTransaction?fn():this.#transaction(fn),this.workflows,this.memory,this.rules,this.actions,(run,agent)=>this.teamRoutes!.assert(run,agent),handoffAuthority,handoffReader,handoffVerifier,run=>this.teamRoutes!.verifyBase(run),gateOptions!==undefined?{assertRun:(run,agent)=>this.teamGates!.assertRun(run,agent),assertEvent:(run,event)=>this.teamGates!.assertEvent(run,event),assertDecision:(run,decision)=>this.teamGates!.assertDecision(run,decision),reportProof:(run,executionId)=>this.teamGates!.reportProof(run,executionId)}:undefined):undefined;
+    this.reports=reportOptions!==undefined?new AgentReportRepository(this.#db,fn=>this.#db.isTransaction?fn():this.#transaction(fn),this.workflows,this.memory,this.rules,this.skills!,this.actions,this.handoffs!,this.#clock,reportAuthority,reportVerifier):undefined;
+    this.teamGates=gateOptions!==undefined?new TeamGateRepository(this.#db,fn=>this.#db.isTransaction?fn():this.#transaction(fn),this.workflows,this.handoffs!,this.reports!,this.actions,gateAuthority,runId=>this.teamRoutes!.isCreating(runId)):undefined;
+    if(gateOptions!==undefined)verifyTeamGateSchema(this.#db);
+    this.sourceBundles=sourceOptions!==undefined?new SourceBundleRepository(this.#db,fn=>this.#transaction(fn),sourceAuthority,sourceReader):undefined;
+    if(sourceOptions!==undefined)verifySourceBundleSchema(this.#db);
     this.office=new OfficeRepository(this.#db,fn=>this.#transaction(fn),this.workflows,this.solo,this.#clock);
     this.registry=new StudioRegistry(this.#db,fn=>this.#transaction(()=>{if(!this.bindingsRequired())throw new Error('MANAGED_BINDINGS_REQUIRED');return fn();}),this.#clock);
     this.studioCompletion=new StudioCompletionRepository(this.#db,fn=>this.#transaction(fn),this.actions,this.memory,this.rules,this.workflows);
@@ -381,3 +437,5 @@ export class SQLiteExecutionJournal implements ExecutionJournal {
     });
   }
 }
+
+export {sourcePath} from './source-bundles.js';

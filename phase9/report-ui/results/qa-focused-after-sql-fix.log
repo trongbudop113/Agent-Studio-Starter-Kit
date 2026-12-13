@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: QA-RUI01 strict report requests reject extra authority, accessors, invalid IDs and unsupported operations
+ok 1 - QA-RUI01 strict report requests reject extra authority, accessors, invalid IDs and unsupported operations
+  ---
+  duration_ms: 0.80175
+  type: 'test'
+  ...
+# Subtest: QA-RUI02 report decoder bounds UTF8 bytes and bridge invalid requests never reach transport
+ok 2 - QA-RUI02 report decoder bounds UTF8 bytes and bridge invalid requests never reach transport
+  ---
+  duration_ms: 0.159917
+  type: 'test'
+  ...
+# Subtest: QA-RUI03 service projects immutable source identity and pins without account/profile/approval capabilities
+ok 3 - QA-RUI03 service projects immutable source identity and pins without account/profile/approval capabilities
+  ---
+  duration_ms: 509.382875
+  type: 'test'
+  ...
+# Subtest: QA-RUI04 detail requires exact project/run/Agent/execution/version/hash without upgrading read permission
+ok 4 - QA-RUI04 detail requires exact project/run/Agent/execution/version/hash without upgrading read permission
+  ---
+  duration_ms: 496.51325
+  type: 'test'
+  ...
+# Subtest: QA-RUI05 Agent report index follows actual admitted worker across team handoff, not root-run owner
+ok 5 - QA-RUI05 Agent report index follows actual admitted worker across team handoff, not root-run owner
+  ---
+  duration_ms: 575.895584
+  type: 'test'
+  ...
+# Subtest: QA-RUI06 revoked project directory blocks service reads and stale success is not returned
+ok 6 - QA-RUI06 revoked project directory blocks service reads and stale success is not returned
+  ---
+  duration_ms: 467.863375
+  type: 'test'
+  ...
+# Subtest: QA-RUI07 report callback changing project filesystem authority is rejected after the read
+ok 7 - QA-RUI07 report callback changing project filesystem authority is rejected after the read
+  ---
+  duration_ms: 504.939709
+  type: 'test'
+  ...
+# Subtest: QA-RUI08 bridge rejects wrong request/project/run identities and malformed error envelopes
+ok 8 - QA-RUI08 bridge rejects wrong request/project/run identities and malformed error envelopes
+  ---
+  duration_ms: 486.947333
+  type: 'test'
+  ...
+# Subtest: QA-RUI09 page cursor, scope, duplicate history entries and deep/oversized responses fail closed
+ok 9 - QA-RUI09 page cursor, scope, duplicate history entries and deep/oversized responses fail closed
+  ---
+  duration_ms: 499.157208
+  type: 'test'
+  ...
+# Subtest: QA-RUI10 summary refuses readiness forged from analysis output, current evidence drift or approval metadata
+ok 10 - QA-RUI10 summary refuses readiness forged from analysis output, current evidence drift or approval metadata
+  ---
+  duration_ms: 488.811958
+  type: 'test'
+  ...
+# Subtest: QA-RUI11 detail wire rejects substituted hashes, missing pins, role confusion and false verified tests
+ok 11 - QA-RUI11 detail wire rejects substituted hashes, missing pins, role confusion and false verified tests
+  ---
+  duration_ms: 450.785917
+  type: 'test'
+  ...
+# Subtest: QA-RUI12 paged Agent history retains immutable versions and current evidence drift cannot become readiness
+ok 12 - QA-RUI12 paged Agent history retains immutable versions and current evidence drift cannot become readiness
+  ---
+  duration_ms: 763.604792
+  type: 'test'
+  ...
+# Subtest: QA-RUI13 IPC accepts only its main document and bounds raw wire; unavailable host returns fixed failure
+ok 13 - QA-RUI13 IPC accepts only its main document and bounds raw wire; unavailable host returns fixed failure
+  ---
+  duration_ms: 0.233875
+  type: 'test'
+  ...
+# Subtest: QA-RUI14 report UI is unavailable on a legacy journal without implicitly opening schema29
+ok 14 - QA-RUI14 report UI is unavailable on a legacy journal without implicitly opening schema29
+  ---
+  duration_ms: 468.933792
+  type: 'test'
+  ...
+# Subtest: QA-RUI15 terminal auth failure report displays NOT_RUN/current terminal-only instead of verified completion
+ok 15 - QA-RUI15 terminal auth failure report displays NOT_RUN/current terminal-only instead of verified completion
+  ---
+  duration_ms: 525.786458
+  type: 'test'
+  ...
+# Subtest: QA-RUI16 repository read authority stays default-deny behind an otherwise registered project host
+ok 16 - QA-RUI16 repository read authority stays default-deny behind an otherwise registered project host
+  ---
+  duration_ms: 463.87025
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6800.906584

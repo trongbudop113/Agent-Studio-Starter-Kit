@@ -52,9 +52,11 @@ export interface WorkflowTaskInspection {
  readonly steps:readonly Readonly<{executionId:string;nodeId:string;revision:number;executionState:string|null;admitted:boolean;cleanupConfirmed:boolean;finished:boolean;reconciled:boolean}>[];
  readonly review:Readonly<{proposalHash:string;artifactHash:string;commitHash:string|null;nodeId:string;revision:number;purpose:'analysis'|'merge';decision:'pending'|'approved'|'rejected'|'unknown'}>|null;
 }
+export interface WorkflowHandoffHooks {readonly input:(runId:string)=>unknown;readonly finish:(run:WorkflowRun,step:WorkflowStep,receipt:WorkflowHandoff)=>void;readonly event:(run:WorkflowRun,event:WorkflowRunEvent)=>void}
 /** Trusted metadata orchestrator. Never invokes providers, commands, Git or merge. */
 export class WorkflowRepository {
- constructor(private readonly db:DatabaseSync,private readonly tx:<T>(f:()=>T)=>T,private readonly actions:ActionRepository,private readonly memory:MemoryRepository,private readonly rules:RuleRepository,private readonly skills?:SkillRepository,private readonly soloGuard?:(run:WorkflowRunInput,agentId?:string)=>void,private readonly soloWorkflow?:(workflowId:string)=>boolean){}
+ constructor(private readonly db:DatabaseSync,private readonly tx:<T>(f:()=>T)=>T,private readonly actions:ActionRepository,private readonly memory:MemoryRepository,private readonly rules:RuleRepository,private readonly skills?:SkillRepository,private readonly soloGuard?:(run:WorkflowRunInput,agentId?:string)=>void,private readonly soloWorkflow?:(workflowId:string)=>boolean,private readonly routeCreate?:()=>boolean,private readonly routeVerify?:(run:WorkflowRunInput,agentId?:string)=>void,private readonly handoffHooks?:WorkflowHandoffHooks){}
+ #verified(runId:string):boolean{const run=this.get(runId),v=this.version(run.workflowId,run.version);if(!v.approvalRef.startsWith('team-route-v1-'))return false;const r=this.db.prepare('SELECT body_json FROM team_routes WHERE run_id=?').get(runId);if(!r||typeof r['body_json']!=='string'||Buffer.byteLength(r['body_json'])>262144)throw Error('TEAM_ROUTE_REQUIRED');const verified=Object.hasOwn(JSON.parse(r['body_json']).input,'handoffPolicyHash');if(verified&&!this.handoffHooks)throw Error('HANDOFF_VERIFIER_REQUIRED');return verified;}
  #catalog():WorkflowCatalog{
   return {roles:(this.db.prepare('SELECT id FROM studio_roles WHERE archived=0 ORDER BY id').all() as Row[]).map(r=>String(r['id'])),agents:(this.db.prepare('SELECT a.id FROM studio_agents a JOIN studio_roles r ON r.id=a.role_id WHERE a.archived=0 AND r.archived=0 ORDER BY a.id').all() as Row[]).map(r=>String(r['id']))};
  }
@@ -74,6 +76,7 @@ export class WorkflowRepository {
   const clean=verifyWorkflowVersion(v,{roles:[...roles],agents:[...agents]});if(clean.id!==workflowId||clean.version!==version||clean.projectId!==row['project_id']||clean.hash!==row['hash'])throw Error('WORKFLOW_VERSION_CORRUPT');return clean;
  }
  #guard(s:WorkflowRunInput):void{
+  const pinned=this.version(s.workflowId,s.version);if(pinned.approvalRef.startsWith('team-route-v1-')){if(!this.routeVerify)throw Error('TEAM_ROUTE_VERIFIER_REQUIRED');this.routeVerify(s);}
   this.soloGuard?.(s);
   const agent=this.db.prepare('SELECT a.id FROM studio_agents a JOIN studio_roles r ON r.id=a.role_id WHERE a.id=? AND a.archived=0 AND r.archived=0').get(s.agentId);if(!agent)throw Error('WORKFLOW_AGENT_UNAVAILABLE');
   const task=this.db.prepare('SELECT * FROM execution_tasks WHERE task_id=?').get(s.taskId) as Row|undefined;
@@ -95,6 +98,7 @@ export class WorkflowRepository {
  }
  #createRun(input:WorkflowRunInput):WorkflowRun{
    if(!this.db.isTransaction)throw Error('WORKFLOW_TRANSACTION_REQUIRED');
+   if(this.version(input.workflowId,input.version).approvalRef.startsWith('team-route-v1-')&&this.routeCreate?.()!==true)throw Error('TEAM_ROUTE_CREATE_REQUIRED');
    if(this.soloWorkflow?.(input.workflowId))throw Error('SOLO_WORKFLOW_RESERVED');this.#guard(input);const version=this.version(input.workflowId,input.version);if(version.projectId!==input.projectId||version.hash!==input.workflowHash)throw Error('WORKFLOW_PIN_MISMATCH');verifyWorkflowVersion(version,this.#catalog());
    if(this.db.prepare('SELECT 1 FROM workflow_runs WHERE run_id=? OR task_id=?').get(input.runId,input.taskId))throw Error('WORKFLOW_RUN_ALREADY_EXISTS');
    this.db.prepare('INSERT INTO workflow_runs VALUES (?,?,?,?,?,?,?)').run(input.runId,input.projectId,input.taskId,input.agentId,input.workflowId,input.version,input.workflowHash);
@@ -227,7 +231,7 @@ export class WorkflowRepository {
  }
  #advance(runId:string,expectedRevision:number,source:WorkflowRunEvent,authority?:string):WorkflowRun{
   keys(source,['eventId','type','proposalHash','artifactHash','commitHash','approvalRef']);if(!validId(source.eventId)||!Number.isSafeInteger(expectedRevision)||expectedRevision<0)throw Error('WORKFLOW_EVENT_INVALID');
-  const event=Object.freeze({...source}),payload=hash({expectedRevision,event});
+  const event=Object.freeze({...source}),payload=hash({expectedRevision,event});if(this.#verified(runId))this.handoffHooks!.event(this.get(runId),event);
   {
    const old=this.db.prepare('SELECT * FROM workflow_run_events WHERE run_id=? AND event_id=?').get(runId,event.eventId) as Row|undefined;
    if(old){if(old['payload_hash']!==payload)throw Error('WORKFLOW_EVENT_ID_CONFLICT');return this.get(runId,Number(old['revision']));}
@@ -268,7 +272,7 @@ export class WorkflowRepository {
   const previous=this.db.prepare('SELECT f.receipt_json FROM workflow_step_finishes f JOIN workflow_steps s ON s.execution_id=f.execution_id WHERE s.run_id=? ORDER BY s.revision DESC LIMIT 1').get(runId) as Row|undefined;
   const recovery=this.db.prepare('SELECT e.body_json,e.body_hash FROM workflow_recovery_entries e JOIN workflow_recovery_resumes r ON r.source_execution_id=e.source_execution_id WHERE e.run_id=? ORDER BY r.revision DESC LIMIT 1').get(runId) as Row|undefined;
   if(recovery&&hash(JSON.parse(String(recovery['body_json'])))!==recovery['body_hash'])throw Error('WORKFLOW_RECOVERY_CORRUPT');
-  const base=JSON.stringify({request,previousHandoff:previous?JSON.parse(String(previous['receipt_json'])) as unknown:null,...(recovery?{workflowRecovery:JSON.parse(String(recovery['body_json'])) as unknown}:{})});
+  const verified=this.#verified(runId)?this.handoffHooks!.input(runId):undefined;const base=JSON.stringify({...(verified?{verifiedHandoff:verified}:{}),request,previousHandoff:previous?JSON.parse(String(previous['receipt_json'])) as unknown:null,...(recovery?{workflowRecovery:JSON.parse(String(recovery['body_json'])) as unknown}:{})});
   const pin=executionId?this.skills?.step(executionId):undefined;if(pin&&pin.context.runId!==runId)throw Error('SKILL_RUN_CONTEXT_CHANGED');return pin?this.skills!.compile(base,pin):base;
  }
  planStep(runId:string,revision:number,options:{executionId:string;agentId:string;request:string;controls:ExecutionControls;policy:ExecutionPolicy}):WorkflowStep{
@@ -322,7 +326,7 @@ export class WorkflowRepository {
   const ids=(v:readonly string[])=>{if(!Array.isArray(v)||v.length>128||v.some(x=>!validId(x)))throw Error('WORKFLOW_HANDOFF_INVALID');return [...v];};
   const receipt=frozen({executionId:source.executionId,sequence:source.sequence,decision:source.decision,evidence:{requirementsHash:e.requirementsHash,changes:refs(e.changes),tests:refs(e.tests),blockers:ids(e.blockers),nextActions:ids(e.nextActions)},cleanupRef:source.cleanupRef}),receiptHash=hash({runId,revision,receipt});
   return this.tx(()=>{
-   this.assertStepUnreconciled(receipt.executionId);
+   this.assertStepUnreconciled(receipt.executionId);if(this.#verified(runId))this.handoffHooks!.finish(this.get(runId),this.step(receipt.executionId),receipt);
    const old=this.db.prepare('SELECT * FROM workflow_step_finishes WHERE execution_id=?').get(receipt.executionId) as Row|undefined;if(old){if(old['hash']!==receiptHash)throw Error('WORKFLOW_HANDOFF_CONFLICT');return this.get(runId,Number(old['revision']));}
    const step=this.step(receipt.executionId),run=this.get(runId);if(step.runId!==runId||step.revision!==revision||run.revision!==revision||run.state.nodeId!==step.nodeId)throw Error('WORKFLOW_STEP_STALE');
    const execution=this.db.prepare('SELECT * FROM executions WHERE execution_id=?').get(step.executionId) as Row|undefined;

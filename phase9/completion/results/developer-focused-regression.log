@@ -1,0 +1,30 @@
+✖ registered source gateway reads approved real files through Source UI and pins into actual fake three-role execution (1827.437417ms)
+✔ selected real-file content or leaf symlink drift blocks capture and publication; no automatic repinning (420.532834ms)
+✔ native selected source draft publishes exact archive, restores catalog/consents and same-ID ACK after reopen (1547.130958ms)
+✔ cancelled native selection creates no source bundle or transient grant; exact same-ID retry returns existing draft (380.955292ms)
+✔ source UI publish has durable ACK receipt, current reference selects and pins bundle for new Flutter task (1058.364083ms)
+✔ source UI final project/document guard rolls back publication and receipt; exact same-ID retry commits once (358.370458ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2351.639541
+
+✖ failing tests:
+
+test at tests/source-gateway.test.ts:2:1
+✖ registered source gateway reads approved real files through Source UI and pins into actual fake three-role execution (1827.437417ms)
+  Error: SOURCE_GATEWAY_DENIED
+      at #capture (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/studio/dist/source-gateway.js:89:19)
+      at RegisteredSourceGateway.read (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/studio/dist/source-gateway.js:65:34)
+      at Object.readFile (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/source-gateway-helpers.ts:2:144)
+      at SourceBundleRepository.readFile [as reader] (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/mobile-sources-helpers.ts:5:476)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/source-bundles.js:87:318
+      at SourceBundleRepository.invoke (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/source-bundles.js:66:28)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/source-bundles.js:87:300
+      at Array.map (<anonymous>)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/source-bundles.js:87:274
+      at Array.map (<anonymous>)

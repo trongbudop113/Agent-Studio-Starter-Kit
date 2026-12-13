@@ -1,0 +1,87 @@
+TAP version 13
+# Subtest: QA-TUI01 prospective skill/routing preview verifies four actual roles and context without creating a run
+ok 1 - QA-TUI01 prospective skill/routing preview verifies four actual roles and context without creating a run
+  ---
+  duration_ms: 358.507125
+  type: 'test'
+  ...
+# Subtest: QA-TUI02 preview rejects cross-project facts, source drift and wrong Agent membership
+ok 2 - QA-TUI02 preview rejects cross-project facts, source drift and wrong Agent membership
+  ---
+  duration_ms: 356.978083
+  type: 'test'
+  ...
+# Subtest: QA-TUI03 before-commit stale guard rolls back whole routed creation and rejects asynchronous guards
+ok 3 - QA-TUI03 before-commit stale guard rolls back whole routed creation and rejects asynchronous guards
+  ---
+  duration_ms: 406.358917
+  type: 'test'
+  ...
+# Subtest: QA-TUI04 recorded handoff decisions survive new offer and artifact drift without renewing current admission
+ok 4 - QA-TUI04 recorded handoff decisions survive new offer and artifact drift without renewing current admission
+  ---
+  duration_ms: 530.3085
+  type: 'test'
+  ...
+# Subtest: QA-TUI05 fixed team requests reject renderer authority, unknown fields, getters and duplicate role choices
+ok 5 - QA-TUI05 fixed team requests reject renderer authority, unknown fields, getters and duplicate role choices
+  ---
+  duration_ms: 5.980875
+  type: 'test'
+  ...
+# Subtest: QA-TUI06 team wire enforces scope/correlation and never accepts forged dispatch or owner identity receipt
+ok 6 - QA-TUI06 team wire enforces scope/correlation and never accepts forged dispatch or owner identity receipt
+  ---
+  duration_ms: 0.638167
+  type: 'test'
+  ...
+# Subtest: QA-TUI07 available handoff wire requires actual content/criteria and owner-review cannot grant Agent actions
+not ok 7 - QA-TUI07 available handoff wire requires actual content/criteria and owner-review cannot grant Agent actions
+  ---
+  duration_ms: 0.420583
+  type: 'test'
+  location: '/Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-team-ui.test.ts:78:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-team-ui.test.ts:81:9)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: QA-TUI08 skill preview wire rejects incomplete required context, mismatched selected decisions and invented measured skill claims
+not ok 8 - QA-TUI08 skill preview wire rejects incomplete required context, mismatched selected decisions and invented measured skill claims
+  ---
+  duration_ms: 0.131666
+  type: 'test'
+  location: '/Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-team-ui.test.ts:86:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-team-ui.test.ts:87:36)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 6
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1751.899292
+

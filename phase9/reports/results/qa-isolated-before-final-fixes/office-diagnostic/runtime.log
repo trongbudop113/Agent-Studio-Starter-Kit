@@ -1,0 +1,191 @@
+QA_DIAG_BEFORE_READY
+QA_DIAG_AFTER_READY
+QA_DIAG_JS_START 1 !!window.agentStudio.readOffice&&!document.querySelector("header button").disabled
+QA_DIAG_JS_END 1
+QA_DIAG_JS_START 2 !!window.agentStudio.readOffice&&!document.querySelector("header button").disabled
+QA_DIAG_JS_END 2
+QA_DIAG_JS_START 3 document.querySelector(".nav-dashboard").click()
+QA_DIAG_JS_END 3
+QA_DIAG_JS_START 4 document.querySelectorAll(".office-agent").length===4&&!document.querySelector(".refresh-office").disabled&&!d
+QA_DIAG_JS_END 4
+QA_DIAG_JS_START 5 document.querySelectorAll(".office-agent").length===4&&!document.querySelector(".refresh-office").disabled&&!d
+QA_DIAG_JS_END 5
+QA_DIAG_AFTER_OPEN
+QA_DIAG_CHECK_START pixel room uses stable Agent IDs and actual scoped facts, keeping team owner separate from workers and avoiding fake liveness
+QA_DIAG_JS_START 6 window.agentStudio.readOffice({requestId:"facts",after:null})
+QA_DIAG_JS_END 6
+QA_DIAG_JS_START 7 document.querySelectorAll(".office-character").length
+QA_DIAG_JS_END 7
+QA_DIAG_JS_START 8 getComputedStyle(document.querySelector(".office-character")).animationName
+QA_DIAG_JS_END 8
+QA_DIAG_JS_START 9 new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r())))
+QA_DIAG_JS_END 9
+QA_DIAG_CHECK_END pixel room uses stable Agent IDs and actual scoped facts, keeping team owner separate from workers and avoiding fake liveness
+QA_DIAG_CHECK_START expired recorded lease is labelled stale without recovering, launching or dropping quota facts
+QA_DIAG_JS_START 10 document.querySelector(".refresh-office").click()
+QA_DIAG_JS_END 10
+QA_DIAG_JS_START 11 !document.querySelector(".refresh-office").disabled&&!document.querySelector(".office-stale")
+QA_DIAG_JS_END 11
+QA_DIAG_JS_START 12 !document.querySelector(".refresh-office").disabled&&!document.querySelector(".office-stale")
+QA_DIAG_JS_END 12
+QA_DIAG_JS_START 13 document.querySelector('[data-agent-id="d58c1819-5e96-4af5-aa91-a60b3c2e2afc"]').textContent.includes("Quyền t
+QA_DIAG_JS_END 13
+QA_DIAG_CHECK_END expired recorded lease is labelled stale without recovering, launching or dropping quota facts
+QA_DIAG_CHECK_START keyboard and list view select the exact same-role peer and lock form identity without fallback
+QA_DIAG_JS_START 14 document.querySelector(".office-list-toggle").click()
+QA_DIAG_JS_END 14
+QA_DIAG_JS_START 15 document.querySelector("[data-agent-id=\"c4ea3e85-26a2-4809-9014-958b68281361\"] .office-select-agent").focus(
+QA_DIAG_JS_END 15
+QA_DIAG_JS_START 16 document.getElementById("solo-agent")?.value==="c4ea3e85-26a2-4809-9014-958b68281361"
+QA_DIAG_JS_END 16
+QA_DIAG_JS_START 17 document.getElementById("solo-agent")?.value==="c4ea3e85-26a2-4809-9014-958b68281361"
+QA_DIAG_JS_END 17
+QA_DIAG_JS_START 18 document.getElementById("solo-agent").disabled&&document.getElementById("solo-role").disabled
+QA_DIAG_JS_END 18
+QA_DIAG_JS_START 19 document.querySelector(".office-locked-agent").textContent.includes("c4ea3e85-26a2-4809-9014-958b68281361")
+QA_DIAG_JS_END 19
+QA_DIAG_CHECK_END keyboard and list view select the exact same-role peer and lock form identity without fallback
+QA_DIAG_CHECK_START native cancel keeps assignment form without new task or provider activity
+QA_DIAG_JS_START 20 (()=>{for(const [id,value] of [["solo-title","Office assigned task"],["solo-requirements","<b>Literal office r
+QA_DIAG_JS_END 20
+QA_DIAG_JS_START 21 !document.querySelector(".create-solo-task").disabled
+QA_DIAG_JS_END 21
+QA_DIAG_JS_START 22 document.querySelector(".create-solo-task").click();document.querySelector(".create-solo-task").click();docume
+QA_DIAG_JS_END 22
+QA_DIAG_JS_START 23 document.getElementById("solo-agent").value
+QA_DIAG_JS_END 23
+QA_DIAG_JS_START 24 document.querySelector(".solo-create-message")?.textContent.includes("Đã hủy")===true
+QA_DIAG_JS_END 24
+QA_DIAG_JS_START 25 document.querySelector(".solo-create-message")?.textContent.includes("Đã hủy")===true
+QA_DIAG_JS_END 25
+QA_DIAG_CHECK_END native cancel keeps assignment form without new task or provider activity
+QA_DIAG_CHECK_START Agent revision changed after review is rejected before assignment and no substitute Agent is used
+QA_DIAG_JS_START 26 (()=>{for(const [id,value] of [["solo-title","Office assigned task"],["solo-requirements","<b>Literal office r
+QA_DIAG_JS_END 26
+QA_DIAG_JS_START 27 !document.querySelector(".create-solo-task").disabled
+QA_DIAG_JS_END 27
+QA_DIAG_JS_START 28 document.querySelector(".create-solo-task").click()
+QA_DIAG_JS_END 28
+QA_DIAG_JS_START 29 document.querySelector(".solo-create-message")?.textContent.includes("hết hiệu lực")===true
+QA_DIAG_JS_END 29
+QA_DIAG_JS_START 30 document.querySelector(".refresh-office").click()
+QA_DIAG_JS_END 30
+QA_DIAG_JS_START 31 !document.querySelector(".refresh-office").disabled&&!document.querySelector(".office-stale")
+QA_DIAG_JS_END 31
+QA_DIAG_JS_START 32 !document.querySelector(".refresh-office").disabled&&!document.querySelector(".office-stale")
+QA_DIAG_JS_END 32
+QA_DIAG_JS_START 33 document.querySelector("[data-agent-id=\"c4ea3e85-26a2-4809-9014-958b68281361\"] .office-select-agent").click(
+QA_DIAG_JS_END 33
+QA_DIAG_JS_START 34 document.getElementById("solo-agent")?.value==="c4ea3e85-26a2-4809-9014-958b68281361"&&!document.querySelector
+QA_DIAG_JS_END 34
+QA_DIAG_CHECK_END Agent revision changed after review is rejected before assignment and no substitute Agent is used
+QA_DIAG_CHECK_START read failure keeps stale snapshot visible and disables assignment until verified refresh
+QA_DIAG_JS_START 35 document.querySelector(".refresh-office").click()
+QA_DIAG_JS_END 35
+QA_DIAG_JS_START 36 !!document.querySelector(".office-stale")&&!document.querySelector(".refresh-office").disabled
+QA_DIAG_JS_END 36
+QA_DIAG_JS_START 37 [...document.querySelectorAll(".office-select-agent")].every(b=>b.disabled)
+QA_DIAG_JS_END 37
+QA_DIAG_JS_START 38 document.querySelector(".create-solo-task").disabled
+QA_DIAG_JS_END 38
+QA_DIAG_JS_START 39 document.querySelector(".refresh-office").click()
+QA_DIAG_JS_END 39
+QA_DIAG_JS_START 40 !document.querySelector(".refresh-office").disabled&&!document.querySelector(".office-stale")
+QA_DIAG_JS_END 40
+QA_DIAG_JS_START 41 !document.querySelector(".refresh-office").disabled&&!document.querySelector(".office-stale")
+QA_DIAG_JS_END 41
+QA_DIAG_CHECK_END read failure keeps stale snapshot visible and disables assignment until verified refresh
+QA_DIAG_CHECK_START snapshot age uses monotonic receipt time, disabling new assignment without fake work state
+QA_DIAG_JS_START 42 (()=>{Object.defineProperty(performance,"now",{configurable:true,value:(()=>{const value=performance.now()+200
+QA_DIAG_JS_END 42
+QA_DIAG_JS_START 43 !!document.querySelector(".office-stale")&&document.querySelector(".create-solo-task")?.disabled===true
+QA_DIAG_JS_END 43
+QA_DIAG_JS_START 44 !!document.querySelector(".office-stale")&&document.querySelector(".create-solo-task")?.disabled===true
+QA_DIAG_JS_END 44
+QA_DIAG_JS_START 45 !!document.querySelector(".office-stale")&&document.querySelector(".create-solo-task")?.disabled===true
+QA_DIAG_JS_END 45
+QA_DIAG_JS_START 46 !!document.querySelector(".office-stale")&&document.querySelector(".create-solo-task")?.disabled===true
+QA_DIAG_JS_END 46
+QA_DIAG_JS_START 47 !!document.querySelector(".office-stale")&&document.querySelector(".create-solo-task")?.disabled===true
+QA_DIAG_JS_END 47
+QA_DIAG_JS_START 48 !!document.querySelector(".office-stale")&&document.querySelector(".create-solo-task")?.disabled===true
+QA_DIAG_JS_END 48
+QA_DIAG_JS_START 49 !!document.querySelector(".office-stale")&&document.querySelector(".create-solo-task")?.disabled===true
+QA_DIAG_JS_END 49
+QA_DIAG_JS_START 50 !!document.querySelector(".office-stale")&&document.querySelector(".create-solo-task")?.disabled===true
+QA_DIAG_JS_END 50
+QA_DIAG_JS_START 51 !!document.querySelector(".office-stale")&&document.querySelector(".create-solo-task")?.disabled===true
+QA_DIAG_JS_END 51
+QA_DIAG_JS_START 52 !!document.querySelector(".office-stale")&&document.querySelector(".create-solo-task")?.disabled===true
+QA_DIAG_JS_END 52
+QA_DIAG_JS_START 53 !!document.querySelector(".office-stale")&&document.querySelector(".create-solo-task")?.disabled===true
+QA_DIAG_JS_END 53
+QA_DIAG_JS_START 54 !!document.querySelector(".office-stale")&&document.querySelector(".create-solo-task")?.disabled===true
+QA_DIAG_JS_END 54
+QA_DIAG_JS_START 55 !!document.querySelector(".office-stale")&&document.querySelector(".create-solo-task")?.disabled===true
+QA_DIAG_JS_END 55
+QA_DIAG_JS_START 56 !!document.querySelector(".office-stale")&&document.querySelector(".create-solo-task")?.disabled===true
+QA_DIAG_JS_END 56
+QA_DIAG_JS_START 57 !!document.querySelector(".office-stale")&&document.querySelector(".create-solo-task")?.disabled===true
+QA_DIAG_JS_END 57
+QA_DIAG_JS_START 58 document.querySelector(".create-solo-task").disabled
+QA_DIAG_JS_END 58
+QA_DIAG_JS_START 59 delete performance.now
+QA_DIAG_JS_END 59
+QA_DIAG_JS_START 60 document.querySelector(".refresh-office").click()
+QA_DIAG_JS_END 60
+QA_DIAG_JS_START 61 !document.querySelector(".refresh-office").disabled&&!document.querySelector(".office-stale")
+QA_DIAG_JS_END 61
+QA_DIAG_JS_START 62 !document.querySelector(".refresh-office").disabled&&!document.querySelector(".office-stale")
+QA_DIAG_JS_END 62
+QA_DIAG_CHECK_END snapshot age uses monotonic receipt time, disabling new assignment without fake work state
+QA_DIAG_CHECK_START late response after leaving office cannot overwrite current snapshot or selected identity
+QA_DIAG_JS_START 63 document.querySelector(".refresh-office").click()
+QA_DIAG_JS_END 63
+QA_DIAG_JS_START 64 document.querySelector(".nav-tasks").click()
+QA_DIAG_JS_END 64
+QA_DIAG_JS_START 65 !document.querySelector("header button").disabled
+QA_DIAG_JS_END 65
+QA_DIAG_JS_START 66 !document.querySelector("header button").disabled
+QA_DIAG_JS_END 66
+QA_DIAG_JS_START 67 document.querySelector(".nav-dashboard").click()
+QA_DIAG_JS_END 67
+QA_DIAG_JS_START 68 document.querySelectorAll(".office-agent").length===4&&!document.querySelector(".refresh-office").disabled&&!d
+QA_DIAG_JS_END 68
+QA_DIAG_JS_START 69 document.querySelectorAll(".office-agent").length===4&&!document.querySelector(".refresh-office").disabled&&!d
+QA_DIAG_JS_END 69
+QA_DIAG_JS_START 70 document.querySelector("[data-agent-id=\"c4ea3e85-26a2-4809-9014-958b68281361\"]").textContent.includes("Lates
+QA_DIAG_JS_END 70
+QA_DIAG_CHECK_END late response after leaving office cannot overwrite current snapshot or selected identity
+QA_DIAG_CHECK_START confirmed office assignment persists exactly the chosen Agent, with no launch or quota/account rotation
+QA_DIAG_JS_START 71 document.querySelector("[data-agent-id=\"c4ea3e85-26a2-4809-9014-958b68281361\"] .office-select-agent").click(
+QA_DIAG_JS_END 71
+QA_DIAG_JS_START 72 document.getElementById("solo-agent")?.value==="c4ea3e85-26a2-4809-9014-958b68281361"&&!document.querySelector
+QA_DIAG_JS_END 72
+QA_DIAG_JS_START 73 (()=>{for(const [id,value] of [["solo-title","Office assigned task"],["solo-requirements","<b>Literal office r
+QA_DIAG_JS_END 73
+QA_DIAG_JS_START 74 !document.querySelector(".create-solo-task").disabled
+QA_DIAG_JS_END 74
+QA_DIAG_JS_START 75 document.querySelector(".create-solo-task").click()
+QA_DIAG_JS_END 75
+QA_DIAG_JS_START 76 !!document.querySelector(".solo-task-mode")
+QA_DIAG_JS_END 76
+QA_DIAG_JS_START 77 !!document.querySelector(".solo-task-mode")
+QA_DIAG_JS_END 77
+QA_DIAG_JS_START 78 document.querySelector(".nav-dashboard").click()
+QA_DIAG_JS_END 78
+QA_DIAG_JS_START 79 document.querySelectorAll(".office-agent").length===4&&!document.querySelector(".refresh-office").disabled&&!d
+QA_DIAG_JS_END 79
+QA_DIAG_JS_START 80 document.querySelectorAll(".office-agent").length===4&&!document.querySelector(".refresh-office").disabled&&!d
+QA_DIAG_JS_END 80
+QA_DIAG_JS_START 81 document.querySelector("[data-agent-id=\"c4ea3e85-26a2-4809-9014-958b68281361\"] .office-select-agent").click(
+QA_DIAG_JS_END 81
+QA_DIAG_JS_START 82 document.getElementById("solo-agent")?.value==="c4ea3e85-26a2-4809-9014-958b68281361"&&!document.querySelector
+QA_DIAG_JS_END 82
+QA_DIAG_JS_START 83 document.getElementById("solo-agent")?.value==="c4ea3e85-26a2-4809-9014-958b68281361"&&!document.querySelector
+QA_DIAG_JS_END 83
+QA_DIAG_JS_START 84 document.querySelector(".office-detail").scrollIntoView()
+QA_DIAG_JS_END 84
+QA_DIAG_JS_START 85 new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r())))
+
+TIMEOUT 50s

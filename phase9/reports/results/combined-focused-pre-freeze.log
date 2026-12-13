@@ -1,0 +1,196 @@
+✖ four-role actual core reports preserve source pins and owner summary requires every report, current QA and recorded review (1142.623958ms)
+✖ reports append versions/CAS/replay atomically and missing report cannot turn source completion into summary readiness (640.489083ms)
+✔ terminal-only quota source is reportable before cleanup but cannot claim verified test PASS or criteria PASS (668.661416ms)
+✖ historical verified record survives changed artifact but current verification and owner readiness block (670.361083ms)
+✔ schema29 reopens reports while legacy28/default readers refuse byte-identically, SQLfault rollback preserves version slot (686.781541ms)
+✖ actual QA fail→Developer fix→QA retest preserves failed report and owner summary uses latest verified QA without hiding history (869.101167ms)
+✔ QA-AR01 request strictness rejects accessors/proxy/sparse arrays and report-only criteria/status injection without writes (720.123584ms)
+✔ QA-AR02 exact execution kind and evidence references cannot be replaced by reporter role claims (525.954125ms)
+✔ QA-AR03 unsafe narrative and command metadata are denied without exposing values or writing reports (612.087709ms)
+✔ QA-AR04 default-deny report authority gates publish/read/summary and no callback is inferred from handoff approval (651.319167ms)
+✔ QA-AR05 options reject getters and capture callback identity; async report authority cannot authorize (657.932333ms)
+✔ QA-AR06 claimed test PASS needs correct-kind source evidence and host verifier matching verdict (662.935167ms)
+✔ QA-AR07 authority reentry and artifact mutation cannot insert a report after the original verified snapshot changes (631.169958ms)
+✔ QA-AR08 second-pass test verification detects backing evidence drift across report test callbacks (461.936208ms)
+✔ QA-AR09 immutable report rows reject ordinary SQL changes and corrupted stored payload cannot be read (412.072042ms)
+✔ QA-AR10 schema29 trigger preflight refuses a corrupt database before PRAGMA mutations byte-identically (432.920334ms)
+✔ QA-AR11 mutable current Agent label does not replace admitted historical role/Agent snapshot (420.061583ms)
+✔ QA-AR12 pagination covers append-only versions without duplicates and scoped continuation is bounded (717.652542ms)
+✖ QA-AR13 owner summary missing a prior work report cannot promote the last QA report to readiness (589.265791ms)
+✖ QA-AR14 owner summary blocks actual host-verified regression FAIL even when required handoff criterion is PASS (612.926666ms)
+✖ QA-AR15 cancelled/auth/error sources preserve terminal-only history and cleanup changes never fabricate verified criteria (426.699209ms)
+✖ QA-AR16 large records keep dynamic pages and compact owner summary inside128KiB without hiding limited coverage (528.039833ms)
+✖ QA-AR17 repaired QA cycle retains failed attempt/report and current readiness references the new QA attempt (779.148167ms)
+✔ QA-AR18 rehashed derived report criteria cannot remain currently verified against contradictory actual offer checks (448.684542ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 15
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10386.04075
+
+✖ failing tests:
+
+test at tests/agent-reports.test.ts:4:1
+✖ four-role actual core reports preserve source pins and owner summary requires every report, current QA and recorded review (1142.623958ms)
+  Error: cannot start a transaction within a transaction
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:403:18)
+      at WorkflowRepository.tx (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:371:86)
+      at WorkflowRepository.inspectTask (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:263:21)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:263:43
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:405:27)
+      at SQLiteExecutionJournal.reports [as tx] (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:379:117)
+      at AgentReportRepository.lock (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:100:21)
+      at AgentReportRepository.summary (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:233:21)
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/agent-reports.test.ts:7:260)
+      at async Test.run (node:internal/test_runner/test:1409:7) {
+    code: 'ERR_SQLITE_ERROR',
+    errcode: 1,
+    errstr: 'SQL logic error'
+  }
+
+test at tests/agent-reports.test.ts:12:1
+✖ reports append versions/CAS/replay atomically and missing report cannot turn source completion into summary readiness (640.489083ms)
+  Error: cannot start a transaction within a transaction
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:403:18)
+      at WorkflowRepository.tx (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:371:86)
+      at WorkflowRepository.inspectTask (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:263:21)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:263:43
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:405:27)
+      at SQLiteExecutionJournal.reports [as tx] (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:379:117)
+      at AgentReportRepository.lock (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:100:21)
+      at AgentReportRepository.summary (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:233:21)
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/agent-reports.test.ts:12:478)
+      at async Test.run (node:internal/test_runner/test:1409:7) {
+    code: 'ERR_SQLITE_ERROR',
+    errcode: 1,
+    errstr: 'SQL logic error'
+  }
+
+test at tests/agent-reports.test.ts:16:1
+✖ historical verified record survives changed artifact but current verification and owner readiness block (670.361083ms)
+  Error: cannot start a transaction within a transaction
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:403:18)
+      at WorkflowRepository.tx (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:371:86)
+      at WorkflowRepository.inspectTask (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:263:21)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:263:43
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:405:27)
+      at SQLiteExecutionJournal.reports [as tx] (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:379:117)
+      at AgentReportRepository.lock (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:100:21)
+      at AgentReportRepository.summary (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:233:21)
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/agent-reports.test.ts:16:787)
+      at async Test.run (node:internal/test_runner/test:1409:7) {
+    code: 'ERR_SQLITE_ERROR',
+    errcode: 1,
+    errstr: 'SQL logic error'
+  }
+
+test at tests/agent-reports.test.ts:20:1
+✖ actual QA fail→Developer fix→QA retest preserves failed report and owner summary uses latest verified QA without hiding history (869.101167ms)
+  Error: cannot start a transaction within a transaction
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:403:18)
+      at WorkflowRepository.tx (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:371:86)
+      at WorkflowRepository.inspectTask (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:263:21)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:263:43
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:405:27)
+      at SQLiteExecutionJournal.reports [as tx] (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:379:117)
+      at AgentReportRepository.lock (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:100:21)
+      at AgentReportRepository.summary (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:233:21)
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/agent-reports.test.ts:25:96)
+      at async Test.run (node:internal/test_runner/test:1409:7) {
+    code: 'ERR_SQLITE_ERROR',
+    errcode: 1,
+    errstr: 'SQL logic error'
+  }
+
+test at tests/qa-agent-reports.test.ts:37:1
+✖ QA-AR13 owner summary missing a prior work report cannot promote the last QA report to readiness (589.265791ms)
+  Error: cannot start a transaction within a transaction
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:403:18)
+      at WorkflowRepository.tx (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:371:86)
+      at WorkflowRepository.inspectTask (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:263:21)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:263:43
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:405:27)
+      at SQLiteExecutionJournal.reports [as tx] (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:379:117)
+      at AgentReportRepository.lock (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:100:21)
+      at AgentReportRepository.summary (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:233:21)
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-agent-reports.test.ts:37:202)
+      at async Test.run (node:internal/test_runner/test:1409:7) {
+    code: 'ERR_SQLITE_ERROR',
+    errcode: 1,
+    errstr: 'SQL logic error'
+  }
+
+test at tests/qa-agent-reports.test.ts:39:1
+✖ QA-AR14 owner summary blocks actual host-verified regression FAIL even when required handoff criterion is PASS (612.926666ms)
+  Error: cannot start a transaction within a transaction
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:403:18)
+      at WorkflowRepository.tx (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:371:86)
+      at WorkflowRepository.inspectTask (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:263:21)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:263:43
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:405:27)
+      at SQLiteExecutionJournal.reports [as tx] (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:379:117)
+      at AgentReportRepository.lock (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:100:21)
+      at AgentReportRepository.summary (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:233:21)
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-agent-reports.test.ts:39:202)
+      at async Test.run (node:internal/test_runner/test:1409:7) {
+    code: 'ERR_SQLITE_ERROR',
+    errcode: 1,
+    errstr: 'SQL logic error'
+  }
+
+test at tests/qa-agent-reports.test.ts:41:1
+✖ QA-AR15 cancelled/auth/error sources preserve terminal-only history and cleanup changes never fabricate verified criteria (426.699209ms)
+  Error: cannot start a transaction within a transaction
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:403:18)
+      at WorkflowRepository.tx (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:371:86)
+      at WorkflowRepository.inspectTask (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:263:21)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:263:43
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:405:27)
+      at SQLiteExecutionJournal.reports [as tx] (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:379:117)
+      at AgentReportRepository.lock (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:100:21)
+      at AgentReportRepository.summary (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:233:21)
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-agent-reports.test.ts:41:1046)
+      at async Test.run (node:internal/test_runner/test:1409:7) {
+    code: 'ERR_SQLITE_ERROR',
+    errcode: 1,
+    errstr: 'SQL logic error'
+  }
+
+test at tests/qa-agent-reports.test.ts:43:1
+✖ QA-AR16 large records keep dynamic pages and compact owner summary inside128KiB without hiding limited coverage (528.039833ms)
+  Error: cannot start a transaction within a transaction
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:403:18)
+      at WorkflowRepository.tx (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:371:86)
+      at WorkflowRepository.inspectTask (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:263:21)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:263:43
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:405:27)
+      at SQLiteExecutionJournal.reports [as tx] (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:379:117)
+      at AgentReportRepository.lock (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:100:21)
+      at AgentReportRepository.summary (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:233:21)
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-agent-reports.test.ts:43:774)
+      at async Test.run (node:internal/test_runner/test:1409:7) {
+    code: 'ERR_SQLITE_ERROR',
+    errcode: 1,
+    errstr: 'SQL logic error'
+  }
+
+test at tests/qa-agent-reports.test.ts:45:1
+✖ QA-AR17 repaired QA cycle retains failed attempt/report and current readiness references the new QA attempt (779.148167ms)
+  Error: cannot start a transaction within a transaction
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:403:18)
+      at WorkflowRepository.tx (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:371:86)
+      at WorkflowRepository.inspectTask (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:263:21)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:263:43
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:405:27)
+      at SQLiteExecutionJournal.reports [as tx] (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:379:117)
+      at AgentReportRepository.lock (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:100:21)
+      at AgentReportRepository.summary (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:233:21)
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-agent-reports.test.ts:45:1275)
+      at async Test.run (node:internal/test_runner/test:1409:7) {
+    code: 'ERR_SQLITE_ERROR',
+    errcode: 1,
+    errstr: 'SQL logic error'
+  }

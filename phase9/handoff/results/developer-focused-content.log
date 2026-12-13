@@ -1,0 +1,43 @@
+✔ actual verified four-role chain preserves content/criteria and requires exact readback after review before each next worker (711.417333ms)
+✖ raw finish and unrelated review hash cannot bypass verified offer and required criterion gates (332.412666ms)
+✔ mismatched readback blocks, rejection supersedes acceptance and three rejections require owner without launch (399.87575ms)
+✔ artifact drift during capability preparation blocks next provider launch after acceptance (407.886292ms)
+✔ offer SQL fault rolls back cursor/finish and decision fault rolls back acceptance; replay remains exact (390.352167ms)
+✔ schema28 restart retains accepted delivery and older readers refuse before changing journal bytes (389.496125ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2737.7385
+
+✖ failing tests:
+
+test at tests/verified-handoff.test.ts:3:1
+✖ raw finish and unrelated review hash cannot bypass verified offer and required criterion gates (332.412666ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /REQUIRED_CRITERION/. Input:
+  
+  'Error: HANDOFF_UNMAPPED_ARTIFACT'
+  
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/verified-handoff.test.ts:3:670)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: HANDOFF_UNMAPPED_ARTIFACT
+        at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/verified-handoff.js:194:15
+        at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:383:27)
+        at VerifiedHandoffRepository.tx (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:357:123)
+        at VerifiedHandoffRepository.mutation (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/verified-handoff.js:90:21)
+        at VerifiedHandoffRepository.offer (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/verified-handoff.js:184:71)
+        at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/verified-handoff.test.ts:3:688
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/verified-handoff.test.ts:3:670)
+        at async Test.run (node:internal/test_runner/test:1409:7),
+    expected: /REQUIRED_CRITERION/,
+    operator: 'throws',
+    diff: 'simple'
+  }

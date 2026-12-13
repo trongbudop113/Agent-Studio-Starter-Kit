@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "reviewer": "/root/mobile_sources_qa",
+  "outerCommand": "QA_WAIT_FOR_NODE=1 QA_WAIT_FOR_GUI=1 DEVELOPER_DIR=/Library/Developer/CommandLineTools /usr/bin/caffeinate -i /usr/bin/python3 phase9/source-gateway/results/qa-run.py",
+  "finalReproductionSha256": "d25e4e5caa4840a77ae0679a0867c9becf0912c69b42fcea08188347b6779a3a",
+  "qualifiedInputs": 514,
+  "dependencyTrees": 30,
+  "derivedHelpers": {
+    "git-object-reader": {
+      "source": "packages/studio/native/git-object-reader.c",
+      "sourceSha256": "c387db1fc96ee2de9e1d335839ff2273491a2f20af0073e37480c41dacc17b37",
+      "binarySha256": "e7ab232cdc9cb39b0597932dfd4f41800a1c2961935e708d9347143a426774a1",
+      "sourceHashMatchesQualifiedInput": true
+    },
+    "source-file-reader": {
+      "source": "packages/studio/native/source-file-reader.c",
+      "sourceSha256": "8d4ce5cb04294b411daf68a8c1eb53424878fd05f97e4465e53dd7e5351d9971",
+      "binarySha256": "ffcfb66b5d436afab5f8f0cf1927ebd382778749007a8d7450a994a4d30ea3cc",
+      "sourceHashMatchesQualifiedInput": true
+    }
+  },
+  "derivedHelpersUnchanged": true,
+  "fullNode": 1167,
+  "testFiles": 140,
+  "focused": 17,
+  "focusedIncludedInFull": true,
+  "guiModes": 26,
+  "guiChecks": 229,
+  "fullQualificationRetries": 0,
+  "resourceCapsUnchanged": true,
+  "sg12FindingFixedWithoutAssertionChange": true,
+  "parentCheckpointUnchanged": true,
+  "releaseStatus": "BLOCKED",
+  "nativeEnabled": false,
+  "mergeEnabled": false,
+  "realUserSourceImported": false,
+  "realSdkInvoked": false
+}

@@ -1,0 +1,38 @@
+✔ QA-AP01 project filter excludes foreign corrupted evaluation attempts before decoding (248.947917ms)
+✔ QA-AP02 history rejects coherently rehashed false result instead of publishing a measured level (284.799834ms)
+✔ QA-AP03 skill history excludes foreign corruption and rejects current-project pin mismatch (281.1935ms)
+✔ QA-AP04 approved operation plan is revoked by project authority change before commit (241.106834ms)
+✔ QA-AP05 background finish failure remains reconcilable and cannot restart completed execution (236.205209ms)
+✔ QA-AP06 progress DTO never accepts measured level without evaluated evidence (231.146458ms)
+✖ QA-AP07 shutdown drains a pending first event and forbids late success after returning (245.817542ms)
+✔ QA-AP08 asynchronous provider preparation cannot bypass revoked project authority (270.692458ms)
+✔ QA-AP09 absent runtime host exposes every operation unavailable and performs no provider work (248.780625ms)
+✔ QA-AP10 operation configuration drift and consumed confirmation cannot launch a different request (251.153292ms)
+✔ QA-AP11 read post-authority fence rejects project permission revocation during progress projection (237.35975ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 10
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2865.576125
+
+✖ failing tests:
+
+test at tests/qa-agent-progress.test.ts:93:1
+✖ QA-AP07 shutdown drains a pending first event and forbids late success after returning (245.817542ms)
+  AssertionError [ERR_ASSERTION]: shutdown must not return while admitted first-event work remains active
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-agent-progress.test.ts:107:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

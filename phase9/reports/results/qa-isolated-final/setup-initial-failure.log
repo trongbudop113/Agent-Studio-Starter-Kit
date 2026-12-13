@@ -1,0 +1,1 @@
+Initial QA orchestration failed before build/test stage: matrixdriver retains phase9/consumer-qa path while main driver moved to phase9/reports; copy destination parent did not exist. FileNotFoundError at matrix shutil.copy2. Fixed QA-only mkdir(parents=True,exist_ok=True); no runtime/test/config or dependency changed; initial temporary source copy had not run tests.

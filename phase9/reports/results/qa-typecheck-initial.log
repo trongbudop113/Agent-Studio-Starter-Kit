@@ -1,0 +1,8 @@
+tests/qa-agent-reports.test.ts(8,322): error TS2322: Type '{ ref: `${string}-${string}-${string}-${string}-${string}`; revision: number; kind: "artifact" | "test-evidence"; sha256: string; } | { ref: string; revision: number; kind: "test-evidence"; sha256: string; }' is not assignable to type '{ ref: `${string}-${string}-${string}-${string}-${string}`; revision: number; kind: "artifact" | "test-evidence"; sha256: string; }'.
+  Type '{ ref: string; revision: number; kind: "test-evidence"; sha256: string; }' is not assignable to type '{ ref: `${string}-${string}-${string}-${string}-${string}`; revision: number; kind: "artifact" | "test-evidence"; sha256: string; }'.
+    Types of property 'ref' are incompatible.
+      Type 'string' is not assignable to type '`${string}-${string}-${string}-${string}-${string}`'.
+tests/qa-agent-reports.test.ts(8,342): error TS2322: Type 'string' is not assignable to type '`${string}-${string}-${string}-${string}-${string}`'.
+tests/qa-agent-reports.test.ts(8,454): error TS2322: Type 'string' is not assignable to type '`${string}-${string}-${string}-${string}-${string}`'.
+tests/qa-agent-reports.test.ts(8,482): error TS2322: Type 'string' is not assignable to type '`${string}-${string}-${string}-${string}-${string}`'.
+tests/qa-agent-reports.test.ts(9,354): error TS2322: Type '"FAIL"' is not assignable to type '"PASS"'.

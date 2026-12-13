@@ -1,0 +1,35 @@
+✔ actual three-role E2E pins chosen skills, gates reject/readback and persists reports without auto launch (754.876292ms)
+✔ actual four-role E2E pins chosen skills, gates reject/readback and persists reports without auto launch (809.589292ms)
+✔ actual QA fail→Dev fix→QA retest uses UI readback receipts and retains failed report history (838.108375ms)
+✔ third actual QA failure pauses owner and never rotates Agent or automatically launches another worker (966.032292ms)
+✔ lost create/accept acknowledgements survive journal restart with no repeated readback (522.581291ms)
+✖ actual team source quota pauses before handoff without account rotation or a second Agent (459.78825ms)
+✖ actual team source cancelled pauses before handoff without account rotation or a second Agent (472.230666ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4909.333958
+
+✖ failing tests:
+
+test at tests/team-ui.test.ts:19:54
+✖ actual team source quota pauses before handoff without account rotation or a second Agent (459.78825ms)
+  Error: WORKFLOW_HANDOFF_INVALID
+      at WorkflowRepository.finishStep (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:520:19)
+      at WorkflowCoordinator.finish (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/runtime/dist/workflow.js:28:39)
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/team-ui.test.ts:19:1193)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/team-ui.test.ts:19:54
+✖ actual team source cancelled pauses before handoff without account rotation or a second Agent (472.230666ms)
+  Error: WORKFLOW_HANDOFF_INVALID
+      at WorkflowRepository.finishStep (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/workflows.js:520:19)
+      at WorkflowCoordinator.finish (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/runtime/dist/workflow.js:28:39)
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/team-ui.test.ts:19:1193)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

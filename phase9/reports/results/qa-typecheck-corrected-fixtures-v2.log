@@ -1,0 +1,6 @@
+tests/agent-reports.test.ts(24,501): error TS2345: Argument of type '{ roleOutput: { summary: string; evidenceRefs: `${string}-${string}-${string}-${string}-${string}`[]; details: { requirementsRefs: string[]; storyRefs: string[]; questionRefs: never[]; verificationPlanRefs: string[]; ... 13 more ...; verdict?: never; } | { ...; } | { ...; } | { ...; }; }; ... 11 more ...; nextAction...' is not assignable to parameter of type 'AgentReportRequest'.
+  Types of property 'tests' are incompatible.
+    Type '{ id: string; command: string; environment: string; expected: string; actual: string; exitCode: number; durationMs: number; evidenceRef: `${string}-${string}-${string}-${string}-${string}`; claimedStatus: string; }[]' is not assignable to type 'ReportTest[]'.
+      Type '{ id: string; command: string; environment: string; expected: string; actual: string; exitCode: number; durationMs: number; evidenceRef: `${string}-${string}-${string}-${string}-${string}`; claimedStatus: string; }' is not assignable to type 'ReportTest'.
+        Types of property 'claimedStatus' are incompatible.
+          Type 'string' is not assignable to type '"PASS" | "FAIL" | "BLOCKED" | "NOT_RUN"'.

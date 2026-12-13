@@ -1,0 +1,36 @@
+✔ QA-VH01 strict offer data rejects getters, proxies, duplicate refs and criterion gaps without cursor writes (404.392541ms)
+✔ QA-VH02 false PASS, swapped evidence kind, cross-project and revision/hash drift are rejected (357.538041ms)
+✔ QA-VH03 private repository cannot finish verified source without verifier and exact source replay rechecks content (376.745291ms)
+✔ QA-VH04 wrong recipient, stale revision and wrong objective cannot create acceptance (397.675916ms)
+✔ QA-VH05 design review rejection delivers to actual designer retry and rejects presumed developer actor (483.001958ms)
+✔ QA-VH06 deletion of declaration, policy, offer or acceptance never falls back to legacy admission (1508.353667ms)
+✔ QA-VH07 source artifact size and canonical policy criterion coverage are enforced before write (338.631209ms)
+✔ QA-VH08 handoff options reject accessors and snapshot callbacks instead of accepting later replacement (279.953542ms)
+✔ QA-VH09 callback reentry cannot write nested decision or launch and outer artifact drift rolls offer back (341.058917ms)
+✔ QA-VH10 no-op schema28 immutability trigger is rejected before journal mutation (277.806167ms)
+✔ QA-VH11 accepted delivery cannot be superseded by new decision after business recipient admission (417.111125ms)
+✖ QA-VH12 recipient preview rejects reader mutation of an earlier-read artifact during materialization (359.065375ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 11
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5655.970958
+
+✖ failing tests:
+
+test at tests/qa-verified-handoff.test.ts:37:1
+✖ QA-VH12 recipient preview rejects reader mutation of an earlier-read artifact during materialization (359.065375ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-verified-handoff.test.ts:37:613)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /ARTIFACT_MISMATCH/,
+    operator: 'throws',
+    diff: 'simple'
+  }

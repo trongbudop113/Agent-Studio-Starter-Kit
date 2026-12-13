@@ -1,0 +1,40 @@
+✖ registered source gateway reads approved real files through Source UI and pins into actual fake three-role execution (1747.493583ms)
+✖ selected real-file content or leaf symlink drift blocks capture and publication; no automatic repinning (427.517958ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2275.361834
+
+✖ failing tests:
+
+test at tests/source-gateway.test.ts:2:1
+✖ registered source gateway reads approved real files through Source UI and pins into actual fake three-role execution (1747.493583ms)
+  Error: HANDOFF_REVIEW_PENDING
+      at VerifiedHandoffRepository.delivery (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/verified-handoff.js:239:15)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/verified-handoff.js:246:60
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:449:27)
+      at VerifiedHandoffRepository.tx (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:416:155)
+      at VerifiedHandoffRepository.mutation (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/verified-handoff.js:106:21)
+      at VerifiedHandoffRepository.preview (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/verified-handoff.js:245:34)
+      at Object.accept (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/agent-reports-helpers.ts:15:65)
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/source-gateway.test.ts:2:1164)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at tests/source-gateway.test.ts:3:1
+✖ selected real-file content or leaf symlink drift blocks capture and publication; no automatic repinning (427.517958ms)
+  Error: SOURCE_GATEWAY_DENIED
+      at RegisteredSourceGateway.read (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/studio/dist/source-gateway.js:77:19)
+      at Object.readFile (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/source-gateway-helpers.ts:2:144)
+      at SourceBundleRepository.readFile [as reader] (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/mobile-sources-helpers.ts:5:404)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/source-bundles.js:80:318
+      at SourceBundleRepository.invoke (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/source-bundles.js:59:28)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/source-bundles.js:80:300
+      at Array.map (<anonymous>)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/source-bundles.js:80:274
+      at Array.map (<anonymous>)
+      at SourceBundleRepository.materialize (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/source-bundles.js:80:39)

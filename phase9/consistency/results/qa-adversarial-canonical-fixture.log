@@ -1,0 +1,121 @@
+TAP version 13
+# Subtest: QA-DC01 full nested consumers and matrix return frozen attributable report
+ok 1 - QA-DC01 full nested consumers and matrix return frozen attributable report
+  ---
+  duration_ms: 7.727333
+  type: 'test'
+  ...
+# Subtest: QA-DC02 project/generation/source drift and malformed retained contents fail closed
+ok 2 - QA-DC02 project/generation/source drift and malformed retained contents fail closed
+  ---
+  duration_ms: 2.612958
+  type: 'test'
+  ...
+# Subtest: QA-DC03 missing nested consumer and missing master mapping cannot be approved as complete
+ok 3 - QA-DC03 missing nested consumer and missing master mapping cannot be approved as complete
+  ---
+  duration_ms: 0.93225
+  type: 'test'
+  ...
+# Subtest: QA-DC04 every discovered screen/app must be in contract even an orphan screen
+ok 4 - QA-DC04 every discovered screen/app must be in contract even an orphan screen
+  ---
+  duration_ms: 0.255959
+  type: 'test'
+  ...
+# Subtest: QA-DC05 matrix missing/duplicate/foreign context never becomes PASS
+ok 5 - QA-DC05 matrix missing/duplicate/foreign context never becomes PASS
+  ---
+  duration_ms: 1.223
+  type: 'test'
+  ...
+# Subtest: QA-DC06 visual-only evidence and independent verdict disagreement are rejected
+ok 6 - QA-DC06 visual-only evidence and independent verdict disagreement are rejected
+  ---
+  duration_ms: 0.767667
+  type: 'test'
+  ...
+# Subtest: QA-DC07 NOT_RUN/BLOCKED and actual FAIL are preserved separately
+ok 7 - QA-DC07 NOT_RUN/BLOCKED and actual FAIL are preserved separately
+  ---
+  duration_ms: 0.65725
+  type: 'test'
+  ...
+# Subtest: QA-DC08 not-applicable requires exact approved exception and evidence
+ok 8 - QA-DC08 not-applicable requires exact approved exception and evidence
+  ---
+  duration_ms: 1.3825
+  type: 'test'
+  ...
+# Subtest: QA-DC09 pinned old app/pending migration blocks global sync and invalid target is denied
+ok 9 - QA-DC09 pinned old app/pending migration blocks global sync and invalid target is denied
+  ---
+  duration_ms: 0.801208
+  type: 'test'
+  ...
+# Subtest: QA-DC10 callback options snapshot functions and reject getter/async authority
+ok 10 - QA-DC10 callback options snapshot functions and reject getter/async authority
+  ---
+  duration_ms: 0.480458
+  type: 'test'
+  ...
+# Subtest: QA-DC11 nested callback invocation is fenced without poisoning subsequent verify
+ok 11 - QA-DC11 nested callback invocation is fenced without poisoning subsequent verify
+  ---
+  duration_ms: 0.684542
+  type: 'test'
+  ...
+# Subtest: QA-DC12 inventory changes during evidence verification cannot issue receipt
+ok 12 - QA-DC12 inventory changes during evidence verification cannot issue receipt
+  ---
+  duration_ms: 0.385583
+  type: 'test'
+  ...
+# Subtest: QA-DC13 strict contract data rejects accessors/proxies/sparse arrays without execution
+ok 13 - QA-DC13 strict contract data rejects accessors/proxies/sparse arrays without execution
+  ---
+  duration_ms: 0.225833
+  type: 'test'
+  ...
+# Subtest: QA-DC14 criterion binds exact current report and run/execution/project/requirements
+ok 14 - QA-DC14 criterion binds exact current report and run/execution/project/requirements
+  ---
+  duration_ms: 1.252625
+  type: 'test'
+  ...
+# Subtest: QA-DC15 actual AST scan finds nested/orphan screens and flags unsupported modules/symlinks
+ok 15 - QA-DC15 actual AST scan finds nested/orphan screens and flags unsupported modules/symlinks
+  ---
+  duration_ms: 7.185292
+  type: 'test'
+  ...
+# Subtest: QA-DC16 evidence changed after earlier cell verification cannot produce global PASS
+not ok 16 - QA-DC16 evidence changed after earlier cell verification cannot produce global PASS
+  ---
+  duration_ms: 0.551292
+  type: 'test'
+  location: '/Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-design-consistency.test.ts:134:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-design-consistency.test.ts:137:9)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 15
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 184.850625

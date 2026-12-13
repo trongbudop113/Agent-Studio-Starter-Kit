@@ -1,0 +1,85 @@
+TAP version 13
+# Subtest: QA SU01 fixed source wire rejects path/target/authority injection, duplicate choices and preserves canonical request hash
+ok 1 - QA SU01 fixed source wire rejects path/target/authority injection, duplicate choices and preserves canonical request hash
+  ---
+  duration_ms: 0.671542
+  type: 'test'
+  ...
+# Subtest: QA SU02 real preview is nonmutating, owner is mandatory and every inactive source remains readonly
+ok 2 - QA SU02 real preview is nonmutating, owner is mandatory and every inactive source remains readonly
+  ---
+  duration_ms: 356.205459
+  type: 'test'
+  ...
+# Subtest: QA SU03 preview and saved reference wire bind exact bundle/version, selected paths and owner rights
+ok 3 - QA SU03 preview and saved reference wire bind exact bundle/version, selected paths and owner rights
+  ---
+  duration_ms: 440.040792
+  type: 'test'
+  ...
+# Subtest: QA SU04 source/catalog/grant drift after prepare denies publication and leaves no receipt
+not ok 4 - QA SU04 source/catalog/grant drift after prepare denies publication and leaves no receipt
+  ---
+  duration_ms: 333.680959
+  type: 'test'
+  location: '/Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-source-ui.test.ts:22:1'
+  failureType: 'testCodeFailure'
+  error: 'TASK_SKILL_FIELDS'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    taskRecord (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/agent-core/dist/task-skills.js:9:11)
+    file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/studio/dist/project-source-host.js:7:7
+    SourceBundleRepository.authorize [as authority] (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/mobile-sources-helpers.ts:5:296)
+    file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/source-bundles.js:69:156
+    SourceBundleRepository.invoke (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/source-bundles.js:59:28)
+    file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/source-bundles.js:69:138
+    Array.map (<anonymous>)
+    SourceBundleRepository.materialize (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/source-bundles.js:68:38)
+    file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/source-bundles.js:99:90
+    #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:449:27)
+  ...
+# Subtest: QA SU05 aborted document and final callback mutation roll back source row/marker atomically
+ok 5 - QA SU05 aborted document and final callback mutation roll back source row/marker atomically
+  ---
+  duration_ms: 342.096125
+  type: 'test'
+  ...
+# Subtest: QA SU06 historical ACK retry survives source and catalog loss, conflicts never advance or ask another confirmation
+ok 6 - QA SU06 historical ACK retry survives source and catalog loss, conflicts never advance or ask another confirmation
+  ---
+  duration_ms: 413.159375
+  type: 'test'
+  ...
+# Subtest: QA SU07 native cancellation, busy duplicate and navigation fences do not publish
+ok 7 - QA SU07 native cancellation, busy duplicate and navigation fences do not publish
+  ---
+  duration_ms: 385.521291
+  type: 'test'
+  ...
+# Subtest: QA SU08 source publication receipt persists across reopen without catalog or renewed artifact verification
+ok 8 - QA SU08 source publication receipt persists across reopen without catalog or renewed artifact verification
+  ---
+  duration_ms: 367.978083
+  type: 'test'
+  ...
+# Subtest: QA SU09 saved context is usable in a fresh real TaskSkill/core run and later drift blocks new admission
+ok 9 - QA SU09 saved context is usable in a fresh real TaskSkill/core run and later drift blocks new admission
+  ---
+  duration_ms: 542.9005
+  type: 'test'
+  ...
+# Subtest: QA SU10 main bridge correlation and inactive feature/host capabilities stay fail closed
+ok 10 - QA SU10 main bridge correlation and inactive feature/host capabilities stay fail closed
+  ---
+  duration_ms: 296.89
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 9
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3582.158708

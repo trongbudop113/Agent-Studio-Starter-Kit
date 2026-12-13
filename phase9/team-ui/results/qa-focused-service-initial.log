@@ -1,0 +1,109 @@
+TAP version 13
+# Subtest: QA-TUI01 prospective skill/routing preview verifies four actual roles and context without creating a run
+ok 1 - QA-TUI01 prospective skill/routing preview verifies four actual roles and context without creating a run
+  ---
+  duration_ms: 358.502125
+  type: 'test'
+  ...
+# Subtest: QA-TUI02 preview rejects cross-project facts, source drift and wrong Agent membership
+ok 2 - QA-TUI02 preview rejects cross-project facts, source drift and wrong Agent membership
+  ---
+  duration_ms: 350.408167
+  type: 'test'
+  ...
+# Subtest: QA-TUI03 before-commit stale guard rolls back whole routed creation and rejects asynchronous guards
+ok 3 - QA-TUI03 before-commit stale guard rolls back whole routed creation and rejects asynchronous guards
+  ---
+  duration_ms: 409.8235
+  type: 'test'
+  ...
+# Subtest: QA-TUI04 recorded handoff decisions survive new offer and artifact drift without renewing current admission
+ok 4 - QA-TUI04 recorded handoff decisions survive new offer and artifact drift without renewing current admission
+  ---
+  duration_ms: 528.060959
+  type: 'test'
+  ...
+# Subtest: QA-TUI05 fixed team requests reject renderer authority, unknown fields, getters and duplicate role choices
+ok 5 - QA-TUI05 fixed team requests reject renderer authority, unknown fields, getters and duplicate role choices
+  ---
+  duration_ms: 5.960625
+  type: 'test'
+  ...
+# Subtest: QA-TUI06 team wire enforces scope/correlation and never accepts forged dispatch or owner identity receipt
+ok 6 - QA-TUI06 team wire enforces scope/correlation and never accepts forged dispatch or owner identity receipt
+  ---
+  duration_ms: 0.70125
+  type: 'test'
+  ...
+# Subtest: QA-TUI07 available handoff wire requires actual content/criteria and owner-review cannot grant Agent actions
+ok 7 - QA-TUI07 available handoff wire requires actual content/criteria and owner-review cannot grant Agent actions
+  ---
+  duration_ms: 0.278625
+  type: 'test'
+  ...
+# Subtest: QA-TUI08 skill preview wire rejects incomplete required context, mismatched selected decisions and invented measured skill claims
+ok 8 - QA-TUI08 skill preview wire rejects incomplete required context, mismatched selected decisions and invented measured skill claims
+  ---
+  duration_ms: 0.246083
+  type: 'test'
+  ...
+# Subtest: QA-TUI09 confirmed skill creation is atomic and semantically identical key order is an exact retry
+not ok 9 - QA-TUI09 confirmed skill creation is atomic and semantically identical key order is an exact retry
+  ---
+  duration_ms: 376.593083
+  type: 'test'
+  location: '/Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-team-ui.test.ts:117:1'
+  failureType: 'testCodeFailure'
+  error: 'TEAM_CONFLICT'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    StudioTeamService.lookup (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/studio/dist/team-service.js:135:23)
+    TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-team-ui.test.ts:121:99)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: QA-TUI10 accept requires actual exact recipient read-only session and records it durably without dispatch
+ok 10 - QA-TUI10 accept requires actual exact recipient read-only session and records it durably without dispatch
+  ---
+  duration_ms: 494.62775
+  type: 'test'
+  ...
+# Subtest: QA-TUI11 reject does not forge recipient readback and bounded rejection blocks later admission
+ok 11 - QA-TUI11 reject does not forge recipient readback and bounded rejection blocks later admission
+  ---
+  duration_ms: 520.042958
+  type: 'test'
+  ...
+# Subtest: QA-TUI12 abort or source artifact drift while waiting for recipient cannot write acceptance
+ok 12 - QA-TUI12 abort or source artifact drift while waiting for recipient cannot write acceptance
+  ---
+  duration_ms: 437.051083
+  type: 'test'
+  ...
+# Subtest: QA-TUI13 project revocation or changed approved draft after prepare rolls back create
+ok 13 - QA-TUI13 project revocation or changed approved draft after prepare rolls back create
+  ---
+  duration_ms: 361.956333
+  type: 'test'
+  ...
+# Subtest: QA-TUI14 recorded create receipt survives reopen and changed draft without reapplying selection
+ok 14 - QA-TUI14 recorded create receipt survives reopen and changed draft without reapplying selection
+  ---
+  duration_ms: 387.972917
+  type: 'test'
+  ...
+# Subtest: QA-TUI15 native confirmation lifetime, foreign frame, cancellation and busy cannot commit
+ok 15 - QA-TUI15 native confirmation lifetime, foreign frame, cancellation and busy cannot commit
+  ---
+  duration_ms: 374.959292
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 14
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4703.805292

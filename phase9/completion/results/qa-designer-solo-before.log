@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: QA PC01 Designer solo supports task-aware skill/design context pins before first reservation
+not ok 1 - QA PC01 Designer solo supports task-aware skill/design context pins before first reservation
+  ---
+  duration_ms: 263.488375
+  type: 'test'
+  location: '/Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-phase9-closing.test.ts:3:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Got unwanted exception: P9-21 Designer solo must support task-aware exact-context enrollment
+    Actual message: "SKILL_RUN_ALREADY_STARTED"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+  error: 'SKILL_RUN_ALREADY_STARTED'
+  stack: |-
+    file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/skills.js:153:23
+    SkillRepository.tx (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/task-skills.js:37:71)
+    SkillRepository.enrollRun (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/skills.js:150:21)
+    file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/task-skills.js:102:669
+    #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:449:27)
+    SQLiteExecutionJournal.taskSkills [as tx] (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:414:116)
+    TaskSkillRepository.enroll (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/task-skills.js:101:58)
+    file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-phase9-closing.test.ts:3:755
+    getActual (node:assert:611:5)
+    strict.doesNotThrow (node:assert:779:32)
+  operator: 'doesNotThrow'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-phase9-closing.test.ts:3:731)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 369.319125

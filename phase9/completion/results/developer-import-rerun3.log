@@ -1,0 +1,23 @@
+✖ native selected source draft publishes exact archive, restores catalog/consents and same-ID ACK after reopen (562.4675ms)
+✔ cancelled native selection creates no source bundle or transient grant; exact same-ID retry returns existing draft (399.77875ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1049.584417
+
+✖ failing tests:
+
+test at tests/source-import.test.ts:2:1
+✖ native selected source draft publishes exact archive, restores catalog/consents and same-ID ACK after reopen (562.4675ms)
+  Error: database is not open
+      at StudioRegistry.pendingAccountOperations (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/registry.js:184:32)
+      at AccountManager.shutdown (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/account-manager/dist/index.js:202:122)
+      at async TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/source-import.test.ts:2:1064)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    code: 'ERR_INVALID_STATE'
+  }

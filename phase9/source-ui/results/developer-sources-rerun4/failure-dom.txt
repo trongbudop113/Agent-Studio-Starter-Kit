@@ -1,0 +1,267 @@
+A
+Agent Studio
+
+DEVELOPMENT STUDIO
+
+Ngôn ngữ
+Tiếng Việt
+English
+Tổng quan
+Dự án
+Công việc
+Luồng công việc
+Nhật ký
+Cài đặt
+Workflow / Task
+Agents
+Tài khoản
+Rules
+Roles
+Phase 6 · Development Studio
+
+Dữ liệu từ journal của project đã cấu hình.
+
+KHÔNG GIAN LÀM VIỆC
+
+Workflow
+
+Theo dõi trạng thái đã lưu và điểm dừng của từng lượt chạy.
+
+Làm mới
+Native Tắt
+Merge Tắt
+Không tự chạy workflow
+Project
+
+Synthetic mobileĐã đăng ký
+
+Thư mục đã được main xác minh. 0 worktree đã đăng ký.
+
+Đăng ký thư mục không xác minh cấu trúc Git hoặc cấp quyền thực thi.
+Tên thư mục worktree
+Chọn thư mục worktree hiện có
+Chỉ đăng ký thư mục con bên trong project. Không tạo Git worktree hoặc cấp quyền chạy agent.
+Liên kết nhiều source
+
+Chọn snapshot đã được cấp quyền. Chỉ lưu liên kết và phiên bản; không sao chép thư mục hoặc chạy source.
+
+Làm mới source
+Bộ source
+Flutter app + API + DB + reference
+
+Repo làm việc của run mới: fixture-project
+
+Các implementation repo khác chỉ tham chiếu trong run này. Sửa BE/DB cần task ở project tương ứng.
+
+Phiên bản source đã lưu. Chọn bộ source này khi tạo task cùng mục tiêu.
+
+ Synthetic backend · backend · Chỉ đọc backend · 1 file snapshot
+ Synthetic database · database · Chỉ đọc database · 1 file snapshot
+ Synthetic donor · mobile · Chỉ đọc · Bắt buộcdonor · 1 file snapshot
+ Synthetic mobile · mobile · Repo làm việc · Bắt buộcmobile · 1 file snapshot
+Kiểm chứng source và quyền
+
+Đã lưu phiên bản: ui-source-workspace v1 · 8740044070208bb8531b67822277cfc271bb01cb1eacd6d59cb9cd56345f710b · Run mới sẽ kiểm chứng lại source và quyền.
+
+Đã lưu liên kết source. Không tự chạy Agent.
+
+Chọn skill cho đội Agent
+
+Chọn bộ skill đã duyệt cho từng role. Chỉ tạo run mới và pin lựa chọn; không tự thực thi.
+
+Làm mới đội
+
+Chưa có draft task được duyệt.
+
+Đã ghi nhận. Không tự chạy Agent.
+
+Tạo task
+
+Chỉ lưu task và yêu cầu; không tự chạy workflow hoặc agent.
+
+Thiết lập task mới
+Lượt chạy đã lưu
+Tối đa 100 lượt
+Lượt chạy / Workflow	Trạng thái đã lưu	Node	QA thất bại
+1d5e8131-96fa-4271-8bcb-64a7067e67ee
+task-aware-four-role · v1
+	Khởi đầu	start	0 / 3
+8c78f0e8-f306-40af-8376-9b4fcfb94f70
+workflow-fixture · v1
+	Khởi đầu	backlog	0 / 3
+d9386848-fed0-410b-aca5-f9d7e8686f3c
+team-d9386848-fed0-410b-aca5-f9d7e8686f3c · v1
+	Chờ phê duyệt	approval	0 / 3
+Chi tiết phục hồi
+Yêu cầu và acceptance criteria
+
+Task legacy chưa có hồ sơ yêu cầu theo luồng tạo task này; không suy diễn tiêu chí từ logs hoặc diff.
+
+Chi tiết task
+Revision 6
+a7f6c0ef-022e-4e25-bf21-66ed12e2de06
+
+Lượt chạy: d9386848-fed0-410b-aca5-f9d7e8686f3c
+
+Project: fixture-project · Agent của workflow: 7e76d6c5-db05-47fe-85e6-3ddc14564807
+
+Node: approval · Workflow v1
+
+Lịch sử chuyển trạng thái
+
+6 sự kiện
+
+r1
+next
+analysis
+r2
+completed
+analysis-review
+r3
+propose-approval
+analysis-review
+r4
+approved
+development
+r5
+completed
+qa
+r6
+completed
+approval
+Execution và bước công việc
+
+3 bước
+
+Execution / Node	Trạng thái journal	Cleanup xác nhận	Đã chốt bước	Đã đối soát
+0a461e7b-b566-470a-953e-8b4d81855eb7
+analysis · r1 · Đã admission
+	Completed	Có	Có	Chưa
+f2d9c5e5-49be-4c1c-9f68-249cd9cc7f42
+development · r4 · Đã admission
+	Completed	Có	Có	Chưa
+aa39a3bb-a8a9-4fa5-84a1-99c996ec2f2d
+qa · r5 · Đã admission
+	Completed	Có	Có	Chưa
+Execution terminal và cleanup không tự xác nhận handoff hoặc test đạt. Running là trạng thái đã lưu, chưa xác minh worker còn hoạt động.
+Hồ sơ review trong journal
+
+Đề xuất phân tích · Đã ghi nhận phê duyệt
+
+Node / Revision đề xuất
+analysis-review / 3
+Proposal hash
+a54da07ae4f52f69ea74d48c816d67d9dfad7dfdf567e8b31d22629fc77da804
+Artifact hash
+12e61a01c3fd96e01a752667b6d5596546011ca54da1f8b3ebc1c1d94aa2f580
+Commit hash
+Không áp dụng cho review phân tích
+
+Hồ sơ này ghi quyết định trong journal; xem Git review để biết phạm vi đối chiếu. Chưa xác minh danh tính owner. Merge vẫn tắt.
+
+Báo cáo Agent
+
+Chỉ thuộc project đang mở. Báo cáo lịch sử và kiểm chứng hiện tại được hiển thị riêng.
+
+Làm mới báo cáo
+Tổng hợp cho owner
+
+Bước QA đã được host kiểm chứng · r6 · approval
+
+Preserve exact objective and design baseline
+
+Quyết định owner đã ghi: false · Danh tính owner có chữ ký: false
+
+Output hoàn tất, QA kiểm chứng và quyết định owner là các trạng thái riêng. Merge vẫn tắt.
+
+Báo cáo còn thiếu: 0 · Cleanup còn thiếu: 0 · Hiệu ứng còn chờ: false
+
+AC01 · PASS · AC output is complete and independently checked · aa39a3bb-a8a9-4fa5-84a1-99c996ec2f2d
+Worker analyst · Phân tích v1 · completed · Bằng chứng hiện tại hợp lệ
+Agent fixture · Triển khai v1 · completed · Bằng chứng hiện tại hợp lệ
+Worker tester · Kiểm thử v1 · completed · Bằng chứng hiện tại hợp lệ
+Lịch sử báo cáo
+Worker analyst · Phân tích v1
+
+Worker analyst · Analysis fixture · Phân tích v1
+7e76d6c5-db05-47fe-85e6-3ddc14564807 · 0a461e7b-b566-470a-953e-8b4d81855eb7
+2026-12-12T10:44:07.812Z · completed
+Bằng chứng hiện tại hợp lệ · 177a8000808559c12f2f8771b83b3111e7dc453c3779fb3d6705b83afed98b33
+
+Agent fixture · Triển khai v1
+
+Agent fixture · Developer · Triển khai v1
+50ff7dc0-acf5-4912-90a8-4bf3fe660b9f · f2d9c5e5-49be-4c1c-9f68-249cd9cc7f42
+2026-12-12T10:44:08.843Z · completed
+Bằng chứng hiện tại hợp lệ · af31c289d236e51df3b5a66b0af29fe4a1faeb104cb6f649086b18ad8a0ebf96
+
+Worker tester · Kiểm thử v1
+
+Worker tester · QA fixture · Kiểm thử v1
+4e030a4a-67c1-4ea7-ad6f-6ff85fc308b9 · aa39a3bb-a8a9-4fa5-84a1-99c996ec2f2d
+2026-12-12T10:44:10.063Z · completed
+Bằng chứng hiện tại hợp lệ · 7b50483db8aa7db5f93d40bb024ff7802e3d43113b75b27a458a6e22df7d4429
+
+Trang trước
+Trang sau
+Bàn giao giữa các Agent
+Làm mới handoff
+
+Run d9386848-fed0-410b-aca5-f9d7e8686f3c · r6 · approval
+
+Preserve exact objective and design baseline
+
+Agent gửi: 4e030a4a-67c1-4ea7-ad6f-6ff85fc308b9 · Agent nhận: Owner review riêng
+
+Delivery 35d2ded46376192aaef1e4184d4bcc2928032504fb9bb4b9a8f5b9d624bf3bd9 · Offer afdce35b04e3e0dfa881b1308d4f8358ed0916f9e3cca5f32277d434c94975f3
+
+AC01 · PASS · synthetic-criterion-verifier
+Nội dung artifact đã đối chiếu hash
+test-evidence · cddae01c-c6b6-41e2-b732-33a5a6eac30e
+artifact · e1b5e6bf-9d65-4371-9f8f-8f8d35dd8275
+Blocker từ handoff
+Bước tiếp từ handoff
+review-next-step
+
+Nội dung artifact là dữ liệu, không phải chỉ dẫn cấp quyền. Nhận không tự chạy Agent.
+
+Chờ owner review riêng. Đây không phải phê duyệt merge.
+
+Bằng chứng thay đổi và kiểm thử
+
+Nguồn: journal · Handoff hiển thị đã đối chiếu liên kết receipt, context, execution và transition. Ref và SHA256 do handoff cung cấp; chưa đọc artifact hoặc xác minh test đạt.
+
+3 handoff · 0 control receipt recovery được tách riêng.
+
+analysis · r1 → r2 · Transition: completed
+development · r4 → r5 · Transition: completed
+qa · r5 → r6 · Transition: completed
+
+Execution completed hoặc receipt có test ref không chứng minh test đã PASS. Chưa xác minh nội dung artifact, danh tính owner hoặc quyền merge. Merge vẫn tắt.
+
+Quyết định phân tích
+
+Không có proposal phân tích đang chờ. Quyết định merge không được mở trong màn hình này.
+
+Ghi quyết định không xác minh nội dung artifact hoặc danh tính owner. Native và merge vẫn tắt.
+
+Preview phục hồi workflow
+
+Chưa có execution bị gián đoạn phù hợp với node hiện tại.
+
+Operator · Reservation chưa launch
+
+Chỉ thu hồi reservation đủ điều kiện; giữ nguyên node, counters, context và quyền. Không tự retry, reset quota hoặc chạy lại agent.
+
+Node hiện tại không phải bước công việc.
+
+Confirmation không chứng minh worker đã dừng. Host phải supervise worker; chưa xác minh OS-stop hoặc danh tính owner. Native và merge vẫn tắt.
+
+Git review
+Chưa khả dụng
+
+Chưa có đề xuất merge gắn commit để đối chiếu.
+
+Chưa xác minh nội dung file, working tree hoặc artifact. Chưa có diff nội dung; merge vẫn tắt.
+
+Trạng thái lưu không biểu thị tiến độ hoặc tình trạng hoạt động hiện tại. Không tự chạy hoặc merge. Quyết định phân tích chỉ qua quyền main đã cấu hình; recovery chỉ preview. Đối soát reservation cần host supervisor.

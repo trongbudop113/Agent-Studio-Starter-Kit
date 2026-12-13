@@ -1,4 +1,67 @@
 # Changelog
+
+## 2026-12-13 — Đóng Phase9 local theo phê duyệt owner
+
+Owner duyệt local QA/acceptance và yêu cầu commit/push.1.193Node/143tệp,27GUI/237checks;4UI-only amendments được requalify riêng. [Closure](phase9/closing/REPORT.md). Release BLOCKED; native/merge OFF. RealFlutter/device/API/DB NOT_RUN; không Phase10.
+
+## 2026-12-12 — Phase9.7 Flutter và nhiều source
+
+Developer và QA độc lập đạt 1.131 Node/136 tệp (568+563), gồm 3 ca developer và 12 ca QA mới trong tổng; hồi quy GUI mỗi bên đạt 21 mode/177 checks. 493 input và 30 dependency trees đối chiếu hash/size/mode/link, không đổi sau freeze. Release BLOCKED; native/merge OFF. [Report](phase9/mobile-sources/REPORT.md). Main API builtin Flutter profiles và source bundles/pins; chưa có importer UI hoặc realmobile execution.
+
+
+
+## 2026-12-12 — Phase9.6 warm light và resolution UI
+
+Developer và QA độc lập đạt 1.116 Node/134 tệp (556+560), gồm 1 ca developer và 11 ca QA mới trong tổng; GUI mỗi bên đạt 177 legacy + 13 Reports + 9 Team + 9 schema30 resolution = 208 checks. QA bổ sung light consumer matrix và 40 trạng thái shell/navigation. Release BLOCKED; native/merge OFF. Shared ivory palette, mastersv2 và owner handoff resolution. [Report](phase9/light-resolution/REPORT.md).
+
+
+
+## 2026-12-12 — Phase9.5 correction và report gates
+
+Developer và QA độc lập đạt 1.104 kiểm thử Node/132 tệp (565+539), gồm 3 ca developer và 17 ca QA mới; hồi quy GUI mỗi bên đạt 177 legacy + 13 Reports + 9 Team. Gate mới chỉ mở ở schema30 qua cấu hình main; default/managed chưa bật. Release BLOCKED; native/merge OFF. [Report](phase9/team-gates/REPORT.md). API operator có persistence/retry và bounded correction; chưa thêm resolution UI.
+
+
+
+## 2026-12-12 — Phase9.4 skill/handoff UI và E2E local
+
+Developer và QA độc lập đều đạt 1.084 kiểm thử Node (130 tệp; 538+546), 177 kiểm tra GUI cũ, 13 kiểm tra báo cáo và 9 kiểm tra UI team. QA bổ sung 5 nhóm trạng thái đọc, 3 consumer Reports, 4 mục tiêu AgentProgress/40 PASS/8 source-N/A và pixel audit 40 PNG/56 tile. 484 input và 30 cây dependency được đối chiếu; staged amendment chỉ đổi một producer chờ GUI, không đổi runtime/Node tests. Release BLOCKED; native/merge OFF. Atomic choice pins, actual-recipient readback receipts/replay, native lifetime guards và shared Team controls. [Report](phase9/team-ui/REPORT.md).
+
+
+## 2026-12-11 — Phase9.3B reports UI scoped
+
+Developer và QA độc lập đều đạt 1.059 kiểm thử Node (128 tệp, hai nhóm 540 + 519), 177 kiểm tra GUI cũ và 13 kiểm tra GUI báo cáo. QA bổ sung ảnh thực tế của ba màn hình và hồi quy AgentProgress: 4 mục tiêu, 40 PASS/8 không áp dụng theo source, 40 PNG/56 ảnh tile khớp pixel. 468 tệp nguồn/cấu hình/công cụ và 30 cây dependency đã giữ nguyên hash/size/mode/link trong lượt kiểm chứng cuối. Báo cáo chỉ mở trên host cấu hình schema 29 rõ ràng; default22/dev25/managed chưa tự nâng. Release BLOCKED; native/merge OFF. Mainproject-scoped readAPI/IPC và shared Task/Agent/Office reports; no publish/dispatch/managed29. Master CSS specificity/focus fixes và actual16px guards; earlier5legacyGUI APIallowlist amendments/originalFAIL giữ nguyên. [Report](phase9/report-ui/REPORT.md).
+
+
+## 2026-12-10 — Phase9.3A durable Agent reports
+
+Developer/independent1042Node và21legacyGUI/177checks PASS; independent inheritedmaster regression4targets/40applicablePASS/8source-N/A và40PNG/56retainedtile pixel audit PASS. 453qualified source/config/driver files/30installed dependency trees đã đối chiếu hash; backend/Node tests không đổi, testproducer amendment được ghi riêng. Backend opt-in29 only; reportUI29/managed migration/control integration chưa mở. Release BLOCKED; native/merge OFF. Immutable perexecution reports, typedrole claims and hostfacts, bounded scoped reads/owner projection; falseREADY/derivedsnapshot/strictgrantretry fixes with before-after evidence. Office test-only paintreadiness bounded, production UIdefaults unchanged. See phase9/reports/REPORT.md and QA-REPORT.md.
+
+## 2026-12-09 — Phase9.2D actual master consumer QA
+
+Developer/independent1018Node và21legacy Electron modes/177checks PASS; actual AgentProgress consumer matrix4targets/40applicablePASS/8source-N/A, independent40PNG+56retainedtile pixel audit PASS. 448source/config/driver files/30installed dependency trees đã đối chiếu hash; runtime/tests không đổi. Scope Office/Registry master tại darkvi/en desktop/compact; không toàn17views/fullWCAG/provider/model/runtimeconsistency hoặc managed enablement. Release BLOCKED; native/merge OFF. Fixedsharedpadding, longtaskIDwrapping and slowkeyboardrefreshfocus; bounded nativeviewporttile evidence and strict artifactvalidator. See phase9/consumer-qa/REPORT.md and QA-REPORT.md.
+
+## 2026-12-09 — Phase9.2C master component verifier
+
+Developer/independent1004Node và21mode/177Electron legacy regression PASS;440frozen source/config/driver files và30installed dependency trees giữ nguyên. Scope main-owned static inventory/consistency verifier +schema28 handoff; không allstate app visual certification, runtime consistency enrollment, model comprehension hoặc managed/native enablement. Release BLOCKED; native/merge OFF. Complete supported static view/consumer inventory, exact design/code/token mapping and state/variant/target/criterion evidence matrix; current report gates schema28 handoff. Actual repo graph and two-screen SSR source update/restore verified; allstate app visual matrix stays NOT_RUN. See phase9/consistency/REPORT.md and QA-REPORT.md.
+
+## 2026-12-09 — Phase9.2B verified handoff headless
+
+Developer/independent982Node và21mode/177Electron legacy regression PASS;431frozen files/30dependency trees giữ nguyên. Explicit headless schema28, host-attested artifact/criteria/readback contract; chưa model-session comprehension, master component consumer consistency, handoffUI28 hoặc managed28 enablement. Whole9.2/Phase9 IN_PROGRESS; releaseBLOCKED/native+mergeOFF. Versioned criteria policy, actual bounded artifact/host verifier, atomic offer+finish, branch-bound readback receipts and admission input. Pending-owner retry and orphan enrollment fixed with before/after evidence. See phase9/handoff/REPORT.md and QA-REPORT.md.
+
+## 2026-12-08 — Phase9.2A routing headless
+
+Optional Designer join/skip with main-approved impact assessment, exact Agent graph selectors, design review, atomic workflow/context/skill routing persistence and reserved-route admission guards. Developer/independent958Node and21mode/177Electron regression PASS,426frozen files/30dependency trees unchanged. Explicit schema27 only; content/criteria/readback/consumer consistency9.2B and UI/managed rollout remain. WholePhase9 IN_PROGRESS; releaseBLOCKED/native+mergeOFF. Details phase9/routing/REPORT.md and QA-REPORT.md.
+
+
+## Phase9.1 — Scoped headless completion
+
+Task/role skill selection with Designer project/system/design context, approved versioned policies, mandatory/fit/budget/permission checks and sticky admission pins. Developer/independent938Node and21mode/177Electron regression PASS;5manual bounds/evidence-scope checks PASS. Explicit schema26 opt-in only; default22/devsolo25 unchanged. WholePhase9 IN_PROGRESS, releaseBLOCKED/native+mergeOFF. See phase9/selection/REPORT.md and QA-REPORT.md.
+
+
+## 2026-12-07 — Phase8 closing; Phase9 activation
+
+Approved skills/level/evaluation history in Office and Agent detail; native-confirmed solo operational IPC to injected workflow/core/journal, authority revalidation after async preparation, pending-launch shutdown fences and exact-Agent pending UI. Developer/independent916Node and21mode/177Electron PASS, manual rollback/rebind PASS; Phase8 COMPLETE_LOCAL_VERIFIED, Phase9 ACTIVE under ADR021 (9.1 implementation not started). Full regression now2complete sequential shards, per-shard90s/concurrency4 and aggregate budget180s; original timeout/FAIL retained. Release BLOCKED/native+mergeOFF; details phase8/completion/REPORT.md and QA-REPORT.md.
+
 - v1.0-spec: initial agreed baseline; no implementation or PoC executed.
 - 2026-11-28 Phase 0: Codex test-profile evidence, fixture sandbox isolation and durable checkpoint candidate recorded under poc/; historical blocker reports retained.
 - 2026-11-28 Phase 1 foundation: owner-authorized Provider SDK/core, injected registry, fake adapter, SQLite execution journal, contract/integration tests and reproducible TypeScript toolchain. Claude tests deferred by owner; real adapters disabled. Independent Phase 1 QA not yet executed.

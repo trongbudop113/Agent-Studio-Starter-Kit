@@ -1,0 +1,43 @@
+{
+  "status": "STATIC_MAPPING_PASS",
+  "inventoryHash": "62baa1c2bf525acc89e644af34edaa17b63ebe9760d5ed40ba2de7b41f6244b8",
+  "screenConvention": "all *-view.jsx/tsx except registered master implementation",
+  "screenCount": 17,
+  "sourceFiles": 45,
+  "masters": [
+    {
+      "masterId": "agent-progress",
+      "version": 1,
+      "implementation": "apps/desktop/agent-progress-view.jsx",
+      "design": "apps/desktop/design-system/agent-progress.md",
+      "tokens": "apps/desktop/style.css",
+      "mapping": "apps/desktop/design-system/agent-progress.master.json",
+      "implementationHash": "d6e9c5b2652a785294490fbb9a0dc64f3a0cbb9d27ec2d37ba2dc1b0f6190e26",
+      "designHash": "d1749d0f7525cf47b5da91a4be32522135a65f745297c32342a03848af4b374b",
+      "tokensHash": "1c8a34c243556e810cb8b147cd2c20726df40d74c0f7d7bf82dc815ee2e2420b",
+      "consumers": [
+        {
+          "id": "apps-desktop-office-view",
+          "appId": "desktop",
+          "path": "apps/desktop/office-view.jsx"
+        },
+        {
+          "id": "apps-desktop-registry-view",
+          "appId": "desktop",
+          "path": "apps/desktop/registry-view.jsx"
+        }
+      ],
+      "modules": [
+        "apps/desktop/office-view.jsx",
+        "apps/desktop/registry-view.jsx",
+        "apps/desktop/renderer.jsx"
+      ]
+    }
+  ],
+  "visualInteractionAccessibilityAllStates": "NOT_RUN",
+  "approvedRuntimeConsistencyContract": "NOT_ENROLLED",
+  "scope": "Static mapping/import graph audit only; no new design baseline approval or all-state UI consistency certification",
+  "release": "BLOCKED",
+  "native": false,
+  "merge": false
+}

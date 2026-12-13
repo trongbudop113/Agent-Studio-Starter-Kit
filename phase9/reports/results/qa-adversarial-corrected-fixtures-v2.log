@@ -1,0 +1,45 @@
+✔ QA-AR01 request strictness rejects accessors/proxy/sparse arrays and report-only criteria/status injection without writes (429.217209ms)
+✔ QA-AR02 exact execution kind and evidence references cannot be replaced by reporter role claims (452.807083ms)
+✔ QA-AR03 unsafe narrative and command metadata are denied without exposing values or writing reports (398.962083ms)
+✔ QA-AR04 default-deny report authority gates publish/read/summary and no callback is inferred from handoff approval (447.845583ms)
+✔ QA-AR05 options reject getters and capture callback identity; async report authority cannot authorize (472.16025ms)
+✔ QA-AR06 claimed test PASS needs correct-kind source evidence and host verifier matching verdict (453.858292ms)
+✔ QA-AR07 authority reentry and artifact mutation cannot insert a report after the original verified snapshot changes (444.920042ms)
+✔ QA-AR08 second-pass test verification detects backing evidence drift across report test callbacks (456.884417ms)
+✔ QA-AR09 immutable report rows reject ordinary SQL changes and corrupted stored payload cannot be read (460.999333ms)
+✔ QA-AR10 schema29 trigger preflight refuses a corrupt database before PRAGMA mutations byte-identically (455.168084ms)
+✔ QA-AR11 mutable current Agent label does not replace admitted historical role/Agent snapshot (472.743709ms)
+✔ QA-AR12 pagination covers append-only versions without duplicates and scoped continuation is bounded (693.13625ms)
+✔ QA-AR13 owner summary missing a prior work report cannot promote the last QA report to readiness (597.0405ms)
+✔ QA-AR14 owner summary blocks actual host-verified regression FAIL even when required handoff criterion is PASS (596.186958ms)
+✔ QA-AR15 cancelled/auth/error sources preserve terminal-only history and cleanup changes never fabricate verified criteria (1325.629ms)
+✔ QA-AR16 large records keep dynamic pages and compact owner summary inside128KiB without hiding limited coverage (538.938333ms)
+✔ QA-AR17 repaired QA cycle retains failed attempt/report and current readiness references the new QA attempt (782.177167ms)
+✖ QA-AR18 rehashed derived report criteria cannot remain currently verified against contradictory actual offer checks (441.750667ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 17
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10015.620791
+
+✖ failing tests:
+
+test at tests/qa-agent-reports.test.ts:47:1
+✖ QA-AR18 rehashed derived report criteria cannot remain currently verified against contradictory actual offer checks (441.750667ms)
+  AssertionError [ERR_ASSERTION]: DERIVED_REPORT_CONTRADICTION
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-agent-reports.test.ts:47:782)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

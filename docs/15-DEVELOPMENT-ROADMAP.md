@@ -1,4 +1,6 @@
-# Roadmap — Phase 0 đến Phase 8
+# Roadmap — Phase 0 đến Phase 9
+
+Phase9 mở rộng ngày2026-12-07/ADR022 với **Designer on-demand**, project/system/design context, master component reuse/propagation và consistency xuyên màn hình/feature/app. [Contract và acceptance P9-13–22](../phase9/DESIGNER.md); thuộc Phase9 hiện tại, không phase mới, chưa runtime implementation. ReleaseBLOCKED/native+mergeOFF.
 W1 Phase 0 PoC; W2–3 provider core; W4 dynamic agents/accounts; W5–6 memory/recovery; W7 rules; W8–9 workflow; W10 development studio; W11–12 security, E2E, packaging. Each gate requires evidence and owner approval. If provider policy or isolation fails, stop and revise scope. P2 analytics/plugin distribution after v1.0. macOS installer signing/notarization depends on owner credentials and tooling.
 
 
@@ -16,3 +18,13 @@ Chi tiết phạm vi/acceptance dự kiến tại [kế hoạch Phase 8](../phas
 ## Kích hoạt ngày 2026-12-05
 
 Theo owner/ADR019, Phase7 chốt COMPLETE_LOCAL_VERIFIED; ký/notarization hoãn, releaseBLOCKED, native/mergeOFF. Phase8 được phép bắt đầu theo phạm vi ADR017; các dòng trạng thái Phase6/Phase8 planned phía trên mô tả thời điểm lập roadmap, không phải trạng thái hiện tại. Không đổi acceptance hoặc mở quyền phát hành/enablement.
+
+## Phase 9 — Đội Agent và chất lượng xuyên suốt
+
+Owner yêu cầu thêm ngày 2026-12-07 (ADR-020): ba Agent tự chọn skill phù hợp role/task trong catalog được duyệt; chuyển giao hai chiều có kiểm nội dung, criteria traceability và readback; báo cáo riêng từng Agent và tổng hợp cho owner. Chi tiết/mốc/acceptance P9-01–12 tại [Phase 9](../phase9/PLAN.md).
+
+Trạng thái PLANNED, sau Phase 8; không đóng Phase 8 hoặc kích hoạt runtime Phase 9 trong lượt lập kế hoạch. Thứ tự: skill selection → verified handoff → reports/UI → E2E/QA độc lập. Không bảo đảm tuyệt đối kết quả AI; dùng bằng chứng và gate dừng. Release BLOCKED, native/merge OFF.
+
+## Kích hoạt Phase9 ngày2026-12-07
+
+Conditional owner instruction/ADR021 đã thỏa: Phase8 COMPLETE_LOCAL_VERIFIED, developer/independent916Node/177Electron và manual rollback/rebind PASS; xem [closing](../phase8/completion/REPORT.md), [QA](../phase8/completion/QA-REPORT.md). Phase9 ACTIVE, bắt đầu9.1 task-aware approved skill selection; [status](../phase9/STATUS.md). PLANNED phía trên là trạng thái khi phân bổ roadmap, không phải hiện tại. Chưa nghiệm thu implementation Phase9; releaseBLOCKED/native+mergeOFF.

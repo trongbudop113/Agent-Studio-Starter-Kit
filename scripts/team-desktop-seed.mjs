@@ -1,0 +1,2 @@
+import {teamUiFixture} from '../tests/team-ui-helpers.ts';import {writeFileSync} from 'node:fs';
+const f=await teamUiFixture();writeFileSync(process.argv[2],JSON.stringify({directory:f.directory,projectId:f.run.projectId,root:f.root,agents:f.agents,roles:f.roles,drafts:f.drafts,sources:[...f.sources.values()],artifacts:[...f.artifacts.values()],profiles:f.names.map(n=>f.journal.registry.selection(f.agents[n]).account.profileId)}));await f.manager.shutdown();f.journal.close();

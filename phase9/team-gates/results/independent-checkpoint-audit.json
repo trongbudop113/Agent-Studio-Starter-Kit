@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "recordedAt": "2026-12-12T07:41:08.933227+00:00",
+  "reviewer": "/root/phase95_qa",
+  "checkpoint": "phase9/team-gates/results/checkpoint.json",
+  "checkpointSha256": "748f620a4aafaa0432f594c48260aba8c059641abcb8ce8fbb3be06904951a26",
+  "counts": {
+    "sourceHashes": 569,
+    "artifactHashes": 363,
+    "requirementsHashes": 30
+  },
+  "allHashesMatch": true,
+  "parentCheckpointUnchanged": true,
+  "all480QualifiedSourcesDirectlySealed": true,
+  "sourceMetadataRepositoryAndPrivateCopyMatch": true,
+  "qualifiedDependencyTrees": 30,
+  "dependencyQualification": "Final qualification verified installed trees hash/size/mode/link before-after; not cold npm ci/new publisher signature proof",
+  "qaReproductionSha256": "ad2c5599f45a93c078298c8ab7f5924b8a62cc07de0036150be0644ee833374c",
+  "qaReportSha256": "8973e133881e2f0bfbcb1b0b977fa6db813096fc3c7ae1c8ceeaa1f06348d64c",
+  "nodeQualification": [
+    {
+      "scope": "developer-final/check",
+      "tests": 1104,
+      "pass": 1104,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "scope": "qa-final/check",
+      "tests": 1104,
+      "pass": 1104,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  ],
+  "qaFocusedTests": 17,
+  "focusedIncludedInFull": true,
+  "guiEach": {
+    "legacyModes": 21,
+    "legacyChecks": 177,
+    "reportsChecks": 13,
+    "teamChecks": 9,
+    "totalChecks": 199,
+    "scope": "Compatibility schema29 fixtures; not new operator resolution UI/schema30 GUI E2E"
+  },
+  "changedCodePaths": [
+    "packages/database/src/agent-reports.ts",
+    "packages/database/src/index.ts",
+    "packages/database/src/team-gates.ts",
+    "packages/database/src/team-routing.ts",
+    "packages/database/src/verified-handoff.ts",
+    "packages/workflow-engine/src/index.ts",
+    "packages/workflow-engine/src/runtime.ts",
+    "tests/agent-reports-helpers.ts",
+    "tests/qa-team-gates.test.ts",
+    "tests/team-gates-helpers.ts",
+    "tests/team-gates.test.ts"
+  ],
+  "localReportLinksChecked": 18,
+  "initialTimeoutRetained": true,
+  "retryExact480SourceMetadata": true,
+  "qualificationAmendments": [],
+  "capsUnchanged": true,
+  "scope": "Schema30 opt-in new verified team runs; main/operator correction and report progression gate; no automatic dispatch or UI resolution button",
+  "limitations": [
+    "Existing Team canAccept affordance can remain true after reject; backend fails closed pending operator resolution",
+    "Offer/source finish archival cursor permitted before mandatory reports; next business/readback/review/admission gated",
+    "Managed30, real provider/model/OS/credential/supervisor/signed owner/Git/release qualification remain blocked"
+  ],
+  "phase9Status": "IN_PROGRESS",
+  "releaseStatus": "BLOCKED",
+  "nativeEnabled": false,
+  "mergeEnabled": false
+}

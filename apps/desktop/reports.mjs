@@ -1,0 +1,3 @@
+import {decodeReports} from '@agent-studio/studio/reports-ui';
+import {DOCUMENT_URL} from './policy.mjs';
+export function createReportsReadHandler(window,{service}){const c=window.webContents;return async(event,wire)=>{let request;try{if(window.isDestroyed()||c.isDestroyed()||event?.sender!==c||event.senderFrame!==c.mainFrame||event.senderFrame?.url!==DOCUMENT_URL)throw Error();request=decodeReports(wire);}catch{return {requestId:null,ok:false,code:'INVALID_REQUEST'};}try{return service?service.read(request):{requestId:request.requestId,ok:false,code:'UNAVAILABLE'};}catch{return {requestId:request.requestId,ok:false,code:'FAILED'};}};}

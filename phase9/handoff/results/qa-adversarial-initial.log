@@ -1,0 +1,82 @@
+✖ QA-VH01 strict offer data rejects getters, proxies, duplicate refs and criterion gaps without cursor writes (360.228667ms)
+✔ QA-VH02 false PASS, swapped evidence kind, cross-project and revision/hash drift are rejected (350.890333ms)
+✔ QA-VH03 private repository cannot finish verified source without verifier and exact source replay rechecks content (372.963667ms)
+✔ QA-VH04 wrong recipient, stale revision and wrong objective cannot create acceptance (428.982416ms)
+✖ QA-VH05 review rejection delivers to actual analyst retry and rejects presumed developer actor (403.508708ms)
+✔ QA-VH06 deletion of declaration, policy, offer or acceptance never falls back to legacy admission (1522.925375ms)
+✔ QA-VH07 source artifact size and canonical policy criterion coverage are enforced before write (353.65725ms)
+✔ QA-VH08 handoff options reject accessors and snapshot callbacks instead of accepting later replacement (289.792333ms)
+✔ QA-VH09 callback reentry cannot write nested decision or launch and outer artifact drift rolls offer back (359.251333ms)
+✔ QA-VH10 no-op schema28 immutability trigger is rejected before journal mutation (293.073917ms)
+✔ QA-VH11 accepted delivery cannot be superseded by new decision after business recipient admission (433.946542ms)
+✖ QA-VH12 recipient preview rejects reader mutation of an earlier-read artifact during materialization (360.0615ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 9
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5624.987209
+
+✖ failing tests:
+
+test at tests/qa-verified-handoff.test.ts:15:1
+✖ QA-VH01 strict offer data rejects getters, proxies, duplicate refs and criterion gaps without cursor writes (360.228667ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /CRITERIA_COVERAGE/. Input:
+  
+  'Error: HANDOFF_UNMAPPED_ARTIFACT'
+  
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-verified-handoff.test.ts:15:612)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: HANDOFF_UNMAPPED_ARTIFACT
+        at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/verified-handoff.js:194:15
+        at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:383:27)
+        at VerifiedHandoffRepository.tx (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:357:123)
+        at VerifiedHandoffRepository.mutation (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/verified-handoff.js:90:21)
+        at VerifiedHandoffRepository.offer (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/verified-handoff.js:184:71)
+        at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-verified-handoff.test.ts:15:630
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-verified-handoff.test.ts:15:612)
+        at async Test.run (node:internal/test_runner/test:1409:7),
+    expected: /CRITERIA_COVERAGE/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests/qa-verified-handoff.test.ts:23:1
+✖ QA-VH05 review rejection delivers to actual analyst retry and rejects presumed developer actor (403.508708ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + null
+  - '9cd020cb-4dbc-4da3-ba2d-d0946b9a8be4'
+  
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-verified-handoff.test.ts:23:571)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: '9cd020cb-4dbc-4da3-ba2d-d0946b9a8be4',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/qa-verified-handoff.test.ts:37:1
+✖ QA-VH12 recipient preview rejects reader mutation of an earlier-read artifact during materialization (360.0615ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-verified-handoff.test.ts:37:613)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /ARTIFACT_MISMATCH/,
+    operator: 'throws',
+    diff: 'simple'
+  }

@@ -1,5 +1,7 @@
 # QA độc lập — phân bổ roadmap Phase 8
 
+**QA hiện tại2026-12-07:** [independent closing report/12acceptance matrix](completion/QA-REPORT.md), Phase8 COMPLETE_LOCAL_VERIFIED, developer/independent916Node/177Electron và manual rollback/rebind PASS. Chỉ local/dev qualification; releaseBLOCKED/native+mergeOFF. Báo cáo dưới giữ nội dung planning lịch sử, không thay closing evidence mới.
+
 Reviewer `/root/phase5_gate_review`, ngày 2026-12-02. **SCOPED PASS — DOCUMENTATION/PLANNING ONLY.** Không chạy runtime tests trong lượt này, không nghiệm thu implementation hoặc kích hoạt Phase 7/8.
 
 ## Kết quả đối chiếu

@@ -1,0 +1,3034 @@
+TAP version 13
+# Subtest: account catalog projects explicit recorded metadata and no profile/auth refs or live proof
+ok 1 - account catalog projects explicit recorded metadata and no profile/auth refs or live proof
+  ---
+  duration_ms: 197.902
+  type: 'test'
+  ...
+# Subtest: recorded auth/quota/running and pending operation metadata never mutates journal or claims quota remaining
+ok 2 - recorded auth/quota/running and pending operation metadata never mutates journal or claims quota remaining
+  ---
+  duration_ms: 336.505625
+  type: 'test'
+  ...
+# Subtest: catalog keyset100 covers archived/unassigned/unknown statuses without duplicate records
+ok 3 - catalog keyset100 covers archived/unassigned/unknown statuses without duplicate records
+  ---
+  duration_ms: 1203.52
+  type: 'test'
+  ...
+# Subtest: read-only IPC denies foreign frames, writes and renderer authority extras before service calls
+ok 4 - read-only IPC denies foreign frames, writes and renderer authority extras before service calls
+  ---
+  duration_ms: 240.500542
+  type: 'test'
+  ...
+# Subtest: current root grant fences reads, reopen preserves metadata without restoring grants or calling provider
+ok 5 - current root grant fences reads, reopen preserves metadata without restoring grants or calling provider
+  ---
+  duration_ms: 318.8655
+  type: 'test'
+  ...
+# Subtest: strict account DTO rejects sparse rows, false freshness/auth authority and inconsistent assignment history
+ok 6 - strict account DTO rejects sparse rows, false freshness/auth authority and inconsistent assignment history
+  ---
+  duration_ms: 244.41425
+  type: 'test'
+  ...
+# Subtest: fixed accounts bridge binds correlation/scope and redacts unsafe transport errors
+ok 7 - fixed accounts bridge binds correlation/scope and redacts unsafe transport errors
+  ---
+  duration_ms: 282.552375
+  type: 'test'
+  ...
+# Subtest: durable write commits intent/outcome without payload and prevents replay after reopen/new execution
+ok 8 - durable write commits intent/outcome without payload and prevents replay after reopen/new execution
+  ---
+  duration_ms: 348.162875
+  type: 'test'
+  ...
+# Subtest: permission/schema/preabort failures have no durable intent, missing durable ledger fails closed
+ok 9 - permission/schema/preabort failures have no durable intent, missing durable ledger fails closed
+  ---
+  duration_ms: 276.73675
+  type: 'test'
+  ...
+# Subtest: unknown outcome blocks task admission and fresh dispatch until fenced exact reconciliation; no replay after not-applied
+ok 10 - unknown outcome blocks task admission and fresh dispatch until fenced exact reconciliation; no replay after not-applied
+  ---
+  duration_ms: 406.654709
+  type: 'test'
+  ...
+# Subtest: cancel while handler pending keeps unknown fenced; late completion cannot acknowledge after reconciliation
+ok 11 - cancel while handler pending keeps unknown fenced; late completion cannot acknowledge after reconciliation
+  ---
+  duration_ms: 297.597584
+  type: 'test'
+  ...
+# Subtest: outcome acknowledgement failure never reports success and retains pending evidence
+ok 12 - outcome acknowledgement failure never reports success and retains pending evidence
+  ---
+  duration_ms: 330.196791
+  type: 'test'
+  ...
+# Subtest: SIGKILL before-effect persists reservation/outcome and prevents automatic replay
+ok 13 - SIGKILL before-effect persists reservation/outcome and prevents automatic replay
+  ---
+  duration_ms: 381.041875
+  type: 'test'
+  ...
+# Subtest: SIGKILL after-effect persists reservation/outcome and prevents automatic replay
+ok 14 - SIGKILL after-effect persists reservation/outcome and prevents automatic replay
+  ---
+  duration_ms: 481.36125
+  type: 'test'
+  ...
+# Subtest: SIGKILL completed persists reservation/outcome and prevents automatic replay
+ok 15 - SIGKILL completed persists reservation/outcome and prevents automatic replay
+  ---
+  duration_ms: 427.934042
+  type: 'test'
+  ...
+# Subtest: schema11 migration creates immutable ledger without altering execution pins
+ok 16 - schema11 migration creates immutable ledger without altering execution pins
+  ---
+  duration_ms: 582.426167
+  type: 'test'
+  ...
+# Subtest: four-role actual core reports preserve source pins and owner summary requires every report, current QA and recorded review
+ok 17 - four-role actual core reports preserve source pins and owner summary requires every report, current QA and recorded review
+  ---
+  duration_ms: 1882.607959
+  type: 'test'
+  ...
+# Subtest: reports append versions/CAS/replay atomically and missing report cannot turn source completion into summary readiness
+ok 18 - reports append versions/CAS/replay atomically and missing report cannot turn source completion into summary readiness
+  ---
+  duration_ms: 1134.158125
+  type: 'test'
+  ...
+# Subtest: terminal-only quota source is reportable before cleanup but cannot claim verified test PASS or criteria PASS
+ok 19 - terminal-only quota source is reportable before cleanup but cannot claim verified test PASS or criteria PASS
+  ---
+  duration_ms: 763.38975
+  type: 'test'
+  ...
+# Subtest: historical verified record survives changed artifact but current verification and owner readiness block
+ok 20 - historical verified record survives changed artifact but current verification and owner readiness block
+  ---
+  duration_ms: 716.068041
+  type: 'test'
+  ...
+# Subtest: schema29 reopens reports while legacy28/default readers refuse byte-identically, SQLfault rollback preserves version slot
+ok 21 - schema29 reopens reports while legacy28/default readers refuse byte-identically, SQLfault rollback preserves version slot
+  ---
+  duration_ms: 1134.438
+  type: 'test'
+  ...
+# Subtest: actual QA fail→Developer fix→QA retest preserves failed report and owner summary uses latest verified QA without hiding history
+ok 22 - actual QA fail→Developer fix→QA retest preserves failed report and owner summary uses latest verified QA without hiding history
+  ---
+  duration_ms: 1461.120125
+  type: 'test'
+  ...
+# Subtest: backup exports only selected verified artifacts, excludes fake auth/profile/DB, clean read-only restore survives reopen
+ok 23 - backup exports only selected verified artifacts, excludes fake auth/profile/DB, clean read-only restore survives reopen
+  ---
+  duration_ms: 649.732459
+  type: 'test'
+  ...
+# Subtest: backup cannot overwrite existing file or write within source store, unselected secret-shaped names rejected
+ok 24 - backup cannot overwrite existing file or write within source store, unselected secret-shaped names rejected
+  ---
+  duration_ms: 533.272083
+  type: 'test'
+  ...
+# Subtest: backup verify rejects digest without writing destination
+ok 25 - backup verify rejects digest without writing destination
+  ---
+  duration_ms: 384.388
+  type: 'test'
+  ...
+# Subtest: backup verify rejects scope without writing destination
+ok 26 - backup verify rejects scope without writing destination
+  ---
+  duration_ms: 375.589167
+  type: 'test'
+  ...
+# Subtest: backup verify rejects schema without writing destination
+ok 27 - backup verify rejects schema without writing destination
+  ---
+  duration_ms: 417.428709
+  type: 'test'
+  ...
+# Subtest: backup verify rejects artifact without writing destination
+ok 28 - backup verify rejects artifact without writing destination
+  ---
+  duration_ms: 415.406792
+  type: 'test'
+  ...
+# Subtest: backup verify rejects missing-required without writing destination
+ok 29 - backup verify rejects missing-required without writing destination
+  ---
+  duration_ms: 263.72975
+  type: 'test'
+  ...
+# Subtest: backup verify rejects secret-extra without writing destination
+ok 30 - backup verify rejects secret-extra without writing destination
+  ---
+  duration_ms: 322.063875
+  type: 'test'
+  ...
+# Subtest: backup verify rejects source-manifest without writing destination
+ok 31 - backup verify rejects source-manifest without writing destination
+  ---
+  duration_ms: 282.903417
+  type: 'test'
+  ...
+# Subtest: backup private canonical file boundary rejects symlink/hardlink/shared permissions and huge source
+ok 32 - backup private canonical file boundary rejects symlink/hardlink/shared permissions and huge source
+  ---
+  duration_ms: 201.546958
+  type: 'test'
+  ...
+# Subtest: backup refuses corrupt source checkpoint instead of exporting partial files
+ok 33 - backup refuses corrupt source checkpoint instead of exporting partial files
+  ---
+  duration_ms: 210.165541
+  type: 'test'
+  ...
+# Subtest: retention approved archive protects newest checkpoint and every one-shot claim while preserving all bytes/history
+ok 34 - retention approved archive protects newest checkpoint and every one-shot claim while preserving all bytes/history
+  ---
+  duration_ms: 501.945458
+  type: 'test'
+  ...
+# Subtest: retention rejects stale context/plan and two connections cannot apply old mutation twice
+ok 35 - retention rejects stale context/plan and two connections cannot apply old mutation twice
+  ---
+  duration_ms: 739.934708
+  type: 'test'
+  ...
+# Subtest: schema4 to5 preserves checkpoint/context/claims and starts with no archive decisions
+ok 36 - schema4 to5 preserves checkpoint/context/claims and starts with no archive decisions
+  ---
+  duration_ms: 632.6105
+  type: 'test'
+  ...
+# Subtest: stdio correlates concurrent replies by request ID despite reordering
+ok 37 - stdio correlates concurrent replies by request ID despite reordering
+  ---
+  duration_ms: 45.483791
+  type: 'test'
+  ...
+# Subtest: transport failure invalid-json is bounded and does not expose raw diagnostics
+ok 38 - transport failure invalid-json is bounded and does not expose raw diagnostics
+  ---
+  duration_ms: 34.802792
+  type: 'test'
+  ...
+# Subtest: transport failure oversized is bounded and does not expose raw diagnostics
+ok 39 - transport failure oversized is bounded and does not expose raw diagnostics
+  ---
+  duration_ms: 37.190625
+  type: 'test'
+  ...
+# Subtest: transport failure rpc-error is bounded and does not expose raw diagnostics
+ok 40 - transport failure rpc-error is bounded and does not expose raw diagnostics
+  ---
+  duration_ms: 31.774833
+  type: 'test'
+  ...
+# Subtest: transport failure exit is bounded and does not expose raw diagnostics
+ok 41 - transport failure exit is bounded and does not expose raw diagnostics
+  ---
+  duration_ms: 35.656125
+  type: 'test'
+  ...
+# Subtest: request deadlines and aborts remove pending requests and shutdown escalates uncooperative child
+ok 42 - request deadlines and aborts remove pending requests and shutdown escalates uncooperative child
+  ---
+  duration_ms: 258.806417
+  type: 'test'
+  ...
+# Subtest: shutdown kills inherited process group even when parent exits and descendant ignores TERM
+ok 43 - shutdown kills inherited process group even when parent exits and descendant ignores TERM
+  ---
+  duration_ms: 280.042167
+  type: 'test'
+  ...
+# Subtest: server approval requests receive denial rather than executing or approving commands
+ok 44 - server approval requests receive denial rather than executing or approving commands
+  ---
+  duration_ms: 37.69875
+  type: 'test'
+  ...
+# Subtest: bounded notification queue disconnects instead of buffering indefinitely
+ok 45 - bounded notification queue disconnects instead of buffering indefinitely
+  ---
+  duration_ms: 47.794083
+  type: 'test'
+  ...
+# Subtest: low-level transport refuses external-token login and unknown client methods
+ok 46 - low-level transport refuses external-token login and unknown client methods
+  ---
+  duration_ms: 112.954125
+  type: 'test'
+  ...
+# Subtest: Codex adapter emits SDK events, maps native session, status metadata stays anonymous
+ok 47 - Codex adapter emits SDK events, maps native session, status metadata stays anonymous
+  ---
+  duration_ms: 104.621583
+  type: 'test'
+  ...
+# Subtest: signed-out execution pauses auth without starting a browser automatically
+ok 48 - signed-out execution pauses auth without starting a browser automatically
+  ---
+  duration_ms: 34.808792
+  type: 'test'
+  ...
+# Subtest: official browser auth verifies completion and metadata without returning OAuth URL or identities
+ok 49 - official browser auth verifies completion and metadata without returning OAuth URL or identities
+  ---
+  duration_ms: 39.40675
+  type: 'test'
+  ...
+# Subtest: login requires explicit trusted opener; wrong origin and API-key mode are rejected
+ok 50 - login requires explicit trusted opener; wrong origin and API-key mode are rejected
+  ---
+  duration_ms: 139.0655
+  type: 'test'
+  ...
+# Subtest: browser opener hangs/errors are bounded and never expose callback diagnostics
+ok 51 - browser opener hangs/errors are bounded and never expose callback diagnostics
+  ---
+  duration_ms: 74.630375
+  type: 'test'
+  ...
+# Subtest: effective permission profile and never approval are checked before starting a turn
+ok 52 - effective permission profile and never approval are checked before starting a turn
+  ---
+  duration_ms: 33.489417
+  type: 'test'
+  ...
+# Subtest: notifications from wrong or absent turn/thread scope cannot contaminate execution
+ok 53 - notifications from wrong or absent turn/thread scope cannot contaminate execution
+  ---
+  duration_ms: 34.085375
+  type: 'test'
+  ...
+# Subtest: quota and provider failures use structured error data, retain retry-after and discard raw error messages
+ok 54 - quota and provider failures use structured error data, retain retry-after and discard raw error messages
+  ---
+  duration_ms: 77.935625
+  type: 'test'
+  ...
+# Subtest: tool metadata is surfaced without forwarding commands, raw arguments or output
+ok 55 - tool metadata is surfaced without forwarding commands, raw arguments or output
+  ---
+  duration_ms: 38.911291
+  type: 'test'
+  ...
+# Subtest: cancel is execution-scoped and profile admission prevents concurrent writes to same workspace
+ok 56 - cancel is execution-scoped and profile admission prevents concurrent writes to same workspace
+  ---
+  duration_ms: 41.649458
+  type: 'test'
+  ...
+# Subtest: complete direct and nested consumer matrix pins actual mapping, baseline and independent evidence
+ok 57 - complete direct and nested consumer matrix pins actual mapping, baseline and independent evidence
+  ---
+  duration_ms: 8.049583
+  type: 'test'
+  ...
+# Subtest: app pending pins do not auto-upgrade; explicit baseline migration and approved rollback preserve exact versions
+ok 58 - app pending pins do not auto-upgrade; explicit baseline migration and approved rollback preserve exact versions
+  ---
+  duration_ms: 1.651417
+  type: 'test'
+  ...
+# Subtest: actual static scanner finds orphan views, aliases/reexports/nested imports, and source changes invalidate inventory
+ok 59 - actual static scanner finds orphan views, aliases/reexports/nested imports, and source changes invalidate inventory
+  ---
+  duration_ms: 118.654833
+  type: 'test'
+  ...
+# Subtest: actual JSX build and SSR propagate one shared master update to both screens including nested variant
+ok 60 - actual JSX build and SSR propagate one shared master update to both screens including nested variant
+  ---
+  duration_ms: 393.021167
+  type: 'test'
+  ...
+# Subtest: actual repository master inventory covers both Office and Registry through shared implementation
+ok 61 - actual repository master inventory covers both Office and Registry through shared implementation
+  ---
+  duration_ms: 55.448125
+  type: 'test'
+  ...
+# Subtest: real fake-core source handoff requires current design report; accepted delivery persists across reopen and blocks stale design
+ok 62 - real fake-core source handoff requires current design report; accepted delivery persists across reopen and blocks stale design
+  ---
+  duration_ms: 1195.314875
+  type: 'test'
+  ...
+# Subtest: actual core output is graded with immutable skill/evaluation pins and progress survives reopen per Agent
+ok 63 - actual core output is graded with immutable skill/evaluation pins and progress survives reopen per Agent
+  ---
+  duration_ms: 793.671583
+  type: 'test'
+  ...
+# Subtest: wrong actual output cannot be replaced by caller score and nonterminal outcomes never earn level
+ok 64 - wrong actual output cannot be replaced by caller score and nonterminal outcomes never earn level
+  ---
+  duration_ms: 1639.352916
+  type: 'test'
+  ...
+# Subtest: attempt must be before launch and match benchmark prompt, duplicate sample cannot farm progress
+ok 65 - attempt must be before launch and match benchmark prompt, duplicate sample cannot farm progress
+  ---
+  duration_ms: 400.150625
+  type: 'test'
+  ...
+# Subtest: schema24 requires explicit evaluation and skills opt-in, older readers refuse before changing bytes
+ok 66 - schema24 requires explicit evaluation and skills opt-in, older readers refuse before changing bytes
+  ---
+  duration_ms: 363.934208
+  type: 'test'
+  ...
+# Subtest: distinct cases cross exact configured thresholds while new policy and repeated sample cannot inflate level
+ok 67 - distinct cases cross exact configured thresholds while new policy and repeated sample cannot inflate level
+  ---
+  duration_ms: 429.167209
+  type: 'test'
+  ...
+# Subtest: result SQL fault atomically rolls back terminal journal append and can safely retry the same event
+ok 68 - result SQL fault atomically rolls back terminal journal append and can safely retry the same event
+  ---
+  duration_ms: 375.17925
+  type: 'test'
+  ...
+# Subtest: controls strict schema and supported model/config/output/tool mode fail closed
+ok 69 - controls strict schema and supported model/config/output/tool mode fail closed
+  ---
+  duration_ms: 0.697084
+  type: 'test'
+  ...
+# Subtest: unsupported controls never lease or call execute; legacy requests still run
+ok 70 - unsupported controls never lease or call execute; legacy requests still run
+  ---
+  duration_ms: 175.852958
+  type: 'test'
+  ...
+# Subtest: controls pinned before capabilities await reach adapter and persist across schema6 migration/reopen
+ok 71 - controls pinned before capabilities await reach adapter and persist across schema6 migration/reopen
+  ---
+  duration_ms: 273.915125
+  type: 'test'
+  ...
+# Subtest: core rejects controlled stream violation tool-request without delivering/persisting payload
+ok 72 - core rejects controlled stream violation tool-request without delivering/persisting payload
+  ---
+  duration_ms: 91.396291
+  type: 'test'
+  ...
+# Subtest: core rejects controlled stream violation tool-result without delivering/persisting payload
+ok 73 - core rejects controlled stream violation tool-result without delivering/persisting payload
+  ---
+  duration_ms: 177.267375
+  type: 'test'
+  ...
+# Subtest: core rejects controlled stream violation output-overflow without delivering/persisting payload
+ok 74 - core rejects controlled stream violation output-overflow without delivering/persisting payload
+  ---
+  duration_ms: 121.581542
+  type: 'test'
+  ...
+# Subtest: recovery checks controls support before readback/claim and proof fences changed controls at admission
+ok 75 - recovery checks controls support before readback/claim and proof fences changed controls at admission
+  ---
+  duration_ms: 361.635875
+  type: 'test'
+  ...
+# Subtest: opt-in fake controls bound deterministic ASCII fixture output without claiming native tokenizer enforcement
+ok 76 - opt-in fake controls bound deterministic ASCII fixture output without claiming native tokenizer enforcement
+  ---
+  duration_ms: 116.113292
+  type: 'test'
+  ...
+# Subtest: real packed and linked descriptor diff reconstructs exact before/after bytes and added/deleted sides
+ok 77 - real packed and linked descriptor diff reconstructs exact before/after bytes and added/deleted sides
+  ---
+  duration_ms: 1031.209375
+  type: 'test'
+  ...
+# Subtest: default missing reader, foreign scope and current worktree grant stay fail closed for content
+ok 78 - default missing reader, foreign scope and current worktree grant stay fail closed for content
+  ---
+  duration_ms: 497.786042
+  type: 'test'
+  ...
+# Subtest: main binds diff to exact current proposal and discards content if journal revision changes during read
+ok 79 - main binds diff to exact current proposal and discards content if journal revision changes during read
+  ---
+  duration_ms: 590.696791
+  type: 'test'
+  ...
+# Subtest: sensitive material anywhere in real object text blocks whole file with no text or diagnostics
+ok 80 - sensitive material anywhere in real object text blocks whole file with no text or diagnostics
+  ---
+  duration_ms: 444.593916
+  type: 'test'
+  ...
+# Subtest: corrupt pack or unlisted path cannot produce any partial file content
+ok 81 - corrupt pack or unlisted path cannot produce any partial file content
+  ---
+  duration_ms: 340.031333
+  type: 'test'
+  ...
+# Subtest: malformed path and extra OID, command, base or project authority are rejected before transport
+ok 82 - malformed path and extra OID, command, base or project authority are rejected before transport
+  ---
+  duration_ms: 0.192375
+  type: 'test'
+  ...
+# Subtest: real Git pack/index acquisition reconstructs loose commit/tree OIDs without any loose source files
+ok 83 - real Git pack/index acquisition reconstructs loose commit/tree OIDs without any loose source files
+  ---
+  duration_ms: 499.19625
+  type: 'test'
+  ...
+# Subtest: index and pack checksums, counts, offsets, fanout and pairing reject corruption
+ok 84 - index and pack checksums, counts, offsets, fanout and pairing reject corruption
+  ---
+  duration_ms: 248.367083
+  type: 'test'
+  ...
+# Subtest: snapshot copies pack/index input and expected object checksums remain authoritative
+ok 85 - snapshot copies pack/index input and expected object checksums remain authoritative
+  ---
+  duration_ms: 259.580292
+  type: 'test'
+  ...
+# Subtest: native pack transport denies pack-folder, index-file and pack-file symlink or unsafe modes
+ok 86 - native pack transport denies pack-folder, index-file and pack-file symlink or unsafe modes
+  ---
+  duration_ms: 502.30975
+  type: 'test'
+  ...
+# Subtest: loose security denial does not silently fall back to an otherwise valid pack
+ok 87 - loose security denial does not silently fall back to an otherwise valid pack
+  ---
+  duration_ms: 372.345084
+  type: 'test'
+  ...
+# Subtest: real Git-generated OFS and REF tree deltas are present and reconstructed against Git loose objects
+ok 88 - real Git-generated OFS and REF tree deltas are present and reconstructed against Git loose objects
+  ---
+  duration_ms: 503.286125
+  type: 'test'
+  ...
+# Subtest: real Git-produced loose commit/tree snapshot yields added/deleted/modified references without blob reads or merge permission
+ok 89 - real Git-produced loose commit/tree snapshot yields added/deleted/modified references without blob reads or merge permission
+  ---
+  duration_ms: 373.120875
+  type: 'test'
+  ...
+# Subtest: production composition stays sandbox-blocked and current project grant fences optional snapshot reader
+ok 90 - production composition stays sandbox-blocked and current project grant fences optional snapshot reader
+  ---
+  duration_ms: 503.655334
+  type: 'test'
+  ...
+# Subtest: missing/packed-only object, checksum corruption and decompression bomb return blocked with fixed diagnostics
+ok 91 - missing/packed-only object, checksum corruption and decompression bomb return blocked with fixed diagnostics
+  ---
+  duration_ms: 178.396792
+  type: 'test'
+  ...
+# Subtest: snapshot reader defensive copy and exact target binding prevent caller mutation or proposal changes from reusing old result
+ok 92 - snapshot reader defensive copy and exact target binding prevent caller mutation or proposal changes from reusing old result
+  ---
+  duration_ms: 274.601583
+  type: 'test'
+  ...
+# Subtest: bridge denies command/hash/path authority and malformed diff transport before exposing any snapshot rows
+ok 93 - bridge denies command/hash/path authority and malformed diff transport before exposing any snapshot rows
+  ---
+  duration_ms: 297.375125
+  type: 'test'
+  ...
+# Subtest: claude-code candidate streams actual JSONL child through managed core/journal with anonymous audit metadata
+ok 94 - claude-code candidate streams actual JSONL child through managed core/journal with anonymous audit metadata
+  ---
+  duration_ms: 178.937708
+  type: 'test'
+  ...
+# Subtest: claude-code invalid fails closed without raw diagnostics
+ok 95 - claude-code invalid fails closed without raw diagnostics
+  ---
+  duration_ms: 70.632958
+  type: 'test'
+  ...
+# Subtest: claude-code oversized fails closed without raw diagnostics
+ok 96 - claude-code oversized fails closed without raw diagnostics
+  ---
+  duration_ms: 68.8415
+  type: 'test'
+  ...
+# Subtest: claude-code abrupt fails closed without raw diagnostics
+ok 97 - claude-code abrupt fails closed without raw diagnostics
+  ---
+  duration_ms: 70.280042
+  type: 'test'
+  ...
+# Subtest: claude-code nonzero fails closed without raw diagnostics
+ok 98 - claude-code nonzero fails closed without raw diagnostics
+  ---
+  duration_ms: 69.131
+  type: 'test'
+  ...
+# Subtest: claude-code tool fails closed without raw diagnostics
+ok 99 - claude-code tool fails closed without raw diagnostics
+  ---
+  duration_ms: 66.58775
+  type: 'test'
+  ...
+# Subtest: claude-code trailing fails closed without raw diagnostics
+ok 100 - claude-code trailing fails closed without raw diagnostics
+  ---
+  duration_ms: 65.904917
+  type: 'test'
+  ...
+# Subtest: claude-code policy unverified never opens process; unknown native auth is not simulated
+ok 101 - claude-code policy unverified never opens process; unknown native auth is not simulated
+  ---
+  duration_ms: 1.959292
+  type: 'test'
+  ...
+# Subtest: claude-code cancel is scoped and returns local CANCELLED then closes the process
+ok 102 - claude-code cancel is scoped and returns local CANCELLED then closes the process
+  ---
+  duration_ms: 69.314125
+  type: 'test'
+  ...
+# Subtest: gemini candidate streams actual JSONL child through managed core/journal with anonymous audit metadata
+ok 103 - gemini candidate streams actual JSONL child through managed core/journal with anonymous audit metadata
+  ---
+  duration_ms: 174.518291
+  type: 'test'
+  ...
+# Subtest: gemini invalid fails closed without raw diagnostics
+ok 104 - gemini invalid fails closed without raw diagnostics
+  ---
+  duration_ms: 65.07225
+  type: 'test'
+  ...
+# Subtest: gemini oversized fails closed without raw diagnostics
+ok 105 - gemini oversized fails closed without raw diagnostics
+  ---
+  duration_ms: 63.390791
+  type: 'test'
+  ...
+# Subtest: gemini abrupt fails closed without raw diagnostics
+ok 106 - gemini abrupt fails closed without raw diagnostics
+  ---
+  duration_ms: 67.276292
+  type: 'test'
+  ...
+# Subtest: gemini nonzero fails closed without raw diagnostics
+ok 107 - gemini nonzero fails closed without raw diagnostics
+  ---
+  duration_ms: 65.794375
+  type: 'test'
+  ...
+# Subtest: gemini tool fails closed without raw diagnostics
+ok 108 - gemini tool fails closed without raw diagnostics
+  ---
+  duration_ms: 67.047875
+  type: 'test'
+  ...
+# Subtest: gemini trailing fails closed without raw diagnostics
+ok 109 - gemini trailing fails closed without raw diagnostics
+  ---
+  duration_ms: 67.626958
+  type: 'test'
+  ...
+# Subtest: gemini policy unverified never opens process; unknown native auth is not simulated
+ok 110 - gemini policy unverified never opens process; unknown native auth is not simulated
+  ---
+  duration_ms: 0.432709
+  type: 'test'
+  ...
+# Subtest: gemini cancel is scoped and returns local CANCELLED then closes the process
+ok 111 - gemini cancel is scoped and returns local CANCELLED then closes the process
+  ---
+  duration_ms: 68.263209
+  type: 'test'
+  ...
+# Subtest: Claude rate limit pauses journal without native retry/fallback; auth and scope are explicit errors
+ok 112 - Claude rate limit pauses journal without native retry/fallback; auth and scope are explicit errors
+  ---
+  duration_ms: 198.879208
+  type: 'test'
+  ...
+# Subtest: Claude ignores subagent text and never exposes synthetic thinking/private text
+ok 113 - Claude ignores subagent text and never exposes synthetic thinking/private text
+  ---
+  duration_ms: 66.376542
+  type: 'test'
+  ...
+# Subtest: host instruction mapping is deterministic frozen data, pin-verified and never writes provider files
+ok 114 - host instruction mapping is deterministic frozen data, pin-verified and never writes provider files
+  ---
+  duration_ms: 1.591666
+  type: 'test'
+  ...
+# Subtest: permissions require rules and host floor; read is separate host baseline and natural language cannot grant effects
+ok 115 - permissions require rules and host floor; read is separate host baseline and natural language cannot grant effects
+  ---
+  duration_ms: 0.900708
+  type: 'test'
+  ...
+# Subtest: workspace read and exclusive write validate private paths and reject overwrite or protected instruction/auth files
+ok 116 - workspace read and exclusive write validate private paths and reject overwrite or protected instruction/auth files
+  ---
+  duration_ms: 5.260958
+  type: 'test'
+  ...
+# Subtest: symlink/hardlink/nonprivate file and ancestor aliases cannot access peer data
+ok 117 - symlink/hardlink/nonprivate file and ancestor aliases cannot access peer data
+  ---
+  duration_ms: 1.45075
+  type: 'test'
+  ...
+# Subtest: exact command IDs and canonical HTTPS origins reject args/env/redirect-like targets before handlers
+ok 118 - exact command IDs and canonical HTTPS origins reject args/env/redirect-like targets before handlers
+  ---
+  duration_ms: 0.751208
+  type: 'test'
+  ...
+# Subtest: concurrent ID/payload replay and mutable caller configuration cannot repeat an effect; failure stays consumed
+ok 119 - concurrent ID/payload replay and mutable caller configuration cannot repeat an effect; failure stays consumed
+  ---
+  duration_ms: 0.352959
+  type: 'test'
+  ...
+# Subtest: preabort has no effect; abort after dispatch does not release pending work or expose raw reason
+ok 120 - preabort has no effect; abort after dispatch does not release pending work or expose raw reason
+  ---
+  duration_ms: 0.304334
+  type: 'test'
+  ...
+# Subtest: execution/scope binding, action limits and unknown keys cannot grant host permissions
+ok 121 - execution/scope binding, action limits and unknown keys cannot grant host permissions
+  ---
+  duration_ms: 0.442167
+  type: 'test'
+  ...
+# Subtest: no-tools and omitted tool mode block even read or allowed actions without host effects
+ok 122 - no-tools and omitted tool mode block even read or allowed actions without host effects
+  ---
+  duration_ms: 0.575792
+  type: 'test'
+  ...
+# Subtest: stale account operation recovery requires stopped-worker proof, invalidates status and persists receipt on reopen
+ok 123 - stale account operation recovery requires stopped-worker proof, invalidates status and persists receipt on reopen
+  ---
+  duration_ms: 106.777542
+  type: 'test'
+  ...
+# Subtest: late old auth/status completion cannot overwrite recovered revision or remove a new reservation
+ok 124 - late old auth/status completion cannot overwrite recovered revision or remove a new reservation
+  ---
+  duration_ms: 63.587834
+  type: 'test'
+  ...
+# Subtest: concurrent recovery CAS has one winner and does not silently clear a replaced operation
+ok 125 - concurrent recovery CAS has one winner and does not silently clear a replaced operation
+  ---
+  duration_ms: 57.537208
+  type: 'test'
+  ...
+# Subtest: shutdown cancels/drains paused consumer, waits local provider idle and rejects new operations
+ok 126 - shutdown cancels/drains paused consumer, waits local provider idle and rejects new operations
+  ---
+  duration_ms: 71.673042
+  type: 'test'
+  ...
+# Subtest: shutdown preserves pending account reservations and prevents claiming journal is safe to close
+ok 127 - shutdown preserves pending account reservations and prevents claiming journal is safe to close
+  ---
+  duration_ms: 50.7495
+  type: 'test'
+  ...
+# Subtest: shutdown rejects a bind which was pending asynchronous capability validation
+ok 128 - shutdown rejects a bind which was pending asynchronous capability validation
+  ---
+  duration_ms: 65.936208
+  type: 'test'
+  ...
+# Subtest: v2 to v3 migration preserves registry history and pending auth reservation without auto-recovery
+ok 129 - v2 to v3 migration preserves registry history and pending auth reservation without auto-recovery
+  ---
+  duration_ms: 97.322917
+  type: 'test'
+  ...
+# Subtest: shutdown stays bounded and cannot confirm an adapter with absent or hanging local cleanup support
+ok 130 - shutdown stays bounded and cannot confirm an adapter with absent or hanging local cleanup support
+  ---
+  duration_ms: 164.751875
+  type: 'test'
+  ...
+# Subtest: one journal instance cannot have two independent lifecycle managers
+ok 131 - one journal instance cannot have two independent lifecycle managers
+  ---
+  duration_ms: 41.751709
+  type: 'test'
+  ...
+# Subtest: recovery or shutdown fences auth not yet launched during asynchronous provider lookup
+ok 132 - recovery or shutdown fences auth not yet launched during asynchronous provider lookup
+  ---
+  duration_ms: 196.8085
+  type: 'test'
+  ...
+# Subtest: managed session holds a real shared SQLite transaction until closed and excludes updater
+ok 133 - managed session holds a real shared SQLite transaction until closed and excludes updater
+  ---
+  duration_ms: 211.547875
+  type: 'test'
+  ...
+# Subtest: future-schema managed boot refuses before state mode/bytes change and releases guard
+ok 134 - future-schema managed boot refuses before state mode/bytes change and releases guard
+  ---
+  duration_ms: 192.551208
+  type: 'test'
+  ...
+# Subtest: managed bootstrap requires path-bound current artifact and exact state environment
+ok 135 - managed bootstrap requires path-bound current artifact and exact state environment
+  ---
+  duration_ms: 181.587625
+  type: 'test'
+  ...
+# Subtest: Claude argument preset denies all tools without mistaking empty built-ins for MCP denial
+ok 136 - Claude argument preset denies all tools without mistaking empty built-ins for MCP denial
+  ---
+  duration_ms: 0.307958
+  type: 'test'
+  ...
+# Subtest: Claude managed process receives deny-all + strict empty MCP and releases local lock
+ok 137 - Claude managed process receives deny-all + strict empty MCP and releases local lock
+  ---
+  duration_ms: 519.4295
+  type: 'test'
+  ...
+# Subtest: Claude help cannot qualify missing deny flag via --disallowedTools
+ok 138 - Claude help cannot qualify missing deny flag via --disallowedTools
+  ---
+  duration_ms: 195.654625
+  type: 'test'
+  ...
+# Subtest: Claude help cannot qualify missing deny flag via --not-disallowedTools
+ok 139 - Claude help cannot qualify missing deny flag via --not-disallowedTools
+  ---
+  duration_ms: 177.359208
+  type: 'test'
+  ...
+# Subtest: Claude help cannot qualify missing deny flag via --disallowedTools-extra
+ok 140 - Claude help cannot qualify missing deny flag via --disallowedTools-extra
+  ---
+  duration_ms: 203.252958
+  type: 'test'
+  ...
+# Subtest: default missing host previews exact plan but never opens supervisor/confirmation or writes
+ok 141 - default missing host previews exact plan but never opens supervisor/confirmation or writes
+  ---
+  duration_ms: 232.759959
+  type: 'test'
+  ...
+# Subtest: configured full native-confirm/supervisor/core fence path persists audit, exact retry never prompts again
+ok 142 - configured full native-confirm/supervisor/core fence path persists audit, exact retry never prompts again
+  ---
+  duration_ms: 182.532
+  type: 'test'
+  ...
+# Subtest: cancel, foreign sender and receipt/authority injection never reach supervisor
+ok 143 - cancel, foreign sender and receipt/authority injection never reach supervisor
+  ---
+  duration_ms: 182.768083
+  type: 'test'
+  ...
+# Subtest: reload during supervisor microtasks and current-root revoke are fenced at coordinator commit guard
+ok 144 - reload during supervisor microtasks and current-root revoke are fenced at coordinator commit guard
+  ---
+  duration_ms: 785.818125
+  type: 'test'
+  ...
+# Subtest: confirmation source changes and SQL plan changes during supervisor reject without cursor reset
+ok 145 - confirmation source changes and SQL plan changes during supervisor reject without cursor reset
+  ---
+  duration_ms: 882.960375
+  type: 'test'
+  ...
+# Subtest: late ignored-abort supervisor stays pending, no second operation, no DB touch after timeout
+ok 146 - late ignored-abort supervisor stays pending, no second operation, no DB touch after timeout
+  ---
+  duration_ms: 384.924167
+  type: 'test'
+  ...
+# Subtest: synchronous guard required and snapshotted; navigation after committed transaction never returns cancelled
+ok 147 - synchronous guard required and snapshotted; navigation after committed transaction never returns cancelled
+  ---
+  duration_ms: 465.413625
+  type: 'test'
+  ...
+# Subtest: scoped read/bridge exposes minimal preview/audit and refuses foreign or forged authority
+ok 148 - scoped read/bridge exposes minimal preview/audit and refuses foreign or forged authority
+  ---
+  duration_ms: 396.046917
+  type: 'test'
+  ...
+# Subtest: Phase2 managed binding -> core -> Codex child fixture -> journal complete
+ok 149 - Phase2 managed binding -> core -> Codex child fixture -> journal complete
+  ---
+  duration_ms: 228.049541
+  type: 'test'
+  ...
+# Subtest: Phase2 managed binding -> core -> Codex child fixture -> journal quota
+ok 150 - Phase2 managed binding -> core -> Codex child fixture -> journal quota
+  ---
+  duration_ms: 253.174708
+  type: 'test'
+  ...
+# Subtest: Phase2 managed binding -> core -> Codex child fixture -> journal cancel
+ok 151 - Phase2 managed binding -> core -> Codex child fixture -> journal cancel
+  ---
+  duration_ms: 376.2695
+  type: 'test'
+  ...
+# Subtest: closing workflow editor validates Designer graph before atomic publish and preserves existing run pin
+ok 152 - closing workflow editor validates Designer graph before atomic publish and preserves existing run pin
+  ---
+  duration_ms: 501.462375
+  type: 'test'
+  ...
+# Subtest: closing projections are scoped bounded metadata and recovery does not fabricate checkpoint age or confirmation
+ok 153 - closing projections are scoped bounded metadata and recovery does not fabricate checkpoint age or confirmation
+  ---
+  duration_ms: 584.55875
+  type: 'test'
+  ...
+# Subtest: completion bridge exact channels and foreign/native/approval injection rejected
+ok 154 - completion bridge exact channels and foreign/native/approval injection rejected
+  ---
+  duration_ms: 545.528584
+  type: 'test'
+  ...
+# Subtest: VI EN UI labels and system states change, literal business text remains outside label resources
+ok 155 - VI EN UI labels and system states change, literal business text remains outside label resources
+  ---
+  duration_ms: 0.26825
+  type: 'test'
+  ...
+# Subtest: project registration persists immutable identities, scopes worktrees and renders minimal read DTO after reopen
+ok 156 - project registration persists immutable identities, scopes worktrees and renders minimal read DTO after reopen
+  ---
+  duration_ms: 312.760625
+  type: 'test'
+  ...
+# Subtest: approved root revocation or missing path host never downgrades registered project to legacy metadata access
+ok 157 - approved root revocation or missing path host never downgrades registered project to legacy metadata access
+  ---
+  duration_ms: 238.573875
+  type: 'test'
+  ...
+# Subtest: replacement, unsafe permissions and symlink directory fail closed on each read without revealing paths
+ok 158 - replacement, unsafe permissions and symlink directory fail closed on each read without revealing paths
+  ---
+  duration_ms: 308.98125
+  type: 'test'
+  ...
+# Subtest: registration validates full batch before commit and rejects traversal, sibling prefix and foreign worktree
+ok 159 - registration validates full batch before commit and rejects traversal, sibling prefix and foreign worktree
+  ---
+  duration_ms: 289.042083
+  type: 'test'
+  ...
+# Subtest: schema17 migration preserves workflows while adding append-only project/worktree records
+ok 160 - schema17 migration preserves workflows while adding append-only project/worktree records
+  ---
+  duration_ms: 332.929959
+  type: 'test'
+  ...
+# Subtest: project bridge rejects path authority, malformed project responses and caller-selected project before transport
+ok 161 - project bridge rejects path authority, malformed project responses and caller-selected project before transport
+  ---
+  duration_ms: 0.270125
+  type: 'test'
+  ...
+# Subtest: QA-AL01 intent transaction failure dispatches zero effects and leaves no durable pending row
+ok 162 - QA-AL01 intent transaction failure dispatches zero effects and leaves no durable pending row
+  ---
+  duration_ms: 314.275917
+  type: 'test'
+  ...
+# Subtest: QA-AL02 raw DB outcomes contain no write text, paths, query strings or handler results
+ok 163 - QA-AL02 raw DB outcomes contain no write text, paths, query strings or handler results
+  ---
+  duration_ms: 345.692333
+  type: 'test'
+  ...
+# Subtest: QA-AL03 actual process/connection race admits one reservation and blocks other task effect
+ok 164 - QA-AL03 actual process/connection race admits one reservation and blocks other task effect
+  ---
+  duration_ms: 439.7555
+  type: 'test'
+  ...
+# Subtest: QA-AL04 repository rejects wrong pin, terminal/expired lease and stored no-tools even without gateway
+ok 165 - QA-AL04 repository rejects wrong pin, terminal/expired lease and stored no-tools even without gateway
+  ---
+  duration_ms: 1211.884083
+  type: 'test'
+  ...
+# Subtest: QA-AL05 outcome insert failure after effect stays pending and keeps gateway cleanup unconfirmed
+ok 166 - QA-AL05 outcome insert failure after effect stays pending and keeps gateway cleanup unconfirmed
+  ---
+  duration_ms: 191.265083
+  type: 'test'
+  ...
+# Subtest: QA-AL06 immutable unknown + not-applied receipt never frees fingerprint for another execution
+ok 167 - QA-AL06 immutable unknown + not-applied receipt never frees fingerprint for another execution
+  ---
+  duration_ms: 215.687
+  type: 'test'
+  ...
+# Subtest: QA-AL07 recovery unresolved gate runs before tokenizer/driver/claim and preserves requested recovery ID
+ok 168 - QA-AL07 recovery unresolved gate runs before tokenizer/driver/claim and preserves requested recovery ID
+  ---
+  duration_ms: 398.322958
+  type: 'test'
+  ...
+# Subtest: QA-AL08 true schema11 absence migrates without altering source pin or auto-generating intents
+ok 169 - QA-AL08 true schema11 absence migrates without altering source pin or auto-generating intents
+  ---
+  duration_ms: 359.681667
+  type: 'test'
+  ...
+# Subtest: QA-AL09 gateway ledger methods snapshot and optional absence explicitly reports memory-only
+ok 170 - QA-AL09 gateway ledger methods snapshot and optional absence explicitly reports memory-only
+  ---
+  duration_ms: 284.848083
+  type: 'test'
+  ...
+# Subtest: QA-AL10 completed outcome cannot be reconciled contradictory; separate connections see immutable outcome
+ok 171 - QA-AL10 completed outcome cannot be reconciled contradictory; separate connections see immutable outcome
+  ---
+  duration_ms: 226.265542
+  type: 'test'
+  ...
+# Subtest: QA-AR01 request strictness rejects accessors/proxy/sparse arrays and report-only criteria/status injection without writes
+ok 172 - QA-AR01 request strictness rejects accessors/proxy/sparse arrays and report-only criteria/status injection without writes
+  ---
+  duration_ms: 1192.252833
+  type: 'test'
+  ...
+# Subtest: QA-AR02 exact execution kind and evidence references cannot be replaced by reporter role claims
+ok 173 - QA-AR02 exact execution kind and evidence references cannot be replaced by reporter role claims
+  ---
+  duration_ms: 796.014125
+  type: 'test'
+  ...
+# Subtest: QA-AR03 unsafe narrative and command metadata are denied without exposing values or writing reports
+ok 174 - QA-AR03 unsafe narrative and command metadata are denied without exposing values or writing reports
+  ---
+  duration_ms: 922.915875
+  type: 'test'
+  ...
+# Subtest: QA-AR04 default-deny report authority gates publish/read/summary and no callback is inferred from handoff approval
+ok 175 - QA-AR04 default-deny report authority gates publish/read/summary and no callback is inferred from handoff approval
+  ---
+  duration_ms: 841.825084
+  type: 'test'
+  ...
+# Subtest: QA-AR05 options reject getters and capture callback identity; async report authority cannot authorize
+ok 176 - QA-AR05 options reject getters and capture callback identity; async report authority cannot authorize
+  ---
+  duration_ms: 926.069459
+  type: 'test'
+  ...
+# Subtest: QA-AR06 claimed test PASS needs correct-kind source evidence and host verifier matching verdict
+ok 177 - QA-AR06 claimed test PASS needs correct-kind source evidence and host verifier matching verdict
+  ---
+  duration_ms: 858.809875
+  type: 'test'
+  ...
+# Subtest: QA-AR07 authority reentry and artifact mutation cannot insert a report after the original verified snapshot changes
+ok 178 - QA-AR07 authority reentry and artifact mutation cannot insert a report after the original verified snapshot changes
+  ---
+  duration_ms: 872.208
+  type: 'test'
+  ...
+# Subtest: QA-AR08 second-pass test verification detects backing evidence drift across report test callbacks
+ok 179 - QA-AR08 second-pass test verification detects backing evidence drift across report test callbacks
+  ---
+  duration_ms: 974.853458
+  type: 'test'
+  ...
+# Subtest: QA-AR09 immutable report rows reject ordinary SQL changes and corrupted stored payload cannot be read
+ok 180 - QA-AR09 immutable report rows reject ordinary SQL changes and corrupted stored payload cannot be read
+  ---
+  duration_ms: 922.239833
+  type: 'test'
+  ...
+# Subtest: QA-AR10 schema29 trigger preflight refuses a corrupt database before PRAGMA mutations byte-identically
+ok 181 - QA-AR10 schema29 trigger preflight refuses a corrupt database before PRAGMA mutations byte-identically
+  ---
+  duration_ms: 838.770042
+  type: 'test'
+  ...
+# Subtest: QA-AR11 mutable current Agent label does not replace admitted historical role/Agent snapshot
+ok 182 - QA-AR11 mutable current Agent label does not replace admitted historical role/Agent snapshot
+  ---
+  duration_ms: 783.960959
+  type: 'test'
+  ...
+# Subtest: QA-AR12 pagination covers append-only versions without duplicates and scoped continuation is bounded
+ok 183 - QA-AR12 pagination covers append-only versions without duplicates and scoped continuation is bounded
+  ---
+  duration_ms: 1439.006167
+  type: 'test'
+  ...
+# Subtest: QA-AR13 owner summary missing a prior work report cannot promote the last QA report to readiness
+ok 184 - QA-AR13 owner summary missing a prior work report cannot promote the last QA report to readiness
+  ---
+  duration_ms: 1258.760583
+  type: 'test'
+  ...
+# Subtest: QA-AR14 owner summary blocks actual host-verified regression FAIL even when required handoff criterion is PASS
+ok 185 - QA-AR14 owner summary blocks actual host-verified regression FAIL even when required handoff criterion is PASS
+  ---
+  duration_ms: 1447.933
+  type: 'test'
+  ...
+# Subtest: QA-AR15 cancelled/auth/error sources preserve terminal-only history and cleanup changes never fabricate verified criteria
+ok 186 - QA-AR15 cancelled/auth/error sources preserve terminal-only history and cleanup changes never fabricate verified criteria
+  ---
+  duration_ms: 3351.882125
+  type: 'test'
+  ...
+# Subtest: QA-AR16 large records keep dynamic pages and compact owner summary inside128KiB without hiding limited coverage
+ok 187 - QA-AR16 large records keep dynamic pages and compact owner summary inside128KiB without hiding limited coverage
+  ---
+  duration_ms: 1364.035
+  type: 'test'
+  ...
+# Subtest: QA-AR17 repaired QA cycle retains failed attempt/report and current readiness references the new QA attempt
+ok 188 - QA-AR17 repaired QA cycle retains failed attempt/report and current readiness references the new QA attempt
+  ---
+  duration_ms: 1901.154458
+  type: 'test'
+  ...
+# Subtest: QA-AR18 rehashed derived report criteria cannot remain currently verified against contradictory actual offer checks
+ok 189 - QA-AR18 rehashed derived report criteria cannot remain currently verified against contradictory actual offer checks
+  ---
+  duration_ms: 1231.865959
+  type: 'test'
+  ...
+# Subtest: QA-AF held authenticate recovery prevents subsequent status and preserves replacement reservation
+ok 190 - QA-AF held authenticate recovery prevents subsequent status and preserves replacement reservation
+  ---
+  duration_ms: 247.199667
+  type: 'test'
+  ...
+# Subtest: QA-AF held authenticate shutdown prevents subsequent status and preserves replacement reservation
+ok 191 - QA-AF held authenticate shutdown prevents subsequent status and preserves replacement reservation
+  ---
+  duration_ms: 244.79925
+  type: 'test'
+  ...
+# Subtest: QA-AF held authenticate replacement-operation prevents subsequent status and preserves replacement reservation
+ok 192 - QA-AF held authenticate replacement-operation prevents subsequent status and preserves replacement reservation
+  ---
+  duration_ms: 249.995708
+  type: 'test'
+  ...
+# Subtest: QA-AF normal held authenticate proceeds once to status and commits metadata after release
+ok 193 - QA-AF normal held authenticate proceeds once to status and commits metadata after release
+  ---
+  duration_ms: 202.253209
+  type: 'test'
+  ...
+# Subtest: QA-AF failed held authenticate does not launch status and retains recovered unknown state
+ok 194 - QA-AF failed held authenticate does not launch status and retains recovered unknown state
+  ---
+  duration_ms: 193.735375
+  type: 'test'
+  ...
+# Subtest: QA-C01 binary content pin rejects same-inode same-size tamper with restored mtime
+ok 195 - QA-C01 binary content pin rejects same-inode same-size tamper with restored mtime
+  ---
+  duration_ms: 225.68375
+  type: 'test'
+  ...
+# Subtest: QA-C02 trusted parent workspace cannot be writable by other users
+ok 196 - QA-C02 trusted parent workspace cannot be writable by other users
+  ---
+  duration_ms: 194.134292
+  type: 'test'
+  ...
+# Subtest: QA-C05 executable permission changes after verification are rejected before launching
+ok 197 - QA-C05 executable permission changes after verification are rejected before launching
+  ---
+  duration_ms: 203.591458
+  type: 'test'
+  ...
+# Subtest: QA-C03 native authentication is serialized for the same provider profile
+ok 198 - QA-C03 native authentication is serialized for the same provider profile
+  ---
+  duration_ms: 2.675583
+  type: 'test'
+  ...
+# Subtest: QA-C04 caller profile mutation cannot release a concurrent peer profile admission
+ok 199 - QA-C04 caller profile mutation cannot release a concurrent peer profile admission
+  ---
+  duration_ms: 1.755625
+  type: 'test'
+  ...
+# Subtest: QA-C06 managed factories coordinate profile admission across instances and release after close
+ok 200 - QA-C06 managed factories coordinate profile admission across instances and release after close
+  ---
+  duration_ms: 1271.41225
+  type: 'test'
+  ...
+# Subtest: QA-DC01 full nested consumers and matrix return frozen attributable report
+ok 201 - QA-DC01 full nested consumers and matrix return frozen attributable report
+  ---
+  duration_ms: 7.767458
+  type: 'test'
+  ...
+# Subtest: QA-DC02 project/generation/source drift and malformed retained contents fail closed
+ok 202 - QA-DC02 project/generation/source drift and malformed retained contents fail closed
+  ---
+  duration_ms: 2.983291
+  type: 'test'
+  ...
+# Subtest: QA-DC03 missing nested consumer and missing master mapping cannot be approved as complete
+ok 203 - QA-DC03 missing nested consumer and missing master mapping cannot be approved as complete
+  ---
+  duration_ms: 0.9275
+  type: 'test'
+  ...
+# Subtest: QA-DC04 every discovered screen/app must be in contract even an orphan screen
+ok 204 - QA-DC04 every discovered screen/app must be in contract even an orphan screen
+  ---
+  duration_ms: 0.2405
+  type: 'test'
+  ...
+# Subtest: QA-DC05 matrix missing/duplicate/foreign context never becomes PASS
+ok 205 - QA-DC05 matrix missing/duplicate/foreign context never becomes PASS
+  ---
+  duration_ms: 1.341125
+  type: 'test'
+  ...
+# Subtest: QA-DC06 visual-only evidence and independent verdict disagreement are rejected
+ok 206 - QA-DC06 visual-only evidence and independent verdict disagreement are rejected
+  ---
+  duration_ms: 0.728
+  type: 'test'
+  ...
+# Subtest: QA-DC07 NOT_RUN/BLOCKED and actual FAIL are preserved separately
+ok 207 - QA-DC07 NOT_RUN/BLOCKED and actual FAIL are preserved separately
+  ---
+  duration_ms: 0.675666
+  type: 'test'
+  ...
+# Subtest: QA-DC08 not-applicable requires exact approved exception and evidence
+ok 208 - QA-DC08 not-applicable requires exact approved exception and evidence
+  ---
+  duration_ms: 1.377458
+  type: 'test'
+  ...
+# Subtest: QA-DC09 pinned old app/pending migration blocks global sync and invalid target is denied
+ok 209 - QA-DC09 pinned old app/pending migration blocks global sync and invalid target is denied
+  ---
+  duration_ms: 0.820541
+  type: 'test'
+  ...
+# Subtest: QA-DC10 callback options snapshot functions and reject getter/async authority
+ok 210 - QA-DC10 callback options snapshot functions and reject getter/async authority
+  ---
+  duration_ms: 0.501125
+  type: 'test'
+  ...
+# Subtest: QA-DC11 nested callback invocation is fenced without poisoning subsequent verify
+ok 211 - QA-DC11 nested callback invocation is fenced without poisoning subsequent verify
+  ---
+  duration_ms: 0.711416
+  type: 'test'
+  ...
+# Subtest: QA-DC12 inventory changes during evidence verification cannot issue receipt
+ok 212 - QA-DC12 inventory changes during evidence verification cannot issue receipt
+  ---
+  duration_ms: 0.344209
+  type: 'test'
+  ...
+# Subtest: QA-DC13 strict contract data rejects accessors/proxies/sparse arrays without execution
+ok 213 - QA-DC13 strict contract data rejects accessors/proxies/sparse arrays without execution
+  ---
+  duration_ms: 0.204333
+  type: 'test'
+  ...
+# Subtest: QA-DC14 criterion binds exact current report and run/execution/project/requirements
+ok 214 - QA-DC14 criterion binds exact current report and run/execution/project/requirements
+  ---
+  duration_ms: 1.463459
+  type: 'test'
+  ...
+# Subtest: QA-DC15 actual AST scan finds nested/orphan screens and flags unsupported modules/symlinks
+ok 215 - QA-DC15 actual AST scan finds nested/orphan screens and flags unsupported modules/symlinks
+  ---
+  duration_ms: 33.707334
+  type: 'test'
+  ...
+# Subtest: QA-DC16 evidence changed after earlier cell verification cannot produce global PASS
+ok 216 - QA-DC16 evidence changed after earlier cell verification cannot produce global PASS
+  ---
+  duration_ms: 0.378416
+  type: 'test'
+  ...
+# Subtest: QA-EV01 admitted input revision must match exact historical child context revision
+ok 217 - QA-EV01 admitted input revision must match exact historical child context revision
+  ---
+  duration_ms: 457.698
+  type: 'test'
+  ...
+# Subtest: QA-EV02 recomputed receipt hash cannot conceal wrong execution sequence or historical requirements
+ok 218 - QA-EV02 recomputed receipt hash cannot conceal wrong execution sequence or historical requirements
+  ---
+  duration_ms: 867.415167
+  type: 'test'
+  ...
+# Subtest: QA-EV03 corrupt foreign receipts remain invisible before JSON parsing or history materialization
+ok 219 - QA-EV03 corrupt foreign receipts remain invisible before JSON parsing or history materialization
+  ---
+  duration_ms: 372.971125
+  type: 'test'
+  ...
+# Subtest: QA-EV04 historical context and role changes never rewrite qualified producer refs
+ok 220 - QA-EV04 historical context and role changes never rewrite qualified producer refs
+  ---
+  duration_ms: 432.688667
+  type: 'test'
+  ...
+# Subtest: QA-EV05 actual failed execution cannot turn requestedcompleted or producer testrefs into passed result
+ok 221 - QA-EV05 actual failed execution cannot turn requestedcompleted or producer testrefs into passed result
+  ---
+  duration_ms: 387.621416
+  type: 'test'
+  ...
+# Subtest: QA-EV06 recovery control marker is counted separately and relationship corruption fails closed
+ok 222 - QA-EV06 recovery control marker is counted separately and relationship corruption fails closed
+  ---
+  duration_ms: 443.465334
+  type: 'test'
+  ...
+# Subtest: QA-EV07 bridge rejects passedflags, arbitrary refs/URLs, sparse/count/order contradictions and rawauthority
+ok 223 - QA-EV07 bridge rejects passedflags, arbitrary refs/URLs, sparse/count/order contradictions and rawauthority
+  ---
+  duration_ms: 277.986167
+  type: 'test'
+  ...
+# Subtest: QA-F01 direct journal admission strips non-capability diagnostic fields before persistence
+ok 224 - QA-F01 direct journal admission strips non-capability diagnostic fields before persistence
+  ---
+  duration_ms: 100.903125
+  type: 'test'
+  ...
+# Subtest: QA-F02 malformed runtime capabilities cannot commit an unreadable journal record
+ok 225 - QA-F02 malformed runtime capabilities cannot commit an unreadable journal record
+  ---
+  duration_ms: 220.441584
+  type: 'test'
+  ...
+# Subtest: QA-F03 provider protocol first-message fails closed before terminal success
+ok 226 - QA-F03 provider protocol first-message fails closed before terminal success
+  ---
+  duration_ms: 167.094083
+  type: 'test'
+  ...
+# Subtest: QA-F03 provider protocol repeated-start fails closed before terminal success
+ok 227 - QA-F03 provider protocol repeated-start fails closed before terminal success
+  ---
+  duration_ms: 166.453458
+  type: 'test'
+  ...
+# Subtest: QA-F03 provider protocol wrong-execution fails closed before terminal success
+ok 228 - QA-F03 provider protocol wrong-execution fails closed before terminal success
+  ---
+  duration_ms: 91.448708
+  type: 'test'
+  ...
+# Subtest: QA-F03 provider protocol bad-sequence fails closed before terminal success
+ok 229 - QA-F03 provider protocol bad-sequence fails closed before terminal success
+  ---
+  duration_ms: 94.034542
+  type: 'test'
+  ...
+# Subtest: QA-F04 capability and external-enforcement assertions must both hold for untrusted input
+ok 230 - QA-F04 capability and external-enforcement assertions must both hold for untrusted input
+  ---
+  duration_ms: 182.478542
+  type: 'test'
+  ...
+# Subtest: QA-F05 terminal quota persisted on disk blocks account/provider rebinding after restart
+ok 231 - QA-F05 terminal quota persisted on disk blocks account/provider rebinding after restart
+  ---
+  duration_ms: 143.4485
+  type: 'test'
+  ...
+# Subtest: QA-F06 changing task and epoch in a copied lease cannot append to another execution
+ok 232 - QA-F06 changing task and epoch in a copied lease cannot append to another execution
+  ---
+  duration_ms: 131.945709
+  type: 'test'
+  ...
+# Subtest: QA-F07 provider terminal event copied before caller consumption cannot be changed afterwards
+ok 233 - QA-F07 provider terminal event copied before caller consumption cannot be changed afterwards
+  ---
+  duration_ms: 184.238917
+  type: 'test'
+  ...
+# Subtest: QA-DIFF01 bridge rejects reconstructedside above32KiB even if envelope below64KiB
+ok 234 - QA-DIFF01 bridge rejects reconstructedside above32KiB even if envelope below64KiB
+  ---
+  duration_ms: 2.442459
+  type: 'test'
+  ...
+# Subtest: QA-DIFF02 diff rows independently reconstruct both exacttexts including CRLF/no-finalnewline/null/empty/modeonly
+ok 235 - QA-DIFF02 diff rows independently reconstruct both exacttexts including CRLF/no-finalnewline/null/empty/modeonly
+  ---
+  duration_ms: 1.252791
+  type: 'test'
+  ...
+# Subtest: QA-DIFF03 exhaustive small line sequences reconstruct without inventing or losing bytes
+ok 236 - QA-DIFF03 exhaustive small line sequences reconstruct without inventing or losing bytes
+  ---
+  duration_ms: 3.900334
+  type: 'test'
+  ...
+# Subtest: QA-DIFF04 wholefile secret detection blocks bothsides including unchanged context without partialtext
+ok 237 - QA-DIFF04 wholefile secret detection blocks bothsides including unchanged context without partialtext
+  ---
+  duration_ms: 0.472208
+  type: 'test'
+  ...
+# Subtest: QA-DIFF05 unlistedpath, unsupportedextension and symlink/gitlink reject before any blobload
+ok 238 - QA-DIFF05 unlistedpath, unsupportedextension and symlink/gitlink reject before any blobload
+  ---
+  duration_ms: 0.21725
+  type: 'test'
+  ...
+# Subtest: QA-DIFF06 invalid UTF8/control bytes/hash/type and size/cell limits never yield text
+ok 239 - QA-DIFF06 invalid UTF8/control bytes/hash/type and size/cell limits never yield text
+  ---
+  duration_ms: 0.561334
+  type: 'test'
+  ...
+# Subtest: QA-DIFF07 bridge denies sparse/rawpayload/forged flags/crossscope and incoherent newline/number rows
+ok 240 - QA-DIFF07 bridge denies sparse/rawpayload/forged flags/crossscope and incoherent newline/number rows
+  ---
+  duration_ms: 0.2765
+  type: 'test'
+  ...
+# Subtest: QA-DIFF08 secret in unchangedcontext blocks file, Unicodebytescount and outputenvelope limits are UTF8bounded
+ok 241 - QA-DIFF08 secret in unchangedcontext blocks file, Unicodebytescount and outputenvelope limits are UTF8bounded
+  ---
+  duration_ms: 1.029833
+  type: 'test'
+  ...
+# Subtest: QA-DIFF09 transport cannot bypass wholetext policy with secret, bidi, surrogate, unsupportedextension or overcell rows
+ok 242 - QA-DIFF09 transport cannot bypass wholetext policy with secret, bidi, surrogate, unsupportedextension or overcell rows
+  ---
+  duration_ms: 0.665709
+  type: 'test'
+  ...
+# Subtest: QA-PK01 independent OFS delta pack reconstructs exact inherited type and bytes
+ok 243 - QA-PK01 independent OFS delta pack reconstructs exact inherited type and bytes
+  ---
+  duration_ms: 6.742666
+  type: 'test'
+  ...
+# Subtest: QA-PK01 independent REF delta pack reconstructs exact inherited type and bytes
+ok 244 - QA-PK01 independent REF delta pack reconstructs exact inherited type and bytes
+  ---
+  duration_ms: 0.387792
+  type: 'test'
+  ...
+# Subtest: QA-PK02 recomputed checksums cannot hide invalid fanout, CRC, duplicate or interior offsets
+ok 245 - QA-PK02 recomputed checksums cannot hide invalid fanout, CRC, duplicate or interior offsets
+  ---
+  duration_ms: 0.280792
+  type: 'test'
+  ...
+# Subtest: QA-PK03 malformed delta source/result lengths, zero opcode and out-of-range copy reject after valid outer hashes
+ok 246 - QA-PK03 malformed delta source/result lengths, zero opcode and out-of-range copy reject after valid outer hashes
+  ---
+  duration_ms: 0.772291
+  type: 'test'
+  ...
+# Subtest: QA-PK04 unresolved and cyclic REF delta bases fail boundedly without external resolution
+ok 247 - QA-PK04 unresolved and cyclic REF delta bases fail boundedly without external resolution
+  ---
+  duration_ms: 0.558417
+  type: 'test'
+  ...
+# Subtest: QA-PK05 defensive pack copies and object-ID validation reject mismatched reconstructed content
+ok 248 - QA-PK05 defensive pack copies and object-ID validation reject mismatched reconstructed content
+  ---
+  duration_ms: 0.25425
+  type: 'test'
+  ...
+# Subtest: QA-PK06 delta zero copy size means65536 and chain-depth cap rejects reconstruction beyond16
+ok 249 - QA-PK06 delta zero copy size means65536 and chain-depth cap rejects reconstruction beyond16
+  ---
+  duration_ms: 1.193
+  type: 'test'
+  ...
+# Subtest: QA-PK07 actual C pack operations sortboundedhashlist and deny symlink/hardlink/FIFO without loose fallback
+ok 250 - QA-PK07 actual C pack operations sortboundedhashlist and deny symlink/hardlink/FIFO without loose fallback
+  ---
+  duration_ms: 744.715292
+  type: 'test'
+  ...
+# Subtest: QA-G01 valid zlib stream with trailing garbage is rejected by strict loose object reader
+ok 251 - QA-G01 valid zlib stream with trailing garbage is rejected by strict loose object reader
+  ---
+  duration_ms: 1.180875
+  type: 'test'
+  ...
+# Subtest: QA-G02 commit/tree-only snapshot resolves metadata without any blob store, defensive input copy
+ok 252 - QA-G02 commit/tree-only snapshot resolves metadata without any blob store, defensive input copy
+  ---
+  duration_ms: 0.57625
+  type: 'test'
+  ...
+# Subtest: QA-G03 corrupt hash, unavailable object, wrong object type, invalid mode/name/duplicate and inflate bomb block
+ok 253 - QA-G03 corrupt hash, unavailable object, wrong object type, invalid mode/name/duplicate and inflate bomb block
+  ---
+  duration_ms: 1.776583
+  type: 'test'
+  ...
+# Subtest: QA-G04 private subtree, excessive depth and101changes fail entirely instead of partial success
+ok 254 - QA-G04 private subtree, excessive depth and101changes fail entirely instead of partial success
+  ---
+  duration_ms: 1.459708
+  type: 'test'
+  ...
+# Subtest: QA-G05 exact run/project binding and missing proposal never become verified snapshots
+ok 255 - QA-G05 exact run/project binding and missing proposal never become verified snapshots
+  ---
+  duration_ms: 0.131166
+  type: 'test'
+  ...
+# Subtest: QA-G06 production service has no qualified reader and does not claim repository verification
+ok 256 - QA-G06 production service has no qualified reader and does not claim repository verification
+  ---
+  duration_ms: 332.483166
+  type: 'test'
+  ...
+# Subtest: QA-G07 bridge rejects raw authority, private paths, sparsechanges, wrongidentity and forged verificationflags
+ok 257 - QA-G07 bridge rejects raw authority, private paths, sparsechanges, wrongidentity and forged verificationflags
+  ---
+  duration_ms: 0.783709
+  type: 'test'
+  ...
+# Subtest: QA-G08 constructor rejects extra authority, snapshots getters once and caps custom map iteration
+ok 258 - QA-G08 constructor rejects extra authority, snapshots getters once and caps custom map iteration
+  ---
+  duration_ms: 0.423125
+  type: 'test'
+  ...
+# Subtest: QA-H01 write failure after data effect is outcome unknown and cannot be retried
+ok 259 - QA-H01 write failure after data effect is outcome unknown and cannot be retried
+  ---
+  duration_ms: 7.584958
+  type: 'test'
+  ...
+# Subtest: QA-H02 descriptor close failures are redacted and write effects remain unknown
+ok 260 - QA-H02 descriptor close failures are redacted and write effects remain unknown
+  ---
+  duration_ms: 14.440917
+  type: 'test'
+  ...
+# Subtest: QA-H03 constructor snapshots pin, policy, allowlists and handlers; envelope cannot be replaced
+ok 261 - QA-H03 constructor snapshots pin, policy, allowlists and handlers; envelope cannot be replaced
+  ---
+  duration_ms: 4.72475
+  type: 'test'
+  ...
+# Subtest: QA-H04 permissions require both typed rules and host floor; read uses explicit host baseline only
+ok 262 - QA-H04 permissions require both typed rules and host floor; read uses explicit host baseline only
+  ---
+  duration_ms: 19.221375
+  type: 'test'
+  ...
+# Subtest: QA-H05 protected names, traversal, runtime links and oversized/nonprivate files never yield data
+ok 263 - QA-H05 protected names, traversal, runtime links and oversized/nonprivate files never yield data
+  ---
+  duration_ms: 15.535208
+  type: 'test'
+  ...
+# Subtest: QA-H06 exact canonical HTTPS origin and command ID reject model parameters; merge never dispatches
+ok 264 - QA-H06 exact canonical HTTPS origin and command ID reject model parameters; merge never dispatches
+  ---
+  duration_ms: 4.376959
+  type: 'test'
+  ...
+# Subtest: QA-H07 concurrent IDs/effect fingerprints are one-shot; abort keeps cleanup unconfirmed until handler settles
+ok 265 - QA-H07 concurrent IDs/effect fingerprints are one-shot; abort keeps cleanup unconfirmed until handler settles
+  ---
+  duration_ms: 2.791083
+  type: 'test'
+  ...
+# Subtest: QA-H08 root replacement, imported links and existing targets fail closed without overwrite
+ok 266 - QA-H08 root replacement, imported links and existing targets fail closed without overwrite
+  ---
+  duration_ms: 22.534875
+  type: 'test'
+  ...
+# Subtest: QA-H09 abort before dispatch and binding/pin mismatch have zero fake handler effects
+ok 267 - QA-H09 abort before dispatch and binding/pin mismatch have zero fake handler effects
+  ---
+  duration_ms: 8.492584
+  type: 'test'
+  ...
+# Subtest: QA-H10 malformed callback results/raw exceptions are fixed unknown outcomes and action budget stays bounded
+ok 268 - QA-H10 malformed callback results/raw exceptions are fixed unknown outcomes and action budget stays bounded
+  ---
+  duration_ms: 0.345125
+  type: 'test'
+  ...
+# Subtest: QA-H01 Claude native metadata must affirm loggedIn boolean true before reporting ready
+ok 269 - QA-H01 Claude native metadata must affirm loggedIn boolean true before reporting ready
+  ---
+  duration_ms: 1784.338
+  type: 'test'
+  ...
+# Subtest: QA-H02 busy native profile is locked before policy preparation or tamper checks
+ok 270 - QA-H02 busy native profile is locked before policy preparation or tamper checks
+  ---
+  duration_ms: 480.299667
+  type: 'test'
+  ...
+# Subtest: QA-H03 unconfirmed probe cleanup quarantines private root instead of deleting a live descendant workspace
+ok 271 - QA-H03 unconfirmed probe cleanup quarantines private root instead of deleting a live descendant workspace
+  ---
+  duration_ms: 2384.213542
+  type: 'test'
+  ...
+# Subtest: QA-H04 adapter and manager cannot confirm cleanup after native status leaves a busy host lock
+ok 272 - QA-H04 adapter and manager cannot confirm cleanup after native status leaves a busy host lock
+  ---
+  duration_ms: 3017.821084
+  type: 'test'
+  ...
+# Subtest: QA-H05 failed account sync still contributes native cleanup attestation to manager shutdown
+ok 273 - QA-H05 failed account sync still contributes native cleanup attestation to manager shutdown
+  ---
+  duration_ms: 148.657916
+  type: 'test'
+  ...
+# Subtest: QA-MI01 unsupported future schema is rejected before WAL/configuration or any database mutation
+ok 274 - QA-MI01 unsupported future schema is rejected before WAL/configuration or any database mutation
+  ---
+  duration_ms: 14.8685
+  type: 'test'
+  ...
+# Subtest: QA-OF01 corrupted archived flags are rejected rather than coerced into active Agent
+ok 275 - QA-OF01 corrupted archived flags are rejected rather than coerced into active Agent
+  ---
+  duration_ms: 534.599
+  type: 'test'
+  ...
+# Subtest: QA-OF02 list truncation preserves full counts and never converts absence into idle or live status
+ok 276 - QA-OF02 list truncation preserves full counts and never converts absence into idle or live status
+  ---
+  duration_ms: 710.729458
+  type: 'test'
+  ...
+# Subtest: QA-OF03 foreign corrupt workflow metadata is excluded by project before materialization
+ok 277 - QA-OF03 foreign corrupt workflow metadata is excluded by project before materialization
+  ---
+  duration_ms: 531.381708
+  type: 'test'
+  ...
+# Subtest: QA-OF04 event future time is labelled provider-recorded future, polling does not rewrite terminal state
+ok 278 - QA-OF04 event future time is labelled provider-recorded future, polling does not rewrite terminal state
+  ---
+  duration_ms: 681.36375
+  type: 'test'
+  ...
+# Subtest: QA-OF05 current execution/step worker mismatch and missing event sequence fail whole read
+ok 279 - QA-OF05 current execution/step worker mismatch and missing event sequence fail whole read
+  ---
+  duration_ms: 1240.277792
+  type: 'test'
+  ...
+# Subtest: QA-OF06 DTO count and lease/liveness forgeries plus sparse/getter rows never survive bridge
+ok 280 - QA-OF06 DTO count and lease/liveness forgeries plus sparse/getter rows never survive bridge
+  ---
+  duration_ms: 509.830708
+  type: 'test'
+  ...
+# Subtest: QA-OF07 project grant revoked during materialization is caught by post-read fence without provider work
+ok 281 - QA-OF07 project grant revoked during materialization is caught by post-read fence without provider work
+  ---
+  duration_ms: 395.121416
+  type: 'test'
+  ...
+# Subtest: QA-OF08 observation is read-only and full pagination returns archived identity without treating it assignable
+ok 282 - QA-OF08 observation is read-only and full pagination returns archived identity without treating it assignable
+  ---
+  duration_ms: 451.814083
+  type: 'test'
+  ...
+# Subtest: QA-P2-01 approval metadata is captured before asynchronous provider validation
+ok 283 - QA-P2-01 approval metadata is captured before asynchronous provider validation
+  ---
+  duration_ms: 176.356042
+  type: 'test'
+  ...
+# Subtest: QA-P2-02 disabled belongs to local account archive and cannot be accepted from provider status
+ok 284 - QA-P2-02 disabled belongs to local account archive and cannot be accepted from provider status
+  ---
+  duration_ms: 256.419208
+  type: 'test'
+  ...
+# Subtest: QA-P2-03 pending account operation stays fail-closed across reopen without allowing bind/status override
+ok 285 - QA-P2-03 pending account operation stays fail-closed across reopen without allowing bind/status override
+  ---
+  duration_ms: 228.039708
+  type: 'test'
+  ...
+# Subtest: QA-P2-04 binding captured before async capabilities cannot run after another connection rebinds
+ok 286 - QA-P2-04 binding captured before async capabilities cannot run after another connection rebinds
+  ---
+  duration_ms: 184.732292
+  type: 'test'
+  ...
+# Subtest: QA-P2-05 unbind then bind still requires persisted rebind approval references
+ok 287 - QA-P2-05 unbind then bind still requires persisted rebind approval references
+  ---
+  duration_ms: 178.09475
+  type: 'test'
+  ...
+# Subtest: QA-P3 context changed after recovery preparation cannot launch stale approved instructions
+ok 288 - QA-P3 context changed after recovery preparation cannot launch stale approved instructions
+  ---
+  duration_ms: 347.02975
+  type: 'test'
+  ...
+# Subtest: QA-P3 context changed during capability await cannot bypass recovery launch fence
+ok 289 - QA-P3 context changed during capability await cannot bypass recovery launch fence
+  ---
+  duration_ms: 337.228792
+  type: 'test'
+  ...
+# Subtest: QA-P3 retry reconciles a crash-created pending hardlink without overwriting digest bytes
+ok 290 - QA-P3 retry reconciles a crash-created pending hardlink without overwriting digest bytes
+  ---
+  duration_ms: 356.058125
+  type: 'test'
+  ...
+# Subtest: QA-P3 failed readback or byte budget never consumes the one-shot recovery claim
+ok 291 - QA-P3 failed readback or byte budget never consumes the one-shot recovery claim
+  ---
+  duration_ms: 344.724458
+  type: 'test'
+  ...
+# Subtest: QA-P3 context input and restored snapshot mutations cannot alter authoritative persisted decisions
+ok 292 - QA-P3 context input and restored snapshot mutations cannot alter authoritative persisted decisions
+  ---
+  duration_ms: 349.138041
+  type: 'test'
+  ...
+# Subtest: QA-P3 two connections cannot overwrite the same context revision or reclaim one checkpoint
+ok 293 - QA-P3 two connections cannot overwrite the same context revision or reclaim one checkpoint
+  ---
+  duration_ms: 368.227292
+  type: 'test'
+  ...
+# Subtest: QA-REG01 same URL reload during picker or confirmation invalidates authority and releases singleflight
+ok 294 - QA-REG01 same URL reload during picker or confirmation invalidates authority and releases singleflight
+  ---
+  duration_ms: 1.140125
+  type: 'test'
+  ...
+# Subtest: QA-REG02 native confirmation cannot persist replacement inode after selection proof
+ok 295 - QA-REG02 native confirmation cannot persist replacement inode after selection proof
+  ---
+  duration_ms: 175.668
+  type: 'test'
+  ...
+# Subtest: QA-REG03 permission revoke during confirmation and picker cancellation never mutate actual journal
+ok 296 - QA-REG03 permission revoke during confirmation and picker cancellation never mutate actual journal
+  ---
+  duration_ms: 441.125208
+  type: 'test'
+  ...
+# Subtest: QA-REG04 host view errors are redacted; postcommit read failure is never reported as cancellation or rollback
+ok 297 - QA-REG04 host view errors are redacted; postcommit read failure is never reported as cancellation or rollback
+  ---
+  duration_ms: 0.882458
+  type: 'test'
+  ...
+# Subtest: QA-REG05 bridge refuses forged project/name/worktree/path authority and extra rawdiagnostics
+ok 298 - QA-REG05 bridge refuses forged project/name/worktree/path authority and extra rawdiagnostics
+  ---
+  duration_ms: 0.860583
+  type: 'test'
+  ...
+# Subtest: QA-REG06 no approved roots or invalidated root returns unavailable before any native picker
+ok 299 - QA-REG06 no approved roots or invalidated root returns unavailable before any native picker
+  ---
+  duration_ms: 217.889791
+  type: 'test'
+  ...
+# Subtest: QA-PL01 wrong-session Claude API retry cannot classify a false account quota pause
+ok 300 - QA-PL01 wrong-session Claude API retry cannot classify a false account quota pause
+  ---
+  duration_ms: 1.463
+  type: 'test'
+  ...
+# Subtest: QA-PL02 Claude unknown inner stream discriminator cannot expose text-delta private payload
+ok 301 - QA-PL02 Claude unknown inner stream discriminator cannot expose text-delta private payload
+  ---
+  duration_ms: 0.152459
+  type: 'test'
+  ...
+# Subtest: QA-PL03 Gemini explicit conflicting session scope is rejected before emitting content
+ok 302 - QA-PL03 Gemini explicit conflicting session scope is rejected before emitting content
+  ---
+  duration_ms: 0.122625
+  type: 'test'
+  ...
+# Subtest: QA-PL04 claude-code trailing output after result cannot become successful completion
+ok 303 - QA-PL04 claude-code trailing output after result cannot become successful completion
+  ---
+  duration_ms: 0.13025
+  type: 'test'
+  ...
+# Subtest: QA-PL04 gemini trailing output after result cannot become successful completion
+ok 304 - QA-PL04 gemini trailing output after result cannot become successful completion
+  ---
+  duration_ms: 0.133709
+  type: 'test'
+  ...
+# Subtest: QA-PL05 unconfirmed headless cleanup never reports local provider idle
+ok 305 - QA-PL05 unconfirmed headless cleanup never reports local provider idle
+  ---
+  duration_ms: 23.397459
+  type: 'test'
+  ...
+# Subtest: QA-PL08 JSONL transport confirms group exit when leader closes stdout before a descendant
+ok 306 - QA-PL08 JSONL transport confirms group exit when leader closes stdout before a descendant
+  ---
+  duration_ms: 150.074167
+  type: 'test'
+  ...
+# Subtest: QA-PL09 headless watchdog timeout is DEADLINE_EXCEEDED rather than caller cancellation
+ok 307 - QA-PL09 headless watchdog timeout is DEADLINE_EXCEEDED rather than caller cancellation
+  ---
+  duration_ms: 21.5675
+  type: 'test'
+  ...
+# Subtest: QA-PL06 recovered reservation is not enough to close journal while original sync callback remains pending
+ok 308 - QA-PL06 recovered reservation is not enough to close journal while original sync callback remains pending
+  ---
+  duration_ms: 192.935583
+  type: 'test'
+  ...
+# Subtest: QA-PL07 shutdown cannot ignore an in-flight supervisor callback when another connection recovers its reservation
+ok 309 - QA-PL07 shutdown cannot ignore an in-flight supervisor callback when another connection recovers its reservation
+  ---
+  duration_ms: 234.0285
+  type: 'test'
+  ...
+# Subtest: QA-P01 recovery cannot upgrade untrusted source or reuse historical sandbox attestation
+ok 310 - QA-P01 recovery cannot upgrade untrusted source or reuse historical sandbox attestation
+  ---
+  duration_ms: 284.20975
+  type: 'test'
+  ...
+# Subtest: QA-P02 source attestation is not reusable even when current sandbox capability remains true
+ok 311 - QA-P02 source attestation is not reusable even when current sandbox capability remains true
+  ---
+  duration_ms: 295.989167
+  type: 'test'
+  ...
+# Subtest: QA-P03 fresh attestation permits untrusted recovery without honoring caller trust override
+ok 312 - QA-P03 fresh attestation permits untrusted recovery without honoring caller trust override
+  ---
+  duration_ms: 383.249458
+  type: 'test'
+  ...
+# Subtest: QA-P04 genuine schema7 policy absence defaults untrusted after reopen and cannot recover as trusted
+ok 313 - QA-P04 genuine schema7 policy absence defaults untrusted after reopen and cannot recover as trusted
+  ---
+  duration_ms: 308.513792
+  type: 'test'
+  ...
+# Subtest: QA-P05 new untrusted source during capability await prevents trusted readback before any counter or driver
+ok 314 - QA-P05 new untrusted source during capability await prevents trusted readback before any counter or driver
+  ---
+  duration_ms: 268.985666
+  type: 'test'
+  ...
+# Subtest: QA-P06 driver receives frozen untrusted policy and fresh option remains pinned through token-count await
+ok 315 - QA-P06 driver receives frozen untrusted policy and fresh option remains pinned through token-count await
+  ---
+  duration_ms: 395.130834
+  type: 'test'
+  ...
+# Subtest: QA-P07 durable recovery admission rejects forged trust and missing current sandbox even through raw journal
+ok 316 - QA-P07 durable recovery admission rejects forged trust and missing current sandbox even through raw journal
+  ---
+  duration_ms: 340.402666
+  type: 'test'
+  ...
+# Subtest: QA-RLC01 rehashed receipt cannot substitute body/base/draft/immutable-old-version plan
+ok 317 - QA-RLC01 rehashed receipt cannot substitute body/base/draft/immutable-old-version plan
+  ---
+  duration_ms: 1135.484209
+  type: 'test'
+  ...
+# Subtest: QA-RLC02 nested scope key permutation and historical approval replay preserve exact outcomes
+ok 318 - QA-RLC02 nested scope key permutation and historical approval replay preserve exact outcomes
+  ---
+  duration_ms: 235.268
+  type: 'test'
+  ...
+# Subtest: QA-RLC03 late competing version and draft decision invalidate prepared approval/discard atomically
+ok 319 - QA-RLC03 late competing version and draft decision invalidate prepared approval/discard atomically
+  ---
+  duration_ms: 201.184833
+  type: 'test'
+  ...
+# Subtest: QA-RLC04 receipt SQL fault rolls back draft, approved version, decision, setting and archive
+ok 320 - QA-RLC04 receipt SQL fault rolls back draft, approved version, decision, setting and archive
+  ---
+  duration_ms: 879.902583
+  type: 'test'
+  ...
+# Subtest: QA-RLC05 foreign existing rule and draft are filtered before malformed body parse, no rescoping ID
+ok 321 - QA-RLC05 foreign existing rule and draft are filtered before malformed body parse, no rescoping ID
+  ---
+  duration_ms: 199.836416
+  type: 'test'
+  ...
+# Subtest: QA-RLC06 mandatory weakening/archive and archived role scope fail without mutation
+ok 322 - QA-RLC06 mandatory weakening/archive and archived role scope fail without mutation
+  ---
+  duration_ms: 215.935667
+  type: 'test'
+  ...
+# Subtest: QA-RLC07 main reload/authority/default unavailable guard and postcommit retry preserve truth
+ok 323 - QA-RLC07 main reload/authority/default unavailable guard and postcommit retry preserve truth
+  ---
+  duration_ms: 324.19275
+  type: 'test'
+  ...
+# Subtest: QA-RLC08 core adapter refuses write outside outer SQL transaction and bridge rejects migration/approval refs
+ok 324 - QA-RLC08 core adapter refuses write outside outer SQL transaction and bridge rejects migration/approval refs
+  ---
+  duration_ms: 287.864417
+  type: 'test'
+  ...
+# Subtest: QA-RLC09 schema20 upgrade adds empty immutable receipts and dedupe survives reopen
+ok 325 - QA-RLC09 schema20 upgrade adds empty immutable receipts and dedupe survives reopen
+  ---
+  duration_ms: 343.45375
+  type: 'test'
+  ...
+# Subtest: QA-RP01 unsupported continuation rule enforcement blocks before readback or recovery claim
+ok 326 - QA-RP01 unsupported continuation rule enforcement blocks before readback or recovery claim
+  ---
+  duration_ms: 302.59825
+  type: 'test'
+  ...
+# Subtest: QA-RP02 enabling unrelated rules cannot retroactively qualify legacy checkpoint with no source pin
+ok 327 - QA-RP02 enabling unrelated rules cannot retroactively qualify legacy checkpoint with no source pin
+  ---
+  duration_ms: 276.405625
+  type: 'test'
+  ...
+# Subtest: QA-RP03 first publish while capabilities await makes omitted pin fail before lease/execute
+ok 328 - QA-RP03 first publish while capabilities await makes omitted pin fail before lease/execute
+  ---
+  duration_ms: 254.26025
+  type: 'test'
+  ...
+# Subtest: QA-RP04 authoritative role change across capabilities await invalidates old pin; archived scope cannot publish
+ok 329 - QA-RP04 authoritative role change across capabilities await invalidates old pin; archived scope cannot publish
+  ---
+  duration_ms: 247.519417
+  type: 'test'
+  ...
+# Subtest: QA-RP05 persisted mandatory permissions cannot be cleared/weakened or moved to a different identity
+ok 330 - QA-RP05 persisted mandatory permissions cannot be cleared/weakened or moved to a different identity
+  ---
+  duration_ms: 260.572334
+  type: 'test'
+  ...
+# Subtest: QA-RP06 active execution and checkpoint retain admitted version while future stale pins fail
+ok 331 - QA-RP06 active execution and checkpoint retain admitted version while future stale pins fail
+  ---
+  duration_ms: 359.745542
+  type: 'test'
+  ...
+# Subtest: QA-RP07 source pin and sticky required survive schema10 reopen; schema9 legacy remains compatible until publish
+ok 332 - QA-RP07 source pin and sticky required survive schema10 reopen; schema9 legacy remains compatible until publish
+  ---
+  duration_ms: 553.462833
+  type: 'test'
+  ...
+# Subtest: QA-RP08 native direct rules never launch hosts and execution pin writer is not exposed
+ok 333 - QA-RP08 native direct rules never launch hosts and execution pin writer is not exposed
+  ---
+  duration_ms: 186.951125
+  type: 'test'
+  ...
+# Subtest: QA-RP09 manager pins caller admission before iteration and capability await
+ok 334 - QA-RP09 manager pins caller admission before iteration and capability await
+  ---
+  duration_ms: 263.967333
+  type: 'test'
+  ...
+# Subtest: QA-RP10 unknown driver support and rule publication during counting stop before readback/claim
+ok 335 - QA-RP10 unknown driver support and rule publication during counting stop before readback/claim
+  ---
+  duration_ms: 410.163041
+  type: 'test'
+  ...
+# Subtest: QA-RU01 nested source mutation and attempted output mutation cannot alter created versions or effective pins
+ok 336 - QA-RU01 nested source mutation and attempted output mutation cannot alter created versions or effective pins
+  ---
+  duration_ms: 0.701083
+  type: 'test'
+  ...
+# Subtest: QA-RU02 hash tamper in nested scope/value/approval/version and permission pin always fails closed
+ok 337 - QA-RU02 hash tamper in nested scope/value/approval/version and permission pin always fails closed
+  ---
+  duration_ms: 0.3645
+  type: 'test'
+  ...
+# Subtest: QA-RU03 every scope requires exact matching context, unrelated mandatory declarations do not leak
+ok 338 - QA-RU03 every scope requires exact matching context, unrelated mandatory declarations do not leak
+  ---
+  duration_ms: 0.410958
+  type: 'test'
+  ...
+# Subtest: QA-RU04 permutations with same-value ordinary/mandatory duplicates yield one deterministic effective hash
+ok 339 - QA-RU04 permutations with same-value ordinary/mandatory duplicates yield one deterministic effective hash
+  ---
+  duration_ms: 0.24325
+  type: 'test'
+  ...
+# Subtest: QA-RU05 task declarations cannot weaken global mandatory permissions at any key or order
+ok 340 - QA-RU05 task declarations cannot weaken global mandatory permissions at any key or order
+  ---
+  duration_ms: 0.208458
+  type: 'test'
+  ...
+# Subtest: QA-RU06 default deny and merge approval declaration never produce an unconditional merge allow
+ok 341 - QA-RU06 default deny and merge approval declaration never produce an unconditional merge allow
+  ---
+  duration_ms: 0.09625
+  type: 'test'
+  ...
+# Subtest: QA-RU07 prototype-shaped instruction keys remain data and rule identities cannot silently select a revision
+ok 342 - QA-RU07 prototype-shaped instruction keys remain data and rule identities cannot silently select a revision
+  ---
+  duration_ms: 0.111333
+  type: 'test'
+  ...
+# Subtest: QA-RU08 pin verification rejects unhashed top-level or permission metadata instead of blessing extensions
+ok 343 - QA-RU08 pin verification rejects unhashed top-level or permission metadata instead of blessing extensions
+  ---
+  duration_ms: 0.072542
+  type: 'test'
+  ...
+# Subtest: QA-SMOKE lifecycle missing-session cannot retain PASS after first successful leg
+ok 344 - QA-SMOKE lifecycle missing-session cannot retain PASS after first successful leg
+  ---
+  duration_ms: 56.512375
+  type: 'test'
+  ...
+# Subtest: QA-SMOKE lifecycle resume-tool cannot retain PASS after first successful leg
+ok 345 - QA-SMOKE lifecycle resume-tool cannot retain PASS after first successful leg
+  ---
+  duration_ms: 48.856333
+  type: 'test'
+  ...
+# Subtest: QA-SMOKE lifecycle cancel-tool cannot retain PASS after first successful leg
+ok 346 - QA-SMOKE lifecycle cancel-tool cannot retain PASS after first successful leg
+  ---
+  duration_ms: 52.568125
+  type: 'test'
+  ...
+# Subtest: QA-SO01 replay verifies rehashed handoff source/target proof fields against actual pinned rows
+ok 347 - QA-SO01 replay verifies rehashed handoff source/target proof fields against actual pinned rows
+  ---
+  duration_ms: 785.512458
+  type: 'test'
+  ...
+# Subtest: QA-SO02 analysis QA and custom role profiles cannot acquire write commands network or merge
+ok 348 - QA-SO02 analysis QA and custom role profiles cannot acquire write commands network or merge
+  ---
+  duration_ms: 524.205334
+  type: 'test'
+  ...
+# Subtest: QA-SO03 handoff SQL fault rolls back target run context enrollment and transfer and retry creates once
+ok 349 - QA-SO03 handoff SQL fault rolls back target run context enrollment and transfer and retry creates once
+  ---
+  duration_ms: 765.177583
+  type: 'test'
+  ...
+# Subtest: QA-SO04 same-role wrong Agent is denied and development skill cannot bypass stricter rules
+ok 350 - QA-SO04 same-role wrong Agent is denied and development skill cannot bypass stricter rules
+  ---
+  duration_ms: 652.169208
+  type: 'test'
+  ...
+# Subtest: QA-SO05 no core completion means no handoff; missing trusted cleanup refuses even completed execution
+ok 351 - QA-SO05 no core completion means no handoff; missing trusted cleanup refuses even completed execution
+  ---
+  duration_ms: 712.137708
+  type: 'test'
+  ...
+# Subtest: QA-SO06 rehashed solo assignment Agent cannot replace actual workflow selector or parent identity
+ok 352 - QA-SO06 rehashed solo assignment Agent cannot replace actual workflow selector or parent identity
+  ---
+  duration_ms: 612.445167
+  type: 'test'
+  ...
+# Subtest: QA-SO07 persisted source pins survive reopen and cross-project transfer is rejected without target dispatch
+ok 353 - QA-SO07 persisted source pins survive reopen and cross-project transfer is rejected without target dispatch
+  ---
+  duration_ms: 698.84075
+  type: 'test'
+  ...
+# Subtest: QA-SO08 managed protocol22 refuses solo schema25 and no-op solo trigger denies opt-in reopen byte-identical
+ok 354 - QA-SO08 managed protocol22 refuses solo schema25 and no-op solo trigger denies opt-in reopen byte-identical
+  ---
+  duration_ms: 736.94525
+  type: 'test'
+  ...
+# Subtest: QA-SO09 durable handoff retry verifies historical pins after target advances and source context gains later revision
+ok 355 - QA-SO09 durable handoff retry verifies historical pins after target advances and source context gains later revision
+  ---
+  duration_ms: 767.253166
+  type: 'test'
+  ...
+# Subtest: QA-TC01 immutable criteria guard allows canonical-unchanged root context revision for ordinary knowledge progress
+ok 356 - QA-TC01 immutable criteria guard allows canonical-unchanged root context revision for ordinary knowledge progress
+  ---
+  duration_ms: 258.362875
+  type: 'test'
+  ...
+# Subtest: QA-TC02 duplicate independently prepared plans and lost-response replay create one exact run/context without cursor reset
+ok 357 - QA-TC02 duplicate independently prepared plans and lost-response replay create one exact run/context without cursor reset
+  ---
+  duration_ms: 343.906792
+  type: 'test'
+  ...
+# Subtest: QA-TC03 last spec-insert fault rolls back run/context/dedupe and same prepared plan can retry cleanly
+ok 358 - QA-TC03 last spec-insert fault rolls back run/context/dedupe and same prepared plan can retry cleanly
+  ---
+  duration_ms: 315.046292
+  type: 'test'
+  ...
+# Subtest: QA-TC04 criteria immutability preserves legitimate adoption and rules migration while rejecting shadow edits
+ok 359 - QA-TC04 criteria immutability preserves legitimate adoption and rules migration while rejecting shadow edits
+  ---
+  duration_ms: 322.795292
+  type: 'test'
+  ...
+# Subtest: QA-TC05 confirmed task plan rejects changed agent role/rules/workflow without partial metadata
+ok 360 - QA-TC05 confirmed task plan rejects changed agent role/rules/workflow without partial metadata
+  ---
+  duration_ms: 1064.326459
+  type: 'test'
+  ...
+# Subtest: QA-TC06 same URL reload/singleflight and native cancel prevent task creation; exact committed retry opens no dialog
+ok 361 - QA-TC06 same URL reload/singleflight and native cancel prevent task creation; exact committed retry opens no dialog
+  ---
+  duration_ms: 278.407209
+  type: 'test'
+  ...
+# Subtest: QA-TC07 creation bridge cannot forge criteria, scope or execution authority and rejects sparse criteria before transport
+ok 362 - QA-TC07 creation bridge cannot forge criteria, scope or execution authority and rejects sparse criteria before transport
+  ---
+  duration_ms: 320.805
+  type: 'test'
+  ...
+# Subtest: QA-TC08 task-definition and dedupe SQL scope deny corrupt foreign record before materialization
+ok 363 - QA-TC08 task-definition and dedupe SQL scope deny corrupt foreign record before materialization
+  ---
+  duration_ms: 334.390083
+  type: 'test'
+  ...
+# Subtest: QA-T01 pending proposal must belong to the current approval node, never a work cursor
+ok 364 - QA-T01 pending proposal must belong to the current approval node, never a work cursor
+  ---
+  duration_ms: 367.206333
+  type: 'test'
+  ...
+# Subtest: QA-T02 task SQL scope hides corrupt foreign run before materializing its state
+ok 365 - QA-T02 task SQL scope hides corrupt foreign run before materializing its state
+  ---
+  duration_ms: 316.6265
+  type: 'test'
+  ...
+# Subtest: QA-T03 reserved, completed execution and consumed handoff remain separate journal facts
+ok 366 - QA-T03 reserved, completed execution and consumed handoff remain separate journal facts
+  ---
+  duration_ms: 472.396917
+  type: 'test'
+  ...
+# Subtest: QA-T04 latest recorded proposal is pending/rejected for its exact visit, not an earlier approved analysis
+ok 367 - QA-T04 latest recorded proposal is pending/rejected for its exact visit, not an earlier approved analysis
+  ---
+  duration_ms: 418.262917
+  type: 'test'
+  ...
+# Subtest: QA-T05 task DTO rejects sparse/out-of-order events, wrong totals, impossible steps, raw payload and fake verification
+ok 368 - QA-T05 task DTO rejects sparse/out-of-order events, wrong totals, impossible steps, raw payload and fake verification
+  ---
+  duration_ms: 253.83275
+  type: 'test'
+  ...
+# Subtest: QA-T06 current root revocation gates task detail before workflow/step reads
+ok 369 - QA-T06 current root revocation gates task detail before workflow/step reads
+  ---
+  duration_ms: 245.017708
+  type: 'test'
+  ...
+# Subtest: QA-T07 bounded latest50 reservations preserve total and reconciliation facts after55 operator withdrawals
+ok 370 - QA-T07 bounded latest50 reservations preserve total and reconciliation facts after55 operator withdrawals
+  ---
+  duration_ms: 1891.790958
+  type: 'test'
+  ...
+# Subtest: QA-T08 exact recorded review remains available when proposal and decision are older than the50-event window
+ok 371 - QA-T08 exact recorded review remains available when proposal and decision are older than the50-event window
+  ---
+  duration_ms: 1369.420792
+  type: 'test'
+  ...
+# Subtest: QA-VH01 strict offer data rejects getters, proxies, duplicate refs and criterion gaps without cursor writes
+ok 372 - QA-VH01 strict offer data rejects getters, proxies, duplicate refs and criterion gaps without cursor writes
+  ---
+  duration_ms: 1224.047958
+  type: 'test'
+  ...
+# Subtest: QA-VH02 false PASS, swapped evidence kind, cross-project and revision/hash drift are rejected
+ok 373 - QA-VH02 false PASS, swapped evidence kind, cross-project and revision/hash drift are rejected
+  ---
+  duration_ms: 1106.422042
+  type: 'test'
+  ...
+# Subtest: QA-VH03 private repository cannot finish verified source without verifier and exact source replay rechecks content
+ok 374 - QA-VH03 private repository cannot finish verified source without verifier and exact source replay rechecks content
+  ---
+  duration_ms: 962.059833
+  type: 'test'
+  ...
+# Subtest: QA-VH04 wrong recipient, stale revision and wrong objective cannot create acceptance
+ok 375 - QA-VH04 wrong recipient, stale revision and wrong objective cannot create acceptance
+  ---
+  duration_ms: 1174.817083
+  type: 'test'
+  ...
+# Subtest: QA-VH05 design review rejection delivers to actual designer retry and rejects presumed developer actor
+ok 376 - QA-VH05 design review rejection delivers to actual designer retry and rejects presumed developer actor
+  ---
+  duration_ms: 1395.977833
+  type: 'test'
+  ...
+# Subtest: QA-VH06 deletion of declaration, policy, offer or acceptance never falls back to legacy admission
+ok 377 - QA-VH06 deletion of declaration, policy, offer or acceptance never falls back to legacy admission
+  ---
+  duration_ms: 4781.884625
+  type: 'test'
+  ...
+# Subtest: QA-VH07 source artifact size and canonical policy criterion coverage are enforced before write
+ok 378 - QA-VH07 source artifact size and canonical policy criterion coverage are enforced before write
+  ---
+  duration_ms: 1167.287125
+  type: 'test'
+  ...
+# Subtest: QA-VH08 handoff options reject accessors and snapshot callbacks instead of accepting later replacement
+ok 379 - QA-VH08 handoff options reject accessors and snapshot callbacks instead of accepting later replacement
+  ---
+  duration_ms: 1023.931125
+  type: 'test'
+  ...
+# Subtest: QA-VH09 callback reentry cannot write nested decision or launch and outer artifact drift rolls offer back
+ok 380 - QA-VH09 callback reentry cannot write nested decision or launch and outer artifact drift rolls offer back
+  ---
+  duration_ms: 1392.563959
+  type: 'test'
+  ...
+# Subtest: QA-VH10 no-op schema28 immutability trigger is rejected before journal mutation
+ok 381 - QA-VH10 no-op schema28 immutability trigger is rejected before journal mutation
+  ---
+  duration_ms: 1097.34
+  type: 'test'
+  ...
+# Subtest: QA-VH11 accepted delivery cannot be superseded by new decision after business recipient admission
+ok 382 - QA-VH11 accepted delivery cannot be superseded by new decision after business recipient admission
+  ---
+  duration_ms: 1333.297666
+  type: 'test'
+  ...
+# Subtest: QA-VH12 recipient preview rejects reader mutation of an earlier-read artifact during materialization
+ok 383 - QA-VH12 recipient preview rejects reader mutation of an earlier-read artifact during materialization
+  ---
+  duration_ms: 1201.744542
+  type: 'test'
+  ...
+# Subtest: QA-VH13 preview transaction prevents callback from changing member authority through a competing connection
+ok 384 - QA-VH13 preview transaction prevents callback from changing member authority through a competing connection
+  ---
+  duration_ms: 1068.129666
+  type: 'test'
+  ...
+# Subtest: QA-VH14 artifact text safety denies control, bidi, malformed unicode and credential patterns before offer persistence
+ok 385 - QA-VH14 artifact text safety denies control, bidi, malformed unicode and credential patterns before offer persistence
+  ---
+  duration_ms: 1068.118
+  type: 'test'
+  ...
+# Subtest: QA-VH15 missing or asynchronous host callbacks cannot publish policy or verify actual source
+ok 386 - QA-VH15 missing or asynchronous host callbacks cannot publish policy or verify actual source
+  ---
+  duration_ms: 1209.810417
+  type: 'test'
+  ...
+# Subtest: QA-VH16 direct exact workflow finish replay revalidates materialized offer instead of bypassing its content gate
+ok 387 - QA-VH16 direct exact workflow finish replay revalidates materialized offer instead of bypassing its content gate
+  ---
+  duration_ms: 1111.874875
+  type: 'test'
+  ...
+# Subtest: QA-WH01 one visit is one-shot and controlled raw cursor/ordinary child execution cannot bypass reservation
+ok 388 - QA-WH01 one visit is one-shot and controlled raw cursor/ordinary child execution cannot bypass reservation
+  ---
+  duration_ms: 490.278916
+  type: 'test'
+  ...
+# Subtest: QA-WH02 unsupported workflow capability fails before child admission/provider launch
+ok 389 - QA-WH02 unsupported workflow capability fails before child admission/provider launch
+  ---
+  duration_ms: 409.602375
+  type: 'test'
+  ...
+# Subtest: QA-WH03 caller request alteration and worker role update through capability await reject exact child plan
+ok 390 - QA-WH03 caller request alteration and worker role update through capability await reject exact child plan
+  ---
+  duration_ms: 395.855042
+  type: 'test'
+  ...
+# Subtest: QA-WH04 cleanup false blocks handoff and preserved parent cursor even after completed execution
+ok 391 - QA-WH04 cleanup false blocks handoff and preserved parent cursor even after completed execution
+  ---
+  duration_ms: 440.159875
+  type: 'test'
+  ...
+# Subtest: QA-WH05 handoff receipt insert failure rolls back XState/event; exact retry idempotent and changed decision conflicts
+ok 392 - QA-WH05 handoff receipt insert failure rolls back XState/event; exact retry idempotent and changed decision conflicts
+  ---
+  duration_ms: 549.517667
+  type: 'test'
+  ...
+# Subtest: QA-WH06 journal terminal quota overrides caller success handoff
+ok 393 - QA-WH06 journal terminal quota overrides caller success handoff
+  ---
+  duration_ms: 458.119708
+  type: 'test'
+  ...
+# Subtest: QA-WH06 journal terminal error overrides caller success handoff
+ok 394 - QA-WH06 journal terminal error overrides caller success handoff
+  ---
+  duration_ms: 448.842416
+  type: 'test'
+  ...
+# Subtest: QA-WH06 journal terminal hang overrides caller success handoff
+ok 395 - QA-WH06 journal terminal hang overrides caller success handoff
+  ---
+  duration_ms: 483.111
+  type: 'test'
+  ...
+# Subtest: QA-WH07 durable effect fingerprint spans distinct child visits of same parent task
+ok 396 - QA-WH07 durable effect fingerprint spans distinct child visits of same parent task
+  ---
+  duration_ms: 870.220333
+  type: 'test'
+  ...
+# Subtest: QA-WR01 tombstone keeps state/counters, old child fenced forever and new explicit plan requires a new execution
+ok 397 - QA-WR01 tombstone keeps state/counters, old child fenced forever and new explicit plan requires a new execution
+  ---
+  duration_ms: 588.553916
+  type: 'test'
+  ...
+# Subtest: QA-WR02 callback authority change invalidates CAS without tombstone or cursor writes
+ok 398 - QA-WR02 callback authority change invalidates CAS without tombstone or cursor writes
+  ---
+  duration_ms: 877.626291
+  type: 'test'
+  ...
+# Subtest: QA-WR03 false/throw supervisor results fail closed with fixed diagnostics
+ok 399 - QA-WR03 false/throw supervisor results fail closed with fixed diagnostics
+  ---
+  duration_ms: 468.917
+  type: 'test'
+  ...
+# Subtest: QA-WR04 pending supervisor blocks safe-close, shutdown aborts and late callback cannot touch DB
+ok 400 - QA-WR04 pending supervisor blocks safe-close, shutdown aborts and late callback cannot touch DB
+  ---
+  duration_ms: 420.206542
+  type: 'test'
+  ...
+# Subtest: QA-WR05 held core capabilities are fenced if operator wins before admission
+ok 401 - QA-WR05 held core capabilities are fenced if operator wins before admission
+  ---
+  duration_ms: 466.563167
+  type: 'test'
+  ...
+# Subtest: QA-WR06 real two-process core-admit versus operator reconciliation has exactly one winner
+ok 402 - QA-WR06 real two-process core-admit versus operator reconciliation has exactly one winner
+  ---
+  duration_ms: 504.997166
+  type: 'test'
+  ...
+# Subtest: QA-WR07 terminal execution is never unlaunched and tombstone SQL fault rolls back revision/event
+ok 403 - QA-WR07 terminal execution is never unlaunched and tombstone SQL fault rolls back revision/event
+  ---
+  duration_ms: 559.904583
+  type: 'test'
+  ...
+# Subtest: QA-WR08 stale unbound worker can be withdrawn without restoring old authority
+ok 404 - QA-WR08 stale unbound worker can be withdrawn without restoring old authority
+  ---
+  duration_ms: 454.187625
+  type: 'test'
+  ...
+# Subtest: QA-WT01 prepared worktree append fences registered-list changes without losing concurrent metadata
+ok 405 - QA-WT01 prepared worktree append fences registered-list changes without losing concurrent metadata
+  ---
+  duration_ms: 318.041542
+  type: 'test'
+  ...
+# Subtest: QA-WT02 selected inode replacement and invalid unrelated registered worktree block commit
+ok 406 - QA-WT02 selected inode replacement and invalid unrelated registered worktree block commit
+  ---
+  duration_ms: 620.35625
+  type: 'test'
+  ...
+# Subtest: QA-WT03 project equality, sibling prefix, symlink ancestor and sensitive components never become worktree metadata
+ok 407 - QA-WT03 project equality, sibling prefix, symlink ancestor and sensitive components never become worktree metadata
+  ---
+  duration_ms: 336.366375
+  type: 'test'
+  ...
+# Subtest: QA-WT04 insert fault rolls back append; durable replay survives journal reopen and name conflicts
+ok 408 - QA-WT04 insert fault rolls back append; durable replay survives journal reopen and name conflicts
+  ---
+  duration_ms: 363.4355
+  type: 'test'
+  ...
+# Subtest: QA-WT05 same-URL reload in either dialog and confirmation expiry prevent registration
+ok 409 - QA-WT05 same-URL reload in either dialog and confirmation expiry prevent registration
+  ---
+  duration_ms: 849.293708
+  type: 'test'
+  ...
+# Subtest: QA-WT06 exact handler replay with reversed keys does not reopen dialogs and postcommit navigation stays committed
+ok 410 - QA-WT06 exact handler replay with reversed keys does not reopen dialogs and postcommit navigation stays committed
+  ---
+  duration_ms: 295.76525
+  type: 'test'
+  ...
+# Subtest: QA-WT07 exact DTO bridge rejects forged project/worktree/path and strips private errors
+ok 411 - QA-WT07 exact DTO bridge rejects forged project/worktree/path and strips private errors
+  ---
+  duration_ms: 316.92425
+  type: 'test'
+  ...
+# Subtest: QA-WT08 registration limit checked before native picker and foreign frame rejected before any dialog
+ok 412 - QA-WT08 registration limit checked before native picker and foreign frame rejected before any dialog
+  ---
+  duration_ms: 405.648042
+  type: 'test'
+  ...
+# Subtest: QA-WT09 registered-list CAS occurs inside append transaction and preserves only concurrent winner
+ok 413 - QA-WT09 registered-list CAS occurs inside append transaction and preserves only concurrent winner
+  ---
+  duration_ms: 372.760917
+  type: 'test'
+  ...
+# Subtest: policy normalization rejects missing, nonboolean, unknown and extra fields
+ok 414 - policy normalization rejects missing, nonboolean, unknown and extra fields
+  ---
+  duration_ms: 0.41225
+  type: 'test'
+  ...
+# Subtest: untrusted recovery resets old sandbox verification and requires fresh current sandbox before driver/claim
+ok 415 - untrusted recovery resets old sandbox verification and requires fresh current sandbox before driver/claim
+  ---
+  duration_ms: 560.075
+  type: 'test'
+  ...
+# Subtest: raw recovery admission rejects trust upgrade, absent fresh sandbox and unsupported sandbox even with valid proof
+ok 416 - raw recovery admission rejects trust upgrade, absent fresh sandbox and unsupported sandbox even with valid proof
+  ---
+  duration_ms: 603.349583
+  type: 'test'
+  ...
+# Subtest: policy metadata immutable and migration7 missing policy defaults untrusted without losing source execution
+ok 417 - policy metadata immutable and migration7 missing policy defaults untrusted without losing source execution
+  ---
+  duration_ms: 446.496792
+  type: 'test'
+  ...
+# Subtest: direct recover cannot inherit old verification or consume claim before fresh verification is supplied
+ok 418 - direct recover cannot inherit old verification or consume claim before fresh verification is supplied
+  ---
+  duration_ms: 580.871917
+  type: 'test'
+  ...
+# Subtest: sandbox capability downgrade during token counting prevents untrusted readback launch
+ok 419 - sandbox capability downgrade during token counting prevents untrusted readback launch
+  ---
+  duration_ms: 432.789708
+  type: 'test'
+  ...
+# Subtest: review default is unavailable; no dialog or cursor transition without trusted host
+ok 420 - review default is unavailable; no dialog or cursor transition without trusted host
+  ---
+  duration_ms: 572.790417
+  type: 'test'
+  ...
+# Subtest: exact analysis approve/reject persists once and receipt survives new connection, no provider launch
+ok 421 - exact analysis approve/reject persists once and receipt survives new connection, no provider launch
+  ---
+  duration_ms: 1123.4565
+  type: 'test'
+  ...
+# Subtest: foreign frame, renderer authority injection, cancellation and merge target never authorize
+ok 422 - foreign frame, renderer authority injection, cancellation and merge target never authorize
+  ---
+  duration_ms: 612.990625
+  type: 'test'
+  ...
+# Subtest: document, root, proposal change and expiry during native confirmation discard plan
+ok 423 - document, root, proposal change and expiry during native confirmation discard plan
+  ---
+  duration_ms: 2367.107917
+  type: 'test'
+  ...
+# Subtest: sync hook cannot upgrade stale root/document or async result, prepared object consumed once
+ok 424 - sync hook cannot upgrade stale root/document or async result, prepared object consumed once
+  ---
+  duration_ms: 3277.0225
+  type: 'test'
+  ...
+# Subtest: journal receipt rejects changed event JSON even when hash column is unchanged
+ok 425 - journal receipt rejects changed event JSON even when hash column is unchanged
+  ---
+  duration_ms: 602.344875
+  type: 'test'
+  ...
+# Subtest: read/bridge scopes control snapshot and rejects forged capability/receipts before transport
+ok 426 - read/bridge scopes control snapshot and rejects forged capability/receipts before transport
+  ---
+  duration_ms: 597.370416
+  type: 'test'
+  ...
+# Subtest: recovery preview calls real plan validation for enter/resume and blocks changed context
+ok 427 - recovery preview calls real plan validation for enter/resume and blocks changed context
+  ---
+  duration_ms: 624.308791
+  type: 'test'
+  ...
+# Subtest: draft stays inactive, exact-hash approval publishes once and persists decision+version across reopen
+ok 428 - draft stays inactive, exact-hash approval publishes once and persists decision+version across reopen
+  ---
+  duration_ms: 343.006083
+  type: 'test'
+  ...
+# Subtest: discarded draft cannot activate; stale competing draft approval has no partial version/decision
+ok 429 - discarded draft cannot activate; stale competing draft approval has no partial version/decision
+  ---
+  duration_ms: 201.080958
+  type: 'test'
+  ...
+# Subtest: archive excludes optional rule only for future admissions and never clears mandatory or resurrects identity
+ok 430 - archive excludes optional rule only for future admissions and never clears mandatory or resurrects identity
+  ---
+  duration_ms: 368.87175
+  type: 'test'
+  ...
+# Subtest: approved migration preserves all non-rule memory and old pins/claims, requires fresh execution checkpoint
+ok 431 - approved migration preserves all non-rule memory and old pins/claims, requires fresh execution checkpoint
+  ---
+  duration_ms: 589.963417
+  type: 'test'
+  ...
+# Subtest: migration plan is stale after rule/context changes and refuses running tasks
+ok 432 - migration plan is stale after rule/context changes and refuses running tasks
+  ---
+  duration_ms: 993.313291
+  type: 'test'
+  ...
+# Subtest: schema10 migration and immutable lifecycle audit/barrier survive reopen
+ok 433 - schema10 migration and immutable lifecycle audit/barrier survive reopen
+  ---
+  duration_ms: 552.52075
+  type: 'test'
+  ...
+# Subtest: Rules scoped catalog/history/detail verify versions and redact approval refs
+ok 434 - Rules scoped catalog/history/detail verify versions and redact approval refs
+  ---
+  duration_ms: 634.171875
+  type: 'test'
+  ...
+# Subtest: current parent preview differs from immutable child worker pin without migrating context
+ok 435 - current parent preview differs from immutable child worker pin without migrating context
+  ---
+  duration_ms: 671.085041
+  type: 'test'
+  ...
+# Subtest: conflicting and mandatory current rules block parent preview whole but preserve historical pin
+ok 436 - conflicting and mandatory current rules block parent preview whole but preserve historical pin
+  ---
+  duration_ms: 1324.200042
+  type: 'test'
+  ...
+# Subtest: malformed unclassifiable catalog blocks instead of dropping potential mandatory rule; foreign run/pin scoped first
+ok 437 - malformed unclassifiable catalog blocks instead of dropping potential mandatory rule; foreign run/pin scoped first
+  ---
+  duration_ms: 648.579542
+  type: 'test'
+  ...
+# Subtest: keyset catalog and version history enforce100 rows with explicit cursors
+ok 438 - keyset catalog and version history enforce100 rows with explicit cursors
+  ---
+  duration_ms: 1623.335375
+  type: 'test'
+  ...
+# Subtest: readonly handler and bridge reject write shapes/authority/sparse or forged parent-pin DTOs
+ok 439 - readonly handler and bridge reject write shapes/authority/sparse or forged parent-pin DTOs
+  ---
+  duration_ms: 627.330875
+  type: 'test'
+  ...
+# Subtest: root revocation and journal reopen preserve read scope and historical pin without new authority
+ok 440 - root revocation and journal reopen preserve read scope and historical pin without new authority
+  ---
+  duration_ms: 635.007792
+  type: 'test'
+  ...
+# Subtest: registry is injected, rejects duplicate/mismatched providers and never enables unverified policy
+ok 441 - registry is injected, rejects duplicate/mismatched providers and never enables unverified policy
+  ---
+  duration_ms: 0.541584
+  type: 'test'
+  ...
+# Subtest: Claude deferred and Codex unimplemented are explicitly disabled without fake capabilities
+ok 442 - Claude deferred and Codex unimplemented are explicitly disabled without fake capabilities
+  ---
+  duration_ms: 0.142916
+  type: 'test'
+  ...
+# Subtest: unknown capabilities remain unknown; unsupported and inconsistent optional methods fail closed
+ok 443 - unknown capabilities remain unknown; unsupported and inconsistent optional methods fail closed
+  ---
+  duration_ms: 0.165042
+  type: 'test'
+  ...
+# Subtest: fake official contract has independent profile status and never claims verified real identity
+ok 444 - fake official contract has independent profile status and never claims verified real identity
+  ---
+  duration_ms: 0.309584
+  type: 'test'
+  ...
+# Subtest: fake adapter streams ordered envelope and cleanup, selected run cancellation leaves peer alive
+ok 445 - fake adapter streams ordered envelope and cleanup, selected run cancellation leaves peer alive
+  ---
+  duration_ms: 2.289542
+  type: 'test'
+  ...
+# Subtest: event boundary rejects sequence, identity, timestamp and retry-after abuse; strips unknown fields
+ok 446 - event boundary rejects sequence, identity, timestamp and retry-after abuse; strips unknown fields
+  ---
+  duration_ms: 0.210125
+  type: 'test'
+  ...
+# Subtest: capability provider exceptions are replaced with fixed codes, not raw diagnostics
+ok 447 - capability provider exceptions are replaced with fixed codes, not raw diagnostics
+  ---
+  duration_ms: 0.073792
+  type: 'test'
+  ...
+# Subtest: fake adapter invalid signal cannot occupy its execution ID or leave an uncollectable run
+ok 448 - fake adapter invalid signal cannot occupy its execution ID or leave an uncollectable run
+  ---
+  duration_ms: 1.615583
+  type: 'test'
+  ...
+# Subtest: QA-SP01 authorization accessor cannot swap unavailable authority into an approving callback
+ok 449 - QA-SP01 authorization accessor cannot swap unavailable authority into an approving callback
+  ---
+  duration_ms: 594.188875
+  type: 'test'
+  ...
+# Subtest: QA-SP02 denied and rejected asynchronous authorization cannot persist changes or leak unhandled rejection
+ok 450 - QA-SP02 denied and rejected asynchronous authorization cannot persist changes or leak unhandled rejection
+  ---
+  duration_ms: 718.251291
+  type: 'test'
+  ...
+# Subtest: QA-SP03 global skill identity/version cannot equivocate across catalogs and CAS rejects stale publication
+ok 451 - QA-SP03 global skill identity/version cannot equivocate across catalogs and CAS rejects stale publication
+  ---
+  duration_ms: 696.921625
+  type: 'test'
+  ...
+# Subtest: QA-SP04 reservation skill insertion fault rolls back workflow step and child context together
+ok 452 - QA-SP04 reservation skill insertion fault rolls back workflow step and child context together
+  ---
+  duration_ms: 684.183291
+  type: 'test'
+  ...
+# Subtest: QA-SP05 enrollment cannot retrofit a reserved legacy run and missing role selection blocks reservation
+ok 453 - QA-SP05 enrollment cannot retrofit a reserved legacy run and missing role selection blocks reservation
+  ---
+  duration_ms: 1131.716875
+  type: 'test'
+  ...
+# Subtest: QA-SP06 omitted skill envelope and changed live role never reach provider or persist an execution
+ok 454 - QA-SP06 omitted skill envelope and changed live role never reach provider or persist an execution
+  ---
+  duration_ms: 624.639375
+  type: 'test'
+  ...
+# Subtest: QA-SP07 no-op replacement immutability trigger makes schema23 reopen refuse before database mode/bytes change
+ok 455 - QA-SP07 no-op replacement immutability trigger makes schema23 reopen refuse before database mode/bytes change
+  ---
+  duration_ms: 609.456
+  type: 'test'
+  ...
+# Subtest: QA-SP08 default and actual managed schema22 preflight refuse schema23 without altering external state bytes
+ok 456 - QA-SP08 default and actual managed schema22 preflight refuse schema23 without altering external state bytes
+  ---
+  duration_ms: 588.029667
+  type: 'test'
+  ...
+# Subtest: QA-SP09 direct pin write helpers require admission transaction and global hash corruption fails reads
+ok 457 - QA-SP09 direct pin write helpers require admission transaction and global hash corruption fails reads
+  ---
+  duration_ms: 577.476416
+  type: 'test'
+  ...
+# Subtest: native-approved service creates durable solo definition exactly once with no ambient mutation grants or execution
+ok 458 - native-approved service creates durable solo definition exactly once with no ambient mutation grants or execution
+  ---
+  duration_ms: 881.33225
+  type: 'test'
+  ...
+# Subtest: role/Agent/config and project authority changes after review fence exact plan before mutation
+ok 459 - role/Agent/config and project authority changes after review fence exact plan before mutation
+  ---
+  duration_ms: 752.870958
+  type: 'test'
+  ...
+# Subtest: SQL assignment fault rolls back native metadata grant and allows exact retry without grants escaping
+ok 460 - SQL assignment fault rolls back native metadata grant and allows exact retry without grants escaping
+  ---
+  duration_ms: 710.812125
+  type: 'test'
+  ...
+# Subtest: browser wire rejects authority injection, accessors and sparse catalog; packaged dev opt-in rejected
+ok 461 - browser wire rejects authority injection, accessors and sparse catalog; packaged dev opt-in rejected
+  ---
+  duration_ms: 623.928292
+  type: 'test'
+  ...
+# Subtest: studio fixed read bridge projects real workflow status without internal actor/context/authority fields
+ok 462 - studio fixed read bridge projects real workflow status without internal actor/context/authority fields
+  ---
+  duration_ms: 332.277667
+  type: 'test'
+  ...
+# Subtest: request decoding rejects malformed/extra/mutation channel and enforces bounds before transport
+ok 463 - request decoding rejects malformed/extra/mutation channel and enforces bounds before transport
+  ---
+  duration_ms: 0.865
+  type: 'test'
+  ...
+# Subtest: trusted project scope hides foreign run and bounded list cannot override scope
+ok 464 - trusted project scope hides foreign run and bounded list cannot override scope
+  ---
+  duration_ms: 196.415917
+  type: 'test'
+  ...
+# Subtest: bridge snapshots request before await and rejects wrong correlation, project and authority metadata
+ok 465 - bridge snapshots request before await and rejects wrong correlation, project and authority metadata
+  ---
+  duration_ms: 245.998083
+  type: 'test'
+  ...
+# Subtest: studio reports recovering state accurately without exposing recovery receipt or source context
+ok 466 - studio reports recovering state accurately without exposing recovery receipt or source context
+  ---
+  duration_ms: 532.112167
+  type: 'test'
+  ...
+# Subtest: service and transport failures return fixed safe errors, no raw provider/database diagnostics
+ok 467 - service and transport failures return fixed safe errors, no raw provider/database diagnostics
+  ---
+  duration_ms: 302.5065
+  type: 'test'
+  ...
+# Subtest: task skill policy selects role/task/stack fit deterministically and explains optional exclusions without inventing evaluation
+ok 468 - task skill policy selects role/task/stack fit deterministically and explains optional exclusions without inventing evaluation
+  ---
+  duration_ms: 812.419334
+  type: 'test'
+  ...
+# Subtest: four roles including Designer receive exact approved skill subset and verified actual project/system/design context through execution core
+ok 469 - four roles including Designer receive exact approved skill subset and verified actual project/system/design context through execution core
+  ---
+  duration_ms: 1279.688125
+  type: 'test'
+  ...
+# Subtest: Designer cannot enroll without design-system baseline and missing/stale/cross-project source prevents planning
+ok 470 - Designer cannot enroll without design-system baseline and missing/stale/cross-project source prevents planning
+  ---
+  duration_ms: 958.148792
+  type: 'test'
+  ...
+# Subtest: context changes during capability await fail before provider launch and cannot fall back to legacy skill selection
+ok 471 - context changes during capability await fail before provider launch and cannot fall back to legacy skill selection
+  ---
+  duration_ms: 1007.689083
+  type: 'test'
+  ...
+# Subtest: task selection enrollment SQL fault rolls back skill enrollment and all new rows, duplicate enroll cannot rewrite pinned decisions
+ok 472 - task selection enrollment SQL fault rolls back skill enrollment and all new rows, duplicate enroll cannot rewrite pinned decisions
+  ---
+  duration_ms: 986.9775
+  type: 'test'
+  ...
+# Subtest: schema26 reopen retains exact task selection/context, missing reader blocks and older schema readers refuse byte-identically
+ok 473 - schema26 reopen retains exact task selection/context, missing reader blocks and older schema readers refuse byte-identically
+  ---
+  duration_ms: 886.430458
+  type: 'test'
+  ...
+# Subtest: policy updates and explicit rollback affect new runs while existing run selections/input remain pinned
+ok 474 - policy updates and explicit rollback affect new runs while existing run selections/input remain pinned
+  ---
+  duration_ms: 888.196291
+  type: 'test'
+  ...
+# Subtest: host-approved Designer join routes exact team with reviews, skill/context pins and no automatic dispatch
+ok 475 - host-approved Designer join routes exact team with reviews, skill/context pins and no automatic dispatch
+  ---
+  duration_ms: 1570.917709
+  type: 'test'
+  ...
+# Subtest: host-approved backend design skip routes exact team with reviews, skill/context pins and no automatic dispatch
+ok 476 - host-approved backend design skip routes exact team with reviews, skill/context pins and no automatic dispatch
+  ---
+  duration_ms: 1462.048167
+  type: 'test'
+  ...
+# Subtest: design assessment cannot skip mandatory Designer, missing design context or wrong policy purpose; all writes rollback
+ok 477 - design assessment cannot skip mandatory Designer, missing design context or wrong policy purpose; all writes rollback
+  ---
+  duration_ms: 867.223834
+  type: 'test'
+  ...
+# Subtest: SQL failure rolls back graph/run/context/task skill enrollment and exact retry creates only one route
+ok 478 - SQL failure rolls back graph/run/context/task skill enrollment and exact retry creates only one route
+  ---
+  duration_ms: 925.630792
+  type: 'test'
+  ...
+# Subtest: reopen preserves join decision; schema26/default reader refuse schema27 before mutating bytes
+ok 479 - reopen preserves join decision; schema26/default reader refuse schema27 before mutating bytes
+  ---
+  duration_ms: 834.905375
+  type: 'test'
+  ...
+# Subtest: routed team retains bounded three-QA-failure owner pause without resetting via Designer or changing pinned graph
+ok 480 - routed team retains bounded three-QA-failure owner pause without resetting via Designer or changing pinned graph
+  ---
+  duration_ms: 1147.195542
+  type: 'test'
+  ...
+# Subtest: full controlled analysis/review/development/QA/exact-commit approval/done through actual fake core executions
+ok 481 - full controlled analysis/review/development/QA/exact-commit approval/done through actual fake core executions
+  ---
+  duration_ms: 812.62225
+  type: 'test'
+  ...
+# Subtest: three controlled development/QA failure loops survive reopen and cannot launch a fourth fix attempt
+ok 482 - three controlled development/QA failure loops survive reopen and cannot launch a fourth fix attempt
+  ---
+  duration_ms: 1168.03725
+  type: 'test'
+  ...
+# Subtest: actual SIGKILL enters explicit persisted recovery, validates readback then separately continues same work node
+ok 483 - actual SIGKILL enters explicit persisted recovery, validates readback then separately continues same work node
+  ---
+  duration_ms: 763.729167
+  type: 'test'
+  ...
+# Subtest: untrusted recovery cannot upgrade trust and new execution needs fresh explicit sandbox assertion
+ok 484 - untrusted recovery cannot upgrade trust and new execution needs fresh explicit sandbox assertion
+  ---
+  duration_ms: 502.302459
+  type: 'test'
+  ...
+# Subtest: recovery entry SQL failure rolls back source consumption/cursor and source/readback changes fence resume
+ok 485 - recovery entry SQL failure rolls back source consumption/cursor and source/readback changes fence resume
+  ---
+  duration_ms: 547.635375
+  type: 'test'
+  ...
+# Subtest: genuine schema16 upgrade preserves legacy snapshots and creates no recovery history retroactively
+ok 486 - genuine schema16 upgrade preserves legacy snapshots and creates no recovery history retroactively
+  ---
+  duration_ms: 488.725833
+  type: 'test'
+  ...
+# Subtest: workflow versions persist with CAS and active run stays exactly pinned after new Designer version
+ok 487 - workflow versions persist with CAS and active run stays exactly pinned after new Designer version
+  ---
+  duration_ms: 315.536417
+  type: 'test'
+  ...
+# Subtest: XState restored counters stop on third QA failure and duplicate event never increments twice
+ok 488 - XState restored counters stop on third QA failure and duplicate event never increments twice
+  ---
+  duration_ms: 511.346458
+  type: 'test'
+  ...
+# Subtest: approval needs published exact proposal and cannot reuse an old node visit or different artifact/commit
+ok 489 - approval needs published exact proposal and cannot reuse an old node visit or different artifact/commit
+  ---
+  duration_ms: 422.801625
+  type: 'test'
+  ...
+# Subtest: explicit quota pause persists and does not auto resume on restore
+ok 490 - explicit quota pause persists and does not auto resume on restore
+  ---
+  duration_ms: 297.9255
+  type: 'test'
+  ...
+# Subtest: explicit cancelled pause persists and does not auto resume on restore
+ok 491 - explicit cancelled pause persists and does not auto resume on restore
+  ---
+  duration_ms: 200.636375
+  type: 'test'
+  ...
+# Subtest: explicit error pause persists and does not auto resume on restore
+ok 492 - explicit error pause persists and does not auto resume on restore
+  ---
+  duration_ms: 153.159792
+  type: 'test'
+  ...
+# Subtest: explicit auth-required pause persists and does not auto resume on restore
+ok 493 - explicit auth-required pause persists and does not auto resume on restore
+  ---
+  duration_ms: 248.922459
+  type: 'test'
+  ...
+# Subtest: transition receipt SQL failure rolls back run snapshot and allows exact same event retry
+ok 494 - transition receipt SQL failure rolls back run snapshot and allows exact same event retry
+  ---
+  duration_ms: 241.269291
+  type: 'test'
+  ...
+# Subtest: SIGKILL after committed transition restores once without replay or actor side effects
+ok 495 - SIGKILL after committed transition restores once without replay or actor side effects
+  ---
+  duration_ms: 226.927167
+  type: 'test'
+  ...
+# Subtest: genuine schema13 migration creates immutable workflow tables and preserves existing execution policy
+ok 496 - genuine schema13 migration creates immutable workflow tables and preserves existing execution policy
+  ---
+  duration_ms: 188.965417
+  type: 'test'
+  ...
+# Subtest: default graph uses stable role IDs and explicit failure/approval/QA retry routes as data only
+ok 497 - default graph uses stable role IDs and explicit failure/approval/QA retry routes as data only
+  ---
+  duration_ms: 1.509917
+  type: 'test'
+  ...
+# Subtest: canonical hash ignores input order and nested caller mutation cannot change version/pin
+ok 498 - canonical hash ignores input order and nested caller mutation cannot change version/pin
+  ---
+  duration_ms: 0.49
+  type: 'test'
+  ...
+# Subtest: Designer is inserted through a new role-ID graph version while original snapshot stays unchanged
+ok 499 - Designer is inserted through a new role-ID graph version while original snapshot stays unchanged
+  ---
+  duration_ms: 0.411958
+  type: 'test'
+  ...
+# Subtest: unknown role/agent and provider/account selector extensions cannot validate
+ok 500 - unknown role/agent and provider/account selector extensions cannot validate
+  ---
+  duration_ms: 0.261917
+  type: 'test'
+  ...
+# Subtest: missing, ambiguous, unreachable and dangling routes block graphs
+ok 501 - missing, ambiguous, unreachable and dangling routes block graphs
+  ---
+  duration_ms: 0.556584
+  type: 'test'
+  ...
+# Subtest: unbounded cycles and invalid QA retry budgets/exhaustion destinations are rejected
+ok 502 - unbounded cycles and invalid QA retry budgets/exhaustion destinations are rejected
+  ---
+  duration_ms: 0.665958
+  type: 'test'
+  ...
+# Subtest: approval binding, merge permission and failure routes fail closed without granting execution
+ok 503 - approval binding, merge permission and failure routes fail closed without granting execution
+  ---
+  duration_ms: 0.359042
+  type: 'test'
+  ...
+# Subtest: forged version/provenance hashes, unknown schema and bounded input limits are rejected
+ok 504 - forged version/provenance hashes, unknown schema and bounded input limits are rejected
+  ---
+  duration_ms: 0.643583
+  type: 'test'
+  ...
+1..504
+# tests 504
+# suites 0
+# pass 504
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 54687.899792

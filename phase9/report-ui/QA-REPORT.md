@@ -1,0 +1,89 @@
+# QA độc lập — Phase 9.3B reports API / IPC / UI
+
+Ngày 2026-12-11 (Asia/Saigon), reviewer `/root/phase93b_qa`.
+**Verdict: PASS — U01–U08 trong phạm vi đọc báo cáo được mô tả bên dưới.**
+Release BLOCKED; native/merge OFF. Không đóng toàn bộ9.3 hoặc Phase9.
+
+## Phạm vi
+
+Project-bound read service trên explicit schema29, Agent/run index và exact detail, owner summary, sandbox
+preload/main IPC cố định và một ReportsView dùng chung tại Task, Agent registry, Office. Không publish,
+execute command metadata, dispatch hoặc approval/merge từ renderer. Narrative/role references là Agent claims;
+publication evidence, current verification, terminal output và unsigned owner record được trình bày riêng.
+Không tự nâng default22/dev25/managed lên29.
+
+## U01–U08
+
+| ID | Bằng chứng | Trạng thái |
+|---|---|---|
+| U01 | RUI01–02 strict request/getters/IDs/unsupported operations/UTF8, invalid request không gọi transport | PASS |
+| U02 | RUI03–05 actual admitted worker, exact project/run/Agent/execution/version/hash; existing foreign run bị chặn | PASS |
+| U03 | RUI08–12 correlation/cursor/scope/getter/cycle/oversize, role/pins/test contradictions;22immutableversions phân trang | PASS |
+| U04 | RUI06–07 actual root replacement/during-read authority drift; RUI16 report authority mặc định deny | PASS |
+| U05 | RUI13 fixed sender/main frame/URL/wire bounds; actual preload không Node/publish, read-only reports bridge | PASS scoped |
+| U06 | RUI10–12/15 unavailable evidence BLOCKED, auth terminal-only/NOT_RUN, historical receipt không overwrite | PASS scoped |
+| U07 | Actual13 report GUI checks trên3consumers: keyboard/focus, refresh, late Agent response, stale16s, errors, empty, legacy unavailable, compact English; supplementary16px master/detail cả3 | PASS scoped |
+| U08 | Fresh isolated build/helper/typecheck, complete1059Node,21legacyGUI177,13reports,4matrix40/8 và decoded pixel audit; source/deps frozen | PASS |
+
+16 focused cases nằm trong1059, không cộng hai lần. Full default scripts/check1059/1059, exact128files/disjoint
+sorted-modulo2shards540+519,0fail/cancel/skip/TODO. Aggregate122.993s dưới180s; concurrency4 và cap90s mỗi shard
+giữ nguyên. Fresh Chelper source/binary manifest và fresh renderer/preload build đạt.21legacy Electron modes/
+177checks và13report checks đạt. Inherited AgentProgress regression4targets/40applicablePASS/8source-N/A,
+40decodedPNG/56retainedtiles reconstruct đúng từng pixel. N/A là Registry operation không tồn tại trong source,
+không phải approved production exception hoặc report-policy waiver.
+
+
+Trong fresh final copy, first legacy pass dừng ở operator do Electron50s timeout sau13modes đã đạt. FirstPNG có,
+nhưng chưa có stage log nên nguyên nhân/stage chính xác UNKNOWN. QA-only logging diagnostic với fixture mới
+đạt8/8, hai actual two-rAF screenshots hoàn tất và visible/focused tại các stage; điều này không chứng minh
+nguyên nhân timeout gốc. Sau đó đúng một lượt retest TOÀN21legacy modes với source/producer/cap/assertions
+nguyên vẹn và fixture mới đã đạt177checks; rồi mới chạy13reports/supplemental/matrix. Node1059 được giữ vì
+mọi input hash không đổi. Firstfailure, diagnostic và commandHistory đều giữ; không gọi đây first-pass success
+hoặc tuyên bố đã sửa mọi GUI/environment flake. Xem reproduction-before-operator-retest.json,
+electron-before-operator-retest/ và ../qa-operator-diag/.
+
+Fresh final qualification giữ nguyên SHA256/size/mode của468source/config/QA-driver files và30installed pinned
+dependency trees (file/mode/link) từ đầu tới cuối ở repo và isolatedcopy. `sourceUnchangedAfterRun=true`, không
+amendment trong final run. Dependencies được copy từ installation đã có; không cold npm ci, download hay publisher
+signature qualification mới. Phạm vi matrix là sibling AgentProgress regression, không phải reportUI pixel certification.
+
+## Lỗi đã phát hiện và lịch sử
+
+Initial focused14cases chỉ12PASS/2FAIL: Agent index SQL dùng cột `s.agent_id` không tồn tại; parent sửa đọc
+immutable workflow_steps body_json và giữ source/hash/current verification guards. After-fix16/16 đạt.
+
+First full qualification có1059Node/177legacy/13report checks đạt, nhưng independent visual review từ QA-only
+supplemental captures phát hiện master padding sai: Registry20px/detail20px, Office18px/detail18px, Task16px/
+detail16px. Computed-style probe xác nhận lỗi specificity thật; qualification bị chặn, không suy functional PASS
+thành design consistency PASS. Parent sửa selector master/detail, consistent button margin/focus. Root còn tái hiện
+close-after-parent-refresh mất focus BODY, sửa lookup exact report hash/fallback refresh. Assertions được bổ sung;
+không sửa approval/style requirements hoặc hạ cap để qua.
+
+Toàn bộ first attempt và original staged5legacyexpected-method changes được giữ tại
+results/qa-before-master-padding-fix,297nonprivatefiles đối chiếu hash. Những5changes chỉ thêm `readReports`
+vào các expected preload arrays; original all-source assertion FAIL và original manifests đều giữ. Fresh final
+copy đã chứa cả5changes và product CSS/focus fixes ngay từ đầu; final không sử dụng staged waiver hoặc giữ
+PASS cũ cho current source. Root setup/inventory/legacy producer failures và QA probe quote syntax setup failure
+cũng được ghi trong [findings](FINDINGS.md) và [QA findings](results/qa-findings.md).
+
+## Visual review
+
+Đã xem trực tiếp10ảnh final: Registry/Office/Task shared master thực sự nằm trong viewport,
+report detail literal script text, current artifact drift, compact English, empty và legacy unavailable. Titles,
+identity/hash wrapping, borders và source badges đọc được; summary QA verified/owner pending và unavailable/blocked
+khác nhau rõ. Actual computed master/detail padding16px cho cả3consumers; report GUI còn kiểm button margin0px và
+keyboard focus, không chỉ nhìn screenshot. Một số ảnh trạng thái của functional harness giữ scroll cũ không
+đủ chứng minh report visible; QA-only supplemental drivers scroll actual component, kiểm geometry và capture riêng,
+không sửa frozen product/test producer để tạo visual proof. Không gọi đây full WCAG/toàn bộ ứng dụng/allOS certification.
+
+## Giới hạn và chốt
+
+Trusted main authorize/readers/verifiers phải enforce principal/project/immutable evidence ngoài model. Metadata/
+references không tự chứng minh business/design semantics, model comprehension, signed owner/Git hoặc worker liveness.
+Selector/handoff mutation UI, report-dependent mandatory control, runtime consistency enrollment, managed29 migration/
+rollback và real provider/readback/OS/supervisor/owner/signing/notarization giữ gate riêng. Không network/install/auth
+thật/sign/deploy/merge trong QA. Không có lỗi chức năng còn tái hiện trong scope U01–U08; nguyên nhân operator timeout đầu tiên chưa xác định.
+
+[Final reproduction](results/qa-isolated-final/reproduction.json), [final audit](results/qa-isolated-final/final-audit.json),
+[visual review](results/qa-isolated-final/visual-review.json). Checkpoint cần readonly audit sau parent đóng source/evidence;
+QA này không tự bật release/native/merge hoặc đóng wholePhase9.

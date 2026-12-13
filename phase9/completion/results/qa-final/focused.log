@@ -1,0 +1,154 @@
+TAP version 13
+# Subtest: QA PC01 Designer solo atomically selects task-aware skill/design context pins and executes only the exact readonly Agent
+ok 1 - QA PC01 Designer solo atomically selects task-aware skill/design context pins and executes only the exact readonly Agent
+  ---
+  duration_ms: 381.350292
+  type: 'test'
+  ...
+# Subtest: QA PC02 Designer task-aware solo and planned skill/design pins survive reopen without adopting newer policy
+ok 2 - QA PC02 Designer task-aware solo and planned skill/design pins survive reopen without adopting newer policy
+  ---
+  duration_ms: 392.36475
+  type: 'test'
+  ...
+# Subtest: QA PC03 wrong Agent and design-source drift cannot launch a task-aware Designer solo reservation
+ok 3 - QA PC03 wrong Agent and design-source drift cannot launch a task-aware Designer solo reservation
+  ---
+  duration_ms: 306.130542
+  type: 'test'
+  ...
+# Subtest: QA PC04 SQL failure rolls back task-aware Designer solo workflow, memory, skill and task enrollment atomically
+ok 4 - QA PC04 SQL failure rolls back task-aware Designer solo workflow, memory, skill and task enrollment atomically
+  ---
+  duration_ms: 317.154667
+  type: 'test'
+  ...
+# Subtest: QA PC05 interrupted Designer solo enters explicit recovery, persists resume ACK and keeps exact Agent/design skills
+ok 5 - QA PC05 interrupted Designer solo enters explicit recovery, persists resume ACK and keeps exact Agent/design skills
+  ---
+  duration_ms: 454.571375
+  type: 'test'
+  ...
+# Subtest: QA PC06 missing design context, divergent declared selection and revoked task authority never create a legacy fallback solo
+ok 6 - QA PC06 missing design context, divergent declared selection and revoked task authority never create a legacy fallback solo
+  ---
+  duration_ms: 319.381083
+  type: 'test'
+  ...
+# Subtest: QA IM01 fixed import wire rejects raw filesystem/goal/grant authority and sparse references before transport
+ok 7 - QA IM01 fixed import wire rejects raw filesystem/goal/grant authority and sparse references before transport
+  ---
+  duration_ms: 450.025583
+  type: 'test'
+  ...
+# Subtest: QA IM02 native selected files create only a bounded transient main draft with one target and exact required source metadata
+ok 8 - QA IM02 native selected files create only a bounded transient main draft with one target and exact required source metadata
+  ---
+  duration_ms: 527.749708
+  type: 'test'
+  ...
+# Subtest: QA IM03 cancel before file read or scope confirmation leaves no draft, source row or file consent
+ok 9 - QA IM03 cancel before file read or scope confirmation leaves no draft, source row or file consent
+  ---
+  duration_ms: 434.807875
+  type: 'test'
+  ...
+# Subtest: QA IM04 separately confirmed external project registration remains metadata-only if later selected-file choice is cancelled
+ok 10 - QA IM04 separately confirmed external project registration remains metadata-only if later selected-file choice is cancelled
+  ---
+  duration_ms: 477.406334
+  type: 'test'
+  ...
+# Subtest: QA IM05 foreign, credential, unsupported and duplicate selections never invoke the native source reader
+ok 11 - QA IM05 foreign, credential, unsupported and duplicate selections never invoke the native source reader
+  ---
+  duration_ms: 484.726167
+  type: 'test'
+  ...
+# Subtest: QA IM06 capture rejects real selected symlink and synthetic sensitive text before a transient grant becomes reusable
+ok 12 - QA IM06 capture rejects real selected symlink and synthetic sensitive text before a transient grant becomes reusable
+  ---
+  duration_ms: 471.040084
+  type: 'test'
+  ...
+# Subtest: QA IM07 chosen snapshot hash is never silently repinned when bytes change before source publication
+ok 13 - QA IM07 chosen snapshot hash is never silently repinned when bytes change before source publication
+  ---
+  duration_ms: 471.473292
+  type: 'test'
+  ...
+# Subtest: QA IM08 direct duplicate concurrent choose is single-flight and cannot display a second picker for the same operation
+ok 14 - QA IM08 direct duplicate concurrent choose is single-flight and cannot display a second picker for the same operation
+  ---
+  duration_ms: 455.224
+  type: 'test'
+  ...
+# Subtest: QA IM09 main frame, native cancellation, busy duplicate and document navigation fence imports without persisted rows
+ok 15 - QA IM09 main frame, native cancellation, busy duplicate and document navigation fence imports without persisted rows
+  ---
+  duration_ms: 457.604125
+  type: 'test'
+  ...
+# Subtest: QA IM10 main elapsed deadline and owner authority mutation after picker prevent transient admission
+ok 16 - QA IM10 main elapsed deadline and owner authority mutation after picker prevent transient admission
+  ---
+  duration_ms: 477.21725
+  type: 'test'
+  ...
+# Subtest: QA IM11 exact transient retry avoids another read/dialog and changed definition conflicts
+ok 17 - QA IM11 exact transient retry avoids another read/dialog and changed definition conflicts
+  ---
+  duration_ms: 526.516792
+  type: 'test'
+  ...
+# Subtest: QA IM12 publication archive persists canonical metadata and consent refs without copying raw source content
+ok 18 - QA IM12 publication archive persists canonical metadata and consent refs without copying raw source content
+  ---
+  duration_ms: 579.837625
+  type: 'test'
+  ...
+# Subtest: QA IM13 persisted source archive restores real readers and historical ACK after reopen while fresh source drift blocks admission
+ok 19 - QA IM13 persisted source archive restores real readers and historical ACK after reopen while fresh source drift blocks admission
+  ---
+  duration_ms: 573.849084
+  type: 'test'
+  ...
+# Subtest: QA IM14 historical selection ACK still requires current owner project authority
+ok 20 - QA IM14 historical selection ACK still requires current owner project authority
+  ---
+  duration_ms: 417.100041
+  type: 'test'
+  ...
+# Subtest: QA IM15 imported source bundle is usable by Team/Core with exact current snapshot context and no automatic worker
+ok 21 - QA IM15 imported source bundle is usable by Team/Core with exact current snapshot context and no automatic worker
+  ---
+  duration_ms: 1244.169209
+  type: 'test'
+  ...
+# Subtest: QA IM16 bridge response correlation and packaged/default gates cannot activate source development composition
+ok 22 - QA IM16 bridge response correlation and packaged/default gates cannot activate source development composition
+  ---
+  duration_ms: 388.595292
+  type: 'test'
+  ...
+# Subtest: QA IM17 an oversized source label is rejected before selection or remains publishable without losing the accepted task title
+ok 23 - QA IM17 an oversized source label is rejected before selection or remains publishable without losing the accepted task title
+  ---
+  duration_ms: 494.138875
+  type: 'test'
+  ...
+# Subtest: QA IM18 Flutter localization/iOS text formats import only explicitly selected files while service credentials and binary plist remain denied
+ok 24 - QA IM18 Flutter localization/iOS text formats import only explicitly selected files while service credentials and binary plist remain denied
+  ---
+  duration_ms: 439.878792
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11730.07525

@@ -1,0 +1,17 @@
+clang: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+2026-12-07 22:13:13.808 xcodebuild[4338:52321]  DVTFilePathFSEvents: Failed to start fs event stream.
+2026-12-07 22:13:13.988 xcodebuild[4338:52320] [MT] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr(3), error = Error Domain=NSPOSIXErrorDomain Code=5 "Input/output error". Using NSCachesDirectory instead.
+clang: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+clang: error: unable to make temporary file: Operation not permitted
+
+file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/scripts/build-git-reader.mjs:8
+if(result.status!==0){console.error(result.stderr);throw Error('GIT_READER_BUILD_FAILED');}chmodSync(binary,0o700);
+                                                         ^
+
+Error: GIT_READER_BUILD_FAILED
+    at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/scripts/build-git-reader.mjs:8:58
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3

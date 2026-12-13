@@ -1,5 +1,7 @@
 # Phase 8 — Skill/level, chế độ một role và dashboard phòng làm việc
 
+**Cập nhật2026-12-07: COMPLETE_LOCAL_VERIFIED**, conditional owner instruction/ADR021 sau independent closure PASS. Closing bao phủ12acceptance EXT01–03; developer/independent916Node và177Electron, manual rollback/rebind và source/dependency integrity đạt. Xem [report](completion/REPORT.md), [QA](completion/QA-REPORT.md), [checkpoint](completion/results/checkpoint.json). Các trạng thái ACTIVE/scoped/remaining dưới đây là lịch sử milestone. Phase9 được kích hoạt theo điều kiện owner đã duyệt; releaseBLOCKED/native+mergeOFF, managed/native/OS/real-benchmark qualifications không mở.
+
 Owner-approved roadmap allocation ngày 2026-12-02, ADR-017. Trạng thái: ACTIVE theo owner ngày2026-12-05/ADR019, sau Phase7 COMPLETE_LOCAL_VERIFIED. ReleaseBLOCKED; native/mergeOFF. Bắt đầu8.1A instruction-only skill catalog/profile/pin foundation; chưa persistence/execution/UI hoặc level formula.
 
 ## Phạm vi

@@ -1,0 +1,31 @@
+✔ QA-TS01 selector rejects policy hashes inconsistent with the supplied approved catalog/profile (270.723792ms)
+✔ QA-TS02 inspection validates the durable header even when corrupted selection list is empty (328.177833ms)
+✔ QA-TS03 declared task-aware skill enrollment cannot silently become legacy after task metadata loss (324.926584ms)
+✔ QA-TS04 source reader rejects Proxy/accessor/foreign/oversize content before enrollment without calling getters (308.155958ms)
+✔ QA-TS05 source changes after reservation cannot reach core by raw caller omission or stale prepared input (366.375167ms)
+✔ QA-TS06 asynchronous authority and reader callbacks never grant selection or store a partial run (312.284292ms)
+✔ QA-TS07 facts and policy reject authority extras, sparse data, getters and design baseline omission (289.4005ms)
+✔ QA-TS08 configured evidence requires actual evaluated skill bundle and remains scoped to the same Agent/role/project (452.333125ms)
+✔ QA-TS09 selected exact Agent cannot be replaced by a same-role peer and reader absence cannot fall back (380.165917ms)
+✔ QA-TS10 damaged schema26 trigger is rejected before journal mode or byte changes and managed22 stays blocked (443.655125ms)
+✖ QA-TS11 new policy/profile selection and approved rollback never rewrite prior run pins or instructions (434.384625ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 10
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3994.242458
+
+✖ failing tests:
+
+test at tests/qa-task-skills.test.ts:28:1
+✖ QA-TS11 new policy/profile selection and approved rollback never rewrite prior run pins or instructions (434.384625ms)
+  Error: SKILL_FIELDS_INVALID
+      at record (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/agent-core/dist/skills.js:13:15)
+      at createRoleSkillProfile (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/agent-core/dist/skills.js:64:5)
+      at SkillRepository.publishProfile (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/skills.js:121:63)
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-task-skills.test.ts:28:473)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

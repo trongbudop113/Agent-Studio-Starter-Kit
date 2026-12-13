@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "electron": "45.6.1",
+  "node": "24.23.0",
+  "gitVersion": "git version 2.50.1 (Apple Git-155)",
+  "checks": [
+    "production-default composition shows sandbox blocked and never reads repository",
+    "explicit main-fixture in-memory real Git snapshot -> typed IPC -> UI changed paths",
+    "snapshot never upgrades blob, artifact, working tree or merge verification",
+    "renderer cannot supply object store, base hash, filesystem path or command",
+    "current project root permissions still fence snapshot read and hide stale UI"
+  ],
+  "filesystemReader": "BLOCKED",
+  "snapshotSource": "Explicit main-process synthetic fixture buffers only"
+}

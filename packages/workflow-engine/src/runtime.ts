@@ -65,3 +65,12 @@ export function controlWorkflowRecovery(version:WorkflowVersion,source:WorkflowS
  if(!['enter','resume'].includes(operation)||version.graph.nodes.find(n=>n.id===source.nodeId)?.kind!=='work'||(operation==='enter'?source.recovery===true:source.recovery!==true))throw Error('WORKFLOW_RECOVERY_STATE_INVALID');
  const actor=createActor(machine,{snapshot:copy(source.actor) as never});try{actor.start();actor.send({type:operation==='enter'?'__enter_recovery':'__resume_recovery'});return result(version,reverse,actor);}finally{actor.stop();}
 }
+
+/** Main repository only: return a rejected packet to pinned work, retaining every retry counter. */
+export function controlWorkflowHandoff(version:WorkflowVersion,source:WorkflowSnapshot,target:string):WorkflowSnapshot{
+ const {aliases}=machineFor(version);validateSnapshot(version,source,aliases);
+ const node=version.graph.nodes.find(n=>n.id===target);
+ if(source.recovery||!node||!(node.kind==='work'||node.kind==='pause'&&node.reason==='owner'))throw Error('WORKFLOW_HANDOFF_CONTROL_INVALID');
+ const actor={...(source.actor as Record<string,unknown>),value:aliases.get(target),status:node.kind==='pause'?'done':'active'};
+ return verifyWorkflowSnapshot(version,{...source,nodeId:target,actor});
+}

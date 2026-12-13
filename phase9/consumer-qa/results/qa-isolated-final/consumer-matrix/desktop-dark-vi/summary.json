@@ -1,0 +1,1559 @@
+{
+  "status": "PASS",
+  "target": {
+    "id": "desktop-dark-vi",
+    "width": 1280,
+    "height": 900,
+    "locale": "vi",
+    "theme": "dark"
+  },
+  "sourceHashes": {
+    "apps/desktop/agent-progress-view.jsx": "e912db5c7dd12194f987f048b2c2b19105626e798eecdc200c027869a326b1c5",
+    "apps/desktop/office-view.jsx": "90df043576e0fd98a3e3a8406f5faabb2dd6171f087601ca9a16329502d5ad91",
+    "apps/desktop/registry-view.jsx": "db9e405cf3eec9ac0326af302aabf3703fee6b209b58987f1424c7124ed368c7",
+    "apps/desktop/style.css": "fe3cea5bfe39a4dd3445795d2057d0b0add223237bcdbb4fca6db15149eca354",
+    "apps/desktop/i18n.mjs": "26cf689dd2a9ad63ce4682d00ce1ec24df10c41adb431f2680a4f90f010b89a2",
+    "apps/desktop/window.mjs": "46901b287ab697c6a3b0b9013bb60f8fe852d2c4bed6830ed2aebec9aa563dad",
+    "apps/desktop/preload.mjs": "87034bf6a50ae8553607e03b0c526c96445cdd880b3e082f3c895dcee1a90242"
+  },
+  "cells": [
+    {
+      "consumer": "office",
+      "state": "loading",
+      "targetId": "desktop-dark-vi",
+      "status": "PASS",
+      "png": "office-loading.png",
+      "pngSha256": "6a84087d0b49299e658276b1fdc72628f0e1656235805d29251951f928cb6edc",
+      "capture": {
+        "method": "viewport-tiles",
+        "tiles": [
+          {
+            "offset": 0,
+            "height": 225,
+            "png": "office-loading-tile-0.png",
+            "pngSha256": "af43362897adab2da4af8211226cfc71871bd89e1da77b97f2fa8b180c2765d7"
+          }
+        ]
+      },
+      "metrics": {
+        "lang": "vi",
+        "theme": "dark",
+        "label": "Skill, level và lịch sử Agent",
+        "heading": "Skill, level và lịch sử Agent",
+        "rect": {
+          "x": 280,
+          "y": 1292.671875,
+          "width": 930,
+          "height": 225.4375
+        },
+        "overflow": false,
+        "childOverflow": [],
+        "textOverflow": [],
+        "contrasts": [
+          {
+            "tag": "H3",
+            "ratio": 14.0177539844522,
+            "fontSize": 18.72,
+            "weight": 700
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          }
+        ],
+        "tokens": {
+          "font": "-apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+          "color": "rgb(226, 233, 244)",
+          "border": "rgb(52, 68, 94)",
+          "radius": "8px",
+          "padding": "16px"
+        },
+        "refreshDisabled": true,
+        "operations": 0
+      }
+    },
+    {
+      "consumer": "office",
+      "state": "history",
+      "targetId": "desktop-dark-vi",
+      "status": "PASS",
+      "png": "office-history.png",
+      "pngSha256": "e1f41a14b98ed8bc3075053b971159208097f2601c6d30fee19f4b0bd7869ae9",
+      "capture": {
+        "method": "viewport-tiles",
+        "tiles": [
+          {
+            "offset": 0,
+            "height": 900,
+            "png": "office-history-tile-0.png",
+            "pngSha256": "191d82a96629a5fa8b7ac22d3f1370349a5df21d995b9588352827f38b2737e0"
+          },
+          {
+            "offset": 900,
+            "height": 90,
+            "png": "office-history-tile-1.png",
+            "pngSha256": "ccdb29bd77445328dce3479091edc99ff3b6eb37b635c6de5fe2f16a8ca21a6d"
+          }
+        ]
+      },
+      "metrics": {
+        "lang": "vi",
+        "theme": "dark",
+        "label": "Skill, level và lịch sử Agent",
+        "heading": "Skill, level và lịch sử Agent",
+        "rect": {
+          "x": 280,
+          "y": 1292.671875,
+          "width": 930,
+          "height": 990.09375
+        },
+        "overflow": false,
+        "childOverflow": [],
+        "textOverflow": [],
+        "contrasts": [
+          {
+            "tag": "H3",
+            "ratio": 14.0177539844522,
+            "fontSize": 18.72,
+            "weight": 700
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "BUTTON",
+            "ratio": 11.393800578164523,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "H4",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 700
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "LI",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "H4",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 700
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "H4",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 700
+          },
+          {
+            "tag": "LI",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "H4",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 700
+          },
+          {
+            "tag": "LI",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "LI",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "H4",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 700
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "BUTTON",
+            "ratio": 11.393800578164523,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "BUTTON",
+            "ratio": 11.393800578164523,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "BUTTON",
+            "ratio": 11.393800578164523,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "BUTTON",
+            "ratio": 11.393800578164523,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "BUTTON",
+            "ratio": 11.393800578164523,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "BUTTON",
+            "ratio": 11.393800578164523,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "BUTTON",
+            "ratio": 11.393800578164523,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "BUTTON",
+            "ratio": 11.393800578164523,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "BUTTON",
+            "ratio": 11.393800578164523,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "BUTTON",
+            "ratio": 11.393800578164523,
+            "fontSize": 16,
+            "weight": 400
+          }
+        ],
+        "tokens": {
+          "font": "-apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+          "color": "rgb(226, 233, 244)",
+          "border": "rgb(52, 68, 94)",
+          "radius": "8px",
+          "padding": "16px"
+        },
+        "refreshDisabled": false,
+        "operations": 2
+      }
+    },
+    {
+      "consumer": "office",
+      "state": "error",
+      "targetId": "desktop-dark-vi",
+      "status": "PASS",
+      "png": "office-error.png",
+      "pngSha256": "b2596387ecfc6e4665a20544c8db3d4c47acb030544e1e3e94963b1ca1f08064",
+      "capture": {
+        "method": "viewport-tiles",
+        "tiles": [
+          {
+            "offset": 0,
+            "height": 225,
+            "png": "office-error-tile-0.png",
+            "pngSha256": "a9a802955e25555f9ffd984243ae389378a9c4c0a61a15377d40bcbcab1d76a9"
+          }
+        ]
+      },
+      "metrics": {
+        "lang": "vi",
+        "theme": "dark",
+        "label": "Skill, level và lịch sử Agent",
+        "heading": "Skill, level và lịch sử Agent",
+        "rect": {
+          "x": 280,
+          "y": 1292.671875,
+          "width": 930,
+          "height": 225.4375
+        },
+        "overflow": false,
+        "childOverflow": [],
+        "textOverflow": [],
+        "contrasts": [
+          {
+            "tag": "H3",
+            "ratio": 14.0177539844522,
+            "fontSize": 18.72,
+            "weight": 700
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "BUTTON",
+            "ratio": 11.393800578164523,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          }
+        ],
+        "tokens": {
+          "font": "-apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+          "color": "rgb(226, 233, 244)",
+          "border": "rgb(52, 68, 94)",
+          "radius": "8px",
+          "padding": "16px"
+        },
+        "refreshDisabled": false,
+        "operations": 0
+      }
+    },
+    {
+      "consumer": "office",
+      "state": "empty",
+      "targetId": "desktop-dark-vi",
+      "status": "PASS",
+      "png": "office-empty.png",
+      "pngSha256": "6d6921f4a84e1c535e7f69b69f5cc72d36982931968ca93c17a866887bccf422",
+      "capture": {
+        "method": "viewport-tiles",
+        "tiles": [
+          {
+            "offset": 0,
+            "height": 738,
+            "png": "office-empty-tile-0.png",
+            "pngSha256": "889a14c41e28f77389464d87baabbb0577716713892319767065df2c84647cbe"
+          }
+        ]
+      },
+      "metrics": {
+        "lang": "vi",
+        "theme": "dark",
+        "label": "Skill, level và lịch sử Agent",
+        "heading": "Skill, level và lịch sử Agent",
+        "rect": {
+          "x": 280,
+          "y": 1292.671875,
+          "width": 930,
+          "height": 737.5625
+        },
+        "overflow": false,
+        "childOverflow": [],
+        "textOverflow": [],
+        "contrasts": [
+          {
+            "tag": "H3",
+            "ratio": 14.0177539844522,
+            "fontSize": 18.72,
+            "weight": 700
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "BUTTON",
+            "ratio": 11.393800578164523,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "H4",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 700
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "H4",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 700
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "H4",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 700
+          },
+          {
+            "tag": "H4",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 700
+          },
+          {
+            "tag": "H4",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 700
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "BUTTON",
+            "ratio": 11.393800578164523,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "BUTTON",
+            "ratio": 11.393800578164523,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "BUTTON",
+            "ratio": 11.393800578164523,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "BUTTON",
+            "ratio": 11.393800578164523,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "BUTTON",
+            "ratio": 11.393800578164523,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "BUTTON",
+            "ratio": 11.393800578164523,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "BUTTON",
+            "ratio": 11.393800578164523,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "BUTTON",
+            "ratio": 11.393800578164523,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "BUTTON",
+            "ratio": 11.393800578164523,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "BUTTON",
+            "ratio": 11.393800578164523,
+            "fontSize": 16,
+            "weight": 400
+          }
+        ],
+        "tokens": {
+          "font": "-apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+          "color": "rgb(226, 233, 244)",
+          "border": "rgb(52, 68, 94)",
+          "radius": "8px",
+          "padding": "16px"
+        },
+        "refreshDisabled": false,
+        "operations": 2
+      }
+    },
+    {
+      "consumer": "office",
+      "state": "pending",
+      "targetId": "desktop-dark-vi",
+      "status": "PASS",
+      "png": "office-pending.png",
+      "pngSha256": "a3d29f4e6c2251a876b5356ed4a2dd877551704b1682ab33dcf2f4f9c37b0eec",
+      "capture": {
+        "method": "viewport-tiles",
+        "tiles": [
+          {
+            "offset": 0,
+            "height": 900,
+            "png": "office-pending-tile-0.png",
+            "pngSha256": "83ee5efb5a4410c7539ffeb7203f63fba177d72c529e73fd2a49d232192fbb28"
+          },
+          {
+            "offset": 900,
+            "height": 90,
+            "png": "office-pending-tile-1.png",
+            "pngSha256": "3f08dc38fec69a8e7d4fa7a9b9e2b01e8da1cb5672e38051d418f471a59824f6"
+          }
+        ]
+      },
+      "metrics": {
+        "lang": "vi",
+        "theme": "dark",
+        "label": "Skill, level và lịch sử Agent",
+        "heading": "Skill, level và lịch sử Agent",
+        "rect": {
+          "x": 280,
+          "y": 1292.671875,
+          "width": 930,
+          "height": 990.09375
+        },
+        "overflow": false,
+        "childOverflow": [],
+        "textOverflow": [],
+        "contrasts": [
+          {
+            "tag": "H3",
+            "ratio": 14.0177539844522,
+            "fontSize": 18.72,
+            "weight": 700
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "H4",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 700
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "LI",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "H4",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 700
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "H4",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 700
+          },
+          {
+            "tag": "LI",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "H4",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 700
+          },
+          {
+            "tag": "LI",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "LI",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "H4",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 700
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "BUTTON",
+            "ratio": 11.393800578164523,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "BUTTON",
+            "ratio": 11.393800578164523,
+            "fontSize": 16,
+            "weight": 400
+          }
+        ],
+        "tokens": {
+          "font": "-apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+          "color": "rgb(226, 233, 244)",
+          "border": "rgb(52, 68, 94)",
+          "radius": "8px",
+          "padding": "16px"
+        },
+        "refreshDisabled": true,
+        "operations": 2
+      }
+    },
+    {
+      "consumer": "office",
+      "state": "unknown",
+      "targetId": "desktop-dark-vi",
+      "status": "PASS",
+      "png": "office-unknown.png",
+      "pngSha256": "a03e05dfd59244f81e92bbe80fcc385456ceb55931f36b21451265915c1d286c",
+      "capture": {
+        "method": "viewport-tiles",
+        "tiles": [
+          {
+            "offset": 0,
+            "height": 900,
+            "png": "office-unknown-tile-0.png",
+            "pngSha256": "079d7f5c6d83fa6875deed2bde7cb1e0f38343a09064b2afc1e8042ce2bce950"
+          },
+          {
+            "offset": 900,
+            "height": 128,
+            "png": "office-unknown-tile-1.png",
+            "pngSha256": "3c0df200f797b032ab554614afd766b543e262d776dd9e56063b2d62ab6fbfe5"
+          }
+        ]
+      },
+      "metrics": {
+        "lang": "vi",
+        "theme": "dark",
+        "label": "Skill, level và lịch sử Agent",
+        "heading": "Skill, level và lịch sử Agent",
+        "rect": {
+          "x": 280,
+          "y": 1292.671875,
+          "width": 930,
+          "height": 1028.09375
+        },
+        "overflow": false,
+        "childOverflow": [],
+        "textOverflow": [],
+        "contrasts": [
+          {
+            "tag": "H3",
+            "ratio": 14.0177539844522,
+            "fontSize": 18.72,
+            "weight": 700
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "BUTTON",
+            "ratio": 11.393800578164523,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "H4",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 700
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "LI",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "H4",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 700
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "H4",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 700
+          },
+          {
+            "tag": "LI",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "H4",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 700
+          },
+          {
+            "tag": "LI",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "LI",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "H4",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 700
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "BUTTON",
+            "ratio": 11.393800578164523,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "BUTTON",
+            "ratio": 11.393800578164523,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          }
+        ],
+        "tokens": {
+          "font": "-apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+          "color": "rgb(226, 233, 244)",
+          "border": "rgb(52, 68, 94)",
+          "radius": "8px",
+          "padding": "16px"
+        },
+        "refreshDisabled": false,
+        "operations": 2
+      }
+    },
+    {
+      "consumer": "registry",
+      "state": "loading",
+      "targetId": "desktop-dark-vi",
+      "status": "PASS",
+      "png": "registry-loading.png",
+      "pngSha256": "42b531c0a131b1ca1adb599f93cf72e9d85ca46527d8a2eadb7a47395f798536",
+      "capture": {
+        "method": "viewport-tiles",
+        "tiles": [
+          {
+            "offset": 0,
+            "height": 217,
+            "png": "registry-loading-tile-0.png",
+            "pngSha256": "9f9d224e6bdc53e0d45b94d22f3fcf5c9bbb6861fc15760269cda3548d16d728"
+          }
+        ]
+      },
+      "metrics": {
+        "lang": "vi",
+        "theme": "dark",
+        "label": "Skill, level và lịch sử Agent",
+        "heading": "Skill, level và lịch sử Agent",
+        "rect": {
+          "x": 261,
+          "y": 1933.640625,
+          "width": 968,
+          "height": 217.4375
+        },
+        "overflow": false,
+        "childOverflow": [],
+        "textOverflow": [],
+        "contrasts": [
+          {
+            "tag": "H3",
+            "ratio": 14.0177539844522,
+            "fontSize": 18.72,
+            "weight": 700
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          }
+        ],
+        "tokens": {
+          "font": "-apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+          "color": "rgb(226, 233, 244)",
+          "border": "rgb(52, 68, 94)",
+          "radius": "8px",
+          "padding": "16px"
+        },
+        "refreshDisabled": true,
+        "operations": 0
+      }
+    },
+    {
+      "consumer": "registry",
+      "state": "history",
+      "targetId": "desktop-dark-vi",
+      "status": "PASS",
+      "png": "registry-history.png",
+      "pngSha256": "0ef4e348aefabf669043f35abd9cba27341aa76c0730485078fa5d320f6a3e13",
+      "capture": {
+        "method": "viewport-tiles",
+        "tiles": [
+          {
+            "offset": 0,
+            "height": 672,
+            "png": "registry-history-tile-0.png",
+            "pngSha256": "b4ea46b4aff2bb91dc7fb6fc6c87ba78425eef3a54c0f11c173ab3a896a332ac"
+          }
+        ]
+      },
+      "metrics": {
+        "lang": "vi",
+        "theme": "dark",
+        "label": "Skill, level và lịch sử Agent",
+        "heading": "Skill, level và lịch sử Agent",
+        "rect": {
+          "x": 261,
+          "y": 1933.640625,
+          "width": 968,
+          "height": 671.5625
+        },
+        "overflow": false,
+        "childOverflow": [],
+        "textOverflow": [],
+        "contrasts": [
+          {
+            "tag": "H3",
+            "ratio": 14.0177539844522,
+            "fontSize": 18.72,
+            "weight": 700
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "BUTTON",
+            "ratio": 11.393800578164523,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "H4",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 700
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "LI",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "H4",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 700
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "H4",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 700
+          },
+          {
+            "tag": "LI",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "H4",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 700
+          },
+          {
+            "tag": "LI",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "LI",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          }
+        ],
+        "tokens": {
+          "font": "-apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+          "color": "rgb(226, 233, 244)",
+          "border": "rgb(52, 68, 94)",
+          "radius": "8px",
+          "padding": "16px"
+        },
+        "refreshDisabled": false,
+        "operations": 0
+      }
+    },
+    {
+      "consumer": "registry",
+      "state": "error",
+      "targetId": "desktop-dark-vi",
+      "status": "PASS",
+      "png": "registry-error.png",
+      "pngSha256": "845434fd81db510e9cef00402ecde277960b2b03350ac3b0d3f8e297456e4297",
+      "capture": {
+        "method": "viewport-tiles",
+        "tiles": [
+          {
+            "offset": 0,
+            "height": 217,
+            "png": "registry-error-tile-0.png",
+            "pngSha256": "5c9d249c7bce35f903748feafe9e2ff9b5d9febcf3a6f01215fa08500dce5948"
+          }
+        ]
+      },
+      "metrics": {
+        "lang": "vi",
+        "theme": "dark",
+        "label": "Skill, level và lịch sử Agent",
+        "heading": "Skill, level và lịch sử Agent",
+        "rect": {
+          "x": 261,
+          "y": 1933.640625,
+          "width": 968,
+          "height": 217.4375
+        },
+        "overflow": false,
+        "childOverflow": [],
+        "textOverflow": [],
+        "contrasts": [
+          {
+            "tag": "H3",
+            "ratio": 14.0177539844522,
+            "fontSize": 18.72,
+            "weight": 700
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "BUTTON",
+            "ratio": 11.393800578164523,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          }
+        ],
+        "tokens": {
+          "font": "-apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+          "color": "rgb(226, 233, 244)",
+          "border": "rgb(52, 68, 94)",
+          "radius": "8px",
+          "padding": "16px"
+        },
+        "refreshDisabled": false,
+        "operations": 0
+      }
+    },
+    {
+      "consumer": "registry",
+      "state": "empty",
+      "targetId": "desktop-dark-vi",
+      "status": "PASS",
+      "png": "registry-empty.png",
+      "pngSha256": "27f402670407b5654c86294838a8b30820ce1e49c2f976c972b75175b61b7ee4",
+      "capture": {
+        "method": "viewport-tiles",
+        "tiles": [
+          {
+            "offset": 0,
+            "height": 424,
+            "png": "registry-empty-tile-0.png",
+            "pngSha256": "9cea20f974a4256066484260522ed413e2310f1bbb6ccacb26937118d79fc854"
+          }
+        ]
+      },
+      "metrics": {
+        "lang": "vi",
+        "theme": "dark",
+        "label": "Skill, level và lịch sử Agent",
+        "heading": "Skill, level và lịch sử Agent",
+        "rect": {
+          "x": 261,
+          "y": 1933.640625,
+          "width": 968,
+          "height": 424.296875
+        },
+        "overflow": false,
+        "childOverflow": [],
+        "textOverflow": [],
+        "contrasts": [
+          {
+            "tag": "H3",
+            "ratio": 14.0177539844522,
+            "fontSize": 18.72,
+            "weight": 700
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "CODE",
+            "ratio": 14.0177539844522,
+            "fontSize": 11,
+            "weight": 400
+          },
+          {
+            "tag": "BUTTON",
+            "ratio": 11.393800578164523,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "H4",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 700
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "H4",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 700
+          },
+          {
+            "tag": "P",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 400
+          },
+          {
+            "tag": "H4",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 700
+          },
+          {
+            "tag": "H4",
+            "ratio": 14.0177539844522,
+            "fontSize": 16,
+            "weight": 700
+          }
+        ],
+        "tokens": {
+          "font": "-apple-system, \"system-ui\", \"Segoe UI\", sans-serif",
+          "color": "rgb(226, 233, 244)",
+          "border": "rgb(52, 68, 94)",
+          "radius": "8px",
+          "padding": "16px"
+        },
+        "refreshDisabled": false,
+        "operations": 0
+      }
+    },
+    {
+      "consumer": "registry",
+      "state": "pending",
+      "targetId": "desktop-dark-vi",
+      "status": "NOT_APPLICABLE",
+      "reason": "Existing Registry mounts showOperations=false; no operation route rendered"
+    },
+    {
+      "consumer": "registry",
+      "state": "unknown",
+      "targetId": "desktop-dark-vi",
+      "status": "NOT_APPLICABLE",
+      "reason": "Existing Registry mounts showOperations=false; no operation route rendered"
+    }
+  ],
+  "checks": [
+    "office-keyboard-enter-focus",
+    "office-focus-not-stolen",
+    "late-old-agent-response-fenced",
+    "pending-unknown-no-duplicate-effect",
+    "registry-keyboard-enter-focus",
+    "registry-focus-not-stolen"
+  ],
+  "commits": 1,
+  "confirmations": 1,
+  "providerLaunches": 0,
+  "scope": "Actual Office/Registry master over Electron/preload/IPC; synthetic main service delays/failures, no worker effects or provider qualification."
+}

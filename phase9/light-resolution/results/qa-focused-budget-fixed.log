@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: QA LR01 resolve wire canonicalization rejects injected authority/target and invalid actions without invoking bridge
+ok 1 - QA LR01 resolve wire canonicalization rejects injected authority/target and invalid actions without invoking bridge
+  ---
+  duration_ms: 1.591709
+  type: 'test'
+  ...
+# Subtest: QA LR02 schema30 rejected handoff exposes required resolution and disables accept before exact operator commit
+ok 2 - QA LR02 schema30 rejected handoff exposes required resolution and disables accept before exact operator commit
+  ---
+  duration_ms: 753.408042
+  type: 'test'
+  ...
+# Subtest: QA LR03 missing valid latest report disables both acceptance and resolution without hiding rejection
+ok 3 - QA LR03 missing valid latest report disables both acceptance and resolution without hiding rejection
+  ---
+  duration_ms: 586.914083
+  type: 'test'
+  ...
+# Subtest: QA LR04 resolution DTO cannot claim accept while required or actions when not authorized
+ok 4 - QA LR04 resolution DTO cannot claim accept while required or actions when not authorized
+  ---
+  duration_ms: 593.774583
+  type: 'test'
+  ...
+# Subtest: QA LR05 resolution requires exact current delivery, rejection hash and unchanged registered project
+ok 5 - QA LR05 resolution requires exact current delivery, rejection hash and unchanged registered project
+  ---
+  duration_ms: 590.797917
+  type: 'test'
+  ...
+# Subtest: QA LR06 aborted signal and stale document guard roll back resolution without advancing run
+ok 6 - QA LR06 aborted signal and stale document guard roll back resolution without advancing run
+  ---
+  duration_ms: 578.302333
+  type: 'test'
+  ...
+# Subtest: QA LR07 schema29 keeps resolution unavailable and does not silently enable new gate
+ok 7 - QA LR07 schema29 keeps resolution unavailable and does not silently enable new gate
+  ---
+  duration_ms: 498.424375
+  type: 'test'
+  ...
+# Subtest: QA LR08 native cancellation, duplicate and navigation prevent stale resolution commit
+ok 8 - QA LR08 native cancellation, duplicate and navigation prevent stale resolution commit
+  ---
+  duration_ms: 571.354625
+  type: 'test'
+  ...
+# Subtest: QA LR09 exact ACK retry returns durable resolution receipt without another native confirmation
+ok 9 - QA LR09 exact ACK retry returns durable resolution receipt without another native confirmation
+  ---
+  duration_ms: 531.070125
+  type: 'test'
+  ...
+# Subtest: QA LR10 UI service requirements-conflict routes rejected Developer source to Analyst then reviewed Designer
+ok 10 - QA LR10 UI service requirements-conflict routes rejected Developer source to Analyst then reviewed Designer
+  ---
+  duration_ms: 1492.388292
+  type: 'test'
+  ...
+# Subtest: QA LR11 resolving three rejections of one offer pauses owner instead of stranding an unreadable source node
+ok 11 - QA LR11 resolving three rejections of one offer pauses owner instead of stranding an unreadable source node
+  ---
+  duration_ms: 688.110084
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6975.555375

@@ -1,0 +1,280 @@
+TAP version 13
+# Subtest: QA SG01 unsafe paths and extra authority fail before consent or helper invocation
+ok 1 - QA SG01 unsafe paths and extra authority fail before consent or helper invocation
+  ---
+  duration_ms: 385.43125
+  type: 'test'
+  ...
+# Subtest: QA SG02 approved selected real bytes are immutable text projections and metadata-only draft validation never invokes helper
+not ok 2 - QA SG02 approved selected real bytes are immutable text projections and metadata-only draft validation never invokes helper
+  ---
+  duration_ms: 448.160833
+  type: 'test'
+  location: '/Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-source-gateway.test.ts:9:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    ... Skipped lines
+    
+      {
+        features: [
+          {
+            adaptation: 'Adapt to target routing/API/schema and verify approved acceptance criteria',
+            criterionId: 'AC01',
+    ...
+          {
+    -       component: 'mobile',
+    -       files: [
+    -         {
+    -           path: 'lib/login.dart',
+    -           ref: '206c7a2a-8c1d-470b-9ebf-ec1ff4db0ed9',
+    -           revision: 1,
+    -           sha256: '36cc8ac7ce39de9a6f4029890492ee09b26ca44197acfd3e9faf50a42629aa03'
+    -         }
+    -       ],
+    -       id: 'mobile',
+    -       mode: 'implementation',
+    -       projectId: 'fixture-project'
+    -     },
+    -     {
+            component: 'backend',
+            files: [
+              {
+                path: 'src/auth.ts',
+                ref: '6f426d98-e19c-42ca-9a5b-5dffbb3a5e23',
+    ...
+          },
+    +     {
+    +       component: 'mobile',
+    +       files: [
+    +         {
+    +           path: 'lib/login.dart',
+    +           ref: '206c7a2a-8c1d-470b-9ebf-ec1ff4db0ed9',
+    +           revision: 1,
+    +           sha256: '36cc8ac7ce39de9a6f4029890492ee09b26ca44197acfd3e9faf50a42629aa03'
+    +         }
+    +       ],
+    +       id: 'mobile',
+    +       mode: 'implementation',
+    +       projectId: 'fixture-project'
+    +     }
+        ],
+        version: 1
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    id: 'ui-source-workspace'
+    version: 1
+    ownerProjectId: 'fixture-project'
+    goalHash: 'a6dcd80fd0cbd424094a1aff7dc480f4f82bd0bc1ddc506d58eae074b2bb37c6'
+    sources:
+      0:
+        id: 'mobile'
+        projectId: 'fixture-project'
+        mode: 'implementation'
+        component: 'mobile'
+        files:
+          0:
+            ref: '206c7a2a-8c1d-470b-9ebf-ec1ff4db0ed9'
+            path: 'lib/login.dart'
+            revision: 1
+            sha256: '36cc8ac7ce39de9a6f4029890492ee09b26ca44197acfd3e9faf50a42629aa03'
+      1:
+        id: 'backend'
+        projectId: '94400fed-803b-4234-8dc1-63745bed1811'
+        mode: 'implementation'
+        component: 'backend'
+        files:
+          0:
+            ref: '6f426d98-e19c-42ca-9a5b-5dffbb3a5e23'
+            path: 'src/auth.ts'
+            revision: 1
+            sha256: '0ea8515810746ddfb8fd0400e6f578a533edda32e983b9c1285f3f3991701545'
+      2:
+        id: 'database'
+        projectId: 'd025ce23-df66-4621-981c-9d8cead0bd54'
+        mode: 'implementation'
+        component: 'database'
+        files:
+          0:
+            ref: '366e1724-a70e-4a24-bc5a-ad6b3b577b44'
+            path: 'migrations/001.sql'
+            revision: 1
+            sha256: '6be992290487a8da96dc96766d8c563cd4f49b153779cff5d8833c6a7566f904'
+      3:
+        id: 'donor'
+        projectId: '8d37f521-1312-4740-94ec-ddf5448d7362'
+        mode: 'reference'
+        component: 'mobile'
+        files:
+          0:
+            ref: '1a7b2d4b-0daf-4a11-8a2f-2732070f0f03'
+            path: 'lib/login.dart'
+            revision: 1
+            sha256: 'bffe7b673bc1bee815e522fce968d84e0326239ced804fedbe3df43d5bcb231b'
+    features:
+      0:
+        id: 'reuse-login'
+        criterionId: 'AC01'
+        fromSource: 'donor'
+        fromPath: 'lib/login.dart'
+        toSource: 'mobile'
+        toPath: 'lib/adapted_login.dart'
+        adaptation: 'Adapt to target routing/API/schema and verify approved acceptance criteria'
+  actual:
+    id: 'ui-source-workspace'
+    version: 1
+    ownerProjectId: 'fixture-project'
+    goalHash: 'a6dcd80fd0cbd424094a1aff7dc480f4f82bd0bc1ddc506d58eae074b2bb37c6'
+    sources:
+      0:
+        id: 'backend'
+        projectId: '94400fed-803b-4234-8dc1-63745bed1811'
+        mode: 'implementation'
+        component: 'backend'
+        files:
+          0:
+            ref: '6f426d98-e19c-42ca-9a5b-5dffbb3a5e23'
+            path: 'src/auth.ts'
+            revision: 1
+            sha256: '0ea8515810746ddfb8fd0400e6f578a533edda32e983b9c1285f3f3991701545'
+      1:
+        id: 'database'
+        projectId: 'd025ce23-df66-4621-981c-9d8cead0bd54'
+        mode: 'implementation'
+        component: 'database'
+        files:
+          0:
+            ref: '366e1724-a70e-4a24-bc5a-ad6b3b577b44'
+            path: 'migrations/001.sql'
+            revision: 1
+            sha256: '6be992290487a8da96dc96766d8c563cd4f49b153779cff5d8833c6a7566f904'
+      2:
+        id: 'donor'
+        projectId: '8d37f521-1312-4740-94ec-ddf5448d7362'
+        mode: 'reference'
+        component: 'mobile'
+        files:
+          0:
+            ref: '1a7b2d4b-0daf-4a11-8a2f-2732070f0f03'
+            path: 'lib/login.dart'
+            revision: 1
+            sha256: 'bffe7b673bc1bee815e522fce968d84e0326239ced804fedbe3df43d5bcb231b'
+      3:
+        id: 'mobile'
+        projectId: 'fixture-project'
+        mode: 'implementation'
+        component: 'mobile'
+        files:
+          0:
+            ref: '206c7a2a-8c1d-470b-9ebf-ec1ff4db0ed9'
+            path: 'lib/login.dart'
+            revision: 1
+            sha256: '36cc8ac7ce39de9a6f4029890492ee09b26ca44197acfd3e9faf50a42629aa03'
+    features:
+      0:
+        id: 'reuse-login'
+        criterionId: 'AC01'
+        fromSource: 'donor'
+        fromPath: 'lib/login.dart'
+        toSource: 'mobile'
+        toPath: 'lib/adapted_login.dart'
+        adaptation: 'Adapt to target routing/API/schema and verify approved acceptance criteria'
+  operator: 'deepStrictEqual'
+  stack: |-
+    file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-source-gateway.test.ts:9:592
+    withHelperResults (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/git-startup-helpers.ts:14:13)
+    TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-source-gateway.test.ts:9:515)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: QA SG03 actual descriptor helper denies leaf symlink, hardlink and FIFO without output or blocking
+ok 3 - QA SG03 actual descriptor helper denies leaf symlink, hardlink and FIFO without output or blocking
+  ---
+  duration_ms: 355.796583
+  type: 'test'
+  ...
+# Subtest: QA SG04 intermediate symlink and writable directory/file are denied even with matching approved bytes
+ok 4 - QA SG04 intermediate symlink and writable directory/file are denied even with matching approved bytes
+  ---
+  duration_ms: 402.185541
+  type: 'test'
+  ...
+# Subtest: QA SG05 registered project inode replacement cannot adopt an identically named project and file
+ok 5 - QA SG05 registered project inode replacement cannot adopt an identically named project and file
+  ---
+  duration_ms: 421.699958
+  type: 'test'
+  ...
+# Subtest: QA SG06 invalid UTF8, NUL, synthetic sensitive text and bounds never return a text projection
+ok 6 - QA SG06 invalid UTF8, NUL, synthetic sensitive text and bounds never return a text projection
+  ---
+  duration_ms: 461.064375
+  type: 'test'
+  ...
+# Subtest: QA SG07 consent binds exact project/ref/path/revision and rejects async callbacks before helper
+ok 7 - QA SG07 consent binds exact project/ref/path/revision and rejects async callbacks before helper
+  ---
+  duration_ms: 390.103416
+  type: 'test'
+  ...
+# Subtest: QA SG08 source mutation inside final consent callback is caught by the second actual descriptor read
+ok 8 - QA SG08 source mutation inside final consent callback is caught by the second actual descriptor read
+  ---
+  duration_ms: 425.858541
+  type: 'test'
+  ...
+# Subtest: QA SG09 consent revision drift and revocation deny current reads and do not create source publication
+ok 9 - QA SG09 consent revision drift and revocation deny current reads and do not create source publication
+  ---
+  duration_ms: 460.726792
+  type: 'test'
+  ...
+# Subtest: QA SG10 helper location is excluded from every approved root and tampered helper cannot run
+ok 10 - QA SG10 helper location is excluded from every approved root and tampered helper cannot run
+  ---
+  duration_ms: 400.941083
+  type: 'test'
+  ...
+# Subtest: QA SG11 partial output, stderr, timeout and oversize transport fail closed with zero automatic retry
+ok 11 - QA SG11 partial output, stderr, timeout and oversize transport fail closed with zero automatic retry
+  ---
+  duration_ms: 429.082833
+  type: 'test'
+  ...
+# Subtest: QA SG12 real source drift after SourceService prepare rolls back, while historical receipt never renews file consent
+ok 12 - QA SG12 real source drift after SourceService prepare rolls back, while historical receipt never renews file consent
+  ---
+  duration_ms: 581.850083
+  type: 'test'
+  ...
+# Subtest: QA SG13 real selected sources pin through Team and actual core admission; later content drift prevents a new task
+ok 13 - QA SG13 real selected sources pin through Team and actual core admission; later content drift prevents a new task
+  ---
+  duration_ms: 1221.403542
+  type: 'test'
+  ...
+# Subtest: QA SG14 historical SourceService ACK survives journal reopen without new file consent or source host catalog
+ok 14 - QA SG14 historical SourceService ACK survives journal reopen without new file consent or source host catalog
+  ---
+  duration_ms: 492.306833
+  type: 'test'
+  ...
+# Subtest: QA SG15 registered draft factory rejects wrong-host composition and revoked selected file consent before helper
+ok 15 - QA SG15 registered draft factory rejects wrong-host composition and revoked selected file consent before helper
+  ---
+  duration_ms: 338.284459
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 14
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7324.469666

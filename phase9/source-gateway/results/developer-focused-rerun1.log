@@ -1,0 +1,26 @@
+✖ registered source gateway reads approved real files through Source UI and pins into actual fake three-role execution (1268.460416ms)
+✔ selected real-file content or leaf symlink drift blocks capture and publication; no automatic repinning (426.175166ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1780.676
+
+✖ failing tests:
+
+test at tests/source-gateway.test.ts:2:1
+✖ registered source gateway reads approved real files through Source UI and pins into actual fake three-role execution (1268.460416ms)
+  Error: HANDOFF_REVIEW_PENDING
+      at VerifiedHandoffRepository.delivery (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/verified-handoff.js:239:15)
+      at file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/verified-handoff.js:246:60
+      at #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:449:27)
+      at VerifiedHandoffRepository.tx (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:416:155)
+      at VerifiedHandoffRepository.mutation (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/verified-handoff.js:106:21)
+      at VerifiedHandoffRepository.preview (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/verified-handoff.js:245:34)
+      at Object.accept (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/agent-reports-helpers.ts:15:65)
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/source-gateway.test.ts:2:1241)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)

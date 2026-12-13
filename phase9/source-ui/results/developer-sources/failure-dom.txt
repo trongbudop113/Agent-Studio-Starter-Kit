@@ -1,0 +1,107 @@
+A
+Agent Studio
+
+DEVELOPMENT STUDIO
+
+Ngôn ngữ
+Tiếng Việt
+English
+Tổng quan
+Dự án
+Công việc
+Luồng công việc
+Nhật ký
+Cài đặt
+Workflow / Task
+Agents
+Tài khoản
+Rules
+Roles
+Phase 6 · Development Studio
+
+Dữ liệu từ journal của project đã cấu hình.
+
+KHÔNG GIAN LÀM VIỆC
+
+Workflow
+
+Theo dõi trạng thái đã lưu và điểm dừng của từng lượt chạy.
+
+Làm mới
+Native Tắt
+Merge Tắt
+Không tự chạy workflow
+Project
+
+Synthetic mobileĐã đăng ký
+
+Thư mục đã được main xác minh. 0 worktree đã đăng ký.
+
+Đăng ký thư mục không xác minh cấu trúc Git hoặc cấp quyền thực thi.
+Tên thư mục worktree
+Chọn thư mục worktree hiện có
+Chỉ đăng ký thư mục con bên trong project. Không tạo Git worktree hoặc cấp quyền chạy agent.
+Liên kết nhiều source
+
+Chọn snapshot đã được cấp quyền. Chỉ lưu liên kết và phiên bản; không sao chép thư mục hoặc chạy source.
+
+Làm mới source
+Bộ source
+Flutter app + API + DB + reference
+
+Repo làm việc của run mới: fixture-project
+
+Các implementation repo khác chỉ tham chiếu trong run này. Sửa BE/DB cần task ở project tương ứng.
+
+Phiên bản source đã lưu. Chọn bộ source này khi tạo task cùng mục tiêu.
+
+ Synthetic backend · backend · Chỉ đọc backend · 1 file snapshot
+ Synthetic database · database · Chỉ đọc database · 1 file snapshot
+ Synthetic donor · mobile · Chỉ đọc · Bắt buộcdonor · 1 file snapshot
+ Synthetic mobile · mobile · Repo làm việc · Bắt buộcmobile · 1 file snapshot
+Kiểm chứng source và quyền
+
+Đã lưu phiên bản: ui-source-workspace v1 · cb33dc16d25c5c5745ce8e1b4e2e83cb7a440023913386f8eec50e8edbc18fd0 · Run mới sẽ kiểm chứng lại source và quyền.
+
+Đã lưu liên kết source. Không tự chạy Agent.
+
+Chọn skill cho đội Agent
+
+Chọn bộ skill đã duyệt cho từng role. Chỉ tạo run mới và pin lựa chọn; không tự thực thi.
+
+Làm mới đội
+
+Snapshot đã cũ. Làm mới trước khi xác nhận.
+
+Draft task
+Synthetic Flutter source task
+Worker analyst · Analysis fixture
+a0c048b2-36b0-483e-bc9e-36833e254cb6
+Approved Flutter role skills
+Agent fixture · Developer
+5eb312a0-cedf-4051-92eb-8e28e77ad36b
+Approved Flutter role skills
+Worker tester · QA fixture
+58bb2bad-4e59-4b6f-ac11-af8857803b17
+Approved Flutter role skills
+Source liên kết cho task
+Dùng context của draft hiện tại
+Flutter app + API + DB + reference v1 · Đã kiểm chứng
+Làm mới source
+Chỉ hiện source cùng project và mục tiêu. Lựa chọn được pin cho run mới, không sửa run đang chạy.
+Kiểm chứng bộ skill
+Tạo task
+
+Chỉ lưu task và yêu cầu; không tự chạy workflow hoặc agent.
+
+Thiết lập task mới
+Lượt chạy đã lưu
+Tối đa 100 lượt
+Lượt chạy / Workflow	Trạng thái đã lưu	Node	QA thất bại
+4ad72c93-79fb-4789-aef0-a17d10dc559a
+task-aware-four-role · v1
+	Khởi đầu	start	0 / 3
+bc20d0ef-6215-43a3-944f-73869e43e9d7
+workflow-fixture · v1
+	Khởi đầu	backlog	0 / 3
+Trạng thái lưu không biểu thị tiến độ hoặc tình trạng hoạt động hiện tại. Không tự chạy hoặc merge. Quyết định phân tích chỉ qua quyền main đã cấu hình; recovery chỉ preview. Đối soát reservation cần host supervisor.

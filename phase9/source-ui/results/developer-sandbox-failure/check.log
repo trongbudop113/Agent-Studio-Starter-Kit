@@ -1,0 +1,29 @@
+{
+  "recordedAt": "2026-12-12T10:45:27.704Z",
+  "node": "v24.22.3",
+  "platform": "darwin",
+  "arch": "arm64",
+  "records": [
+    {
+      "id": "build",
+      "command": "node node_modules/typescript/lib/tsc.js -b --pretty false",
+      "exitCode": 0,
+      "timeoutMs": 60000,
+      "errorCode": null,
+      "signal": null,
+      "status": "PASS",
+      "durationMs": 272
+    },
+    {
+      "id": "git-reader-build",
+      "command": "node scripts/build-git-reader.mjs",
+      "exitCode": 1,
+      "timeoutMs": 60000,
+      "errorCode": null,
+      "signal": null,
+      "status": "FAIL",
+      "durationMs": 200
+    }
+  ],
+  "status": "FAIL"
+}

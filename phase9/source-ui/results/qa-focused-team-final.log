@@ -1,0 +1,100 @@
+TAP version 13
+# Subtest: QA SU01 fixed source wire rejects path/target/authority injection, duplicate choices and preserves canonical request hash
+ok 1 - QA SU01 fixed source wire rejects path/target/authority injection, duplicate choices and preserves canonical request hash
+  ---
+  duration_ms: 0.758084
+  type: 'test'
+  ...
+# Subtest: QA SU02 real preview is nonmutating, owner is mandatory and every inactive source remains readonly
+ok 2 - QA SU02 real preview is nonmutating, owner is mandatory and every inactive source remains readonly
+  ---
+  duration_ms: 317.932958
+  type: 'test'
+  ...
+# Subtest: QA SU03 preview and saved reference wire bind exact bundle/version, selected paths and owner rights
+ok 3 - QA SU03 preview and saved reference wire bind exact bundle/version, selected paths and owner rights
+  ---
+  duration_ms: 391.129708
+  type: 'test'
+  ...
+# Subtest: QA SU04 source/catalog/grant drift after prepare denies publication and leaves no receipt
+ok 4 - QA SU04 source/catalog/grant drift after prepare denies publication and leaves no receipt
+  ---
+  duration_ms: 317.794083
+  type: 'test'
+  ...
+# Subtest: QA SU05 aborted document and final callback mutation roll back source row/marker atomically
+ok 5 - QA SU05 aborted document and final callback mutation roll back source row/marker atomically
+  ---
+  duration_ms: 310.96725
+  type: 'test'
+  ...
+# Subtest: QA SU06 historical ACK retry survives source and catalog loss, conflicts never advance or ask another confirmation
+ok 6 - QA SU06 historical ACK retry survives source and catalog loss, conflicts never advance or ask another confirmation
+  ---
+  duration_ms: 343.088
+  type: 'test'
+  ...
+# Subtest: QA SU07 native cancellation, busy duplicate and navigation fences do not publish
+ok 7 - QA SU07 native cancellation, busy duplicate and navigation fences do not publish
+  ---
+  duration_ms: 391.921667
+  type: 'test'
+  ...
+# Subtest: QA SU08 source publication receipt persists across reopen without catalog or renewed artifact verification
+ok 8 - QA SU08 source publication receipt persists across reopen without catalog or renewed artifact verification
+  ---
+  duration_ms: 333.768875
+  type: 'test'
+  ...
+# Subtest: QA SU09 saved context is usable in a fresh real TaskSkill/core run and later drift blocks new admission
+ok 9 - QA SU09 saved context is usable in a fresh real TaskSkill/core run and later drift blocks new admission
+  ---
+  duration_ms: 470.066833
+  type: 'test'
+  ...
+# Subtest: QA SU10 main bridge correlation and inactive feature/host capabilities stay fail closed
+ok 10 - QA SU10 main bridge correlation and inactive feature/host capabilities stay fail closed
+  ---
+  duration_ms: 323.3055
+  type: 'test'
+  ...
+# Subtest: QA SU11 owner request IDs are unique across bundle IDs and async commit guards cannot create rows
+ok 11 - QA SU11 owner request IDs are unique across bundle IDs and async commit guards cannot create rows
+  ---
+  duration_ms: 326.337667
+  type: 'test'
+  ...
+# Subtest: QA SU12 main deadline and host goal/criterion mismatch fail closed without SDK or worker launch
+ok 12 - QA SU12 main deadline and host goal/criterion mismatch fail closed without SDK or worker launch
+  ---
+  duration_ms: 321.022916
+  type: 'test'
+  ...
+# Subtest: QA SU13 Team wire and preview preserve exact optional source choice and reject authority injection or silent fallback
+ok 13 - QA SU13 Team wire and preview preserve exact optional source choice and reject authority injection or silent fallback
+  ---
+  duration_ms: 399.930541
+  type: 'test'
+  ...
+# Subtest: QA SU14 Team source drift after preview/prepare denies create instead of using default project structure
+ok 14 - QA SU14 Team source drift after preview/prepare denies create instead of using default project structure
+  ---
+  duration_ms: 360.006334
+  type: 'test'
+  ...
+# Subtest: QA SU15 wrong bundle hash/goal cannot create Team run; valid pinned create persists with explicit zero dispatch
+ok 15 - QA SU15 wrong bundle hash/goal cannot create Team run; valid pinned create persists with explicit zero dispatch
+  ---
+  duration_ms: 439.88875
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5155.349625

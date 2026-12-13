@@ -1,0 +1,93 @@
+otonic receipt time, disabling new assignment without fake work state
+QA_DIAG_JS_START 42 (()=>{Object.defineProperty(performance,"now",{configurable:true,value:(()=>{const value=performance.now()+200
+QA_DIAG_JS_END 42
+QA_DIAG_JS_START 43 !!document.querySelector(".office-stale")&&document.querySelector(".create-solo-task")?.disabled===true
+QA_DIAG_JS_END 43
+QA_DIAG_JS_START 44 !!document.querySelector(".office-stale")&&document.querySelector(".create-solo-task")?.disabled===true
+QA_DIAG_JS_END 44
+QA_DIAG_JS_START 45 !!document.querySelector(".office-stale")&&document.querySelector(".create-solo-task")?.disabled===true
+QA_DIAG_JS_END 45
+QA_DIAG_JS_START 46 !!document.querySelector(".office-stale")&&document.querySelector(".create-solo-task")?.disabled===true
+QA_DIAG_JS_END 46
+QA_DIAG_JS_START 47 !!document.querySelector(".office-stale")&&document.querySelector(".create-solo-task")?.disabled===true
+QA_DIAG_JS_END 47
+QA_DIAG_JS_START 48 !!document.querySelector(".office-stale")&&document.querySelector(".create-solo-task")?.disabled===true
+QA_DIAG_JS_END 48
+QA_DIAG_JS_START 49 !!document.querySelector(".office-stale")&&document.querySelector(".create-solo-task")?.disabled===true
+QA_DIAG_JS_END 49
+QA_DIAG_JS_START 50 !!document.querySelector(".office-stale")&&document.querySelector(".create-solo-task")?.disabled===true
+QA_DIAG_JS_END 50
+QA_DIAG_JS_START 51 !!document.querySelector(".office-stale")&&document.querySelector(".create-solo-task")?.disabled===true
+QA_DIAG_JS_END 51
+QA_DIAG_JS_START 52 !!document.querySelector(".office-stale")&&document.querySelector(".create-solo-task")?.disabled===true
+QA_DIAG_JS_END 52
+QA_DIAG_JS_START 53 !!document.querySelector(".office-stale")&&document.querySelector(".create-solo-task")?.disabled===true
+QA_DIAG_JS_END 53
+QA_DIAG_JS_START 54 !!document.querySelector(".office-stale")&&document.querySelector(".create-solo-task")?.disabled===true
+QA_DIAG_JS_END 54
+QA_DIAG_JS_START 55 !!document.querySelector(".office-stale")&&document.querySelector(".create-solo-task")?.disabled===true
+QA_DIAG_JS_END 55
+QA_DIAG_JS_START 56 !!document.querySelector(".office-stale")&&document.querySelector(".create-solo-task")?.disabled===true
+QA_DIAG_JS_END 56
+QA_DIAG_JS_START 57 !!document.querySelector(".office-stale")&&document.querySelector(".create-solo-task")?.disabled===true
+QA_DIAG_JS_END 57
+QA_DIAG_JS_START 58 document.querySelector(".create-solo-task").disabled
+QA_DIAG_JS_END 58
+QA_DIAG_JS_START 59 delete performance.now
+QA_DIAG_JS_END 59
+QA_DIAG_JS_START 60 document.querySelector(".refresh-office").click()
+QA_DIAG_JS_END 60
+QA_DIAG_JS_START 61 !document.querySelector(".refresh-office").disabled&&!document.querySelector(".office-stale")
+QA_DIAG_JS_END 61
+QA_DIAG_JS_START 62 !document.querySelector(".refresh-office").disabled&&!document.querySelector(".office-stale")
+QA_DIAG_JS_END 62
+QA_DIAG_CHECK_END snapshot age uses monotonic receipt time, disabling new assignment without fake work state
+QA_DIAG_CHECK_START late response after leaving office cannot overwrite current snapshot or selected identity
+QA_DIAG_JS_START 63 document.querySelector(".refresh-office").click()
+QA_DIAG_JS_END 63
+QA_DIAG_JS_START 64 document.querySelector(".nav-tasks").click()
+QA_DIAG_JS_END 64
+QA_DIAG_JS_START 65 !document.querySelector("header button").disabled
+QA_DIAG_JS_END 65
+QA_DIAG_JS_START 66 !document.querySelector("header button").disabled
+QA_DIAG_JS_END 66
+QA_DIAG_JS_START 67 document.querySelector(".nav-dashboard").click()
+QA_DIAG_JS_END 67
+QA_DIAG_JS_START 68 document.querySelectorAll(".office-agent").length===4&&!document.querySelector(".refresh-office").disabled&&!d
+QA_DIAG_JS_END 68
+QA_DIAG_JS_START 69 document.querySelectorAll(".office-agent").length===4&&!document.querySelector(".refresh-office").disabled&&!d
+QA_DIAG_JS_END 69
+QA_DIAG_JS_START 70 document.querySelector("[data-agent-id=\"c4ea3e85-26a2-4809-9014-958b68281361\"]").textContent.includes("Lates
+QA_DIAG_JS_END 70
+QA_DIAG_CHECK_END late response after leaving office cannot overwrite current snapshot or selected identity
+QA_DIAG_CHECK_START confirmed office assignment persists exactly the chosen Agent, with no launch or quota/account rotation
+QA_DIAG_JS_START 71 document.querySelector("[data-agent-id=\"c4ea3e85-26a2-4809-9014-958b68281361\"] .office-select-agent").click(
+QA_DIAG_JS_END 71
+QA_DIAG_JS_START 72 document.getElementById("solo-agent")?.value==="c4ea3e85-26a2-4809-9014-958b68281361"&&!document.querySelector
+QA_DIAG_JS_END 72
+QA_DIAG_JS_START 73 (()=>{for(const [id,value] of [["solo-title","Office assigned task"],["solo-requirements","<b>Literal office r
+QA_DIAG_JS_END 73
+QA_DIAG_JS_START 74 !document.querySelector(".create-solo-task").disabled
+QA_DIAG_JS_END 74
+QA_DIAG_JS_START 75 document.querySelector(".create-solo-task").click()
+QA_DIAG_JS_END 75
+QA_DIAG_JS_START 76 !!document.querySelector(".solo-task-mode")
+QA_DIAG_JS_END 76
+QA_DIAG_JS_START 77 !!document.querySelector(".solo-task-mode")
+QA_DIAG_JS_END 77
+QA_DIAG_JS_START 78 document.querySelector(".nav-dashboard").click()
+QA_DIAG_JS_END 78
+QA_DIAG_JS_START 79 document.querySelectorAll(".office-agent").length===4&&!document.querySelector(".refresh-office").disabled&&!d
+QA_DIAG_JS_END 79
+QA_DIAG_JS_START 80 document.querySelectorAll(".office-agent").length===4&&!document.querySelector(".refresh-office").disabled&&!d
+QA_DIAG_JS_END 80
+QA_DIAG_JS_START 81 document.querySelector("[data-agent-id=\"c4ea3e85-26a2-4809-9014-958b68281361\"] .office-select-agent").click(
+QA_DIAG_JS_END 81
+QA_DIAG_JS_START 82 document.getElementById("solo-agent")?.value==="c4ea3e85-26a2-4809-9014-958b68281361"&&!document.querySelector
+QA_DIAG_JS_END 82
+QA_DIAG_JS_START 83 document.getElementById("solo-agent")?.value==="c4ea3e85-26a2-4809-9014-958b68281361"&&!document.querySelector
+QA_DIAG_JS_END 83
+QA_DIAG_JS_START 84 document.querySelector(".office-detail").scrollIntoView()
+QA_DIAG_JS_END 84
+QA_DIAG_JS_START 85 new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r())))
+

@@ -1,0 +1,123 @@
+TAP version 13
+# Subtest: QA-RUI01 strict report requests reject extra authority, accessors, invalid IDs and unsupported operations
+ok 1 - QA-RUI01 strict report requests reject extra authority, accessors, invalid IDs and unsupported operations
+  ---
+  duration_ms: 0.891583
+  type: 'test'
+  ...
+# Subtest: QA-RUI02 report decoder bounds UTF8 bytes and bridge invalid requests never reach transport
+ok 2 - QA-RUI02 report decoder bounds UTF8 bytes and bridge invalid requests never reach transport
+  ---
+  duration_ms: 0.182167
+  type: 'test'
+  ...
+# Subtest: QA-RUI03 service projects immutable source identity and pins without account/profile/approval capabilities
+ok 3 - QA-RUI03 service projects immutable source identity and pins without account/profile/approval capabilities
+  ---
+  duration_ms: 531.613084
+  type: 'test'
+  ...
+# Subtest: QA-RUI04 detail requires exact project/run/Agent/execution/version/hash without upgrading read permission
+ok 4 - QA-RUI04 detail requires exact project/run/Agent/execution/version/hash without upgrading read permission
+  ---
+  duration_ms: 460.758666
+  type: 'test'
+  ...
+# Subtest: QA-RUI05 Agent report index follows actual admitted worker across team handoff, not root-run owner
+not ok 5 - QA-RUI05 Agent report index follows actual admitted worker across team handoff, not root-run owner
+  ---
+  duration_ms: 541.197792
+  type: 'test'
+  location: '/Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-reports-ui.test.ts:58:1'
+  failureType: 'testCodeFailure'
+  error: 'no such column: s.agent_id'
+  code: 'ERR_SQLITE_ERROR'
+  stack: |-
+    file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:239:34
+    #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:405:27)
+    SQLiteExecutionJournal.reports [as tx] (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:379:117)
+    AgentReportRepository.lock (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:103:21)
+    AgentReportRepository.listAgent (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:238:21)
+    StudioReportsService.read (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/studio/dist/reports-service.js:22:120)
+    read (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-reports-ui.test.ts:62:57)
+    TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-reports-ui.test.ts:62:131)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: QA-RUI06 revoked project directory blocks service reads and stale success is not returned
+ok 6 - QA-RUI06 revoked project directory blocks service reads and stale success is not returned
+  ---
+  duration_ms: 444.618167
+  type: 'test'
+  ...
+# Subtest: QA-RUI07 report callback changing project filesystem authority is rejected after the read
+ok 7 - QA-RUI07 report callback changing project filesystem authority is rejected after the read
+  ---
+  duration_ms: 442.938416
+  type: 'test'
+  ...
+# Subtest: QA-RUI08 bridge rejects wrong request/project/run identities and malformed error envelopes
+ok 8 - QA-RUI08 bridge rejects wrong request/project/run identities and malformed error envelopes
+  ---
+  duration_ms: 461.795542
+  type: 'test'
+  ...
+# Subtest: QA-RUI09 page cursor, scope, duplicate history entries and deep/oversized responses fail closed
+ok 9 - QA-RUI09 page cursor, scope, duplicate history entries and deep/oversized responses fail closed
+  ---
+  duration_ms: 433.018125
+  type: 'test'
+  ...
+# Subtest: QA-RUI10 summary refuses readiness forged from analysis output, current evidence drift or approval metadata
+ok 10 - QA-RUI10 summary refuses readiness forged from analysis output, current evidence drift or approval metadata
+  ---
+  duration_ms: 450.974208
+  type: 'test'
+  ...
+# Subtest: QA-RUI11 detail wire rejects substituted hashes, missing pins, role confusion and false verified tests
+ok 11 - QA-RUI11 detail wire rejects substituted hashes, missing pins, role confusion and false verified tests
+  ---
+  duration_ms: 440.008167
+  type: 'test'
+  ...
+# Subtest: QA-RUI12 paged Agent history retains immutable versions and current evidence drift cannot become readiness
+not ok 12 - QA-RUI12 paged Agent history retains immutable versions and current evidence drift cannot become readiness
+  ---
+  duration_ms: 607.613333
+  type: 'test'
+  location: '/Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-reports-ui.test.ts:108:1'
+  failureType: 'testCodeFailure'
+  error: 'no such column: s.agent_id'
+  code: 'ERR_SQLITE_ERROR'
+  stack: |-
+    file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:239:34
+    #transaction (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:405:27)
+    SQLiteExecutionJournal.reports [as tx] (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/index.js:379:117)
+    AgentReportRepository.lock (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:103:21)
+    AgentReportRepository.listAgent (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/agent-reports.js:238:21)
+    StudioReportsService.read (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/studio/dist/reports-service.js:22:120)
+    TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/qa-reports-ui.test.ts:110:40)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: QA-RUI13 IPC accepts only its main document and bounds raw wire; unavailable host returns fixed failure
+ok 13 - QA-RUI13 IPC accepts only its main document and bounds raw wire; unavailable host returns fixed failure
+  ---
+  duration_ms: 0.357
+  type: 'test'
+  ...
+# Subtest: QA-RUI14 report UI is unavailable on a legacy journal without implicitly opening schema29
+ok 14 - QA-RUI14 report UI is unavailable on a legacy journal without implicitly opening schema29
+  ---
+  duration_ms: 593.715167
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 12
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5527.079708

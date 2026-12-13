@@ -1,0 +1,41 @@
+✔ actual three-role E2E pins chosen skills, gates reject/readback and persists reports without auto launch (743.709541ms)
+✔ actual four-role E2E pins chosen skills, gates reject/readback and persists reports without auto launch (806.783667ms)
+✔ actual QA fail→Dev fix→QA retest uses UI readback receipts and retains failed report history (842.046208ms)
+✔ third actual QA failure pauses owner and never rotates Agent or automatically launches another worker (966.9985ms)
+✔ lost create/accept acknowledgements survive journal restart with no repeated readback (520.538417ms)
+✖ actual team source quota pauses before handoff without account rotation or a second Agent (443.30325ms)
+✖ actual team source cancelled pauses before handoff without account rotation or a second Agent (424.9155ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4831.328417
+
+✖ failing tests:
+
+test at tests/team-ui.test.ts:19:54
+✖ actual team source quota pauses before handoff without account rotation or a second Agent (443.30325ms)
+  Error: database is not open
+      at #get (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/registry.js:21:30)
+      at StudioRegistry.getAgent (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/registry.js:89:51)
+      at StudioRegistry.selection (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/registry.js:283:28)
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/team-ui.test.ts:19:392)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'ERR_INVALID_STATE'
+  }
+
+test at tests/team-ui.test.ts:19:54
+✖ actual team source cancelled pauses before handoff without account rotation or a second Agent (424.9155ms)
+  Error: database is not open
+      at #get (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/registry.js:21:30)
+      at StudioRegistry.getAgent (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/registry.js:89:51)
+      at StudioRegistry.selection (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/packages/database/dist/registry.js:283:28)
+      at TestContext.<anonymous> (file:///Users/trongluu/Work/Agent-Studio-Starter-Kit/tests/team-ui.test.ts:19:392)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'ERR_INVALID_STATE'
+  }
