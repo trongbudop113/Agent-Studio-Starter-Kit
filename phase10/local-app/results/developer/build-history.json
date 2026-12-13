@@ -1,0 +1,34 @@
+{
+  "icon": {
+    "firstRender": "BLOCKED: ESM top-level app.whenReady wait; explicitly terminated own process",
+    "fixedRender": "PASS: callback scheduling +15s deadline",
+    "firstIconutil": "FAIL: sandbox InvalidIconset with ten valid PNG sizes",
+    "iconutilLocal": "PASS: same iconset outside sandbox"
+  },
+  "builds": [
+    {
+      "id": "a",
+      "status": "FAIL",
+      "reason": "ICNS not yet created",
+      "installed": false
+    },
+    {
+      "id": "b",
+      "status": "SUPERSEDED",
+      "reason": "intermediate local entry",
+      "installed": false
+    },
+    {
+      "id": "c",
+      "status": "SUPERSEDED",
+      "reason": "output guard amendment",
+      "installed": false
+    },
+    {
+      "id": "d",
+      "status": "PASS",
+      "digest": "0552b15e1910efe07923390e0bfabf98130b2b169fc0463684d4749c7c001d34",
+      "installed": true
+    }
+  ]
+}

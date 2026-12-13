@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "checks": [
+    "sandbox preload rejects authority and write/read confusion",
+    "four role UI uses actual approved Agent, account, policy and required skills",
+    "native cancellation saves nothing and duplicate clicks single-flight",
+    "lost reply retries same request without duplicate save or confirmation",
+    "refresh and reopen recover exact durable composition without binding changes",
+    "stale account change during native confirmation cannot overwrite configuration",
+    "compact English UI shares warm master, keyboard focus and no horizontal overflow",
+    "catalog failure clears stale membership and honest empty state after recovery"
+  ],
+  "electron": "45.6.1",
+  "scope": "Actual Electron/UI/preload/main/service/SQLite with synthetic approved host; no real authentication/provider execution.",
+  "ackClock": {
+    "deadline": 120000,
+    "testDeadline": 200
+  }
+}

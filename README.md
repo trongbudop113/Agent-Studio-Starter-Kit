@@ -2,6 +2,10 @@
 
 ## Trạng thái hiện tại — 2026-12-13
 
+**App local macOSarm64: Agent Studio0.10.0**, đã cài tại `/Applications/Agent Studio.app` theo yêu cầu owner; [cách mở và giới hạn](phase10/local-app/README.md), [local packaging/QA](phase10/local-app/REPORT.md). Icon riêng, ASAR/fuses/adhoc; release vẫn BLOCKED/nativeOFF/mergeOFF.
+
+**Phase10 ACTIVE — UI cấu hình đội Agent**, owner kích hoạt2026-12-13: [plan](phase10/PLAN.md), [status](phase10/STATUS.md). UI configuration LOCAL_QA_COMPLETE: QA độc lập1.197Node+13focused/38ElectronPASS; [report](phase10/REPORT.md), [QA](phase10/QA-REPORT.md). Chưa đóng cảPhase10. Release BLOCKED/nativeOFF/mergeOFF; chưa real-provider hoặc managed enablement.
+
 **Phase9 COMPLETE_LOCAL_VERIFIED_OWNER_APPROVED.** Owner đã duyệt kết quả local và đóng Phase9; [báo cáo đóng phase](phase9/closing/REPORT.md), [QA và acceptance](phase9/completion/COVERAGE-MAP.md). Source/role/Designer/handoff/report/importer đã hoàn thiện trong local/configured-host scope. Release **BLOCKED**, native provider execution **OFF**, merge **OFF**. RealFlutter/device/API/DB **NOT_RUN** vì chưa có project test; không tự mở Phase10/production/managed rollout.
 
 Các trạng thái ACTIVE/IN_PROGRESS/chưa có UI ở phần dưới là nhật ký lịch sử từng mốc, đã được closure này thay thế; không phải trạng thái hiện tại. Các giới hạn runtime/provider/OS vẫn giữ nguyên theo báo cáo.

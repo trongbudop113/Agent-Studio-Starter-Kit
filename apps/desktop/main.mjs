@@ -1,3 +1,4 @@
+import {TeamConfigurationStore} from '@agent-studio/studio/team-configuration-service';
 import {openSourceDesktopState} from '@agent-studio/studio/source-import-service';
 import {openSoloDesktopState} from '@agent-studio/studio/solo-service';
 import {configureGitDescriptorReview} from '@agent-studio/studio/git-reader';
@@ -17,7 +18,8 @@ const {journal,host:soloHost}=sourceState?{journal:sourceState.journal,host:unde
 const projectHost=configureStudioProject(journal,projectId,{approvedRoots:process.env.APP_STUDIO_ALLOWED_ROOTS,registration:process.env.APP_STUDIO_PROJECT_REGISTRATION});
 const gitReviewReader=configureGitDescriptorReview(projectHost,projectId,process.env.APP_STUDIO_GIT_BASE_COMMIT,process.env.APP_STUDIO_GIT_WORKTREE_ID);
 const sourceImporter=sourceState?.bind?.(projectId,projectHost);
-await createStudioWindow({journal,projectId,projectHost,gitReviewReader,soloHost,sourceHost:sourceImporter,sourceImporter});
+const teamConfigurationStore=new TeamConfigurationStore(join(stateDirectory,'team-configuration.sqlite'));
+await createStudioWindow({teamConfigurationStore,journal,projectId,projectHost,gitReviewReader,soloHost,sourceHost:sourceImporter,sourceImporter});
 app.on('window-all-closed',()=>app.quit());
-app.on('will-quit',()=>journal.close());
+app.on('will-quit',()=>{teamConfigurationStore.close();journal.close();});
 }).catch(()=>{console.error('DESKTOP_START_FAILED');app.exit(1);});

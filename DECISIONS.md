@@ -297,3 +297,20 @@ Independent reviewer phase93_qa chốt R01–R08 backendPASS. Developer/independ
 - Scope: local/configured-host QA đã bàn giao, gồm staged4UI amendments có provenance. Không realFlutter/provider/OS/managed/production certification; owner chưa có Flutter project, realSDK/device/API/DB NOT_RUN.
 - Git: commit source/tests/docs/redacted evidence trên codex/phase-9-team-quality, push origin cùng nhánh; exclude transient browser/GPU state và repeated scratch CLI output. Không merge main/deploy/release hoặc truy cập/log token.
 - Gates: release BLOCKED; native provider execution OFF; merge OFF. Không Phase10. [Closure](phase9/closing/REPORT.md).
+
+
+## ADR-038 — Owner kích hoạt Phase10 UI cấu hình đội
+
+- Date:2026-12-13 (Asia/Saigon). Owner: “Bắt đầu Phase 10: hoàn thiện UI cấu hình đội Agent, nối project, role, skill, policy và tài khoản rồi kiểm thử QA độc lập.”
+- Decision: UI warm VI/EN, project-scoped composition từ existing approved registry/policies; native-confirmed versioned metadata save với CAS/idempotency, fixed IPC/document fences. Store SQLite riêng không migrate execution journal; config không credential/auth/permission/binding authority.
+- Integration: saved config giới hạn existing main-approved task drafts theo exact Agent/role/account/policy/task-skill selection và pin config revision/hash vào fresh context; thiếu TeamUiHost/context/readback vẫn UNAVAILABLE. Không fabricate ready accounts, tự approve skill/policy, rotate account hoặc biến UI thành host authority.
+- Plan: [Phase10](phase10/PLAN.md). Independent QA/checkpoint trước scoped sign-off. Đây là owner-authorized implementation; không suy tất cả hạng mục đề xuất Phase10 hoặc production qualification được duyệt.
+- Gates: releaseBLOCKED/nativeOFF/mergeOFF; không realauth/install/billing/sign/deploy/managed rollout/merge. Giữ nguyên ADR001–037 và immutable Phase9 evidence; không tự chuyển phase tiếp theo.
+
+
+## ADR-039 — Owner yêu cầu bản .app local Phase10, branding và Applications
+
+- Date:2026-12-13 (Asia/Saigon). Owner: “Đóng gói bản .app local chứa Phase 10 để tôi mở trong Applications. tạo icon, và tên ứng dụng”.
+- Decision: Agent Studio0.10.0/macOSarm64, vector iconA+4nodes theo warm baseline; optional local packaging variant, dedicated data/profile, standalone ASAR/fuse/current-source/SBOM verification và local adhoc theo quyền đã duyệt. Không thay main/IPC/admission, không packaged-dev flag hoặc fakehost/accounts.
+- Delivery: QA độc lập trước/sau copy vào /Applications/Agent Studio.app, exact inventory/signature và exclusive no-overwrite rename. Existing private candidate root guards giữ nguyên; system destination chỉ được installer scoped riêng xử lý. Không đọc/migrate userdata cũ hoặc tự launch session mặc định; QA chỉ private fixtures.
+- Release BLOCKED/nativeOFF/mergeOFF. Adhoc không DeveloperID/notarization; không install dependencies/login/APIbilling/Keychain/upload/release/merge. Cài local được owner yêu cầu, không suy thành phát hành hoặc wholePhase10 close. Reports/checkpoint tại phase10/local-app/; Phase9 và Phase10 UI evidence cũ giữ nguyên.

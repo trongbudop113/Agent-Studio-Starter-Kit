@@ -145,7 +145,8 @@ def inventory(root):
   else:raise ValueError('PACKAGE_LINK_CYCLE')
  return dict(sorted(rows.items()))
 def write_new(path,value):Path(path).write_bytes(canonical(value));os.chmod(path,0o600)
-def build(output,ver):
+def build(output,ver,variant='standard'):
+ if variant not in ['standard','local-phase10']:raise ValueError('PACKAGE_VARIANT_INVALID')
  version(ver);write_scope(output)
  if sys.platform!='darwin' or os.uname().machine!='arm64':raise ValueError('PACKAGE_PLATFORM_UNSUPPORTED')
  out=safe_root(output,True);app=out/'Agent Studio.app'
@@ -156,7 +157,7 @@ def build(output,ver):
   payload=app/'Contents/Resources/app'
   if payload.exists():raise ValueError('PACKAGE_VENDOR_APP_CONFLICT')
   payload.mkdir(mode=0o755)
-  subprocess.run([shutil.which('node'),'scripts/build-package-payload.mjs',str(payload),ver],cwd=ROOT,check=True,timeout=60)
+  subprocess.run([shutil.which('node'),'scripts/build-package-payload.mjs',str(payload),ver,variant],cwd=ROOT,check=True,timeout=60)
   own=inventory(payload);files={p:{'mode':r['mode'],'size':r['size'],'sha256':r['sha256']} for p,r in own.items() if r['kind']=='file'}
   if any(r['kind']=='link' for r in own.values()):raise ValueError('PACKAGE_PAYLOAD_LINK')
   content={'schemaVersion':1,'version':ver,'files':files};raw=canonical(content);(payload/'content-manifest.json').write_bytes(raw);payload_digest=sha(raw)
