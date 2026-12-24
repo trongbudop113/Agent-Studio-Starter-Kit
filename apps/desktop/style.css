@@ -62,3 +62,18 @@ section.team-panel{border:1px solid var(--border);border-radius:8px;padding:16px
 ::selection{background:var(--warning-soft);color:var(--text)}input,select,textarea{accent-color:var(--accent)}a{color:var(--accent)}.team-resolution{border-top:1px solid var(--border);margin-top:16px;padding-top:16px}.team-resolution-note{color:var(--warning)}
 
 button:hover{background:var(--accent-soft);border-color:var(--accent)}button.nav.active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}input,select,textarea,button{border-color:var(--border-strong)}.mark{background:var(--accent);color:var(--surface)}
+
+.personal{max-width:820px;margin:auto;line-height:1.55;font-size:14px}
+.personal section{margin:16px 0;padding:20px 22px;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+.personal h2{font-size:17px;margin:0 0 12px}
+.personal p{color:var(--muted);font-size:13px}
+.personal [role=status]:not(:empty){position:sticky;top:8px;z-index:1;background:var(--accent-soft);padding:12px;border-radius:8px}
+.personal .live-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0}
+.live-row>:first-child{margin-right:auto;overflow-wrap:anywhere}
+.personal textarea,.personal select{font:inherit;color:inherit;background:var(--canvas);border:1px solid var(--border);padding:10px;border-radius:7px;max-width:100%}
+.personal textarea{resize:vertical;display:block;width:100%;margin:6px 0 14px}
+.personal button{padding:9px 14px;border:1px solid var(--border);border-radius:7px}
+.personal .live-primary:not(:disabled){background:#514029;color:white}
+.personal summary{cursor:pointer;padding:10px 0}
+.personal pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+.shell:has(.personal) aside .nav{margin-top:3px;padding:9px}

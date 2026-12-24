@@ -54,7 +54,7 @@ import {fileURLToPath} from 'node:url';
 import {randomUUID} from 'node:crypto';
 import {StudioReadService,STUDIO_READ_CHANNEL} from '@agent-studio/studio';
 import {ASSETS,CSP,DOCUMENT_URL,assetPath,createReadHandler,fenceSession} from './policy.mjs';
-export async function createStudioWindow({journal,projectId,projectHost,gitReviewReader,show=true,projectDialogs=dialog,operatorHost,reviewHost,registryHost,ruleHost,workflowHost,soloHost,soloOperationHost,teamHost,sourceHost,sourceImporter,teamConfigurationStore}){
+export async function createStudioWindow({live,journal,projectId,projectHost,gitReviewReader,show=true,projectDialogs=dialog,operatorHost,reviewHost,registryHost,ruleHost,workflowHost,soloHost,soloOperationHost,teamHost,sourceHost,sourceImporter,teamConfigurationStore}){
  const completionService=projectHost?new StudioCompletionService(journal,projectId,projectHost,workflowHost):undefined;
  const ruleService=projectHost?new StudioRuleLifecycleService(journal,projectId,projectHost,ruleHost):undefined;
  const registryService=projectHost?new StudioRegistryService(journal,projectId,projectHost,registryHost):undefined;
@@ -74,7 +74,7 @@ export async function createStudioWindow({journal,projectId,projectHost,gitRevie
   return new Response(asset.body,{headers:{'content-type':asset.type,'content-security-policy':CSP,'x-content-type-options':'nosniff','cache-control':'no-store'}});
  });
  const window=new BrowserWindow({width:1100,height:760,minWidth:760,minHeight:540,show,title:'Agent Studio',backgroundColor:'#f5f0e3',autoHideMenuBar:true,
-  webPreferences:{session:privateSession,preload:fileURLToPath(new URL('./dist/preload.cjs',import.meta.url)),additionalArguments:['--studio-project-id='+projectId,...(sourceImporter?['--studio-source-import-enabled=1']:[]),...(sourceHost&&journal.sourceBundles&&projectHost?['--studio-sources-enabled=1']:[]),...(soloHost?['--studio-solo-enabled=1']:[])],sandbox:true,contextIsolation:true,nodeIntegration:false,nodeIntegrationInWorker:false,nodeIntegrationInSubFrames:false,webSecurity:true,allowRunningInsecureContent:false,webviewTag:false,navigateOnDragDrop:false,devTools:false}});
+  webPreferences:{session:privateSession,preload:fileURLToPath(new URL('./dist/preload.cjs',import.meta.url)),additionalArguments:[...(live?['--studio-live=1']:[]),'--studio-project-id='+projectId,...(sourceImporter?['--studio-source-import-enabled=1']:[]),...(sourceHost&&journal.sourceBundles&&projectHost?['--studio-sources-enabled=1']:[]),...(soloHost?['--studio-solo-enabled=1']:[])],sandbox:true,contextIsolation:true,nodeIntegration:false,nodeIntegrationInWorker:false,nodeIntegrationInSubFrames:false,webSecurity:true,allowRunningInsecureContent:false,webviewTag:false,navigateOnDragDrop:false,devTools:false}});
  window.webContents.setWindowOpenHandler(()=>({action:'deny'}));
  for(const eventName of ['will-navigate','will-frame-navigate','will-redirect','will-attach-webview'])window.webContents.on(eventName,event=>event.preventDefault());
  ipcMain.handle(REPORTS_READ,createReportsReadHandler(window,{service:projectHost?new StudioReportsService(journal,projectId,projectHost):undefined}));
@@ -106,6 +106,7 @@ export async function createStudioWindow({journal,projectId,projectHost,gitRevie
  ipcMain.handle(STUDIO_CREATE_TASK_CHANNEL,createTaskCreationHandler(window,{service:projectHost?new StudioTaskService(journal,projectId,projectHost):undefined,dialogs:projectDialogs}));
  ipcMain.handle(STUDIO_REGISTER_PROJECT_CHANNEL,createProjectRegistrationHandler(window,{projectId,host:projectHost,dialogs:projectDialogs}));
  window.once('closed',()=>{ipcMain.removeHandler(CONFIG_READ);ipcMain.removeHandler(CONFIG_WRITE);ipcMain.removeHandler(SOURCE_IMPORT);ipcMain.removeHandler(SOURCE_READ);ipcMain.removeHandler(SOURCE_WRITE);ipcMain.removeHandler(TEAM_READ);ipcMain.removeHandler(TEAM_WRITE);ipcMain.removeHandler(REPORTS_READ);ipcMain.removeHandler(AGENT_PROGRESS);ipcMain.removeHandler(SOLO_OPERATION);ipcMain.removeHandler(OFFICE_READ);ipcMain.removeHandler(SOLO_READ);ipcMain.removeHandler(SOLO_CREATE);ipcMain.removeHandler(COMPLETION_READ);ipcMain.removeHandler(WORKFLOW_VALIDATE);ipcMain.removeHandler(WORKFLOW_PUBLISH);ipcMain.removeHandler(RULE_LIFECYCLE_READ);ipcMain.removeHandler(RULE_LIFECYCLE_WRITE);ipcMain.removeHandler(RULES_READ_CHANNEL);ipcMain.removeHandler(ACCOUNTS_READ_CHANNEL);ipcMain.removeHandler(REGISTRY_READ_CHANNEL);ipcMain.removeHandler(REGISTRY_WRITE_CHANNEL);ipcMain.removeHandler(STUDIO_WORKTREE_CHANNEL);ipcMain.removeHandler(STUDIO_REVIEW_CHANNEL);ipcMain.removeHandler(STUDIO_READ_CHANNEL);ipcMain.removeHandler(STUDIO_RECONCILE_CHANNEL);ipcMain.removeHandler(STUDIO_REGISTER_PROJECT_CHANNEL);ipcMain.removeHandler(STUDIO_CREATE_TASK_CHANNEL);privateSession.protocol.unhandle('studio-app');});
+ live?.attach(window);
  await window.loadURL(DOCUMENT_URL);
  return window;
 }

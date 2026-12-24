@@ -5,7 +5,8 @@ import type {RpcConnection,Notification,CodexFailure} from './transport.js';
 import type {CodexFactory} from './factory.js';
 export {CodexError,StdioAppServer,initialize} from './transport.js';
 export type {RpcConnection,StdioLaunch,Notification} from './transport.js';
-export {ManagedCodexFactory} from './factory.js';
+import {ManagedCodexFactory} from './factory.js';
+export {ManagedCodexFactory};
 export type {CodexFactory,CodexProfile,CodexConnection,ManagedCodexOptions} from './factory.js';
 
 type Run={controller:AbortController;client?:RpcConnection;thread?:string;turn?:string;started:boolean;interrupt?:Promise<void>};
@@ -48,7 +49,7 @@ export class CodexAdapter implements ProviderAdapter {
   capabilities():Capabilities{
     const protocol=this.#options.factory.protocol;
     return Object.freeze({streaming:protocol.streaming,cancel:protocol.cancel,nativeResume:protocol.nativeResume,
-      usage:false,structuredOutput:false,sandbox:null,authModes:Object.freeze(['official-login'] as const)});
+      usage:false,structuredOutput:false,sandbox:this.#options.factory instanceof ManagedCodexFactory && this.#options.factory.sandboxVerified?true:null,authModes:Object.freeze(['official-login'] as const)});
   }
   async #open(profile:ProfileReference){
     if(profile?.providerId!=='codex'||!validId(profile.id))throw new CodexError('INVALID_PROFILE');

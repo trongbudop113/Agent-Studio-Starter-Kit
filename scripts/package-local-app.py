@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parent.parent
 spec=importlib.util.spec_from_file_location('hardened',ROOT/'scripts/prepare-hardened-package.py')
 h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h);p=h.p
 
-def build(output,version='0.10.0'):
+def build(output,version='0.10.2'):
  out=p.write_scope(output)
  if not str(out).startswith('/private/tmp/agent-studio-') or out.exists():raise ValueError('LOCAL_APP_OUTPUT_SCOPE')
  out=p.safe_root(out,True)
@@ -22,7 +22,7 @@ def build(output,version='0.10.0'):
  prepared=h.prepare(str(out/'base'),digest,str(out/'prepared'))
  final=h.harden(prepared['root'],prepared['packageDigest'],str(out/'hardened'))
  manifest=json.loads((Path(final['root'])/'candidate-manifest.json').read_bytes())
- result={**final,'name':'Agent Studio','phase':10,'iconSha256':p.sha(icon.read_bytes()),'localDataDirectoryName':'Agent Studio Local Phase 10','bootstrap':'standalone-unmanaged','releaseStatus':'BLOCKED','nativeEnabled':False,'mergeEnabled':False,'brandingSource':'apps/desktop/assets/agent-studio.svg','sourceSnapshotFiles':len(manifest['sourceSnapshot'])}
+ result={**final,'name':'Agent Studio','phase':10,'personalCodex':'interactive-readonly','iconSha256':p.sha(icon.read_bytes()),'localDataDirectoryName':'Agent Studio Local Phase 10','bootstrap':'standalone-unmanaged','releaseStatus':'BLOCKED','nativeEnabled':False,'mergeEnabled':False,'brandingSource':'apps/desktop/assets/agent-studio.svg','sourceSnapshotFiles':len(manifest['sourceSnapshot'])}
  p.write_new(out/'build-result.json',result)
  return result
 

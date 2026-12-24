@@ -13,6 +13,7 @@ export function TeamConfigurationView(){
  function add(){const role=catalog.roles.find(r=>!members.some(m=>m.roleId===r.id));if(role)edit([...members,{roleId:role.id,agentId:'',accountId:'',policyHash:'',skillIds:[]}]);}
  const blockerLabels={'NATIVE_DISABLED':'Native đang tắt.','HOST_TASK_CONTEXT_REQUIRED':'Cần context theo task và host đã duyệt trước khi thực thi.','ACCOUNT_NOT_VERIFIED':'Tài khoản chưa được xác minh.','ACCOUNT_BINDING_REQUIRED':'Cần binding được duyệt riêng trước khi thực thi.'};
  return <div className="completion-view"><header><h1>{t('Cấu hình đội Agent')}</h1><button className="team-config-refresh" disabled={busy||!!unknown} onClick={load}>{t('Làm mới')}</button></header><section className="team-panel team-configuration" aria-busy={busy}>
+ {window.personal&&<p className="notice">Đây là cấu hình đội theo policy đã duyệt. Để đăng nhập và giao việc từng lượt, mở Giao việc trực tiếp.</p>}
  <p>{t('Cấu hình chỉ lưu lựa chọn cho project. Không đăng nhập, đổi binding hoặc tự chạy Agent.')}</p><p>{t('Native tắt · Merge tắt · Release bị chặn')}</p>
  <div role="status" aria-live="polite">{busy&&<p>{t('Đang kiểm tra cấu hình…')}</p>}{message&&<p className="team-config-message">{t(message)}</p>}{stale&&<p>{t('Dữ liệu đã cũ. Làm mới trước khi xác nhận.')}</p>}</div>
  {unknown&&<button className="team-config-retry" disabled={busy} onClick={()=>save(unknown)}>{t('Thử lại cùng yêu cầu')}</button>}
