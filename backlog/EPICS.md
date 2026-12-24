@@ -14,3 +14,5 @@ E10 mở rộng theo ADR022: Designer on-demand, đọc project/system/design co
 
 ### E10 — Bổ sung Flutter/mobile và multi-source
 Owner ưu tiên Flutter QC/Dev +optionalBE/DB. Skill profiles và source bundle context/admission được triển khai mốc9.7; importer UI/real project/device validation là phần tiếp theo, không đổi release/native/merge gates.
+
+- E11: Phase10 — UI cấu hình đội Agent và project/role/skill/policy/account metadata integration; ACTIVE theo ADR038. QA độc lập; releaseBLOCKED/nativeOFF/mergeOFF.

@@ -12,6 +12,16 @@ CREATE TABLE task_skill_selections(run_id TEXT NOT NULL REFERENCES task_skill_ru
 export function verifyTaskSkillSchema(db:DatabaseSync){const norm=(s:string)=>s.trim().replace(/;$/,'').replace(/\s+/g,' ').toLowerCase();for(const sql of TASK_SKILL_DDL.match(/CREATE TABLE [^;]+;|CREATE TRIGGER [\s\S]+?END;/g)??[]){const m=/^CREATE (TABLE|TRIGGER) (\w+)/.exec(sql)!;const r=db.prepare('SELECT type,sql FROM sqlite_master WHERE name=?').get(m[2]!);if(!r||r['type']!==m[1]!.toLowerCase()||typeof r['sql']!=='string'||norm(r['sql'])!==norm(sql))throw Error('TASK_SKILL_SCHEMA_CORRUPT');}}
 function parsed(v:unknown,max=196608):unknown{if(typeof v!=='string'||Buffer.byteLength(v)>max)throw Error('TASK_SKILL_STORED_LIMIT');return JSON.parse(v);}
 export class TaskSkillRepository {
+ /** Bounded metadata for project composition; no instructions, authority, or task enrollment. */
+ configurationPolicies(projectId:string){
+  taskId(projectId);
+  const rows=this.db.prepare("SELECT hash FROM task_skill_policies p WHERE json_extract(body_json,'$.value.projectId')=? AND version=(SELECT MAX(version) FROM task_skill_policies WHERE id=p.id) ORDER BY id LIMIT 129").all(projectId);
+  if(rows.length>128)throw Error('TEAM_CONFIGURATION_LIMIT');
+  return taskFreeze(rows.map(row=>this.policy(String(row['hash']))).filter(p=>p.value.projectId===projectId).map(p=>{
+   const {profile}=this.profile(p.value);
+   return {id:p.value.id,version:p.value.version,hash:p.hash,roleId:p.value.roleId,purpose:p.value.purpose,profileVersion:p.value.profileVersion,profileHash:p.value.profileHash,catalogHash:p.value.catalogHash,maxSelected:p.value.maxSelected,skills:p.value.candidates.map(c=>{const s=profile.profile.skills.find(s=>s.skillId===c.skillId)!;return {id:s.skillId,version:s.version,hash:s.hash,mandatory:c.mandatory};})};
+  }));
+ }
  private readonly skills:SkillRepository;
  constructor(private readonly db:DatabaseSync,private readonly tx:<T>(f:()=>T)=>T,skillAuthority:SkillAuthority|undefined,private readonly workflows:WorkflowRepository,private readonly memory:MemoryRepository,private readonly rules:RuleRepository,private readonly evaluations:EvaluationRepository,private readonly authority?:TaskSkillAuthority,private readonly reader?:TaskContextReader,private readonly bundleContexts=false){this.skills=new SkillRepository(db,f=>db.isTransaction?f():tx(f),memory,id=>workflows.get(id),id=>workflows.step(id),skillAuthority);}
  private assertNoDeclaration(runId:string){const r=this.db.prepare('SELECT body_json FROM skill_runs WHERE run_id=?').get(runId);if(r&&Object.hasOwn(parsed(r['body_json']) as object,'taskSelectionHash'))throw Error('TASK_SKILL_DECLARATION_MISSING');}

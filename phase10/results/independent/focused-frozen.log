@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: Q10-01 current catalog exposes only safe metadata and scoped approved policy references
+ok 1 - Q10-01 current catalog exposes only safe metadata and scoped approved policy references
+  ---
+  duration_ms: 1240.774875
+  type: 'test'
+  ...
+# Subtest: Q10-02 save is durable and idempotent while altered operation payload conflicts
+ok 2 - Q10-02 save is durable and idempotent while altered operation payload conflicts
+  ---
+  duration_ms: 1247.200083
+  type: 'test'
+  ...
+# Subtest: Q10-03 incomplete team, cross-role Agent and unapproved skill fail without persistence
+ok 3 - Q10-03 incomplete team, cross-role Agent and unapproved skill fail without persistence
+  ---
+  duration_ms: 1278.198292
+  type: 'test'
+  ...
+# Subtest: Q10-04 account change and project replacement during confirmation invalidate plan
+ok 4 - Q10-04 account change and project replacement during confirmation invalidate plan
+  ---
+  duration_ms: 1120.224208
+  type: 'test'
+  ...
+# Subtest: Q10-05 revision CAS and final guard prevent concurrent/stale or aborted save
+ok 5 - Q10-05 revision CAS and final guard prevent concurrent/stale or aborted save
+  ---
+  duration_ms: 1152.4375
+  type: 'test'
+  ...
+# Subtest: Q10-06 strict requests reject forged authority, duplicate identities and accessor side effects
+ok 6 - Q10-06 strict requests reject forged authority, duplicate identities and accessor side effects
+  ---
+  duration_ms: 0.208708
+  type: 'test'
+  ...
+# Subtest: Q10-07 preload validates response correlation and refuses forged enablement
+ok 7 - Q10-07 preload validates response correlation and refuses forged enablement
+  ---
+  duration_ms: 1161.957167
+  type: 'test'
+  ...
+# Subtest: Q10-08 main rejects wrong frames/cancel/busy/navigation and exact retry avoids second confirmation
+ok 8 - Q10-08 main rejects wrong frames/cancel/busy/navigation and exact retry avoids second confirmation
+  ---
+  duration_ms: 1226.631625
+  type: 'test'
+  ...
+# Subtest: Q10-09 trusted task host consumes exact saved composition and invalidates stale configuration
+ok 9 - Q10-09 trusted task host consumes exact saved composition and invalidates stale configuration
+  ---
+  duration_ms: 1228.373583
+  type: 'test'
+  ...
+# Subtest: Q10-10 foreign policy volume does not alter current project configuration catalog
+ok 10 - Q10-10 foreign policy volume does not alter current project configuration catalog
+  ---
+  duration_ms: 3033.222708
+  type: 'test'
+  ...
+# Subtest: Q10-11 four-role configuration keeps optional Designer and task context immutable
+ok 11 - Q10-11 four-role configuration keeps optional Designer and task context immutable
+  ---
+  duration_ms: 1328.186584
+  type: 'test'
+  ...
+# Subtest: Q10-12 unbound/signed-out account remains a declared blocker and never creates binding or task
+ok 12 - Q10-12 unbound/signed-out account remains a declared blocker and never creates binding or task
+  ---
+  duration_ms: 1137.850167
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15297.101375

@@ -1,8 +1,9 @@
 // Build only allowlisted code/assets. No auth/state/tests/node_modules tree copied.
 import {build} from 'esbuild';import {mkdirSync,readFileSync,writeFileSync,copyFileSync,chmodSync,lstatSync} from 'node:fs';import {resolve,join} from 'node:path';import {createHash} from 'node:crypto';
+const variant=process.argv[4]??'standard';if(!['standard','local-phase10'].includes(variant))throw Error('PACKAGE_VARIANT_INVALID');
 const out=resolve(process.argv[2]),version=process.argv[3];if(!/^\d+\.\d+\.\d+$/.test(version??''))throw Error('PACKAGE_VERSION_INVALID');mkdirSync(join(out,'dist'),{recursive:true,mode:0o755});mkdirSync(join(out,'native'),{mode:0o755});
 const common={bundle:true,metafile:true,logLevel:'silent',legalComments:'external',absWorkingDir:process.cwd()};
-const main=await build({...common,entryPoints:['apps/desktop/main.mjs'],outfile:join(out,'main.mjs'),platform:'node',format:'esm',target:'node24',external:['electron']});
+const main=await build({...common,define:{STUDIO_PERSONAL_BUILD:JSON.stringify(variant==='local-phase10')},entryPoints:[variant==='local-phase10'?'apps/desktop/local-main.mjs':'apps/desktop/main.mjs'],outfile:join(out,'main.mjs'),platform:'node',format:'esm',target:'node24',external:['electron']});
 const renderer=await build({...common,entryPoints:['apps/desktop/renderer.jsx'],outfile:join(out,'dist/renderer.js'),platform:'browser',format:'iife',minify:true,define:{'process.env.NODE_ENV':'"production"'}});
 if(Object.keys(renderer.metafile.inputs).some(p=>p.startsWith('packages/')))throw Error('PACKAGE_RENDERER_PRIVILEGE');
 const preload=await build({...common,entryPoints:['apps/desktop/preload.mjs'],outfile:join(out,'dist/preload.cjs'),platform:'browser',format:'cjs',minify:true,external:['electron']});

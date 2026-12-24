@@ -39,13 +39,13 @@ export function verifySkillSchema(db:DatabaseSync):void{
 export class SkillRepository {
  constructor(private readonly db:DatabaseSync,private readonly tx:<T>(f:()=>T)=>T,private readonly memory:MemoryRepository,private readonly getRun:(id:string)=>WorkflowRun,private readonly getStep:(id:string)=>WorkflowStep,private readonly authorize?:SkillAuthority,private readonly taskContext?:(pin:SkillPin)=>unknown){}
  /** Approved current role profile plus exact project execution pins, not skill instruction text. */
- agentSummary(projectId:string,agentId:string){if(!validId(projectId)||!validId(agentId))throw Error('SKILL_SCOPE_INVALID');return this.tx(()=>{
+ agentSummary(projectId:string,agentId:string){if(!validId(projectId)||!validId(agentId))throw Error('SKILL_SCOPE_INVALID');const read=()=>{
  const agent=this.db.prepare('SELECT role_id FROM studio_agents WHERE id=?').get(agentId);if(!agent)throw Error('SKILL_AGENT_NOT_FOUND');const roleId=String(agent['role_id']),version=this.latest('skill_profiles','role_id',roleId),p=version?this.profile(roleId,version):undefined;
  const refs=p?.profile.skills.map(s=>({id:s.skillId,version:s.version,hash:s.hash}))??[];
  const rows=this.db.prepare('SELECT x.execution_id FROM execution_skills x JOIN executions e ON e.execution_id=x.execution_id WHERE e.project_id=? AND e.agent_id=? ORDER BY e.rowid DESC LIMIT 51').all(projectId,agentId);
  const history=rows.slice(0,50).map(r=>{const pin=this.execution(String(r['execution_id']))!;if(pin.context.projectId!==projectId||pin.context.agentId!==agentId)throw Error('SKILL_HISTORY_SCOPE');return {executionId:String(r['execution_id']),roleId:pin.context.roleId,pinHash:pin.hash,skills:pin.selected.map(s=>({id:s.skillId,version:s.version,hash:s.hash}))};});
  return freeze({roleId,profileVersion:version||null,profileHash:p?.hash??null,skills:refs,history,limited:rows.length>50});
- });}
+ };return this.db.isTransaction?read():this.tx(read);}
  private approval(plan:SkillMutation):string{if(!this.authorize)throw Error('SKILL_AUTHORITY_UNAVAILABLE');const result=this.authorize(Object.freeze({...plan}));if(types.isPromise(result)){void result.catch(()=>{});throw Error('SKILL_AUTHORITY_REJECTED');}fields(result,['approvalRef']);if(!validId(result['approvalRef']))throw Error('SKILL_AUTHORITY_REJECTED');return result['approvalRef'];}
  private latest(table:'skill_catalogs'|'skill_profiles',column:'id'|'role_id',id:string):number{return Number(this.db.prepare(`SELECT MAX(version) AS v FROM ${table} WHERE ${column}=?`).get(id)?.['v']??0);}
  /** Atomically publish an approved catalog and multiple role profile upgrades. No run pins are rewritten. */

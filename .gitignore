@@ -70,3 +70,9 @@ phase9/**/results/**/normalization-profile/
 phase1/results/qa-codex-live-review/synthetic-cancel-tool-*.json
 phase1/results/qa-codex-live-review/synthetic-missing-session-*.json
 phase1/results/qa-codex-live-review/synthetic-resume-tool-*.json
+# Electron QA runtime profiles are transient; retain only screenshots, summaries and logs.
+phase10/**/private-profile/
+
+# Local application bundles are deliverables, not repository source.
+phase10/local-app/artifacts/
+phase10/local-app/**/ui-profile/

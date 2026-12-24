@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "date": "2026-12-13",
+  "reviewer": "independent /root/phase10_qa",
+  "environment": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v24.22.3",
+    "electron": "45.6.1"
+  },
+  "sourceInputs": 524,
+  "sourceMismatches": [],
+  "sourceUnchangedAfterCurrentFreeze": true,
+  "rootTestFiles": 144,
+  "regressionShards": [
+    {
+      "tests": 597,
+      "pass": 597,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "tests": 600,
+      "pass": 600,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  ],
+  "independentFocusedTests": 13,
+  "guiChecks": {
+    "current-team-config": 8,
+    "current-team": 9,
+    "current-accounts": 8,
+    "current-agent-role": 13
+  },
+  "guiTotal": 38,
+  "finding": {
+    "id": "Q10-13-NESTED-READ",
+    "original": "FAIL; atomic TeamService creation nested SQLite BEGIN in read projections",
+    "resolution": "read-only accountsView.catalog and skills.agentSummary reuse active transaction, keeping final config guard",
+    "current": "PASS"
+  },
+  "scope": "metadata composition and approved configured-host fresh-run integration only",
+  "nativeEnabled": false,
+  "mergeEnabled": false,
+  "release": "BLOCKED",
+  "realAuthentication": "NOT_RUN",
+  "realFlutterDeviceApiDb": "NOT_RUN",
+  "proofSha256": {
+    "focused-13.log": "89a96ec3d2c0e50d154cd7fe3e53eb8b3743535e184d66f425c09fe32f099073",
+    "focused-current.log": "e503acd7150664cb357a650a72c564c35ac4ba2bd929f1030e6b72dc5e1563ee",
+    "regression-final/summary.json": "13ab44cd629e9e65286ca9e56ac883bb3b48ea9d74cfdb0f7b11c29821fb42e7",
+    "regression-final/test-manifest.json": "a24d41c722ebbe420e190587dfe84ccb2cc201926ff5b532382f4d947cbde5b0",
+    "regression-final/test-shard-1.log": "5d7faf055bc3e54e3fc350609cbc9d811f5d98a033d2736cbd1359b132db9da9",
+    "regression-final/test-shard-2.log": "31d67bdff74a176eb94c63d41137e5e09a2eee4a8795de23af91eeec8a0288cd",
+    "current-team-config/summary.json": "0f4e2de81cd0789cee622f77f0dd5281177e248fd4678ed8a222098ecb661a46",
+    "current-team/summary.json": "06fc1151d064ee0dfa8f5e4821df4b849b5ccd7336789fcf519dee2da21ec68d",
+    "current-accounts/summary.json": "7e9f76fe72dcebca94fbbc7cfd5466a355bb9bdb63521f3529d27185da6228a9",
+    "current-agent-role/summary.json": "81b1417ccf1cec593318563a279fe08d3fcc95f91812b916dd6cba39751c2b44"
+  }
+}

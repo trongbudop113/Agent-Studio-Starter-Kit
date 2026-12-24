@@ -7,7 +7,7 @@ import shutil
 node=shutil.which('node')
 toolchain={'DEVELOPER_DIR':'/Library/Developer/CommandLineTools'} if os.environ.get('DEVELOPER_DIR')=='/Library/Developer/CommandLineTools' else {}
 mode=sys.argv[2] if len(sys.argv)>2 else 'desktop'
-if mode not in ['source-import','source-files','sources','resolution','team','reports','agent-progress','office','solo-ui','desktop','projects','tasks','git','git-reader','git-packed','git-diff','project-registration','task-creation','evidence','operator','review-control','worktree-registration','agent-role','accounts','rules','rule-lifecycle','completion']:raise RuntimeError('Unknown desktop test mode')
+if mode not in ['team-config','source-import','source-files','sources','resolution','team','reports','agent-progress','office','solo-ui','desktop','projects','tasks','git','git-reader','git-packed','git-diff','project-registration','task-creation','evidence','operator','review-control','worktree-registration','agent-role','accounts','rules','rule-lifecycle','completion']:raise RuntimeError('Unknown desktop test mode')
 prefix='' if mode=='desktop' else mode+'-'
 seed='scripts/'+prefix+'desktop-seed.mjs'
 launcher='tests/'+prefix+'desktop-launch.mjs'

@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "name": "Agent Studio",
+  "version": "0.10.0",
+  "bundleIdentifier": "dev.agentstudio.preview",
+  "architecture": "arm64",
+  "iconMatch": true,
+  "phase10SbomInputs": [
+    "apps/desktop/local-main.mjs",
+    "apps/desktop/main.mjs",
+    "apps/desktop/team-configuration-view.jsx",
+    "packages/studio/dist/team-configuration-service.js",
+    "packages/studio/dist/team-configuration-ui.js"
+  ],
+  "standaloneUnmanaged": true,
+  "nativeEnabled": false,
+  "mergeEnabled": false,
+  "release": "BLOCKED",
+  "signing": "LOCAL_ADHOC_ONLY",
+  "fuses": {
+    "EnableCookieEncryption": false,
+    "EnableEmbeddedAsarIntegrityValidation": true,
+    "EnableNodeCliInspectArguments": false,
+    "EnableNodeOptionsEnvironmentVariable": false,
+    "GrantFileProtocolExtraPrivileges": false,
+    "LoadBrowserProcessSpecificV8Snapshot": false,
+    "OnlyLoadAppFromAsar": true,
+    "RunAsNode": false,
+    "WasmTrapHandlers": true
+  },
+  "payloadDigest": "f19684ec9577b351b1c0e2bb17da05f0ee7b56d4ac72a1677dcaf87b86b3ca33",
+  "packageDigest": "0552b15e1910efe07923390e0bfabf98130b2b169fc0463684d4749c7c001d34"
+}

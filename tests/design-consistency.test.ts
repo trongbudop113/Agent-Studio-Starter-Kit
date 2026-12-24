@@ -48,8 +48,8 @@ test('actual JSX build and SSR propagate one shared master update to both screen
 });
 
 test('actual repository master inventory covers both Office and Registry through shared implementation',async()=>{
- const {stableDesignScan}=await scanner();const config=JSON.parse(readFileSync('phase9/consistency/app-scan.json','utf8'));
- const scan=stableDesignScan({...config,root:process.cwd()});assert.deepEqual(scan.unsupported,[]);
+ const {stableDesignScan}=await scanner();const config=JSON.parse(readFileSync('phase10/app-scan.json','utf8'));
+ const scan=stableDesignScan({...config,root:process.cwd()});assert.deepEqual(scan.unsupported,[]);assert.ok(scan.screens.some((s:any)=>s.path==='apps/desktop/team-configuration-view.jsx'));
  const edges=new Map<string,string[]>(scan.files.map((f:any)=>[f.path,f.imports]));function reaches(start:string,target:string,seen=new Set<string>()):boolean{if(start===target)return true;if(seen.has(start))return false;seen.add(start);return (edges.get(start)??[]).some(p=>reaches(p,target,seen));}
  const consumers=scan.screens.filter((s:any)=>reaches(s.path,'apps/desktop/agent-progress-view.jsx')).map((s:any)=>s.path);assert.deepEqual(consumers.sort(),['apps/desktop/office-view.jsx','apps/desktop/registry-view.jsx']);
 });
